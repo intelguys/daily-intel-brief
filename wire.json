@@ -647,6 +647,34 @@
  ],
  "entries": [
   {
+   "bfsi_impact": "Retirement pension (IRP) account numbers and resident registration numbers are high-value identity-theft material; Korean financial firms should watch for phishing and account-takeover attempts using the data and check whether any of their own Douzone backup-service exposure overlaps. This is a third-party supply-chain case, not a bank breach, but the financial-account data involved makes it BFSI-relevant.",
+   "headline": "Douzone Bizon supply-chain incident reaches Seoul Metropolitan Public Interest Activities Support Center; retirement pension account numbers possibly leaked",
+   "id": "entry-douzone-seoul-centre-20261128",
+   "known": "The Seoul Metropolitan Public Interest Activities Support Center said on 27 November 2026 that it had been notified of a possible leak of personal data stored on a Douzone Bizon data backup service (APO) server after unauthorised access. Data that may have leaked includes the names, resident registration numbers, employment start and end dates and IRP (individual retirement pension) account numbers of withholding-tax reporting subjects — current and former staff, lecturers, advisers and meeting participants. The centre shut the affected server, blocked overseas IP access and reported to the Korea Internet & Security Agency (KISA). It is the latest organisation added to Boan News's running list of Douzone-affected entities, now numbering more than 50. (Boan News, 28 November 2026, translated from Korean.)",
+   "severity": "watch",
+   "source_name": "Boan News, 28 November 2026 (translated from Korean)",
+   "source_url": "https://www.boannews.com/news/articleView.html?idxno=147607",
+   "status": "confirmed — possible leak",
+   "summary": "The Seoul Metropolitan Public Interest Activities Support Center said on 27 November 2026 that data stored on a Douzone Bizon backup-service server may have leaked after unauthorised access, including names, resident registration numbers and IRP retirement-pension account numbers. The centre shut the affected server, blocked overseas IP access and reported to KISA.",
+   "timestamp_sgt": "2026-11-28T15:19:00+08:00",
+   "type": "Supply-chain incident — Douzone Bizon backup service, possible data leak",
+   "unknown": "Whether data was actually exfiltrated; how many people are affected; whether any IRP account number has been misused."
+  },
+  {
+   "bfsi_impact": "Small scale and limited to user IDs, with no names, addresses or account numbers involved, so direct financial harm is unlikely; the case is a further example of contractor-side exposure at a Japanese regional bank, in the same wave as the KARTE-related disclosures. Watch for a fuller bank statement on the contractor and scope.",
+   "headline": "Hokuriku Bank says 291 user IDs of digital-currency shopping app 'Tochitsuka' may have leaked via contractor",
+   "id": "entry-hokuriku-bank-tochitsuka-20261127",
+   "known": "Hokuriku Bank (Kanazawa) announced on 27 November 2026 that unauthorised access at a contractor may have exposed the registered user IDs of 291 users of its 'Tochitsuka' smartphone app, which lets users shop with digital currency. The bank said the data did not include names, addresses or account numbers. (47NEWS / Chunichi Shimbun, 27 November 2026, translated from Japanese.)",
+   "severity": "watch",
+   "source_name": "47NEWS / Chunichi Shimbun, 27 November 2026 (translated from Japanese)",
+   "source_url": "https://www.47news.jp/15297897.html",
+   "status": "confirmed — possible leak",
+   "summary": "Hokuriku Bank announced on 27 November 2026 that the registered user IDs of 291 users of its 'Tochitsuka' digital-currency shopping app may have leaked after unauthorised access at a contractor. Names, addresses and account numbers were not included in the data.",
+   "timestamp_sgt": "2026-11-27T21:49:00+08:00",
+   "type": "Possible data leak — regional bank, contractor unauthorised access",
+   "unknown": "Whether the IDs were actually exfiltrated; which contractor system was accessed; whether any of the 291 IDs has been misused."
+  },
+  {
    "bfsi_impact": "A genuine leak at a Lloyd's syndicate and commercial insurer could expose client and policy data and enable fraud and impersonation. As it stands the claim is unverified, so the action is to watch for a Brit statement, a data sample or a Lloyd's or regulator filing before treating it as a breach.",
    "headline": "IncRansom lists London insurer Brit Ltd / Brit Insurance on its leak site; claim unverified",
    "id": "entry-brit-insurance-incransom-20261127",
@@ -2425,8 +2453,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2026-11-28T16:00:00+08:00",
- "next_check_sgt": "2026-11-28T20:00:00+08:00",
- "updated_sgt": "2026-11-28T16:00:00+08:00",
+ "last_checked_sgt": "2026-11-28T20:00:00+08:00",
+ "next_check_sgt": "2026-11-29T00:00:00+08:00",
+ "updated_sgt": "2026-11-28T20:00:00+08:00",
  "version": 1
 }
