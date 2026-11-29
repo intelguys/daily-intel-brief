@@ -1,6 +1,34 @@
 {
  "breaking": [
   {
+   "bfsi_impact": "A named national bank's accounts were the channel for a ₹109 crore cyber-enabled diversion of public funds, and the same payment-file chain is used by thousands of local bodies — banks should check controls on bulk payment files arriving from third-party government portals, watch for mule-account patterns, and note the attacker's threat of further portal hacks on 3 December. PNB denies any lapse in its own systems, so the exposure sits in the vendor and portal chain, not the bank's core banking.",
+   "headline": "Cyber fraud drains about ₹109 crore from Haryana panchayat accounts at Punjab National Bank; police probe suspected 'Crafty Falcon' gang",
+   "id": "breaking-pnb-haryana-panchayat-cyber-fraud-20261128",
+   "known": "Haryana Police are investigating the suspected siphoning of about ₹109 crore from the Punjab National Bank accounts of the state's panchayati raj institutions — gram panchayats, panchayat samitis and zila parishads — ThePrint reported on 28 November 2026. The money was part of a State Finance Commission grant released in October to 6,230 local bodies. The fraud came to light after seven unauthorised transactions on 14–15 November moved ₹74.70 lakh from seven panchayat accounts to a private company's account in Noida without the required digital signatures; a departmental audit then flagged 1,897 suspicious transactions. Panchayats pay through the Fund Disbursement Management System (FDMS) portal, built by private firm Austere Systems; investigators suspect the gang entered the chain and pushed fraudulent payment files through it to PNB, which released the money to mule accounts. Eight people have been arrested, more than 1,000 suspected mule accounts frozen and 600 bank accounts seized. PNB says it processed the transactions on the basis of payment files received and denies any lapse in its own infrastructure. A hacker has emailed the government threatening to hack more portals on 3 December. (ThePrint, 28 November 2026; ETV Bharat, 28 November 2026; The Indian Express, 26 November 2026.)",
+   "severity": "high",
+   "source_name": "ThePrint, 28 November 2026; ETV Bharat, 28 November 2026",
+   "source_url": "https://theprint.in/india/china-linked-gang-under-lens-in-rs-109-cr-cyber-fraud-at-pnb-where-haryana-parked-funds-after-idfc-scam/3109856/",
+   "status": "confirmed",
+   "summary": "Haryana Police are investigating a cyber fraud in which about ₹109 crore was diverted from the Punjab National Bank accounts of gram panchayats, panchayat samitis and zila parishads. Investigators suspect hackers pushed fraudulent payment files through the fund-disbursement portal chain to PNB; eight people have been arrested and more than 1,000 suspected mule accounts frozen.",
+   "timestamp_sgt": "2026-11-28T19:36:00+08:00",
+   "type": "Cyber fraud — bank accounts, public funds diverted via payment-file chain",
+   "unknown": "Whether the suspected 'Crafty Falcon' gang is responsible and whether it has any link to China — police say the link is unconfirmed; how the attackers bypassed the digital-signature requirement; how much of the ₹109 crore can be recovered; and whether the threatened 3 December attacks materialise."
+  },
+  {
+   "bfsi_impact": "A single compromised vendor holding API keys to exchanges and custodians puts client funds at risk across the digital-asset ecosystem — Cryptio serves more than 400 enterprises, including Circle, Gemini and Securitize. Even though no losses were found, every client must revoke keys and review accounts, and banks and custodians should check whether any of their clients or counterparties connected keys to Cryptio. The AI-assisted access, a day after the Zodia Custody breach, shows digital-asset service providers are being hit in sequence.",
+   "headline": "Crypto accounting platform Cryptio confirms AI-assisted intrusion; attacker tried to move client funds via API keys",
+   "id": "breaking-cryptio-api-key-attack-20261126",
+   "known": "Cryptio, a non-custodial crypto accounting platform serving more than 400 enterprises, issued a security alert on 22 November 2026 telling customers to revoke all API keys shared with the platform and to hold off reconnecting them. On 26 November a company spokesperson told crypto.news that an unauthorised party had used what the company called 'frontier AI tools' to access its platform and attempted to move digital assets with some of the credentials involved; the company said all identified attempts failed and no loss of assets had been identified. Cryptio took its platform offline, engaged an independent incident response firm, and worked with exchanges and custodians to revoke affected credentials. On 27 November it issued an urgent security notice saying the attack may affect every custodian and exchange API key connected to the platform. Clients were told to revoke keys at the source — including read-only keys — through Fireblocks, BitGo, Anchorage, Copper, Coinbase, Kraken and Binance, and to review accounts for unauthorised transfers or permission changes. Cryptio names Circle, Gemini and Securitize among the institutions using its software. The investigation is ongoing. (crypto.news, 26 November 2026, via CoinStats; Cryptio security notice, 27 November 2026, via cryptonews.net.)",
+   "severity": "high",
+   "source_name": "crypto.news, 26 November 2026; Cryptio security notice, 27 November 2026 (via cryptonews.net)",
+   "source_url": "https://cryptonews.net/news/security/33819822/",
+   "status": "confirmed",
+   "summary": "Cryptio confirmed on 26 November 2026 that an unauthorised party used AI tools to access its crypto accounting platform and attempted to move digital assets using some customers' exchange and custodian API keys. The company says all identified attempts failed and no asset losses were found; it took the platform offline, hired an independent incident response firm, and told clients to revoke all API keys shared with Cryptio.",
+   "timestamp_sgt": "2026-11-27T06:34:00+08:00",
+   "type": "Confirmed vendor breach — crypto accounting platform, attempted fund movement",
+   "unknown": "How the attacker gained access; how many customers or keys were affected; what permissions the credentials used in the attempted transfers carried; and whether any attempt succeeded beyond those identified."
+  },
+  {
    "bfsi_impact": "Korea Post runs postal savings and insurance alongside mail, so a breach of 113,855 customers' names, addresses and phone numbers is a large-scale exposure at a state-run financial-services provider, usable for phishing and impersonation. Banks and payment firms should watch for fraud using the leaked recipient details, and for any follow-on claim that financial-account data was also taken — Korea Post has confirmed only mailing-record data so far.",
    "headline": "Korea Post confirms Internet Post Office hack; personal data of at least 113,855 customers leaked",
    "id": "breaking-korea-post-internet-post-office-20261128",
@@ -647,6 +675,20 @@
  ],
  "entries": [
   {
+   "bfsi_impact": "A named US community bank (~$1.2bn assets) confirms a cybersecurity incident, but the stated scope is limited to internal systems with core banking separate and no customer-data loss stated, so direct fraud risk from this incident is low. Banks should watch for any follow-up disclosure that changes the scope.",
+   "headline": "Uwharrie Bank confirms cybersecurity incident affecting internal systems; core banking unaffected",
+   "id": "entry-uwharrie-bank-cyber-incident-20261128",
+   "known": "Uwharrie Bank (Albemarle, North Carolina) said in a notice on its website, last updated 28 November 2026, that it recently experienced a cybersecurity incident affecting portions of its internal technology environment. The bank isolated the affected systems and engaged cybersecurity professionals to assist with its review and recovery. Its core banking environment is separate from the affected internal systems; customer funds and account balances remain secure and normal banking services continue. No data loss, number affected, actor or method is stated, and the review is ongoing. (Uwharrie Bank security notice, 28 November 2026; the notice gives a date only, with no time of publication.)",
+   "severity": "watch",
+   "source_name": "Uwharrie Bank security notice, 28 November 2026",
+   "source_url": "https://www.uwharrie.com/wph/workarea/about-us/cybersecurity-incident/",
+   "status": "confirmed",
+   "summary": "Uwharrie Bank confirmed a cybersecurity incident affecting portions of its internal technology environment; its core banking environment is separate, customer funds and balances remain secure, and normal banking services continue.",
+   "timestamp_sgt": "2026-11-28T00:00:00+08:00",
+   "type": "Cybersecurity incident — community bank, internal systems",
+   "unknown": "When the notice was first published (date only, no time); whether any data was accessed or exfiltrated; the attack method and actor; when the review will conclude."
+  },
+  {
    "bfsi_impact": "Retirement pension (IRP) account numbers and resident registration numbers are high-value identity-theft material; Korean financial firms should watch for phishing and account-takeover attempts using the data and check whether any of their own Douzone backup-service exposure overlaps. This is a third-party supply-chain case, not a bank breach, but the financial-account data involved makes it BFSI-relevant.",
    "headline": "Douzone Bizon supply-chain incident reaches Seoul Metropolitan Public Interest Activities Support Center; retirement pension account numbers possibly leaked",
    "id": "entry-douzone-seoul-centre-20261128",
@@ -661,18 +703,18 @@
    "unknown": "Whether data was actually exfiltrated; how many people are affected; whether any IRP account number has been misused."
   },
   {
-   "bfsi_impact": "Small scale and limited to user IDs, with no names, addresses or account numbers involved, so direct financial harm is unlikely; the case is a further example of contractor-side exposure at a Japanese regional bank, in the same wave as the KARTE-related disclosures. Watch for a fuller bank statement on the contractor and scope.",
-   "headline": "Hokuriku Bank says 291 user IDs of digital-currency shopping app 'Tochitsuka' may have leaked via contractor",
-   "id": "entry-hokuriku-bank-tochitsuka-20261127",
-   "known": "Hokuriku Bank (Kanazawa) announced on 27 November 2026 that unauthorised access at a contractor may have exposed the registered user IDs of 291 users of its 'Tochitsuka' smartphone app, which lets users shop with digital currency. The bank said the data did not include names, addresses or account numbers. (47NEWS / Chunichi Shimbun, 27 November 2026, translated from Japanese.)",
+   "bfsi_impact": "Small scale — 291 registration IDs with no names, addresses or account numbers — so direct fraud risk is low, but it is a confirmed contractor-side leak at a Japanese regional bank, and firms should check contractor access controls for customer-facing apps.",
+   "headline": "Hokkoku Bank says registered user IDs of 291 people on its Tochitsuka app may have leaked via contractor",
+   "id": "entry-hokkoku-bank-tochitsuka-20261127",
+   "known": "Hokkoku Bank (Kanazawa) announced on 27 November 2026 that the registered user IDs of 291 people on its Tochitsuka app may have leaked to the outside via unauthorised access at a contractor. The app lets users shop with digital currency on a smartphone. No names, addresses or account numbers are included in the possible leak. (47NEWS / Chunichi Shimbun, 27 November 2026, published 22:49 JST, translated from Japanese.)",
    "severity": "watch",
    "source_name": "47NEWS / Chunichi Shimbun, 27 November 2026 (translated from Japanese)",
    "source_url": "https://www.47news.jp/15297897.html",
-   "status": "confirmed — possible leak",
-   "summary": "Hokuriku Bank announced on 27 November 2026 that the registered user IDs of 291 users of its 'Tochitsuka' digital-currency shopping app may have leaked after unauthorised access at a contractor. Names, addresses and account numbers were not included in the data.",
+   "status": "confirmed",
+   "summary": "Hokkoku Bank announced on 27 November 2026 that the registered user IDs of 291 people on its Tochitsuka app — which lets users shop with digital currency on a smartphone — may have leaked through unauthorised access at a contractor. No names, addresses or account numbers were included.",
    "timestamp_sgt": "2026-11-27T21:49:00+08:00",
-   "type": "Possible data leak — regional bank, contractor unauthorised access",
-   "unknown": "Whether the IDs were actually exfiltrated; which contractor system was accessed; whether any of the 291 IDs has been misused."
+   "type": "Confirmed incident — regional bank, app user IDs possibly leaked via contractor",
+   "unknown": "Whether the IDs were actually taken; which contractor system was accessed; and whether any other data was involved."
   },
   {
    "bfsi_impact": "A genuine leak at a Lloyd's syndicate and commercial insurer could expose client and policy data and enable fraud and impersonation. As it stands the claim is unverified, so the action is to watch for a Brit statement, a data sample or a Lloyd's or regulator filing before treating it as a breach.",
@@ -2453,8 +2495,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2026-11-28T20:00:00+08:00",
- "next_check_sgt": "2026-11-29T00:00:00+08:00",
- "updated_sgt": "2026-11-28T20:00:00+08:00",
+ "last_checked_sgt": "2026-11-29T08:00:00+08:00",
+ "next_check_sgt": "2026-11-29T12:00:00+08:00",
+ "updated_sgt": "2026-11-29T08:00:00+08:00",
  "version": 1
 }
