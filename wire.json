@@ -4,9 +4,9 @@
    "bfsi_impact": "A named national bank's accounts were the channel for a ₹109 crore cyber-enabled diversion of public funds, and the same payment-file chain is used by thousands of local bodies — banks should check controls on bulk payment files arriving from third-party government portals, watch for mule-account patterns, and note the attacker's threat of further portal hacks on 3 December. PNB denies any lapse in its own systems, so the exposure sits in the vendor and portal chain, not the bank's core banking.",
    "headline": "Cyber fraud drains about ₹109 crore from Haryana panchayat accounts at Punjab National Bank; police probe suspected 'Crafty Falcon' gang",
    "id": "breaking-pnb-haryana-panchayat-cyber-fraud-20261128",
-   "known": "Haryana Police are investigating the suspected siphoning of about ₹109 crore from the Punjab National Bank accounts of the state's panchayati raj institutions — gram panchayats, panchayat samitis and zila parishads — ThePrint reported on 28 November 2026. The money was part of a State Finance Commission grant released in October to 6,230 local bodies. The fraud came to light after seven unauthorised transactions on 14–15 November moved ₹74.70 lakh from seven panchayat accounts to a private company's account in Noida without the required digital signatures; a departmental audit then flagged 1,897 suspicious transactions. Panchayats pay through the Fund Disbursement Management System (FDMS) portal, built by private firm Austere Systems; investigators suspect the gang entered the chain and pushed fraudulent payment files through it to PNB, which released the money to mule accounts. Eight people have been arrested, more than 1,000 suspected mule accounts frozen and 600 bank accounts seized. PNB says it processed the transactions on the basis of payment files received and denies any lapse in its own infrastructure. A hacker has emailed the government threatening to hack more portals on 3 December. (ThePrint, 28 November 2026; ETV Bharat, 28 November 2026; The Indian Express, 26 November 2026.)",
+   "known": "Haryana Police are investigating the suspected siphoning of about ₹109 crore from the Punjab National Bank accounts of the state's panchayati raj institutions — gram panchayats, panchayat samitis and zila parishads — ThePrint reported on 26 November 2026. The money was part of a State Finance Commission grant released in October to 6,230 local bodies. The fraud came to light after seven unauthorised transactions on 14–15 November moved ₹74.70 lakh from seven panchayat accounts to a private company's account in Noida without the required digital signatures; a departmental audit then flagged 1,897 suspicious transactions. Panchayats pay through the Fund Disbursement Management System (FDMS) portal, built by private firm Austere Systems; investigators suspect the gang entered the chain and pushed fraudulent payment files through it to PNB, which released the money to mule accounts. Eight people have been arrested, more than 1,000 suspected mule accounts frozen and 600 bank accounts seized. PNB says it processed the transactions on the basis of payment files received and denies any lapse in its own infrastructure. A hacker has emailed the government threatening to hack more portals on 3 December. (ThePrint, 28 November 2026; ETV Bharat, 28 November 2026; The Indian Express, 26 November 2026.)",
    "severity": "high",
-   "source_name": "ThePrint, 28 November 2026; ETV Bharat, 28 November 2026",
+   "source_name": "ThePrint, 26 November 2026; ETV Bharat, 28 November 2026",
    "source_url": "https://theprint.in/india/china-linked-gang-under-lens-in-rs-109-cr-cyber-fraud-at-pnb-where-haryana-parked-funds-after-idfc-scam/3109856/",
    "status": "confirmed",
    "summary": "Haryana Police are investigating a cyber fraud in which about ₹109 crore was diverted from the Punjab National Bank accounts of gram panchayats, panchayat samitis and zila parishads. Investigators suspect hackers pushed fraudulent payment files through the fund-disbursement portal chain to PNB; eight people have been arrested and more than 1,000 suspected mule accounts frozen.",
@@ -2495,8 +2495,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2026-11-29T08:00:00+08:00",
- "next_check_sgt": "2026-11-29T12:00:00+08:00",
- "updated_sgt": "2026-11-29T08:00:00+08:00",
+ "last_checked_sgt": "2026-11-29T12:00:00+08:00",
+ "next_check_sgt": "2026-11-29T16:00:00+08:00",
+ "updated_sgt": "2026-11-29T12:00:00+08:00",
  "version": 1
 }
