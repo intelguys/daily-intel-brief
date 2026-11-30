@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Monday BFSI Cyber Threat Intelligence Briefing — 30 November 2026</title>
+<style>
+:root{
+  --bg:#f4f2ec; --surface:#fffdf8; --surface2:#eceadf; --ink:#1c1e22; --muted:#5c6068;
+  --line:#d8d3c4; --accent:#8a3324; --accent2:#1f4e5f; --warn:#9a6a12; --ok:#2e6b4f;
+  --chip:#efe9db; --crit:#8a3324; --high:#b35c1e; --med:#9a6a12;
+  --shadow:0 1px 3px rgba(28,30,34,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14161a; --surface:#1d2025; --surface2:#262a31; --ink:#ece9e2; --muted:#a7abb3;
+    --line:#3a3e46; --accent:#e08a76; --accent2:#7fb8c9; --warn:#d9b45c; --ok:#7fc79e;
+    --chip:#2b2f36; --crit:#f0927f; --high:#eda26a; --med:#d9b45c;
+    --shadow:0 1px 3px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:16px;line-height:1.55;}
+.wrap{max-width:min(1180px,94vw);margin:0 auto;padding:0 18px 64px}
+h1,h2,h3{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;line-height:1.15;margin:0}
+h2{font-size:1.55rem;margin:0 0 6px}
+h3{font-size:1.12rem}
+a{color:var(--accent2);text-decoration:underline;text-underline-offset:2px}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+section{margin-top:44px}
+.sec-head{border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:18px}
+.sec-head p{margin:4px 0 0;color:var(--muted);max-width:72ch}
+
+/* Masthead */
+.mast{padding:34px 0 8px}
+.kicker{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.mast h1{font-size:2.35rem;margin:10px 0 8px;max-width:20ch}
+.mast .sub{color:var(--muted);max-width:68ch;font-size:1.02rem}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.meta{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:7px 12px;font-size:.83rem;box-shadow:var(--shadow)}
+.meta b{font-weight:700}
+
+/* Follow-up tracker */
+.tracker{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.track{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:14px;box-shadow:var(--shadow)}
+.track .t-label{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.track .t-status{font-family:Georgia,serif;font-size:1.15rem;margin:5px 0 4px}
+.track p{margin:0;font-size:.86rem;color:var(--muted)}
+.st-passed{color:var(--crit)} .st-due{color:var(--high)} .st-pending{color:var(--warn)} .st-done{color:var(--ok)}
+
+/* Executive summary */
+.exec{display:grid;gap:12px}
+.exec-card{display:flex;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;box-shadow:var(--shadow)}
+.exec-num{font-family:Georgia,serif;font-size:2rem;line-height:1;color:var(--accent);flex:0 0 auto}
+.exec-card p{margin:0}
+.exec-card b{font-weight:700}
+
+/* Badges */
+.badge{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  border-radius:999px;padding:3px 9px;background:var(--chip);color:var(--ink);vertical-align:middle}
+.badge.red{background:var(--crit);color:#fff}
+.badge.amber{background:var(--warn);color:#fff}
+.badge.teal{background:var(--accent2);color:#fff}
+.badge.grey{background:var(--chip);color:var(--muted)}
+@media (prefers-color-scheme: dark){.badge.red,.badge.amber,.badge.teal{color:#14161a}}
+
+/* Actor cards */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.filters button{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--surface);
+  color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.actor-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.actor{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;box-shadow:var(--shadow)}
+.actor .badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.actor h3{margin-bottom:4px}
+.actor .target{color:var(--accent2);font-weight:600;font-size:.92rem;margin:0 0 10px}
+.actor dl{margin:0;display:grid;gap:8px}
+.actor dt{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.actor dd{margin:2px 0 0;font-size:.93rem}
+.actor .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem;background:var(--surface2);border-radius:4px;padding:1px 5px}
+.none-card{border:1px dashed var(--line);border-radius:8px;padding:16px 18px;color:var(--muted);background:transparent;margin-top:14px}
+.none-card b{color:var(--ink)}
+
+/* Vuln table */
+.vuln-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.vuln-tools input{font:inherit;font-size:.9rem;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);min-width:220px;flex:1}
+.vuln-tools input:focus-visible{outline:3px solid var(--accent2);outline-offset:1px}
+table{width:100%;table-layout:fixed;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:var(--shadow)}
+th,td{text-align:left;padding:11px 12px;vertical-align:top;font-size:.9rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:var(--surface2);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase}
+tbody tr:last-child td{border-bottom:none}
+td.cve{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.84rem;font-weight:700;white-space:normal}
+.score{font-weight:700}
+.score.crit{color:var(--crit)} .score.high{color:var(--high)} .score.med{color:var(--med)}
+.status{font-size:.78rem;font-weight:700}
+.status.wild{color:var(--crit)} .status.none{color:var(--ok)} .status.verify{color:var(--warn)}
+.count-note{font-size:.85rem;color:var(--muted);margin-top:8px}
+
+.table-scroll{overflow-x:auto}
+/* Two-col panels */
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;box-shadow:var(--shadow)}
+.panel h3{margin-bottom:8px}
+.panel p,.panel li{font-size:.94rem}
+.panel ul{margin:6px 0 0;padding-left:20px}
+.panel li{margin-bottom:7px}
+
+/* IOC + actions */
+.ioc{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
+.ioc h3{margin-bottom:8px}
+.ioc ul{margin:6px 0 0;padding-left:20px}
+.ioc li{margin-bottom:8px;font-size:.94rem}
+.ioc .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.84rem;background:var(--surface2);border-radius:4px;padding:1px 5px}
+ol.actions{counter-reset:step;list-style:none;margin:0;padding:0;display:grid;gap:10px}
+ol.actions li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px 14px 52px;position:relative;box-shadow:var(--shadow);font-size:.95rem}
+ol.actions li::before{counter-increment:step;content:counter(step);position:absolute;left:14px;top:13px;
+  width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:.85rem;
+  display:flex;align-items:center;justify-content:center}
+@media (prefers-color-scheme: dark){ol.actions li::before{color:#14161a}}
+
+/* Unverified */
+.unverified{border:1px solid var(--warn);border-radius:8px;padding:18px;background:var(--surface)}
+.unverified ul{margin:8px 0 0;padding-left:20px}
+.unverified li{margin-bottom:8px;font-size:.94rem}
+
+/* Sources */
+.sources{font-size:.88rem}
+.sources li{margin-bottom:6px;overflow-wrap:anywhere}
+footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:.85rem}
+
+@media (max-width:820px){
+  .tracker{grid-template-columns:1fr 1fr}
+  .actor-grid,.panels{grid-template-columns:1fr}
+  .mast h1{font-size:1.9rem}
+  table,thead,tbody,tr,td{display:block}
+  thead{display:none}
+  tbody tr{border-bottom:2px solid var(--line);padding:8px 0}
+  td{border-bottom:none;padding:5px 12px}
+  td.cve{white-space:normal;font-size:.95rem}
+  td::before{content:attr(data-l);display:block;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:1px}
+}
+@media (max-width:460px){.tracker{grid-template-columns:1fr}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style></head>
+<body>
+<div class="wrap">
+<header class="mast">
+<div class="kicker">BFSI Cyber Threat Intelligence Briefing</div>
+<h1>Monday 30 November 2026</h1>
+<p class="sub">Window: approximately 29 November 09:00 SGT to 30 November 09:00 SGT (24 hours). New and overnight developments, deduplicated against the 29 November edition, with gaps stated plainly.</p>
+<div class="meta-row"><span class="meta"><b>Window</b> 24 hours to ~09:00 SGT</span><span class="meta"><b>KEV</b> No new additions 29&ndash;30 Nov; 1,808 entries</span><span class="meta"><b>Bank of Ghana</b> Attacks confirmed; deposits not compromised</span><span class="meta"><b>Sanitas</b> MiSanitas data theft confirmed</span></div>
+<div class="tracker">
+<div class="track"><div class="t-label">Bank of Ghana</div><div class="t-status st-passed">Attacks confirmed; deposits not compromised</div><p>Bank of Ghana press release, 29 November: first official confirmation of cyber attacks on the financial ecosystem, with banking apps and digital payments disrupted since 27 November. Access Bank, GCB, First Atlantic and Fidelity named in reporting. Deposits not compromised; mobile-money and bank-account limits temporarily reduced; Cyber Security Authority to take regulatory action where non-compliance is found.</p></div>
+<div class="track"><div class="t-label">Sanitas</div><div class="t-status st-passed">MiSanitas data theft confirmed; count unknown</div><p>Spanish health insurer Sanitas (Bupa group) confirmed 29 November: mass unauthorised-access attempts against MiSanitas profiles on 24 November succeeded in some cases. Names, DNI national ID numbers and lists of medical reports exposed; diagnoses and test results not exposed. No affected count, no entry method disclosed; no website statement — company communicated by customer email and X.</p></div>
+<div class="track"><div class="t-label">CISA KEV</div><div class="t-status st-due">No new additions 29&ndash;30 Nov</div><p>Catalogue version 2026.11.27, 1,808 entries, checked against the live catalogue page (crawled 29 Nov 15:47 UTC) and KEV trackers in this run. No additions on 29 or 30 November. The 27 Nov trio (GeoServer CVE-2026-120705 and CVE-2026-129243; Drupal CVE-2026-136716) falls due today, 30 November — a due date alone is not a new development.</p></div>
+<div class="track"><div class="t-label">Cacti</div><div class="t-status st-passed">Exploited in the wild; GHSA published</div><p>Cacti 4HTTP2ROOT: watchTowr reports exploitation in the wild, captured 27 November. GitHub advisory GHSA-5x85-g4vc-gq53 published 29 November (CVSS 8.8 for the authenticated variant only — the unauthenticated guest chain has no CVE or score). Release 1.2.32 still unshipped; apply the merged maintenance patch by hand or disable the guest account. At least 3,915 internet-facing Cacti systems per Shodan.</p></div>
+</div>
+</header>
+
+<section aria-labelledby="exec-h">
+<div class="sec-head"><h2 id="exec-h">Executive summary</h2></div>
+<div class="exec"><div class="exec-card"><span class="exec-num">1</span><p><strong>A central bank confirms attacks on its financial ecosystem, a Spanish insurer confirms a data theft, and a Brazilian card firm confirms unauthorised access — while a 32-million-record Kenya claim stays unconfirmed.</strong> The <strong>Bank of Ghana</strong> confirmed on 29 November that cyber attacks hit entities in the financial ecosystem, disrupting banking apps and digital payments since 27 November; deposits are not compromised, but mobile-money and bank-account limits were temporarily reduced. <strong>Sanitas</strong> (Bupa group, Spain) confirmed data theft from its MiSanitas app — names, DNI national ID numbers and medical-report lists — with no affected count and no entry method disclosed. <strong>Pluxee Brazil</strong> confirmed unauthorised access detected 25 November; CPF, cardholder names and card numbers may have been accessed, and some virtual cards were cancelled preventively on 29 November. A group claims it stole identity records for <strong>32 million Kenyans</strong> from the eCitizen portal — the operator denies any data loss and the claim is uncorroborated, so it is carried as reported, not confirmed. In Haryana, arrests in the PNB payment-file fraud are now <strong>15</strong> and &#8377;26 crore is on hold, but the total loss figure differs between outlets (&#8377;100.85 crore against &#8377;109 crore) and is flagged, not merged.</p></div>
+<div class="exec-card"><span class="exec-num">2</span><p><strong>Cacti is now exploited in the wild; no new KEV additions; three new flaws join the watchlist.</strong> CISA added nothing to the Known Exploited Vulnerabilities catalogue on 29 or 30 November (still version 2026.11.27, 1,808 entries); the 27 November trio falls due today, 30 November — a due date alone is not a development. New: <strong>Cacti 4HTTP2ROOT</strong> — watchTowr reports exploitation in the wild, captured 27 November; a GitHub advisory is published but release 1.2.32 has not shipped. <strong>AsyncSSH CVE-2026-138374</strong> (7.5), published 29 November — fix 2.24.2, no exploitation known. And two catch-ups missed by earlier editions: the <strong>WP Connect plugins backdoor, CVE-2026-135202</strong> (9.8), blocked by WordPress.org before it reached any site, and <strong>Erlang/OTP CVE-2026-124286</strong> (4.0 score 9.1), a TLS 1.2 client authentication bypass. Veria Labs&rsquo; ruby2shell PoC is still unpublished, though its page was updated on 29 November and the GitHub Enterprise Server row now reads correctly; Tomcat&rsquo;s fixed builds still have not shipped (verified directly on Apache&rsquo;s own page).</p></div>
+<div class="exec-card"><span class="exec-num">3</span><p><strong>AI: a defence test against ARTEX ran in simulation, not production; a named victim says AI tools found its flaw; two agent tools fail open when their approval controls break.</strong> Microsoft published (29 Nov) a test of its Perception agentic-defence system against two ARTEX reports, including one on ARTEX abuse targeting the financial sector — the runs were in an internal simulation, so they show a defence workflow, not proven protection. The <strong>College Board</strong> said attackers used AI tools to find a flaw in its professional-account signup page; a report that the ARTEX framework was used is suspected, not confirmed. Two vulnerabilities published 29 November show AI coding agents failing open when approval controls break — <strong>OpenHands (CVE-2026-138167)</strong> and <strong>PicoClaw (CVE-2026-138106)</strong>. And 21 cryptographers formed a Cryptography Incident Review Group amid rumours that an AI lab has broken widely used encryption — <strong>no break has been demonstrated</strong>, and Coinbase said on 28 November it sees no immediate practical threat. No new AI-scaled phishing, vishing or deepfake campaign against a named bank appeared in-window.</p></div>
+</div>
+</section>
+
+<section aria-labelledby="actors-h">
+<div class="sec-head"><h2 id="actors-h">Threat actor activity</h2><p>Confirmed, reported and unconfirmed items are labelled as such. No MITRE mapping is shown where the source published none.</p></div>
+<div class="filters"><button type="button" data-filter="all">All</button><button type="button" data-filter="confirmed">Confirmed</button><button type="button" data-filter="reported">Reported / unconfirmed</button></div>
+<div class="actor-grid" id="actorGrid">
+<div class="actor" data-status="confirmed">
+<div class="badges"><span class="badge red">New to the brief</span><span class="badge green">Confirmed</span></div>
+<h3>Unknown intruder — Sanitas confirms data theft from its MiSanitas app; names, national ID numbers and medical-report lists exposed</h3>
+<p class="target">Sanitas (Bupa group), Spain — MiSanitas health-insurance app; customer profiles</p>
+<dl>
+<dt>TTPs</dt><dd>No MITRE mapping published. Entry method not disclosed; mass unauthorised-access attempts against user profiles.</dd>
+<dt>Impact</dt><dd><strong>New to the brief — confirmed (CyberSIXT, 29 Nov; company customer email seen by Xataka; already on the live wire as breaking since the 08:00 check on 30 November).</strong> Sanitas confirmed that mass unauthorised-access attempts against MiSanitas user profiles on <strong>24 November</strong> succeeded in some cases, and that data was taken: <strong>names, surnames, DNI national identity numbers and lists of medical reports</strong> (report titles only — diagnoses and test results were not exposed, per the company). The company warned customers of a <strong>high risk of identity theft, phishing and social engineering</strong>, and reported the incident to the police and to the Spanish data protection agency (AEPD); the insurance supervisor (DGSFP) was also informed. Access to the app and website was restored on 27 November; the company says the situation was brought under control within hours of detection and that no misuse has been found so far. <strong>Not disclosed:</strong> how many people are affected, or how the attackers got in. No statement has been published on the company&rsquo;s website — it has communicated by customer email and through its X support account. A health insurer holding national ID numbers is identity-theft material for financial accounts — expect phishing using the leaked names and DNI numbers.</dd>
+</dl>
+</div>
+
+<div class="actor" data-status="confirmed">
+<div class="badges"><span class="badge red">New to the brief</span><span class="badge green">Confirmed</span></div>
+<h3>Unknown intruder — Pluxee Brazil confirms unauthorised access; CPF, cardholder names and card numbers may have been accessed</h3>
+<p class="target">Pluxee, Brazil — benefits and payment cards (7.7m users in Brazil); part of its technology environment</p>
+<dl>
+<dt>TTPs</dt><dd>No MITRE mapping published. Entry method not disclosed.</dd>
+<dt>Impact</dt><dd><strong>New to the brief — confirmed (company statement, 29 Nov; Ag&ecirc;ncia Brasil, 29 Nov; already on the live wire as breaking).</strong> Pluxee detected unauthorised access to part of its technology environment in Brazil on <strong>25 November</strong>. Data that may have been accessed: <strong>CPF (Brazilian tax ID), cardholder name and card number</strong>. Passwords, biometric data and authentication credentials were <strong>not</strong> accessed, and the company says no improper transactions or fraud attempts have been identified. On <strong>29 November</strong> it cancelled some virtual cards as a preventive measure; physical cards and benefit balances are unaffected, and partner-platform services (iFood, 99Food, Keeta) were suspended temporarily and have been re-established. The incident was reported to Brazil&rsquo;s data protection authority (ANPD); affected holders are being notified by email. <strong>Not disclosed:</strong> how many people are affected or how many virtual cards were cancelled. This is a <strong>separate incident from Pluxee Belgium (2 Nov)</strong> — do not conflate the two. CPF plus card number is card-fraud and phishing material — watch for fake virtual-card reissue messages.</dd>
+</dl>
+</div>
+
+<div class="actor" data-status="confirmed">
+<div class="badges"><span class="badge red">New to the brief</span><span class="badge green">Confirmed</span></div>
+<h3>Unknown attackers — Bank of Ghana confirms cyber attacks on the financial ecosystem; banking apps and digital payments disrupted since 27 November</h3>
+<p class="target">Bank of Ghana and Ghana&rsquo;s financial ecosystem — banks, specialised deposit-taking institutions, payment service providers, GhIPSS</p>
+<dl>
+<dt>TTPs</dt><dd>No MITRE mapping published. No actor, entry method or affected systems named.</dd>
+<dt>Impact</dt><dd><strong>New to the brief — confirmed (Bank of Ghana press release, 29 Nov; already on the live wire).</strong> The Bank of Ghana confirmed &ldquo;recent cyber attacks targeting various sectors of the economy, including entities within the financial ecosystem&rdquo;, with disruptions to banking apps and digital payments since <strong>Friday 27 November</strong>. Reporting names <strong>Access Bank, GCB Bank, First Atlantic Bank and Fidelity Bank</strong> among those affected. The central bank says <strong>&ldquo;there is nothing to suggest that customers&rsquo; deposits have been compromised&rdquo;</strong> and that the financial system &ldquo;remains sound&rdquo;. It is working with the Cyber Security Authority (CSA), banks, payment service providers and GhIPSS to assess, contain and restore services. Immediate measures: <strong>temporarily reduced daily limits on mobile-money wallets and bank accounts</strong>, new daily and monthly limits for mobile-money agents, and extended branch hours for above-limit transactions after verification. The CSA said separately on 29 November that it will take regulatory action under the Cybersecurity Act, 2020 (Act 1038) where non-compliance is established; it named no firms and no incident details. <strong>Not disclosed:</strong> which entities were attacked, how, or when services will be fully restored — no 30 November restoration update was found. <strong>Uncorroborated:</strong> social posts claiming &ldquo;millions of cedis stolen&rdquo; — no primary source, no figure, no named bank, and contradicted by the central bank&rsquo;s statement; do not report as fact. A central bank confirming attacks on its financial ecosystem is a sector-wide signal — watch for phishing using the disruption story and for any named entity or method.</dd>
+</dl>
+</div>
+
+<div class="actor" data-status="reported">
+<div class="badges"><span class="badge red">New to the brief</span><span class="badge amber">Reported / unconfirmed</span></div>
+<h3>ByteToBreach — claims theft of 32 million Kenyans&rsquo; identity records from eCitizen; operator denies any data loss</h3>
+<p class="target">eCitizen, Kenya — government services portal (KYC identity documents, passports, tax PINs); Kenyan banks and M-PESA users downstream</p>
+<dl>
+<dt>TTPs</dt><dd>No MITRE mapping published. Actor claims entry on 15 November via a file-upload weakness in an eKYC database, installing a web shell — unconfirmed.</dd>
+<dt>Impact</dt><dd><strong>New to the brief — reported, not confirmed (Daily Nation, 28 Nov; flagged on the live wire as uncorroborated).</strong> A group calling itself ByteToBreach claims it stole about <strong>740 GB</strong> from eCitizen — 600 GB of KYC identity documents, 100 GB of database and 40 GB of source code — and began leaking files on 28 November. The Daily Nation says files it reviewed contained records for <strong>32,128,394 people</strong>, including passport copies and photos, national ID numbers, dates of birth, fingerprints, KRA tax PINs and health IDs. <strong>Not confirmed:</strong> the platform operator (ECS) said on 28 November that eCitizen had never lost data in a successful cyberattack; the State Department for Immigration and Citizen Services acknowledged reports of unauthorised access on 24 November and has said nothing since; the claims were classified as alleged/unverified by VECERT. <strong>Inconsistencies, flagged not merged:</strong> screenshots show only about 11.5 GB transferred against 740 GB claimed, and 32 million records against roughly 13.5 million registered eCitizen accounts (the eKYC database covers about 35 million issued IDs, which may explain the figure); the screenshots come from the actor and could be staged. No payment or M-PESA details were seen in the files reviewed. If any part of the claim is real, KYC identity documents at national scale are severe identity-theft, account-takeover and SIM-swap material for Kenyan banks and M-PESA users — but on current evidence this is an <strong>unconfirmed claim with an operator denial</strong>, not a confirmed breach.</dd>
+</dl>
+</div>
+
+<div class="actor" data-status="confirmed">
+<div class="badges"><span class="badge red">Catch-up</span><span class="badge green">Confirmed</span></div>
+<h3>Unknown intruder — College Board confirms breach of account-creation and financial-aid systems; says AI tools were used to find the flaw</h3>
+<p class="target">College Board, USA — account-creation and CSS Profile financial-aid application systems</p>
+<dl>
+<dt>TTPs</dt><dd>No MITRE mapping published. Flaw in the professional-account signup page, found with AI tools per the company; a report that the ARTEX framework was used is suspected, not confirmed.</dd>
+<dt>Impact</dt><dd><strong>Catch-up — confirmed (College Board security update, 27 Nov; BleepingComputer, 28 Nov; missed by the 29 November edition).</strong> Attackers reached the College Board&rsquo;s account-creation and CSS Profile financial-aid application systems; names and email addresses were exposed for a subset of users, unauthorised password resets were triggered, new account creation was suspended and the CSS Profile was taken offline. No evidence of access to test scores or test content. A third-party vendor storing financial-aid information suffered a separate, believed-linked breach. <strong>New detail in-window (29 Nov):</strong> the College Board told BleepingComputer attackers used AI-powered tools to find a flaw in the professional-account signup page; its preliminary assessment is that &ldquo;sophisticated AI tools&rdquo; were used. Korean press reported a College Board spokesperson said the ARTEX tool &ldquo;appeared to have been exploited&rdquo; — <strong>that ARTEX link is reported/suspected, not confirmed by the College Board&rsquo;s own notice</strong>; do not present ARTEX as confirmed. No threat actor has claimed the incident; no user count disclosed. Education, not BFSI — included as a catch-up because the compromised systems hold financial-aid application data and the AI-tool detail is the first such claim tied to a named victim this month.</dd>
+</dl>
+</div>
+
+<div class="actor" data-status="confirmed">
+<div class="badges"><span class="badge red">Update</span><span class="badge green">Confirmed</span></div>
+<h3>Unknown intruder — UK Department for Work &amp; Pensions: services still offline on Sunday; extra phone staff from Monday</h3>
+<p class="target">UK Department for Work &amp; Pensions (DWP) — online services for benefit and pension claims and payments</p>
+<dl>
+<dt>TTPs</dt><dd>No MITRE mapping published. Entry route and attribution not disclosed.</dd>
+<dt>Impact</dt><dd><strong>Update in-window — confirmed (GOV.UK notice updated 29 Nov 18:52 GMT; already on the live wire as breaking).</strong> DWP&rsquo;s notice now states: &ldquo;As our investigation has progressed, we have confirmed that this was not accidental, so it is right that we now call it an attack.&rdquo; Public-facing services (Universal Credit, State Pension, PIP portals, Tell Us Once, Child Maintenance) remained offline into Sunday 29 November, with <strong>no restoration date given</strong> and no Monday-morning restoration reported by the 09:00 SGT cut-off. Extra telephone staff are on duty from Monday 30 November; new claims that could not be made online can be backdated, and no sanction applies to those unable to attend or update circumstances. <strong>Regular benefit and pension payments are unaffected and are being paid as normal</strong> — about 2.5 million payments are due on Monday. <strong>No evidence of customer data loss at present</strong>; the Information Commissioner has been informed; the NCSC is assisting but has published no statement of its own. The Times&rsquo; reporting that the incident did not involve ransomware or money movement is unconfirmed by DWP. BFSI-adjacent — payments infrastructure, not a bank — included briefly. <strong>Phishing warning:</strong> DWP never messages asking for bank details; expect phishing and smishing using the outage story.</dd>
+</dl>
+</div>
+
+
+</div>
+<p class="small muted">Minor updates in-window: <strong>PNB Haryana — arrests now 15; &#8377;26 crore on hold; totals differ between outlets (UPDATE, confirmed, 29 Nov):</strong> the Sunday Guardian reports <strong>15 people arrested</strong> (up from 8), transactions worth <strong>&#8377;26 crore put on hold</strong>, and 523 first-layer beneficiary accounts across 26 states; foreign involvement remains speculative with no substantial evidence. <strong>Figure conflict, flagged not merged:</strong> the Times of India says &#8377;100.85 crore / 1,897 suspicious transactions / 8 held; the Sunday Guardian says over &#8377;100 crore / 1,827 transactions / 15 arrested; ThePrint (26 Nov) said &#8377;109 crore / 8 arrested. The 29 November edition used &#8377;109 crore and 1,897 transactions. The &ldquo;Crafty Falcon&rdquo; gang and any China link remain unconfirmed — police suspicion only. The hacker&rsquo;s threatened 3 December portal attacks are a threat in an email, not an observed attack. <strong>Korea Post — containment detail only (UPDATE, 29 Nov; translated from Korean):</strong> the abused mobile delivery-location-change service is now PC-only, overseas-IP access to the mobile web is fully blocked, and non-member services have been suspended since 26 November; individual notification to confirmed victims began 28 November. The <strong>full 8-day figure is still not published</strong> — the 30 November morning reporting still repeats the 28 November figure of 113,855, which covers one day analysed and is a floor, not a total. <strong>EasyEquities — no Step 3 yet (no new development in-window):</strong> still Step 2 of 7, still offline; not ransomware, no data encrypted, funds accounted for and secure; a small number of client accounts were specifically targeted and those clients are being contacted directly. <strong>Cr&eacute;dit Mutuel Ark&eacute;a — ~$133m crypto heist (CATCH-UP, confirmed, 4 Nov — date corrected):</strong> ZachXBT flagged suspicious withdrawals on 2 November (over $106m, then a further $27m); the bank confirmed the cyberattack in a statement on <strong>4 November</strong> (not ~25 November, as the 29 November sweep first dated it), validating the &ldquo;order of magnitude&rdquo; of &euro;118m/$133m without confirming the exact figure; customer assets unaffected; entry was through an unnamed service provider&rsquo;s platform (Fortuneo explicitly ruled out). The attacker used the bank&rsquo;s own account to transact with other banks and convert funds to crypto. Pre-window, one line only. <strong>KARTE — toll grows; 27 Nov disclosures caught up (UPDATE / CATCH-UP, confirmed):</strong> New Balance Japan, 3.74m records (BleepingComputer, 29 Nov) — no full names, phone numbers, card data or passwords; email addresses hashed. Also caught up from the 27 November disclosures: au PAY Card / au PAY Smart Loan, <strong>36,416 records</strong> (dates of birth, gender, income band, occupation category, prefecture, member management number, card type, family/ETC card holding, revolving-payment setting, shopping/cash-advance limits — no card numbers, au ID/password or names; figures may include duplicates across data categories, so not a headcount); Lifenet Life Insurance, <strong>max ~1.11 million records</strong> (dates of birth, whether contracted, whether callable) plus max ~40,000 with a user identifier — maximums that could be affected, not confirmed leaked counts, and the two groups may overlap, so do not add them; Sumitomo Mitsui Trust Bank, ~1,823 records (app IDs and browsing history from the &ldquo;Smart Life Designer&rdquo; app — already carried in the 29 November edition); Japan Post, max 50 records (internal customer management numbers only). SMBC&rsquo;s up-to-~14m remains the largest single-bank figure. <strong>SafePal — scope of August order-data incident widened (UPDATE, confirmed, 28 Nov):</strong> the August incident also reached orders from 6 September 2022 to 1 March 2025 — <strong>37,542 order records</strong> (names, emails, countries, order/payment IDs; no shipping addresses, phones, card/bank details, recovery phrases or keys). SafePal says it deleted the records needed to contact this group, so it cannot email them; phishing risk flagged. Original flaw fixed in August; no evidence wallets or funds were accessed. <strong>Allstate (US insurer) — outage, no cyber evidence (one line only):</strong> website, app and agent systems down since 23 November; login returning from 28 November; Allstate has given no cause and no restoration date; no evidence of a hack or data compromise and no SEC Form 8-K filed. <strong>Not a cyber incident on current evidence</strong> — do not present it as one. <strong>Korean FSI special audit — self-assessments due today (30 Nov):</strong> first-round self-assessments (registered external systems, ~580 firms) fall due today; no FSS/FSC readout yet. No new development in-window: n0n — Visa, JPMorgan Chase and Mastercard (no new publication; countdown ~2 Dec for the iFynx / USA Today &ndash; Mattel batch stands); Pixelleaks (no new BFSI listing; the 26 November listings&rsquo; publication deadline is <strong>today, 30 November, 22:21 UTC</strong> — not yet reached at the 09:00 SGT cut-off); SAP Project Granite (no new SAP statement; 28&ndash;29 Nov coverage re-reports the 26&ndash;27 Nov facts); Zodia Custody; Renta 4 Banco; Thailand SEC; NRW.Bank / Planet IC; St James&rsquo;s Place; Com-affiliated vishing; Best Egg (separate from Barclays Bank Delaware; 791,852 people; detected 26 October); Korea Investment Savings Bank (FSS on-site inspection under way); Pacific &amp; Orient (Brain Cipher claim unchanged, deadline 10 Dec; as of 27 Nov no official statement and no Bursa Malaysia filing located); Banque Delubac (no scope update — data types, client count and entry method still undisclosed); Samsung Securities (no FSS outcome, no scope change); Herring Bank (no new fact in-window; only law-firm class-action investigation notices); Qilin — Xactus / Meridian Capital Group (no update; Xactus listing stands at 24 Nov — do not repeat the Switzerland label; the provider is Pennsylvania-based); Qilin — High Rise Financial LLC (leak-site listing 29 Nov, unconfirmed, no sample — watch entry only); GT13 / Check Point (no new victim or vendor update); Inception (no new BFSI claimed victim); Bithumb (no new development beyond re-reporting of the 25 Nov scope revision); FinCEN (no new development beyond re-reporting of the 24&ndash;25 Nov disclosure); SA Home Loans (no new development beyond re-reporting); 1Password (no new development beyond re-reporting of the 25 Nov disclosure); Keio / Qilin (no new development beyond re-reporting of the 24 Nov investigation findings); PayU payout-API theft (no new development; access method still under audit); NBFC loan-diversion fraud (figures remain unreconciled, &#8377;65 crore / 12 NBFCs against a wider &#8377;105.67 crore / 14 NBFCs, and a &#8377;300 crore+ all-India figure — different scopes, do not merge); E9Pay (no new FSS statement, arrest, recovery or revised figure; ~&#8361;2.5bn across ~90 attacks stands); Taiwan phone-malware wave (no new cases, arrests or FSC action; the 165 hotline count (&gt;100 complaints, &gt;NT$17.42m since September) and the FSC formal tally (10 customers, ~NT$1.82m, 8 banks) cover different populations — do not merge them); National Bank of Kazakhstan seller listings (two dark-web listings detected 26 Nov, still single-aggregator, no corroboration — stays out); AU Small Finance Bank claim (1.2 TB / 2.28m accounts via ThreatMon — still uncorroborated; the bank said 27 Nov it is investigating a possible leak of vehicle-loan customer data on a Salesforce-hosted SaaS platform — that corroborates only an investigation, not the actor&rsquo;s figures; stays out); OKX $2bn hack rumour (still debunked by CEO Star Xu, 27 Nov; no reversal); Verisk / INCEPTION (still unpublished, ~3 days past the 27 Nov deadline; Dark Eye record still &ldquo;pending&rdquo;); DNB warning (De Nederlandsche Bank executive said on 24 Nov that a cyberattack could disrupt banks and the payments system for days — preventive, not an incident); Fukui Bank / Fukui Card KARTE lead (still no primary announcement). Absence of reporting is not evidence of absence of activity.</p>
+</section>
+
+<section aria-labelledby="vuln-h">
+<div class="sec-head"><h2 id="vuln-h">Vulnerability watchlist</h2><p><b>KEV: no new additions on 29 or 30 November</b> — the catalogue stands at version 2026.11.27, 1,808 entries, checked against the live catalogue page (crawled 29 Nov 15:47 UTC) and KEV trackers in this run. The 27 November trio (GeoServer CVE-2026-120705 and CVE-2026-129243; Drupal CVE-2026-136716) falls due today, 30 November — a due date alone is not a new development. <b>New in this edition:</b> AsyncSSH CVE-2026-138374 (7.5), published 29 November; WP Connect plugins backdoor CVE-2026-135202 (9.8), a catch-up; Erlang/OTP CVE-2026-124286 (CVSS 4.0 9.1), a catch-up. <b>Update:</b> Cacti 4HTTP2ROOT — exploitation in the wild reported 29 November, GitHub advisory published, still no packaged release. Four rows follow: three new, one status update.</p></div>
+<div class="vuln-tools"><input id="vulnSearch" type="search" placeholder="Filter vulnerabilities — CVE, product, status…" aria-label="Filter vulnerabilities" /><span id="vulnCount">Showing all 4 watchlist rows.</span></div>
+<div class="table-scroll"><table id="vulnTable"><colgroup><col style="width:24%"><col style="width:8%"><col style="width:18%"><col style="width:14%"><col style="width:36%"></colgroup>
+<thead><tr><th>CVE ID</th><th>CVSS score</th><th>Affected product</th><th>Exploitation status (PoC / in the wild)</th><th>Relevance to finance</th></tr></thead>
+<tbody>
+<tr><td><a href="https://watchtowr.com/intelligence/4http2root-cacti-zero-day-faq/" target="_blank" rel="noopener noreferrer">4HTTP2ROOT (no CVE)</a></td><td>8.8*</td><td>Cacti Core 1.2.31 — network monitoring, graph and poller</td><td><span class="status">In the wild</span><br><small>watchTowr FAQ, updated 29 Nov; exploitation captured 27 Nov</small></td><td>High. Blind time-based SQL injection over HTTP with a guest-account precondition chains to PHP web-shell execution. GitHub advisory <strong>GHSA-5x85-g4vc-gq53 published 29 Nov</strong> — the 8.8 score is for the <strong>authenticated</strong> Normal-User variant only; the unauthenticated guest chain has no CVE and no score, so do not present 8.8 as its score. <strong>No packaged release yet</strong> — 1.2.32 is listed as the patched version but has not shipped; maintenance patches merged 28 Nov (PRs #9013 / #9014 / #9015) must be applied by hand. <strong>Workarounds: disable the guest account and restrict the web interface to trusted networks.</strong> At least 3,915 internet-facing Cacti systems per Shodan (28 Nov); Saudi NCA alert 2026-8080, 29 Nov. Public PoC published 26 Nov (ek0ms savi0r); not in CISA KEV. *The watchTowr exploitation claim is vendor-reported only, with no IOCs published — label it as such.</td></tr>
+<tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-138374" target="_blank" rel="noopener noreferrer">CVE-2026-138374</a></td><td>7.5</td><td>AsyncSSH &lt; 2.24.2 — Python SSH library</td><td><span class="status">No exploitation known</span><br><small>CVE record published 29 Nov 13:24 UTC</small></td><td>Medium. Argument injection via ProxyCommand token substitution (<code>%h</code> / <code>%n</code> / <code>%r</code>) — attacker-supplied host or user names can inject arguments into the local proxy program and run attacker-chosen commands as the application user. Requires attacker influence over connection names; attack complexity high. No exploitation known, no public PoC, not in CISA KEV. <strong>Fix: 2.24.2.</strong> Three further AsyncSSH CVEs were fixed in the same release.</td></tr>
+<tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-135202" target="_blank" rel="noopener noreferrer">CVE-2026-135202</a></td><td>9.8</td><td>Six WP Connect WordPress plugins (Air WP Sync, WP Sync for Notion, Brevo/Gravity Forms, Contact Form 7 to Airtable, Contact Form 7 to Notion, Orders Sync to Airtable for WooCommerce)</td><td><span class="status">No exploitation known</span><br><small>Wordfence, 23 Nov; backdoored releases committed 22 Nov</small></td><td>High. Six plugins shipped a backdoor after the developer&rsquo;s WordPress.org account was apparently compromised; the backdoor phones home to <code>tascredit-pay.com</code> and <code>eval()</code>s returned PHP, with shell commands, file and database access, user-table dumps and webshell drops. <strong>No evidence of exploitation: the malicious versions never reached sites</strong> — WordPress.org&rsquo;s release hold blocked them and all six plugins were permanently closed on 22 Nov. <strong>No patch — uninstall the plugins and run a full malware scan.</strong> Combined installs over 3,600 sites. Not in CISA KEV. Catch-up — missed by the 28 and 29 November editions.</td></tr>
+<tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124286" target="_blank" rel="noopener noreferrer">CVE-2026-124286</a></td><td>9.1</td><td>Erlang/OTP ssl — TLS 1.2 clients (OTP 17.0 and later)</td><td><span class="status">No exploitation known</span><br><small>Disclosed 24 Nov (GHSA-7mff-v332-665j)</small></td><td>High. TLS 1.2 / DTLS clients can complete a handshake with no server certificate: an unsigned ServerKeyExchange is treated as anonymous, and certificate validation, <code>verify_fun</code> and hostname checks never run — an on-path attacker can impersonate any server. TLS 1.3 clients and TLS servers are unaffected. No exploitation reported, no public PoC, not in CISA KEV. <strong>Fix: OTP 29.0.3 / 28.5.0.9 / 27.3.4.14.</strong> Workaround: restrict affected clients to TLS 1.3 only. Score is CVSS 4.0 9.1. Catch-up — missed by the 28 and 29 November editions.</td></tr>
+</tbody></table></div>
+<p class="small muted">Status updates on carried rows (full detail in earlier editions): ruby2shell CVE-2026-132825 (Critical per Ruby; NVD scores it 7.4 on a local vector with high complexity — the scoring disagreement is noted, not re-rated; <strong>Veria Labs&rsquo; PoC has STILL NOT published as of window close.</strong> Veria&rsquo;s page, read live in this run (30 Nov 01:10 UTC), still promises publication on 25 November and shows no PoC link or file — but the page was updated <strong>29 Nov 16:31 UTC</strong>: the GitHub Enterprise Server row now reads correctly (3.22.6, 3.21.11, 3.20.13, 3.19.17 — Patched) and a Discourse base-image row has been added. The 29 November edition&rsquo;s &lsquo;GHES row still stale&rsquo; caveat is now resolved; do not cite the fix table as current for any other row without checking. <strong>The 1 December edition must re-check.</strong> No in-the-wild exploitation reported); Java4Shell CVE-2026-114938 (no new development in-window; mean.ceo tracker updated 27 Nov 11:15 CET; GreyNoise unchanged: 261 trigger-shaped requests from 7 IPs, 0 successful intrusions; OpenSearch still has no fixed release; Elastic fixed builds (8.19.26 / 9.4.10 / 9.5.7) stand; AWS Lambda phase 2 still unconfirmed — bulletin last updated 20 November; not in CISA KEV. Note: the CISA Java4Shell alert is dated 17 November — pre-window, already known. A The Hacker News roundup mentions watchTowr observing &lsquo;java4shell-recon&rsquo; user agents, undated within the update — not carried as a dated development); VMware vCenter CVE-2026-123890 (no change in-window; Metasploit PR #22173 <strong>still open, not merged</strong> — verified via the GitHub API in this run, state open, merged false, last updated 26 Nov 15:54 UTC; 3 commits, 2,468 additions, 11 files. A fake PoC repo is circulating on GitHub — do not link it. dinosn/CVE-2026-123890 unchanged in code, last push 23 Nov 09:59 UTC; no new exploitation reporting. Note: the Armory Castle attribution (Mandiant / Google Threat Intelligence Group, ~20 Nov) is already covered — no new development); Mitel MiCollab CVE-2026-133323 / -133303 / -133311 / -133275 / -133324 (no change in-window; MISA-2026-0012 still Rev 2.0, last updated 24 Nov; MS-ISAC advisory 2026-139 dated 20 Nov, no update. No new actor, victim or IOCs; the 26 Nov press is re-reporting of the 25 Nov KEV addition. <strong>No public PoC:</strong> GitHub API shows <code>cveForge/CVE-2026-133323</code> (README + <code>poc.py</code>) was created 24 Nov 00:46 UTC — pre-window, and it was not verified as genuine in this run, so it is <strong>not linked</strong>. One new in-window repo is detection-only: <code>foxcornlab/mitel-micollab-scanner</code>, created 26 Nov 04:17 UTC (12:17 SGT), &ldquo;Detection-only triage… No payloads, no POSTs&rdquo; — not a PoC. Context only: Accenture APEX Labs&rsquo; exploitation assessment (webshell activity before 23:00 UTC 15 Nov; root in 30 min; MiCollab-stored LDAP credentials used) is dated only &ldquo;November 2026&rdquo; and predates the 26 Nov scanner that references it — the assessment itself cannot be claimed as in-window. <strong>New in-window reporting of that assessment (27 Nov, SecurityWeek via SecNews):</strong> attackers installed a malicious web shell on 15 Nov, executed commands 12 minutes after the first request and gained root within half an hour, reaching internal backup and database servers about 20 hours after the first observed request; Accenture also found evidence of a breach at a second organisation but could not confirm the MiCollab flaws caused that access. The attackers&rsquo; infrastructure communicated with two commercial AI services via APIs, but Accenture says the telemetry does not show how AI was used — the AI link and the extortion connection are the researchers&rsquo; estimates, not confirmed; the activity is not attributed to a known group. KEV due dates for four of the five CVEs fell <strong>28 Nov</strong> / 9 Dec (-133311) — due date alone, not a development); VMSA-2026-0011 (CVE-2026-123903 / CVE-2026-123910 / CVE-2026-123911 / CVE-2026-123912 — see the 28 November edition for the CSA AL-2026-171 re-alert; MS-ISAC advisory 2026-142, dated 25 Nov, says explicitly: &ldquo;There are currently no reports of these vulnerabilities being exploited in the wild.&rdquo;); Apache Tomcat CVE-2026-133325 (fixed builds <strong>still NOT shipped</strong> — Apache&rsquo;s own security page, read live in this run (30 Nov 01:05 UTC), still lists the fixed builds as not yet released; download pages still list 11.0.29, 10.1.62 and 9.0.124 as the latest releases; TLS 1.2 workaround stands; no confirmed exploitation; no working public PoC; not in CISA KEV; EPSS 0.6%. The cveForge/CVE-2026-133325 repository was <strong>verified as a mislabelled scanner, not a working exploit — do not link it as a PoC</strong>; the LLCForge repository still returns 404); Fragnesia CVE-2026-46300 (no change in-window; no vendor update beyond PAN-SA-2026-0015 (24/25 Nov); all 26 Nov coverage re-reports the same advisory: exploitation observed against internet-exposed management interfaces, chained only after PHP2Shell; Dream&rsquo;s October campaign (25 systems); ~0.02% of customer devices exposed per Unit 42; fixed builds across PAN-OS 10.2/11.1/11.2/12.1/12.2); Hex.pm CVE-2026-129514 (no change in-window; <strong>no new Hex client release</strong> — latest <code>hexpm/hex</code> release is still v2.7.0, 6 Nov 2026; no signing-key rotation: the incident report (24 Nov) still stands — registry signing key unrotated, new signing system + client releases still &ldquo;in the coming days&rdquo;; <code>hexpm/hexpm</code> commits on 26 Nov are routine dependency bumps only); Optimizely CVE-2026-132224 (no change in-window; <strong>no Mandiant root-cause analysis published</strong> — Optimizely still says Mandiant&rsquo;s investigation continues and a final root-cause report will follow; GitHub repository search for CVE-2026-132224 returns <strong>total_count 0</strong> — the aggregator claim of 6 public PoC repositories remains uncorroborated; link none; KEV due date was <strong>27 Nov</strong> — passed, and a due date alone is not a development); F5 BIG-IP TMM flaws (no change in-window; CSA alert AL-2026-169 (26 Nov) covers five CVEs — <strong>CVE-2026-116953, CVE-2026-121805, CVE-2026-120285, CVE-2026-120292, CVE-2026-120722</strong> — all <strong>CVSS 3.1 9.8</strong>, TMM DoS / possible RCE via crafted packets to virtual servers configured with certain iRule commands (PEM::subscriber, MR::message route, PSC::ip_address, GENERICMESSAGE::route, DNS::scrape). Affected: BIG-IP 21.1.0 / 17.5.0 / 17.1.0 branches and BIG-IP Next for Kubernetes / CNF 2.2–2.4. <strong>All five CVE records were published in NVD on 18 Nov</strong> — this is CSA re-alerting F5&rsquo;s 18 Nov quarterly batch, which is already carried in the brief; the CSA alert makes <strong>no active-exploitation claim</strong>. The five CVE IDs are now identified for the carried F5 row. Note: the carried row&rsquo;s &ldquo;six critical TMM flaws&rdquo; vs CSA&rsquo;s five 9.8 CVEs is not reconciled in this run); Cisco Expressway CVE-2026-76466 (no change in-window; CSA AL-2026-170 (26 Nov) confirmed active exploitation; already in CISA KEV (20 Nov); public PoC verified genuine (dinosn/cve-2026-76466); fix Expressway x15.5.20); NGINX2Root CVE-2026-123007 (no change in-window; CSA AL-2026-168 (26 Nov) says &ldquo;reportedly being actively exploited&rdquo; — F5 and CISA have not confirmed exploitation; not in CISA KEV; public PoC since 18 Nov (Rapid7)); MONAI Label CVE-2026-133968 (see the 28 November edition — Previdian exploitation evidence, 27 Nov; no new development in-window) and N-able MailAssure CVE-2026-134624 (no change in-window; fix remains build 20261121.1943 (21 Nov); Hosted Cloud patched centrally 21 Nov. The only public PoC found, <code>cveForge/CVE-2026-134624</code>, was created 24 Nov 15:35 UTC — pre-window, not new, and not verified as genuine); GPGME CVE-2026-129975 (no change; CVSS v3.1 8.1 High; GnuPG still rates it critical, RCE &ldquo;can&rsquo;t be ruled out&rdquo;; Red Hat lists no issued security errata yet; fix GPGME 2.3.1, legacy 1.24.4, Gpg4win 5.1.2); Ghostscript CVE-2026-125396 (no change; PoC public; no confirmed exploitation; Debian fixed packages — bookworm 10.0.0~dfsg-11+deb12u9, trixie 10.05.1~dfsg-1+deb13u2; Ubuntu USN-8949-1 covers seven releases); ScreenConnect CVE-2026-84869 (no change; Huntress scale: 688,000 guest &ldquo;run file&rdquo; requests across 42 MSP ScreenConnect servers from 29 source IPs, 20 October–16 November; fix host client 26.6.5+); Microsoft Entra Connect Health API flaw (no new development; server-side fix deployed 19 November); Splunk SOAR CVE-2026-131253 and Enterprise pair CVE-2026-76536 / CVE-2026-76535 / CVE-2026-131188 (no change; no exploitation reported; fix SOAR 8.8.0). Carried rows (unchanged in-window unless noted — full detail in the 19, 20, 21, 22, 23, 24, 25, 26 and 27 November editions): GeoServer chain CVE-2026-129244 / CVE-2026-129243 / CVE-2026-120705 / CVE-2026-129245 / CVE-2026-129242 (see the 28 November edition); Drupal Core CVE-2026-136716 (see the 28 November edition); NFS2ROOT CVE-2026-99362 (see the 28 November edition); Budibase cluster CVE-2026-137498 / CVE-2026-137499; Traefik CVE-2026-137481 / CVE-2026-137480; NGINX2Root CVE-2026-123007 (see above); the four 20 November KEV items — Apache Roller CVE-2026-129448 (9.8, actively exploited, fix 6.1.6+), Cisco Expressway CVE-2026-76466 (9.8, see above), SAP NetWeaver CVE-2025-42884 (6.5, SAP Note 3660969); the three 24 November KEV items — Optimizely CVE-2026-132224 (7.1 / 8.7), Idunno.AntiCsrf CVE-2026-131914 (9.3 / 9.8, no patch will come), Drupal Core CVE-2026-132165 (live-site exploitation confirmed; NVD now scores it CVSS 3.1 9.8, added 27 Nov; CISA ADP 8.1); the ten 25 November KEV items — Mitel MiCollab CVE-2026-133323 / -133303 / -133311 / -133275 / -133324 (see above), HPE Juniper Session Smart CVE-2026-103406 (9.8), Vates Xen Orchestra CVE-2026-133469 (9.8, vendor-published PoC GHSA-2r3w-c2vx-fv5g linked), Danfoss AK-SM 800A CVE-2023-25915 / -25914 / CVE-2025-41450 (9.9 / 8.8 / 8.2; old, long-patched flaws — KEV listing is the development); LiteLLM CVE-2026-40217 (8.8, KEV 18 Nov, due 2 Dec); TYPO3 CVE-2026-125160 (6.3, actively exploited); PHP November security release — seven critical RCE flaws, 9.2 (patch 8.2.36 / 8.3.37 / 8.4.28 / 8.5.13 / 8.6.0); FortiSIEM CVE-2026-106173 (9.4); CVE-2026-123633 NGINX HTTP/2 use-after-free; CVE-2026-123007 (&ldquo;NGINX2Root&rdquo;, see above); CVE-2024-10441 Synology 9.8, KEV 18 Nov, due 21 Nov (passed); CVE-2026-90817 REDCap 9.8, KEV 18 Nov, due 21 Nov (passed); F5 BIG-IP six critical TMM flaws (CSA AL-2026-169 now identifies five 9.8 CVEs: CVE-2026-116953, CVE-2026-121805, CVE-2026-120285, CVE-2026-120292, CVE-2026-120722) plus APM SAML DoS CVE-2026-126822; CVE-2026-115731 Puppet 9.4, KEV 17 Nov, due 1 Dec; CVE-2026-119618 Apache mod_http2, reportedly exploited (CSA); CVE-2026-130796 / CVE-2026-130615 Flowise, no fix; CVE-2026-116606 / CVE-2026-111560 Barracuda, in the wild (KEV); CVE-2026-99288 NoisyTCP; CVE-2026-129349 Apache Shiro 9.1; CVE-2026-126259 FortiOS 9.0; CVE-2026-90436 Apache Axis 9.8, KEV 18 Nov, due 21 Nov (passed); CVE-2026-121653 Ivanti 9.8; CVE-2026-126173 AutomatorWP 9.8; CVE-2026-19907 Shipo 9.8; CVE-2026-124969 Optimole 7.1; CVE-2026-20320 Cisco BroadWorks, KEV (due 24 Nov, passed); CVE-2026-109618/109619 PHP2Shell 9.2, in the wild; CVE-2026-121529 Fortinet2Shell; CVE-2026-6460 PostgreSQL 8.8; CVE-2026-124194 Outlook 6.5, KEV (due 24 Nov, passed); CVE-2026-127063 DataComm RMM+ 9.3; Able2Shell seven CVEs 9.3; CVE-2026-123864 Node.js; Node.js batch six further High; CVE-2026-126263 FortiMail 9.8; CVE-2026-126155 FortiMail 9.1; SAP November Patch Day four 10.0; Fortinet batch eight criticals 9.8–9.0; Microsoft November Patch Tuesday, up to 9.9; CVE-2026-88771 Citrix NetScaler 9.5/9.8, KEV; CVE-2026-76443 Cisco Secure Email 9.8, KEV sibling; CVE-2026-97229 GitLab 10.0, KEV; CVE-2026-119977 WordPress 8.1/Low; CVE-2026-107441 Zyxel 8.8/9.8, zero-day; CVE-2026-109593/109594 SonicWall GMS 9.1/6.8; CVE-2026-72898 Metabase 10.0, in the wild; CVE-2026-98432 Linux kernel TCP 9.8; CVE-2026-58115 Node-RED 10.0, in the wild; CVE-2026-111497 Brotli/Node2Shell 9.2, KEV; Citrix NetScaler November batch, highest 9.5; FastUnlock, no CVE, physical access only; PaperCut NG/MF chain CVE-2026-81578 / CVE-2026-82078 (KEV 31 Aug) — Emergency Patch Release 3 (24.1.10 / 25.0.13 / 26.0.5) is the required remediation, as the first two emergency patches were bypassable. Total watchlist rows tracked: 93 (3 new in this edition — AsyncSSH CVE-2026-138374, WP Connect CVE-2026-135202, Erlang/OTP CVE-2026-124286; 90 carried, including the updated Cacti row).</p>
+</section>
+
+<section aria-labelledby="supply-h"><div class="sec-head"><h2 id="supply-h">Supply chain and third-party risk</h2><p>New items are listed first. Entries not otherwise attributed are confirmed by the cited source unless marked reported or re-reported.</p></div><ul>
+<li><strong>Bank of Ghana confirms attacks on the financial ecosystem (confirmed, 29 Nov):</strong> see the Bank of Ghana card above. Ghana&rsquo;s central bank confirms attacks disrupted banking apps and digital payments since 27 November; Access Bank, GCB, First Atlantic and Fidelity named in reporting. <strong>Deposits not compromised.</strong> The Cyber Security Authority will take regulatory action where non-compliance is established. Limits on mobile-money wallets and bank accounts were temporarily reduced.</li>
+<li><strong>easyDNS confirms a breach via its AWS account; easyMail users&rsquo; mailbox passwords exposed as unsalted SHA-256 hashes (confirmed, 27 Nov; catch-up):</strong> CEO Mark Jeftovic disclosed on 27 November 20:56 UTC that an unauthorised login to easyDNS&rsquo;s AWS account was detected on the morning of 26 November, and customers&rsquo; own AWS keys stored for easyRoute53 were misused. Exposed data may include name, email, address, phone/fax, and for recurring billing the card&rsquo;s last 4 digits and expiry; easyMail users&rsquo; mailbox passwords were exposed as <strong>unsalted SHA-256 hashes</strong>. Full card numbers, control-panel passwords, REST API keys (Argon2id) and recovery codes were not exposed. easyRoute53 was switched off, and all customers are forced to change control-panel passwords at their next login. Entry method and customer count are undisclosed; a post-mortem is promised. easyDNS says the attack is unrelated to the php2shell flaws. A domain registrar holding AWS keys for customers&rsquo; Route53 zones is a control-plane incident — watch for DNS-redirect phishing and domain-hijack abuse, and tell any easyMail user to rotate their password and enable two-factor authentication.</li>
+<li><strong>WP Connect plugins backdoor (confirmed, 23 Nov; catch-up):</strong> six WordPress plugins shipped a backdoor (phone-home to tascredit-pay.com, <code>eval()</code>ed PHP, shell commands, file/database access, user-table dumps, webshell drops) after the developer&rsquo;s WordPress.org account was apparently compromised. <strong>No evidence of exploitation:</strong> WordPress.org&rsquo;s release hold blocked the malicious versions before they reached any site, and all six plugins were permanently closed. No patch — uninstall and run a full malware scan. Combined installs over 3,600 sites. See the watchlist row.</li>
+<li><strong>Pluxee Brazil confirms unauthorised access (confirmed, 29 Nov):</strong> see the Pluxee card above. Unauthorised access detected 25 November; CPF, cardholder names and card numbers may have been accessed; passwords and biometrics were not. Some virtual cards cancelled preventively on 29 November; ANPD notified.</li>
+<li><strong>Sanitas confirms data theft from its MiSanitas app (confirmed, 29 Nov):</strong> see the Sanitas card above. Names, DNI national ID numbers and medical-report lists exposed; diagnoses and test results not exposed. No affected count, no entry method disclosed.</li>
+<li><strong>College Board confirms breach of account-creation and financial-aid systems (confirmed, 27 Nov; catch-up):</strong> see the College Board card above. A third-party vendor storing financial-aid information suffered a separate, believed-linked breach. The College Board said attackers used AI tools to find a flaw in the professional-account signup page; a report that the ARTEX framework was used is suspected, not confirmed.</li>
+<li><strong>Microsoft tests Perception agentic defence against ARTEX (29 Nov):</strong> see the AI section. Microsoft Security Research ran its Perception multi-agent system against two ARTEX reports, including one on ARTEX abuse targeting the financial sector — in an internal simulation, not production.</li>
+<li><strong>21 cryptographers form a Cryptography Incident Review Group (CIRG) amid unconfirmed AI-breaks-encryption rumours (29 Nov):</strong> see the AI section. No break has been demonstrated; Coinbase said on 28 November it sees no immediate practical threat. Present as rumour only.</li>
+<li><strong>DWP cyber-attack — services still offline on Sunday (confirmed, 29 Nov):</strong> see the DWP card above. Public-facing services remain offline, no restoration date given, no evidence of customer data loss at present; extra telephone staff from Monday. The NCSC is assisting but has published no statement.</li>
+<li><strong>Kenya eCitizen — 32-million-record leak claim, unconfirmed (reported, 28 Nov):</strong> see the eCitizen card above. Operator ECS denies any data loss; inconsistencies flagged (screenshots show ~11.5 GB against 740 GB claimed; 32m records against ~13.5m registered accounts). No payment or M-PESA details seen in the files reviewed.</li>
+<li><strong>Qilin — Xactus / Meridian Capital Group (no update in-window):</strong> the 24 November leak-site listing stands; do not repeat the Switzerland label — the provider is Pennsylvania-based. No scope update, no vendor statement, no samples verified. Carried; not presented as a new fact.</li>
+<li><strong>Qilin — High Rise Financial LLC (leak-site listing, 29 Nov; unconfirmed):</strong> the group listed the financial-services firm on its leak site on 29 November 19:21 UTC. No sample, no data types, no affected count, no vendor statement. Watch entry only.</li>
+<li><strong>Inception (no new development):</strong> the Verisk / INCEPTION situation is unchanged. No publication, no vendor statement, and no further BFSI target claimed. Carried; not presented as a new fact.</li>
+<li><strong>Samsung Securities — no FSS outcome, no scope change (no new development in-window):</strong> the breach report stands at 200,000 account-holders&rsquo; names, account numbers and mobile numbers, plus ID copies for 1,000; no evidence that FSS&rsquo;s inspection has published a conclusion, that the group has leaked, or that scope has changed. Carried; not presented as a new fact.</li>
+<li><strong>AU Small Finance Bank claim — still uncorroborated (no new development in-window):</strong> the ThreatMon claim (1.2 TB, 2.28m accounts, 20 Nov) still has no second source. The bank said on 27 November it is investigating a possible leak of vehicle-loan customer data on a Salesforce-hosted SaaS platform — that corroborates only an investigation, not the actor&rsquo;s figures. The bank maintains there is no compromise of core systems or evidence of data misuse. Stays out of the brief proper; carried here as a caveat only.</li>
+<li><strong>SAP &ldquo;Project Granite&rdquo; — no new SAP statement (no new development in-window):</strong> 28&ndash;29 November coverage re-reports the 26&ndash;27 November facts only: SAP disclosed that a threat actor accessed at least one company-owned application in early 2026 and viewed or downloaded personal data (including names and email addresses), that the incident affected current and former employees but not customer systems or data, and that the breach did not compromise SAP&rsquo;s cloud infrastructure or products. No SAP statement or named actor update in-window. Carried; not presented as a new fact.</li>
+<li><strong>EasyEquities — still Step 2 of 7, still offline (no new development in-window):</strong> not ransomware, no data encrypted, funds accounted for and secure; a small number of client accounts were specifically targeted and those clients are being contacted directly. Carried; not presented as a new fact.</li>
+<li><strong>OKX $2bn hack rumour — still debunked (no new development in-window):</strong> CEO Star Xu debunked the rumour on 27 November and no reversal has appeared; no evidence of a breach. Stays out of the brief proper; carried here as a caveat only.</li>
+<li><strong>KARTE — toll grows; 27 November disclosures caught up (confirmed):</strong> see the Minor updates paragraph. New Balance Japan (3.74m records), au PAY (36,416 records), Lifenet (max ~1.11m), Sumitomo Mitsui Trust (~1,823), Japan Post (max 50). SMBC&rsquo;s up-to-~14m remains the largest single-bank figure. <strong>Phishing warning:</strong> KARTE data was used for phishing on 25 November, with at least one bank&rsquo;s account being misused.</li>
+<li><strong>SafePal — scope of August order-data incident widened (confirmed, 28 Nov):</strong> the incident also reached orders from 6 September 2022 to 1 March 2025 — 37,542 order records. No shipping addresses, phones, card/bank details, recovery phrases or keys. Phishing risk flagged.</li>
+</ul>
+</section>
+
+<section aria-labelledby="fraud-h"><div class="sec-head"><h2 id="fraud-h">Fraud and emerging attack vectors</h2><p>New items are listed first. Entries not otherwise attributed are confirmed by the cited source unless marked reported or re-reported.</p></div><ul>
+<li><strong>Kenya eCitizen — 32-million-record leak claim, unconfirmed (reported, 28 Nov):</strong> see the eCitizen card above. Operator ECS denies any data loss; the claim is classified as alleged/unverified by VECERT. <strong>Not a confirmed breach.</strong></li>
+<li><strong>PNB Haryana — arrests now 15; &#8377;26 crore on hold; totals differ between outlets (confirmed, 29 Nov):</strong> see the Minor updates paragraph. <strong>Figure conflict, flagged not merged:</strong> &#8377;100.85 crore / 1,897 suspicious transactions / 8 held (Times of India) against over &#8377;100 crore / 1,827 transactions / 15 arrested (Sunday Guardian) against &#8377;109 crore / 8 arrested (ThePrint, 26 Nov). The 29 November edition used &#8377;109 crore and 1,897 transactions. The &ldquo;Crafty Falcon&rdquo; gang and any China link remain unconfirmed — police suspicion only. The hacker&rsquo;s threatened 3 December portal attacks are a threat in an email, not an observed attack.</li>
+<li><strong>KARTE — toll grows; 27 November disclosures caught up (confirmed):</strong> see the Minor updates paragraph. New Balance Japan (3.74m records), au PAY (36,416 records), Lifenet (max ~1.11m), Sumitomo Mitsui Trust (~1,823), Japan Post (max 50). SMBC&rsquo;s up-to-~14m remains the largest single-bank figure. <strong>Phishing warning:</strong> KARTE data was used for phishing on 25 November, with at least one bank&rsquo;s account being misused.</li>
+<li><strong>SafePal — scope of August order-data incident widened (confirmed, 28 Nov):</strong> the incident also reached orders from 6 September 2022 to 1 March 2025 — 37,542 order records. No shipping addresses, phones, card/bank details, recovery phrases or keys. Phishing risk flagged.</li>
+<li><strong>Allstate (US insurer) — outage, no cyber evidence (one line only):</strong> website, app and agent systems down since 23 November; login returning from 28 November; Allstate has given no cause and no restoration date; no evidence of a hack or data compromise and no SEC Form 8-K filed. <strong>Not a cyber incident on current evidence</strong> — do not present it as one.</li>
+<li><strong>Sanitas — identity-theft warning (confirmed, 29 Nov):</strong> see the Sanitas card above. The company warned customers of a high risk of identity theft, phishing and social engineering, and reported the incident to the police and the Spanish data protection agency.</li>
+<li><strong>College Board — financial-aid systems breached (confirmed, 27 Nov; catch-up):</strong> see the College Board card above. Names and email addresses were exposed for a subset of users; unauthorised password resets were triggered. The College Board said attackers used AI tools to find a flaw in the professional-account signup page; a report that the ARTEX framework was used is suspected, not confirmed.</li>
+<li><strong>Pluxee Brazil — virtual cards cancelled preventively (confirmed, 29 Nov):</strong> see the Pluxee card above. CPF, cardholder names and card numbers may have been accessed; passwords and biometrics were not. Partner-platform services (iFood, 99Food, Keeta) were suspended temporarily and have been re-established.</li>
+<li><strong>Cr&eacute;dit Mutuel Ark&eacute;a — ~$133m crypto heist (confirmed, 4 Nov; catch-up — date corrected):</strong> see the Minor updates paragraph. The bank confirmed the cyberattack on 4 November (not ~25 November, as first dated), validating the &ldquo;order of magnitude&rdquo; of &euro;118m/$133m without confirming the exact figure; customer assets unaffected; entry was through an unnamed service provider&rsquo;s platform (Fortuneo explicitly ruled out).</li>
+<li><strong>Bank of Ghana — attacks on the financial ecosystem (confirmed, 29 Nov):</strong> see the Bank of Ghana card above. Banking apps and digital payments disrupted since 27 November; deposits not compromised. <strong>Uncorroborated:</strong> social posts claiming &ldquo;millions of cedis stolen&rdquo; — no primary source, no figure, no named bank, and contradicted by the central bank&rsquo;s statement; do not report as fact.</li>
+<li><strong>Korean FSI special audit — self-assessments due today (30 Nov):</strong> see the Minor updates paragraph. First-round self-assessments (registered external systems, ~580 firms) fall due today; no FSS/FSC readout yet.</li>
+<li><strong>DWP cyber-attack — services still offline on Sunday (confirmed, 29 Nov):</strong> see the DWP card above. <strong>Phishing warning:</strong> DWP never messages asking for bank details; expect phishing and smishing using the outage story.</li>
+<li><strong>NBFC loan-diversion fraud — figures remain unreconciled (no new development in-window):</strong> the reported figures cover different scopes and have not been reconciled: &#8377;65 crore / 12 NBFCs against a wider &#8377;105.67 crore / 14 NBFCs, and a &#8377;300 crore+ all-India figure. Different scopes — do not merge.</li>
+<li><strong>E9Pay — no new FSS statement, arrest, recovery or revised figure (no new development in-window):</strong> ~&#8361;2.5bn across ~90 attacks stands.</li>
+<li><strong>Taiwan phone-malware wave — no new cases, arrests or FSC action (no new development in-window):</strong> the 165 hotline count (&gt;100 complaints, &gt;NT$17.42m since September) and the FSC formal tally (10 customers, ~NT$1.82m, 8 banks) cover different populations — do not merge them.</li>
+<li><strong>Best Egg — separate from Barclays Bank Delaware (no new development in-window):</strong> 791,852 people; detected 26 October.</li>
+<li><strong>National Bank of Kazakhstan seller listings — still single-aggregator, no corroboration (no new development in-window):</strong> two dark-web listings detected 26 November. Stays out.</li>
+</ul>
+<p><strong>Phishing watches:</strong> Sanitas (identity-theft, phishing and social engineering using the leaked names and DNI numbers); Pluxee Brazil (fake virtual-card reissue messages); Bank of Ghana (phishing using the disruption story); Kenya eCitizen (phishing using the 32-million-record claim); College Board (phishing using the password-reset and financial-aid outage); easyDNS (DNS-redirect phishing and domain-hijack abuse using the compromised Route53 keys); DWP (phishing and smishing using the outage story — DWP never messages asking for bank details); KARTE-linked phishing (phishing using the leaked KYC data, with at least one bank&rsquo;s account being misused on 25 November); Pixelleaks (phishing using the 26 November listings, ahead of the 30 November 22:21 UTC publication deadline); n0n (phishing using the published Visa, JPMorgan Chase and Mastercard data); AU Small Finance Bank (phishing using the 1.2 TB claim — the claim itself is uncorroborated); Korea Post (phishing using the 113,855 figure); PNB Haryana (phishing using the payment-file fraud story); Cr&eacute;dit Mutuel Ark&eacute;a (phishing using the $133m heist story); Best Egg (phishing using the 791,852-person breach); E9Pay (phishing using the &#8361;2.5bn fraud story); Taiwan phone-malware wave (malicious APK delivery, not an AI campaign); Qilin — Xactus / Meridian Capital Group (phishing using the 24 November listing); Zodia Custody (phishing using the 24 November breach); SA Home Loans (phishing using the 24 November breach); MUFG Bank / SMBC / other Japanese banks (phishing using the KARTE data); Renta 4 Banco (phishing using the 17 November claim); Samsung Securities (phishing using the 200,000 account-holder breach); Herring Bank (phishing using the class-action investigation notices); Pacific &amp; Orient (phishing using the Brain Cipher claim); Banque Delubac (phishing using the 24 November breach); PayU payout-API theft (phishing using the &#8377;25.67 crore theft); NBFC loan-diversion fraud (phishing using the &#8377;65 crore / &#8377;105.67 crore stories); 1Password (phishing using the 25 November disclosure); Keio / Qilin (phishing using the 24 November investigation findings); Bithumb (phishing using the 25 November scope revision); FinCEN (phishing using the 24&ndash;25 November disclosure); Korea Investment Savings Bank (phishing using the FSS on-site inspection); NRW.Bank / Planet IC (phishing using the 25 November breach); St James&rsquo;s Place (phishing using the 25 November breach); Com-affiliated vishing (vishing using the Com brand); Fukui Bank / Fukui Card (phishing using the KARTE lead); au PAY (phishing using the 36,416-record disclosure); Lifenet (phishing using the ~1.11m-record disclosure); Sumitomo Mitsui Trust (phishing using the ~1,823-record disclosure); Japan Post (phishing using the 50-record disclosure); New Balance Japan (phishing using the 3.74m-record disclosure); SafePal (phishing using the 37,542-record scope widening); Allstate (phishing using the outage story — not a cyber incident on current evidence); EasyEquities (phishing using the outage story); SAP Project Granite (phishing using the 26&ndash;27 November disclosure).</p>
+<p>No new DDoS-extortion item was found in this window. No new AI-scaled phishing, vishing or deepfake campaign against a named bank was found in this window. No new infostealer campaign against a named bank was found in this window. The Black Friday phishing surge (23 Nov) is pre-window and conventional brand impersonation, not an AI campaign.</p>
+</section>
+
+<section aria-labelledby="ttp-h">
+<div class="sec-head"><h2 id="ttp-h">TTP tracker — threat actors and key vulnerabilities</h2><p>Techniques actually published for this edition&rsquo;s actors and key vulnerabilities. No MITRE mapping is shown where the source published none.</p></div>
+<div class="table-scroll"><table><colgroup><col style="width:13%"><col style="width:20%"><col style="width:22%"><col style="width:33%"><col style="width:12%"></colgroup>
+<thead><tr><th>MITRE Technique ID</th><th>Technique / behaviour</th><th>Seen in this edition</th><th>BFSI relevance / detection note</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td data-l="MITRE Technique ID">No MITRE technique ID published</td><td data-l="Technique / behaviour">Cacti 4HTTP2ROOT: blind time-based SQL injection over HTTP with a guest-account precondition, chaining to PHP web-shell execution via the poller</td><td data-l="Seen in this edition">Cacti 4HTTP2ROOT — exploited in the wild, captured 27 Nov (watchTowr FAQ, updated 29 Nov)</td><td data-l="BFSI relevance / detection note">Network-monitoring appliances hold credentials for every monitored device; a shell on Cacti is a foothold into the monitoring plane. Detect: SQLi probes against <code>/cacti/</code>, unexpected poller process spawns, new <code>.php</code> files under the web root, outbound connections from the poller. <strong>Workarounds: disable the guest account and restrict the web interface to trusted networks.</strong> No MITRE technique ID published.</td><td data-l="Status">Confirmed</td></tr>
+<tr><td data-l="MITRE Technique ID">No MITRE technique ID published</td><td data-l="Technique / behaviour">AsyncSSH argument injection via ProxyCommand token substitution (<code>%h</code> / <code>%n</code> / <code>%r</code>)</td><td data-l="Seen in this edition">AsyncSSH CVE-2026-138374 — CVE record published 29 Nov 13:24 UTC; fix 2.24.2</td><td data-l="BFSI relevance / detection note">SSH libraries are embedded in automation and file-transfer tooling. Detect: unusual proxy-command arguments in SSH client logs, unexpected child processes of the SSH client. No MITRE technique ID published.</td><td data-l="Status">Confirmed</td></tr>
+<tr><td data-l="MITRE Technique ID">No MITRE technique ID published</td><td data-l="Technique / behaviour">WP Connect plugins backdoor: phone-home to <code>tascredit-pay.com</code>, <code>eval()</code>ed PHP, shell commands, file and database access, user-table dumps, webshell drops</td><td data-l="Seen in this edition">WP Connect plugins backdoor CVE-2026-135202 — Wordfence, 23 Nov; backdoored releases committed 22 Nov; catch-up</td><td data-l="BFSI relevance / detection note">WordPress sites are a common public face for financial firms and advisers. Detect: outbound connections to <code>tascredit-pay.com</code>, unexpected <code>eval()</code> calls in plugin files, new admin users, unexpected <code>.php</code> files. <strong>No patch — uninstall the plugins and run a full malware scan.</strong> No MITRE technique ID published.</td><td data-l="Status">Confirmed</td></tr>
+<tr><td data-l="MITRE Technique ID">No MITRE technique ID published</td><td data-l="Technique / behaviour">Erlang/OTP TLS 1.2 client authentication bypass: an unsigned ServerKeyExchange is treated as anonymous, and certificate validation, <code>verify_fun</code> and hostname checks never run</td><td data-l="Seen in this edition">Erlang/OTP CVE-2026-124286 — disclosed 24 Nov; fix OTP 29.0.3 / 28.5.0.9 / 27.3.4.14; catch-up</td><td data-l="BFSI relevance / detection note">Erlang/OTP underpins messaging and telecom infrastructure that financial firms rely on. Detect: TLS 1.2 handshakes with no server certificate, unexpected ServerKeyExchange patterns. Workaround: restrict affected clients to TLS 1.3 only. No MITRE technique ID published.</td><td data-l="Status">Confirmed</td></tr>
+<tr><td data-l="MITRE Technique ID">No MITRE technique ID published</td><td data-l="Technique / behaviour">WP Rocket mass attack: <code>POST /wp-admin/admin-ajax.php</code> with <code>action=rocket_beacon</code> and a base64-encoded <code>url</code> parameter containing arbitrary HTML/JS, dropped as <code>wp-media-*.php</code> under <code>wp-content/</code></td><td data-l="Seen in this edition">WP Rocket CVE-2026-125812 — 3.24.3 released 26 Nov; still not in CISA KEV</td><td data-l="BFSI relevance / detection note">WordPress sites are a common public face for financial firms and advisers. Detect: <code>POST /wp-admin/admin-ajax.php</code> with <code>action=rocket_beacon</code>, base64-encoded <code>url</code> parameters, new <code>wp-media-*.php</code> files under <code>wp-content/</code>. Updating does not remove already-planted files. No MITRE technique ID published.</td><td data-l="Status">Confirmed</td></tr>
+<tr><td data-l="MITRE Technique ID">No MITRE technique ID published</td><td data-l="Technique / behaviour">AI agent tools fail open when approval controls break: unreadable settings fail to &ldquo;NeverConfirm&rdquo; (OpenHands); failed approval-hook reload leaves tools running with no approval (PicoClaw)</td><td data-l="Seen in this edition">OpenHands CVE-2026-138167 and PicoClaw CVE-2026-138106 — CVE records published 29 Nov</td><td data-l="BFSI relevance / detection note">AI coding agents are being adopted inside financial firms; a fail-open approval control lets an agent run tools with no human confirmation. Detect: agent-tool invocations with no approval record, settings files that fail to load, approval-hook reload failures. PicoClaw&rsquo;s fix exists only in a fork, not upstream. No MITRE technique ID published.</td><td data-l="Status">Confirmed</td></tr>
+<tr><td data-l="MITRE Technique ID">No MITRE technique ID published</td><td data-l="Technique / behaviour">ARTEX agentic intrusion framework — AI-powered tool used to find and exploit flaws</td><td data-l="Seen in this edition">Microsoft Perception test against ARTEX reports (29 Nov, internal simulation); College Board says AI tools found its signup flaw (29 Nov); CIA/ODNI intrusions reportedly linked to ARTEX (Fox News, 29 Nov — reported, unconfirmed)</td><td data-l="BFSI relevance / detection note">ARTEX abuse has targeted the financial sector (Storm-3358, Cambodia-based, targeting SE Asian financial institutions since Oct 2026, per Microsoft). Detect: agent-tool traffic patterns, unexpected API calls from AI agents, new user accounts created via signup-page flaws. The CIA/ODNI ARTEX link is reported, not confirmed. No MITRE technique ID published.</td><td data-l="Status">Reported in secondary summary</td></tr>
+<tr><td data-l="MITRE Technique ID">No MITRE technique ID published</td><td data-l="Technique / behaviour">Pixelleaks publication deadline — LockeBridge, Keyes, MHC listings published 26 Nov; deadline <strong>today, 30 Nov, 22:21 UTC</strong></td><td data-l="Seen in this edition">Pixelleaks — no new BFSI listing in-window; deadline not yet reached at the 09:00 SGT cut-off</td><td data-l="BFSI relevance / detection note">A leak-site publication deadline is a watch, not an incident. Prepare: monitor the leak site at the deadline, pre-draft breach-notification and customer-comms templates for the named firms, and check whether any named firm is a customer or counterparty. No MITRE technique ID published.</td><td data-l="Status">Context only</td></tr>
+<tr><td data-l="MITRE Technique ID">No MITRE technique ID published</td><td data-l="Technique / behaviour">Qilin leak-site listing — High Rise Financial LLC, 29 Nov 19:21 UTC; no sample, no data types, no affected count</td><td data-l="Seen in this edition">Qilin — High Rise Financial LLC (leak-site listing, 29 Nov; unconfirmed)</td><td data-l="BFSI relevance / detection note">A leak-site listing with no sample is a watch entry, not a confirmed breach. Prepare: check whether the named firm is a customer or counterparty, and monitor for a sample or ransom note. No MITRE technique ID published.</td><td data-l="Status">Context only</td></tr>
+<tr><td data-l="MITRE Technique ID">No MITRE technique ID published</td><td data-l="Technique / behaviour">KEV — no new additions 29–30 Nov; 27 Nov trio (GeoServer CVE-2026-120705 and CVE-2026-129243; Drupal CVE-2026-136716) falls due today, 30 Nov</td><td data-l="Seen in this edition">CISA KEV — catalogue version 2026.11.27, 1,808 entries, checked against the live catalogue page (crawled 29 Nov 15:47 UTC)</td><td data-l="BFSI relevance / detection note">A due date alone is not a new development. Patch the 27 Nov trio if not already done; do not re-present it as new. No MITRE technique ID published.</td><td data-l="Status">Context only</td></tr>
+<tr><td data-l="MITRE Technique ID">No MITRE technique ID published</td><td data-l="Technique / behaviour">Korean FSI special audit — first-round self-assessments (registered external systems, ~580 firms) due today, 30 Nov; no FSS/FSC readout yet</td><td data-l="Seen in this edition">Korean FSI special audit — self-assessments due today, 30 Nov</td><td data-l="BFSI relevance / detection note">A sector-wide audit deadline is a watch, not an incident. Prepare: track the FSS/FSC readout for findings that affect Korean financial firms and their vendors. No MITRE technique ID published.</td><td data-l="Status">Context only</td></tr>
+<tr><td data-l="MITRE Technique ID">—</td><td data-l="Technique / behaviour">No MITRE mapping published — this edition</td><td data-l="Seen in this edition">None — no MITRE technique IDs were published for any actor or key vulnerability in this edition</td><td data-l="BFSI relevance / detection note"><strong>No technique was published with a MITRE ATT&amp;CK ID in this edition.</strong> The 28 and 29 November editions likewise recorded no MITRE IDs. This is the third consecutive edition with no published technique IDs — a gap in public TTP detail, not evidence that attackers are not using mapped techniques.</td><td data-l="Status">— none published</td></tr>
+</tbody></table></div>
+<p class="small muted">No MITRE technique IDs were published for any actor or key vulnerability in this edition — the same as the 28 and 29 November editions. This is the third consecutive edition with no published technique IDs. The recurring watch stays open: <strong>malicious AI tooling (storm0940 tracker), phishing kits, and unauthenticated RCE in edge and widely used software</strong> remain the behaviours most likely to appear next; the next edition should re-check the ruby2shell PoC, the Tomcat fixed builds, the Cacti 1.2.32 release, the Atlassian Java4Shell advisory (due 1 Dec), the Pixelleaks publication deadline (30 Nov 22:21 UTC), the Korean FSI self-assessment results, the PNB hacker&rsquo;s threatened 3 December portal attacks, the DWP restore date, the Bank of Ghana restoration, the Pluxee affected count, the Sanitas affected count, and the n0n countdown (~2 Dec).</p>
+</section>
+
+<section aria-labelledby="ai-h"><div class="sec-head"><h2 id="ai-h">AI in the current threat landscape</h2><p>AI as a target, AI as a weapon or accelerator, and AI as a risk and control problem for BFSI.</p></div>
+<div class="panel">
+<h3>AI as a target — no new item</h3>
+<ul>
+<li>No new item in-window. No new LLM / API-key theft, exposed LLM endpoint or LLMjacking item against a financial firm was found in this window.</li>
+</ul>
+<h3>AI as a weapon or accelerator</h3>
+<ul>
+<li><strong>Microsoft tests Perception agentic defence against ARTEX (NEW, 29 Nov):</strong> Microsoft Security Research ran its Perception multi-agent system against two ARTEX reports, including one on ARTEX abuse targeting the financial sector (Storm-3358, financially motivated, Cambodia-based, targeting SE Asian financial institutions since October 2026). <strong>Caveat from Microsoft itself:</strong> both runs were in an internal simulation, not production — a defence workflow demo, not proven protection. Do not present it as evidence that ARTEX attacks are being stopped.</li>
+<li><strong>College Board — AI tools used to find the flaw (NEW, 29 Nov):</strong> the College Board told BleepingComputer attackers used AI-powered tools to find a flaw in its professional-account signup page; its preliminary assessment is that &ldquo;sophisticated AI tools&rdquo; were used. Korean press reported a spokesperson said the ARTEX tool &ldquo;appeared to have been exploited&rdquo; — <strong>that ARTEX link is reported/suspected, not confirmed by the College Board&rsquo;s own notice</strong>. See Threat actor activity.</li>
+<li><strong>CIA / ODNI intrusions reportedly linked to ARTEX (NEW, reported, 29 Nov):</strong> Fox News reported (29 Nov 15:46 ET) that sources say the CIA and the Office of the Director of National Intelligence were breached, reportedly through ARTEX, on the same day as a cyberattack on the FBI&rsquo;s National Crime Information Center database; non-classified systems only, per sources; the New York Times first reported the intrusions. Attribution to ARTEX is &ldquo;reportedly / may have used&rdquo; — <strong>unconfirmed</strong>; the suggestion that China &ldquo;may be responsible&rdquo; is sourced speculation. Government-sector item, not BFSI — included only for the ARTEX threat picture.</li>
+<li><strong>Cryptio — no new development (carried):</strong> no new development in-window. The company&rsquo;s &ldquo;frontier AI tools&rdquo; characterisation remains its own description; no independent detail on which tools or how they were used.</li>
+</ul>
+<h3>AI as a risk and control problem for BFSI</h3>
+<ul>
+<li><strong>Two AI agent tools fail open when approval controls break (NEW, 29 Nov):</strong> CVE-2026-138167 — OpenHands software-agent-sdk &le; 1.64.1 (CVSS 4.0 1.9 Low): an unreadable settings.json fails open to &ldquo;NeverConfirm&rdquo;; the fix PR is unmerged, no release. CVE-2026-138106 — Sipeed PicoClaw &le; 0.5.3: a failed approval-hook reload leaves tools running with no approval; the fix (0.5.4) exists only in a fork, not upstream. <strong>CVSS discrepancy, flagged:</strong> NVD-derived records score PicoClaw 2.1 Low, while one aggregator scores it 6.3 Medium — do not pick one without noting the discrepancy. The control lesson: an agent tool whose approval control can fail open is a governance gap — check whether any AI coding agent in use fails open when its settings or approval hook breaks, and whether agent-tool invocations are logged with their approval record.</li>
+<li><strong>AI-breaks-encryption rumour reaches an institutional response (NEW, 28–29 Nov):</strong> 21 cryptographers launched the Cryptography Incident Review Group (CIRG) on 29 November (a statement is forthcoming; no finding yet). Coinbase blogged on 28 November that it does &ldquo;not currently believe that there is an AI breakthrough that poses an immediate and practical threat to the cryptography that modern systems rely on today&rdquo;. Scott Aaronson (27 Nov) said labs will soon release a major theoretical cryptanalysis result that &ldquo;will not lead to imminent danger for any currently deployed cryptosystems&rdquo;. <strong>No break has been demonstrated</strong> — the largest RSA factored in public remains RSA-896. No statement from NIST, CISA, NCSC UK, ENISA or ANSSI, and none from Anthropic, OpenAI or Google, as of 29 November. Present as rumour only. The control lesson is crypto-agility: know where RSA and elliptic-curve cryptography sits in your estate, and whether you can rotate it — not a reason to rip out working cryptography today.</li>
+<li><strong>AI-scaled phishing, vishing and deepfakes — no new item:</strong> no new AI-scaled phishing, vishing or deepfake campaign against a named bank was found in this window. The Black Friday phishing surge (23 Nov) is pre-window and conventional brand impersonation, not an AI campaign. The 29 November headline on Italy/Switzerland is a re-surface of the 25 November story — not new. Do not re-label a conventional impersonation campaign as an AI campaign without evidence.</li>
+</ul>
+</div>
+</section>
+
+<section aria-labelledby="ioc-h">
+<div class="sec-head"><h2 id="ioc-h">Indicators &amp; defensive actions</h2><p>Notable IOCs and behavioural indicators, with prioritised mitigation steps for SOC and vulnerability-management teams.</p></div>
+<div class="panel">
+<h3>CISA KEV (29–30 Nov — no new additions)</h3>
+<ul>
+<li><strong>No new additions on 29 or 30 November</strong>; the catalogue stands at version 2026.11.27, <strong>1,808 entries</strong>, checked against the live catalogue page (crawled 29 Nov 15:47 UTC) and KEV trackers in this run. The 27 Nov trio — GeoServer CVE-2026-120705 (8.6) and CVE-2026-129243 (8.8), and Drupal Core CVE-2026-136716 (9.8) — falls due today, 30 November; a due date alone is not a new development. PoCs known for the GeoServer chain; see the 28 November watchlist row.</li>
+</ul>
+<h3>Cacti 4HTTP2ROOT — exploited in the wild (watchTowr, 29 Nov)</h3>
+<ul>
+<li>watchTowr reports exploitation in the wild, captured 27 November via its Attacker Eye telemetry. GitHub advisory <strong>GHSA-5x85-g4vc-gq53 published 29 Nov</strong> — CVSS 3.1 8.8 for the <strong>authenticated</strong> Normal-User variant only; the unauthenticated guest chain has no CVE and no score. <strong>No packaged release yet</strong> — 1.2.32 is listed as the patched version but has not shipped; maintenance patches merged 28 Nov (PRs #9013 / #9014 / #9015) must be applied by hand. <strong>Workarounds: disable the guest account and restrict the web interface to trusted networks.</strong> At least 3,915 internet-facing Cacti systems per Shodan (28 Nov); Saudi NCA alert 2026-8080, 29 Nov. Public PoC published 26 Nov (ek0ms savi0r); not in CISA KEV. *The watchTowr exploitation claim is vendor-reported only, with no IOCs published — label it as such.</li>
+</ul>
+<h3>AsyncSSH CVE-2026-138374 — argument injection (CVE record, 29 Nov)</h3>
+<ul>
+<li>Argument injection via ProxyCommand token substitution (<code>%h</code> / <code>%n</code> / <code>%r</code>) — attacker-supplied host or user names can inject arguments into the local proxy program and run attacker-chosen commands as the application user. Requires attacker influence over connection names; attack complexity high. CVSS 3.1 7.5 / 4.0 7.7, CWE-88. <strong>Fix: 2.24.2.</strong> No exploitation known, no public PoC, not in CISA KEV.</li>
+</ul>
+<h3>WP Connect plugins backdoor CVE-2026-135202 — blocked before reaching sites (Wordfence, 23 Nov; catch-up)</h3>
+<ul>
+<li>Six WordPress plugins shipped a backdoor after the developer&rsquo;s WordPress.org account was apparently compromised; the backdoor phones home to <code>tascredit-pay.com</code> and <code>eval()</code>s returned PHP, with shell commands, file and database access, user-table dumps and webshell drops. <strong>No evidence of exploitation: the malicious versions never reached sites</strong> — WordPress.org&rsquo;s release hold blocked them and all six plugins were permanently closed on 22 Nov. <strong>No patch — uninstall the plugins and run a full malware scan.</strong> Combined installs over 3,600 sites. IOC: <code>tascredit-pay.com</code>. Not in CISA KEV.</li>
+</ul>
+<h3>Erlang/OTP CVE-2026-124286 — TLS 1.2 client auth bypass (disclosed 24 Nov; catch-up)</h3>
+<ul>
+<li>TLS 1.2 / DTLS clients can complete a handshake with no server certificate: an unsigned ServerKeyExchange is treated as anonymous, and certificate validation, <code>verify_fun</code> and hostname checks never run — an on-path attacker can impersonate any server. TLS 1.3 clients and TLS servers are unaffected. CVSS 4.0 9.1. <strong>Fix: OTP 29.0.3 / 28.5.0.9 / 27.3.4.14.</strong> Workaround: restrict affected clients to TLS 1.3 only. No exploitation reported, no public PoC, not in CISA KEV.</li>
+</ul>
+<h3>Sanitas — MiSanitas data theft (confirmed, 29 Nov)</h3>
+<ul>
+<li>Names, surnames, DNI national identity numbers and lists of medical reports exposed; diagnoses and test results not exposed. No affected count, no entry method disclosed; no website statement — company communicated by customer email and X. Reported to police and AEPD; insurance supervisor DGSFP informed. <strong>Warn customers about identity theft, phishing and social engineering using the leaked names and DNI numbers.</strong></li>
+</ul>
+<h3>Pluxee Brazil — unauthorised access (confirmed, 29 Nov)</h3>
+<ul>
+<li>CPF, cardholder name and card number may have been accessed; passwords and biometrics not accessed; no improper transactions identified. Some virtual cards cancelled preventively on 29 Nov; ANPD notified. <strong>Warn cardholders about fake virtual-card reissue messages.</strong> Separate incident from Pluxee Belgium (2 Nov) — do not conflate.</li>
+</ul>
+<h3>Bank of Ghana — attacks on the financial ecosystem (confirmed, 29 Nov)</h3>
+<ul>
+<li>Banking apps and digital payments disrupted since 27 November; Access Bank, GCB, First Atlantic and Fidelity named in reporting. <strong>Deposits not compromised.</strong> Mobile-money and bank-account limits temporarily reduced; new daily/monthly limits for mobile-money agents; extended branch hours for above-limit transactions. CSA to take regulatory action where non-compliance is found. <strong>Uncorroborated:</strong> social posts claiming &ldquo;millions of cedis stolen&rdquo; — no primary source, contradicted by the central bank. <strong>Warn customers about phishing using the disruption story.</strong></li>
+</ul>
+<h3>Kenya eCitizen — 32-million-record leak claim (reported, 28 Nov)</h3>
+<ul>
+<li>ByteToBreach claims ~740 GB stolen, 32,128,394 records (passport copies, ID numbers, dates of birth, fingerprints, tax PINs, health IDs). <strong>Unconfirmed:</strong> operator ECS denies any data loss; inconsistencies flagged (screenshots show ~11.5 GB against 740 GB claimed; 32m records against ~13.5m registered accounts). No payment or M-PESA details seen in the files reviewed. <strong>Do not present as a confirmed breach.</strong> If any part is real, KYC identity documents at national scale are severe identity-theft and account-takeover material — monitor for corroboration.</li>
+</ul>
+<h3>College Board — breach of account-creation and financial-aid systems (confirmed, 27 Nov; catch-up)</h3>
+<ul>
+<li>Names and email addresses exposed for a subset of users; unauthorised password resets triggered; CSS Profile offline; no evidence of access to test scores. A third-party vendor storing financial-aid information suffered a separate, believed-linked breach. The College Board said attackers used AI tools to find a flaw in the professional-account signup page; a report that the ARTEX framework was used is suspected, not confirmed. No user count disclosed.</li>
+</ul>
+<h3>easyDNS — breach via AWS account (confirmed, 27 Nov; catch-up)</h3>
+<ul>
+<li>Unauthorised login to easyDNS&rsquo;s AWS account detected morning of 26 Nov; customers&rsquo; own AWS keys stored for easyRoute53 were misused. Exposed data may include name, email, address, phone/fax, and for recurring billing the card&rsquo;s last 4 digits and expiry; easyMail users&rsquo; mailbox passwords exposed as <strong>unsalted SHA-256 hashes</strong>. Full card numbers, control-panel passwords, REST API keys (Argon2id) and recovery codes not exposed. easyRoute53 switched off; all customers forced to change control-panel passwords at next login. Entry method and customer count undisclosed. <strong>Rotate any easyMail password and enable two-factor authentication; watch for DNS-redirect phishing and domain-hijack abuse.</strong></li>
+</ul>
+<h3>WP Rocket CVE-2026-125812 — mass attack (Patchstack, 27 Nov)</h3>
+<ul>
+<li>Unauthenticated remote code execution in WP Rocket &le; 3.24.1 (WordPress cache plugin, 5.5m+ installs), under active automated mass attack since <strong>25 November 15:27 UTC</strong>. Patchstack blocked tens of thousands of attempts on 26 November. Exploit: <code>POST /wp-admin/admin-ajax.php</code> with <code>action=rocket_beacon</code> and a PHP error message string in the request. IOC IPs: <strong>103.235.74.71, 157.245.122.230, 152.89.170.194, 180.232.236.101, 43.163.8.253</strong>. Files planted by the exploit: <code>wp-media-*.php</code> in <code>wp-content/</code>. <strong>Fix: 3.24.3 (released 26 Nov)</strong> — updating does not remove already-planted files. No public PoC; still not in CISA KEV.</li>
+</ul>
+<h3>RealVNC CVE-2026-137738 — pre-auth UDP RCE (CVE published, 27 Nov)</h3>
+<ul>
+<li>Pre-authenticated remote code execution over UDP (port 5999): packet header <code>06 00</code>, field at offset 18; affected RealVNC Server &lt; 7.19.1, Viewer &lt; 8.6.2, Connect &lt; 8.6.2. <strong>Fix: Server 7.19.1; Viewer / Connect 8.6.2</strong> (shipped 19–20 Nov). Workaround: <code>IpListenProtocols=TCP</code>. No exploitation known, no PoC, not in CISA KEV.</li>
+</ul>
+<h3>SoftwareOK installers trojanised (AhnLab ASEC, 26 Nov)</h3>
+<ul>
+<li>Q-Dir and DesktopOK installers distributed on SoftwareOK&rsquo;s official download servers contained a trojanised Python RAT with an AES-encrypted C2 channel — signed with the legitimate SoftwareOK developer certificate and delivered via the products&rsquo; built-in update mechanism. Affected files removed, certificate revoked. <strong>No attribution, no named victim, no stated number of affected users.</strong></li>
+</ul>
+<h3>pCloud Pass cyberattack (confirmed, 28 Nov)</h3>
+<ul>
+<li>pCloud confirmed a cyberattack exposed a small number of users&rsquo; email addresses, detected by a security solution flagging abnormal activity on one server. <strong>Whether any encrypted vaults were copied is not disclosed</strong>; the company says vault contents are end-to-end encrypted and only the account holder can access them. Third password-manager incident this month after 1Password (25 Nov) and mSecure (early Nov).</li>
+</ul>
+<h3>KELA &ldquo;I See You&rdquo; — fake-bank domains (report 25 Nov; coverage 27 Nov)</h3>
+<ul>
+<li><strong>818 domains</strong> impersonating <strong>more than 170 US banks and credit unions</strong>, with <strong>67 live login pages</strong>. Domains combine exact-name lookalikes, typo-squatting and deceptive subdomains. No actor named. Watch for impersonation kits targeting named banks.</li>
+</ul>
+<h3>Cryptio — AI-assisted intrusion (confirmed, 26–27 Nov)</h3>
+<ul>
+<li>Unauthorised party used &ldquo;frontier AI tools&rdquo; (company&rsquo;s characterisation) to access the platform and attempted to move digital assets using customers&rsquo; exchange and custodian API keys; the company says all identified attempts failed and no losses were found. <strong>Clients were told to revoke all API keys at source, including read-only keys</strong>, through Fireblocks, BitGo, Anchorage, Copper, Coinbase, Kraken and Binance. No IOCs published. Check whether any client or counterparty connected API keys to Cryptio.</li>
+</ul>
+<h3>Korea Post — Internet Post Office hack (confirmed; containment detail 29 Nov)</h3>
+<ul>
+<li>Names, addresses and phone numbers of at least <strong>113,855</strong> registered-mail recipients (17–24 Nov); the figure covers only one day&rsquo;s data analysed out of eight, so the total will grow — <strong>the full 8-day figure is still not published</strong> (30 Nov morning reporting still repeats 113,855). Detected 25 Nov ~10:30; abnormal access first detected around 23 Nov, leak confirmed 25 Nov; individual notification to confirmed victims began 28 Nov. The abused mobile delivery-location-change service is now PC-only (mobile blocked); overseas-IP access to the mobile web is fully blocked; non-member services suspended since 26 Nov. Expect phishing and impersonation using the leaked recipient details.</li>
+</ul>
+<h3>Yamagata Bank / CrossMeetz (confirmed, 27 Nov)</h3>
+<ul>
+<li>Data on <strong>22 corporate clients&rsquo;</strong> overseas transfer orders — sender and recipient names and addresses, account numbers, amounts and transfer reasons — plus user IDs, login history and connection information. Hashed passwords and expired one-time passwords also exposed; the vendor says they cannot be used to log in. Flaw patched, service suspended, no misuse found. Watch for BEC and payment-redirection fraud using the exposed transfer details.</li>
+</ul>
+<h3>PNB Haryana — payment-file fraud (confirmed; arrests now 15, 29 Nov)</h3>
+<ul>
+<li>About <strong>&#8377;109 crore</strong> diverted from Punjab National Bank accounts of Haryana panchayati raj institutions via fraudulent payment files pushed through the FDMS portal chain; <strong>1,897 suspicious transactions</strong> flagged; <strong>15 arrested</strong> (up from 8); <strong>Rs 26 crore put on hold</strong>; 523 first-layer beneficiary accounts across 26 states; <strong>1,000+ suspected mule accounts frozen</strong>. PNB denies any lapse in its own systems. The hacker has threatened more portal hacks on <strong>3 December</strong>. <strong>Figure conflict, flagged not merged:</strong> the Times of India says &#8377;100.85 crore / 1,897 transactions / 8 held; the Sunday Guardian says over &#8377;100 crore / 1,827 transactions / 15 arrested; ThePrint (26 Nov) said &#8377;109 crore / 8 arrested. Unconfirmed: &ldquo;Crafty Falcon&rdquo; gang involvement and any China link — police suspicion only.</li>
+</ul>
+<h3>GeoServer chain (CISA KEV, 27 Nov; CryptoCat, 23 Nov; watchTowr, 25 Nov)</h3>
+<ul>
+<li>Patch to GeoServer 3.0.2 / 2.28.6 / 2.27.7 — the August fixes (3.0.1 / 2.28.5 / 2.27.6) are inside the vulnerable range and do not cover this chain. Hunt for WFS stored-query creation and deletion by anonymous users, requests with the User-Agent <code>GeoServer-RCE-PoC</code>, stored queries named <code>gssec</code> plus 24 hex characters, and <code>x/WFS</code> service-name prefixes. Review GeoServer logs for file reads of <code>security/usergroup/default/users.xml</code> and <code>security/config.xml</code>, and rotate the remember-me signing key (the default value is &ldquo;geoserver&rdquo;). Only -120705 and -129243 are in KEV; the other three chain CVEs are not.</li>
+</ul>
+<h3>Drupal CVE-2026-136716 (Drupal SA-CORE-2026-019, 25 Nov; KEV 27 Nov)</h3>
+<ul>
+<li>Upgrade to 11.4.14 / 11.3.23 / 10.6.23, then run <code>update.php</code>. Check whether any site was left in an unusual or incomplete install state after SA-CORE-2026-017 — those sites remain vulnerable to takeover. Distinct from CVE-2026-132165 (SA-CORE-2026-017) — do not conflate the two. No PoC reported; no victim count or IOCs published.</li>
+</ul>
+<h3>NFS2ROOT CVE-2026-99362 (OpenSec, 25 Nov; BleepingComputer, 27 Nov)</h3>
+<ul>
+<li>Apply the latest kernel security updates from your Linux distribution vendor immediately, then reboot so the patched kernel is active. Where patching lags, restrict TCP port 2049 to trusted clients or networks, or stop and disable the nfs-server service if NFS sharing is not required. Detection: kernel warnings from <code>nfsd4_check_resp_size</code>, shells spawned by kernel workers on a file server, bursts of short NFSv4.1 sessions from one source, kernel oopses with <code>nfsd4_*</code>, <code>svc_*</code> or <code>call_usermodehelper*</code> frames. No public exploit code and no in-the-wild exploitation reported as of 26 Nov.</li>
+</ul>
+<h3>VMSA-2026-0011 (CSA AL-2026-171, 27 Nov)</h3>
+<ul>
+<li>Patch vCenter Server to 8.0 U3m; VCF / vSphere Foundation 9.1.2 / 9.0.2.0300; VCF 5.2.5; ESXi 9.1.2.0 / 8.0 U3m. CSA&rsquo;s alert is a re-alert of Broadcom&rsquo;s advisory and makes no new exploitation claim; MS-ISAC (25 Nov): no reports of exploitation in the wild. Rapid7 has validated a public PoC for CVE-2026-123903 — remediate exposed systems urgently, outside normal patch cycles.</li>
+</ul>
+<h3>MONAI Label CVE-2026-133968 (Previdian, 27 Nov)</h3>
+<ul>
+<li>Patch MONAI Label to 0.8.6. IOC: source IP <strong>193.32.148.31</strong> (Tokyo). Hunt for bursts of HTTP requests against MONAI Label endpoints, ARTEX strings in request bodies, and Python code execution from the MONAI Label process. The staging server held custom exploit scripts, callback logs and an unencrypted SSH private key — treat any key found in such material as compromised and rotate it. A separate campaign in the same operation targeted seven FreeSWITCH servers — review FreeSWITCH exposure too.</li>
+</ul>
+<h3>Cacti 4HTTP2ROOT — detection (carried detail)</h3>
+<ul>
+<li>Detection: check the <code>settings_user</code> and <code>poller_item</code> tables for tampered values; review PHP logs for non-numeric <code>preview_graphs_per_page</code> values; look for unauthenticated guest-session calls to <code>graph_realtime.php</code>. Previdian honeypots saw 22 time-based SQL injection attempts from a single IP on 27 Nov — no confirmed command execution; Previdian reproduced the chain in the lab. See the new Cacti block above for the 29 Nov status.</li>
+</ul>
+<h3>PolinRider (Apiiro / SafeDep, via The Hacker News, 27 Nov)</h3>
+<ul>
+<li>IOCs: Ethereum wallets <code>0x3b1574417524c11a7403c4b232CAcBb320CceBC6</code> (loader stage) and <code>0x1eEf0849EDa15d87f64e51C73C8442Cf3c8bCEF3</code> (C2 lookup); second-stage payloads <code>/0x/cls</code> and <code>/0x/ls</code> over port 443. Detection: hunt for the 58-line Python loader hidden after hundreds of spaces in build config files (<code>tailwind.config.js</code>, <code>postcss.config.mjs</code>, <code>eslint.config.mjs</code>) or in a utils package or <code>conftest.py</code>; audit GitHub tokens and recent force-pushes; check developer tools (VS Code, Cursor, GitHub Desktop) for tampering. A familiar commit history is not evidence of a clean repository — the worm preserves author, message and date.</li>
+</ul>
+<h3>SAP &ldquo;Project Granite&rdquo; (SAP statement, 27 Nov; Der Spiegel, 26 Nov)</h3>
+<ul>
+<li>No IOCs published. Ask SAP for confirmation that shipped builds are unaffected and watch for a vendor statement. Review GitHub token usage in SAP development environments and rotate tokens as a precaution; warn staff about phishing using the incident story. The token theft, code alteration and AI-agent use are reported, not confirmed by SAP.</li>
+</ul>
+<h3>Monex Securities (company second report, 27 Nov)</h3>
+<ul>
+<li>No IOCs published. Warn customers about phishing using the leaked 1,125,501 email addresses and the 462 people&rsquo;s ID-document images; the 462 should watch for impersonation and account-opening fraud. The My Number card reverse was not leaked; account numbers and login and trading passwords were not leaked.</li>
+</ul>
+<h3>Korea Scientists and Engineers Mutual-aid Association (association notice, 26 Nov)</h3>
+<ul>
+<li>No IOCs published. Warn members about phishing using leaked names, contact details and employer information for ~210,000 members; encrypted passwords should be rotated as a precaution. No financial information leaked.</li>
+</ul>
+<h3>Octopus Cards (The Standard, 27 Nov)</h3>
+<ul>
+<li>No IOCs published. Warn customers about phishing using leaked names, photos and Automatic Add Value Service bank codes and top-up amounts; warn merchants about impersonation using their contact details. No credit card or bank account numbers were exposed; core services are operating normally; no financial loss found.</li>
+</ul>
+<h3>MINKABU (company disclosure via TDnet, 27 Nov)</h3>
+<ul>
+<li>No IOCs published. Warn customers about phishing using the possibly leaked ~153,000 email addresses and ~19,000 bank/brokerage account-and-amount records, and about impersonation of the suspended Asset Planner service. No password-leak traces confirmed; the planner held no bank or brokerage login credentials.</li>
+</ul>
+<h3>UK DWP (GOV.UK notice updated 29 Nov 18:52 GMT)</h3>
+<ul>
+<li>No IOCs published. The notice now confirms the incident was a deliberate attack, not an accident; services remain offline with no restoration date given. Extra telephone staff are on duty from Monday 30 November; new claims that could not be made online can be backdated. <strong>Regular benefit and pension payments are unaffected and are being paid as normal</strong> — about 2.5 million payments are due on Monday. No evidence of customer data loss at present; the Information Commissioner has been informed. Warn customers and staff about phishing and smishing using the outage story — fake &ldquo;claim your payment&rdquo; messages and fake DWP portals. DWP never messages asking for bank details.</li>
+</ul>
+<h3>Microsoft ARTEX defender guide (25 Nov)</h3>
+<ul>
+<li>IOCs (primary): HTTP user agents <code>artex-enrich/*</code> and <code>norma/*</code>; rotating <code>webhook.site</code> URLs to deliver scripts and return output; Defender Antivirus detection <code>Behavior:Win64/ArtexAI</code>. Behavioural signals: bursts of varied requests at machine speed, retries at machine speed, web-server processes spawning shells, several short-lived web shells with incrementing names, rapid reads of /etc/shadow, .env and cloud credential files, two or three attack chains at once. Hunt for app-credential additions and self-assigned Global Admin; alert on new app secrets/certificates and permission grants — these survive a password reset. Microsoft recommends honeypots, decoys, tarpits and fake wins, which in its testing pulled agents away from real assets.</li>
+</ul>
+<h3>Canada Cyber Centre advisory (21 Nov, catch-up)</h3>
+<ul>
+<li>Suppress verbose error output in production — detailed error messages and stack traces let an automated agent correct a failed payload and try again within seconds. Hunt the shape of automated activity: high request volumes, long runs of failed requests followed by a success, rapid bursts of read-only validation-style API calls. Verify remediation by re-scanning the external surface and hunting persistence that survives a password change (app credentials, altered recovery addresses, web shells, new service accounts). Infrastructure split in the Centre&rsquo;s analysis: ~46% ARTEX, 28% CyberStrikeAI, 14% PentAGI.</li>
+</ul>
+<h3>Google Workspace agent controls (announced 24 Nov)</h3>
+<ul>
+<li>From 1 February 2027 AI agents must connect to Workspace data through the MCP servers or CLI instead of direct REST API calls; agents that keep calling REST directly are throttled to Standard-tier quotas. Use dedicated agent OAuth client IDs (is_agentic flag) to tell agent traffic apart from ordinary application traffic; enforce human-in-the-loop approval for sensitive actions (sending messages, external sharing, deleting data, bulk edits); note the 30-day retention cap on derived data and the ban on using Workspace data for model training.</li>
+</ul>
+<h3>Jeonbuk Bank (MoneyToday, 26 Nov)</h3>
+<ul>
+<li>No IOCs published. Attack on 24 Nov targeted the mobile-website non-face-to-face product subscription service; the bank blocked the IP within 20 minutes. Expect phishing / voice-phishing using leaked account numbers, phone numbers and emails for 467 people. The AI-agent characterisation is from the reporting and is not independently confirmed.</li>
+</ul>
+<h3>SH Suhyup Bank (Korean press, 26 Nov)</h3>
+<ul>
+<li>No IOCs published. Attackers used multiple resident registration numbers and brute-forced service codes. Expect voice-phishing using leaked loan/credit data, addresses and resident registration numbers for 54 customers. &ldquo;AI-assisted&rdquo; is suspected only, not confirmed.</li>
+</ul>
+<h3>Zodia Custody (Reuters, 26 Nov)</h3>
+<ul>
+<li>No IOCs published. Probing detected 23 Nov, unauthorised access found 24 Nov. Expect phishing using leaked business contact names and emails; impersonation of a crypto custodian to clients and staff. No unauthorised transactions; no funds or private keys reported accessed.</li>
+</ul>
+<h3>Renta 4 Banco (bank statement, 26 Nov)</h3>
+<ul>
+<li>No IOCs published. Intrusion detected in the early hours of 23 Nov; personal identification data exposed. Warn customers: the bank never asks for account data by phone or email. No customer count or data types disclosed.</li>
+</ul>
+<h3>EasyEquities (company notice, 26 Nov)</h3>
+<ul>
+<li>No IOCs published. Logins and some services remain restricted; do not attempt to log in until told otherwise. Warn customers about phishing using the login-suspension story and fake login pages while the platform is offline. A small number of client accounts were specifically looked up or targeted, per the company&rsquo;s POPIA section 22 notice; clients will need new passwords. Funds are accounted for and secure, per the company; whether personal information was accessed is still under assessment beyond the &ldquo;small number targeted&rdquo;. Restoration is phased; cash withdrawals resume only after each payment provider and bank passes a test transaction.</li>
+</ul>
+<h3>Thailand SEC (SEC statement, 26 Nov)</h3>
+<ul>
+<li>No IOCs published. Entry via stolen authorised-user credentials — rotate filing-system credentials, enforce MFA on regulator filing channels, and review EF-system access logs. Affected users should verify identity and change passwords immediately. National IDs plus hashed passwords in one set is identity-fraud material.</li>
+</ul>
+<h3>NRW.Bank / Planet IC (dpa / NDR, 26 Nov)</h3>
+<ul>
+<li>No IOCs published. Intrusion at the IT provider on 21 Nov; bank website offline as a precaution, customer portals reachable via a replacement page. The Planet IC &rarr; NRW.Bank link is reported, not confirmed by either party. Watch for restoration of the website and any sign that bank data was accessed via Planet IC.</li>
+</ul>
+<h3>Budibase CVE-2026-137498 / CVE-2026-137499 (GHSA, 10 Nov; CVE IDs published 26 Nov)</h3>
+<ul>
+<li>Upgrade to Budibase 4.0.0. No workaround published. The 10.0 flaw is unauthenticated and trivial (one request, full collection access) — patch exposed Budibase instances first; review MongoDB collections for unauthorised reads, updates or deletes.</li>
+</ul>
+<h3>Traefik CVE-2026-137481 / CVE-2026-137480 (GHSA, 12 Nov; CVE IDs published 26 Nov)</h3>
+<ul>
+<li>Upgrade to 2.11.62 / 3.7.18. No workaround published. Exploitable only where sanitizePath is enabled AND a parameter-stripping backend is shared with a protected router — audit Traefik configurations for that combination; review access logs for dot-segment requests such as <code>/public/..;x/admin</code>.</li>
+</ul>
+<h3>NGINX CVE-2026-123007 (CSA AL-2026-168, 26 Nov)</h3>
+<ul>
+<li>Update to NGINX Open Source 1.30.7 / 1.31.9 (or 1.30.8 / 1.31.10); NGINX Plus 37.0.8.1 / 37.3.0.1; R34/R35/R36 must move to a fixed 37.x release. Restart, not reload, after upgrading. CSA says the flaw is &ldquo;reportedly being actively exploited&rdquo; — F5 and CISA have not confirmed exploitation; treat as an early warning from a national CERT, not a confirmed campaign. Public PoC since 18 Nov (Rapid7).</li>
+</ul>
+<h3>Drupal CVE-2026-132165 (Drupal; KEV 24 Nov; NVD record 26 Nov)</h3>
+<ul>
+<li>Upgrade to 11.4.13 / 11.3.22 / 10.6.22; block /core/install.php at the web server; check whether user 1&rsquo;s name, email or password changed after 19 November; review watchdog logs for installer activity; look for new PHP files and modules. Drupal now confirms the flaw was exploited on live sites as early as 19 Nov 19:00 UTC. The verified lab reproducer (abraxas/drupal-install-takeover, linked in the watchlist) requires a pre-existing stuck installer state and is loopback-lab only — do not treat it as a weaponised exploit.</li>
+</ul>
+<h3>VMware vCenter CVE-2026-123903 (Rapid7 ETR, 25 Nov)</h3>
+<ul>
+<li>Public PoC validated by Rapid7 to achieve an authentication bypass; no in-the-wild exploitation reported. Patch vCenter Server to 8.0 U3m; VCF / vSphere Foundation 9.1.2 / 9.0.2.0300; VCF 5.2.5. Rapid7 recommends remediating exposed systems urgently, outside normal patch cycles.</li>
+</ul>
+<h3>Cisco Expressway CVE-2026-76466 (CSA AL-2026-170, 26 Nov)</h3>
+<ul>
+<li>CSA confirms active exploitation; public PoC verified genuine (dinosn/cve-2026-76466, created 5 Nov). Upgrade to X15.5.20; restrict TCP/4371–4372 to trusted cluster nodes. Erlang system log entry nodeup &lsquo;wombat@127.0.0.1&rsquo; indicates compromise.</li>
+</ul>
+<h3>F5 BIG-IP (CSA AL-2026-169, 26 Nov)</h3>
+<ul>
+<li>Five CVEs, all CVSS 3.1 9.8: CVE-2026-116953, CVE-2026-121805, CVE-2026-120285, CVE-2026-120292, CVE-2026-120722 — TMM DoS / possible RCE via crafted packets to virtual servers configured with certain iRule commands. Affected: BIG-IP 21.1.0 / 17.5.0 / 17.1.0 branches and BIG-IP Next for Kubernetes / CNF 2.2–2.4. This is CSA re-alerting F5&rsquo;s 18 Nov quarterly batch, not a new disclosure; the alert makes no active-exploitation claim. Apply F5&rsquo;s 18 Nov fixes.</li>
+</ul>
+<h3>ruby2shell CVE-2026-132825 (Veria Labs; GitHub, 22 Nov)</h3>
+<ul>
+<li>GitHub Enterprise Server 3.22.6 has shipped — the last major vendor gap is closed. Veria Labs&rsquo; PoC, due 25 November, has STILL NOT published as of window close (30 Nov 01:10 UTC); the 1 December edition must re-check. Do not state the PoC as published. The page was updated <strong>29 Nov 16:31 UTC</strong> — the GHES row now reads correctly (3.22.6, 3.21.11, 3.20.13, 3.19.17 — Patched) and a Discourse base-image row has been added; the 29 November edition&rsquo;s &lsquo;GHES row still stale&rsquo; caveat is now resolved. Vendor fixes already out: GitLab 19.6.1 / 19.5.8 / 19.4.10, Mastodon 4.7.6 / 4.6.12 / 4.5.22 / 4.4.29, OpenProject 17.9.8 / 17.8.3, Chatwoot 4.20.1. Ruby fix: 3.3.14 / 3.4.13 / 4.0.10.</li>
+</ul>
+<h3>Apache Tomcat CVE-2026-133325 (Apache security page, 30 Nov)</h3>
+<ul>
+<li>Fixed builds confirmed STILL NOT shipped — do not state 11.0.30 / 10.1.63 / 9.0.125 as shipped; switch cluster communication to TLS 1.2 while keeping TLS-PSK; restrict network reachability to the cluster transport port. The cveForge repository is a mislabelled scanner, not a working exploit — do not link it; the LLCForge repository still returns 404. (Apache&rsquo;s own security page re-checked 30 Nov 01:05 UTC; download pages still list 11.0.29 / 10.1.62 / 9.0.124.)</li>
+</ul>
+<h3>vCenter CVE-2026-123890 (no change in-window)</h3>
+<ul>
+<li>Public PoC with code (dinosn, 23 Nov; linked in the watchlist; contents checked, not run) and a Metasploit module with code (PR #22173; still open, not merged — last updated 26 Nov 15:54 UTC, no new commits). A fake PoC repo is circulating on GitHub — do not link it. Do not run either outside an isolated lab; the module can leave a temporary administrator and changed remote-access settings if terminated abruptly. Detection: repeated unauthenticated calls to the SRP key-retrieval operation, context UUIDs differing mainly in timestamp fields, unexpected database-transfer grants, local-account creation, SSH/Bash changes. Patch to 9.1.1.0200 / 9.0.2.0200 / 8.0 U3m / VCF 5.2.5; restrict TCP 2012 to trusted hosts; hunt for unauthorised SSO admin accounts and forged SAML assertions.</li>
+</ul>
+<h3>Best Egg (Texas AG filing; American Banker, 25 Nov; updated 26 Nov)</h3>
+<ul>
+<li>No IOCs published. Expect breach-themed phishing and impersonation using leaked names, SSNs, dates of birth and loan-payment account numbers; notifications began 25 November. Best Egg now offers 24 months&rsquo; credit monitoring; linked account logins were not exposed and no fraud has been found on its accounts, per the company. Watch for the 791,852 total vs 74,013 Texas-only figure to be confused in secondary reporting.</li>
+</ul>
+<h3>Barclays Bank Delaware (AG filings, 24–25 Nov; updated 26 Nov)</h3>
+<ul>
+<li>No IOCs published. Expect breach-themed phishing using leaked names, SSNs and dates of birth. The total figure is now resolved: <strong>27,272 people</strong> (California Department of Justice filing; Cybernews, 27 Nov), with 1,064 in Texas and 227 in Massachusetts; &ldquo;about 28,000&rdquo; was the rounded press figure. The bank offers 24 months&rsquo; Experian IdentityWorks; existing accounts were not affected. Best Egg is a separate, unconnected breach — do not merge the two.</li>
+</ul>
+<h3>Korea Investment Savings Bank (bank notice, 24 Nov; press 25–26 Nov)</h3>
+<ul>
+<li>No IOCs published. Warn customers about voice-phishing using leaked names, dates of birth, gender, mobile numbers and CI codes; only mobile-website users are affected. The sector wave now stands at six savings banks; the 86,611 total is now confirmed by Chosun Biz. The FSS began an on-site inspection on 26 Nov, focused on whether the bank&rsquo;s self-inspection was adequate. Review access logging on customer-facing mobile web services; the FSI special audit self-assessments are due 30 November.</li>
+</ul>
+<h3>SA Home Loans (company notice, reported 25 Nov)</h3>
+<ul>
+<li>No IOCs published. Warn customers to watch for unauthorised debit orders using leaked bank account numbers and branch codes; no home-loan account access found. Second breach in 3 months — review the collections-system access path and the RelyComply third-party exposure separately.</li>
+</ul>
+<h3>Bithumb (company updated notice, 25 Nov)</h3>
+<ul>
+<li>No IOCs published. Warn customers about phishing using leaked passport, bank account and wallet-address data, and about fake inquiry-service pages. Dwell-time lesson: the intrusion ran 15+ days unnoticed in internal groupware — review groupware and internal-collaboration access logging, not just trading systems.</li>
+</ul>
+<h3>1Password (company blog, 25 Nov)</h3>
+<ul>
+<li>No IOCs published. Warn staff about phishing using stolen names and emails, and fake invitation/recovery emails; the stolen tokens cannot access accounts on their own. Review GitHub account security and token hygiene for staff with production access; rotate any credentials that may have transited the compromised CI/CD system. Vaults were not accessed — do not tell users their vaults were breached.</li>
+</ul>
+<h3>FinCEN (FinCEN notice, 24 Nov; reporting 25 Nov)</h3>
+<ul>
+<li>No IOCs published. BSA filers: use the extended deadline (30 December) and the Financial Institutions Hotline; watch for phishing using the filing-disruption story, including fake BSA filing portals. FinCEN has not said whether SAR data was reached — do not state either way.</li>
+</ul>
+<h3>Fragnesia CVE-2026-46300 (Palo Alto PAN-SA-2026-0015, 24/25 Nov)</h3>
+<ul>
+<li>Patch PAN-OS to the fixed builds in the watchlist; upgrade immediately for internet-exposed management interfaces. Restrict management access to trusted internal addresses / VPN. A PAN-OS build that fixes PHP2Shell blocks the observed route in; the Fragnesia fix removes the escalation flaw itself.</li>
+</ul>
+<h3>Hex.pm CVE-2026-129514 (incident report, 24 Nov)</h3>
+<ul>
+<li>Change hex.pm passwords, reset 2FA, and update the Hex client when the new signing-system release ships; until then fetch packages only from repo.hex.pm, not third-party mirrors. Audit Hex account activity for the 23 November window; treat any API key hash exposure as a rotation trigger. No new Hex client release yet (latest still v2.7.0, 6 Nov 2026).</li>
+</ul>
+<h3>KARTE (Plaid, 20 Nov; company notices 25–29 Nov)</h3>
+<ul>
+<li>Revoke unrevoked integration keys at the issuing service; watch for company disclosures as Plaid hands over per-company data; new in this edition: New Balance Japan (3.74m records — no full names, phone numbers, card data or passwords; email addresses hashed), au PAY Card / au PAY Smart Loan (36,416 records — dates of birth, gender, income band, occupation category, prefecture, member management number, card type, family/ETC card holding, revolving-payment setting, shopping/cash-advance limits; no card numbers, au ID/password or names; figures may include duplicates across data categories, so not a headcount), Lifenet Life Insurance (max ~1.11m records — dates of birth, whether contracted, whether callable — plus max ~40,000 with a user identifier; maximums that could be affected, not confirmed leaked counts, and the two groups may overlap, so do not add them), Sumitomo Mitsui Trust Bank (~1,823 records — IDs plus browsing history from the &ldquo;Smart Life Designer&rdquo; app) and Japan Post (max 50 records — internal customer management numbers only). Previously: MUFG eSmart Securities (~209,000 records after overlap adjustment), Toho Bank (relay of JCB&rsquo;s disclosure), Yokohama Shinkin Bank (184 identifiers via Mikatano), Mizuho Bank&rsquo;s company figure confirmed as 33,224, SMBC up to ~14m. Peach Aviation&rsquo;s ~9.44m records show data that should have been deleted when the contract ended was retained — ask vendors for proof of deletion when contracts end.</li>
+</ul>
+<h3>Keio Corporation (company notice, 24 Nov)</h3>
+<ul>
+<li>No IOCs published. Warn customers to watch card statements and beware impersonation using leaked passport and card data; ~20,000 Keio Department Store credit-card numbers possibly exposed. Final report filed with Japan&rsquo;s Personal Information Protection Commission.</li>
+</ul>
+<h3>KEPCO (company announcement, 25 Nov; SBS, 26 Nov)</h3>
+<ul>
+<li>No IOCs published. Korean banks and card issuers: expect phishing and voice-phishing using leaked bank account numbers, card numbers and resident registration numbers for about 650,000 people; watch for account-takeover attempts and card-not-present fraud. Leaked KEPCO data is now confirmed on sale on Telegram (SBS verified a sample; seller claims ~1.04m records, 200,000 full-detail, ₩500 per record — the seller&rsquo;s count is unverified). KEPCO offers free identity-theft prevention and fraud insurance up to ₩10 million, and is coordinating with 12 card companies and 45 financial institutions on abnormal-transaction monitoring. The Blue House emergency meeting (26 Nov) directed the &ldquo;anxin block&rdquo; safe-block service for leaked-data customers, prompt FDS registration of leaked account/card information, AI-based voice-phishing detection, and stronger OTP/2FA. New: law firm Ji-eum is recruiting plaintiffs for a class action (since 25 Nov; first filing planned second week of December), and the government is considering a public-service inspection of KEPCO.</li>
+</ul>
+<h3>n0n listings (25 Nov)</h3>
+<ul>
+<li>No IOCs published. Treat all five BFSI listings (PayClip, American Business, Atlantis Financial, ClearPath Wealth Management, Buyers Advisors) plus Signet Pacific and Generations Wealth as unverified leak-site claims. If your firm uses any of them as a vendor, ask for confirmation of the claim and of any data exposure; treat client data in those providers&rsquo; systems as potentially exposed until told otherwise. No new named BFSI listing on 26 Nov.</li>
+</ul>
+<h3>Pixelleaks listings (26 Nov)</h3>
+<ul>
+<li>No IOCs published. Three new BFSI listings (LockeBridge Capital Partners, Keyes Financial Strategies, MHC Financial) with a 30 November publication deadline — leak-site claims only, no volume, no ransom amount, no screenshots, no victim confirmation. If your firm uses any of them, ask for confirmation.</li>
+</ul>
+<h3>Operation Bargero (Guardia Civil, 25 Nov)</h3>
+<ul>
+<li>Warn customers: banks do not send SMS links to fix account problems and do not phone asking for security details; review SMS-based second-factor exposure — SIM-swap remains a live account-takeover path. BEC payroll diversion and fake-crypto investment strands are also in this operation — verify payment-change requests out of band.</li>
+</ul>
+<h3>Taiwan phone-malware theft (FSC / CIB, 26 Nov)</h3>
+<ul>
+<li>Fake streaming / AI short-drama app carrying malware that reads and deletes OTP texts and remotely controls phones. Four-step method now described: fake Google Play update screen, VPN connection request to block security checks, accessibility permission, 12 permission types granted in tens of seconds; fake &ldquo;黄果 / 红果&rdquo; short-drama apps. Warn customers not to sideload apps from outside official stores and not to grant accessibility or SMS permissions to video apps. Banks: review the 14 FSC self-assessment items (due by year-end); watch for transfers that pass dual verification via compromised phones. Bank-reported: 10 customers, NT$1.82m, 8 banks. Police-recorded: 100+ cases, NT$17.42m, 22 institutions — different scopes, do not merge. Bank/securities split not reconciled (CNA 18+1+3 vs BusinessToday 19+3).</li>
+</ul>
+<h3>CloudSEK Godfather Tech RAT (CloudSEK, 26 Nov)</h3>
+<ul>
+<li>IOCs: C2/panel domains <code>ts5025.cc</code>, <code>s95.cn</code>, <code>mc.333.autos</code>, <code>beta666888.cc</code>; exposed dev-folder hosts 14.128.50[.]149 and 14.128.50[.]253. Fake-screen catalogues cover 182 banks in 56 countries and 38 crypto/wallet/payment apps — configured impersonation, not confirmed breaches. Warn customers about sideloaded banking apps and fake Play Store lures; push app-based or FIDO authentication where feasible. This &ldquo;Godfather Tech&rdquo; seller is separate from the Godfather Android banking trojan family documented by Group-IB in 2022.</li>
+</ul>
+<h3>Italy / Switzerland AI-agent warnings (CSIRT Italia, 23 Nov; NCSC, 24 Nov)</h3>
+<ul>
+<li>Subscribe to Italy&rsquo;s ten public MISP feeds (TLP:WHITE) — do not hard-block a static copy (indicators rotate daily; not all are malicious). Apply the Swiss 24-hour deadline for critical patches on internet-facing systems. Hunt behaviourally: high-frequency admin API sequences, permission checks, mass downloads even when formally authorised; machine-readable output formats, chain-of-thought comments in shell commands, 40–100 unique Base64 payloads per session, 1.4s median inter-command gap (Unit 42). ARTEX feed is the largest (3,455 IPs in one secondary count).</li>
+</ul>
+<h3>JFrog Hugging Face stealer (JFrog, 24 Nov)</h3>
+<ul>
+<li>Never <code>trust_remote_code=True</code> on unvetted models; pin model hashes; scan weight files/pickles; treat huggingface.co egress from ML workloads as a data path. Hunt for <code>loot-&lt;hostname&gt;-&lt;pid&gt;.json</code> exfiltration via the Hub commit API. No victim data came back — the campaign was caught in staging.</li>
+</ul>
+<h3>Okta / P0 Labs mail.tm signups (Okta, 24 Nov)</h3>
+<ul>
+<li>Block disposable email providers (mail.tm family, rotating domains) at self-service sign-up; monitor self-service registration for fraudulent signups as an early-warning signal; Auth0 bot challenges blocked the October attempts — keep them on.</li>
+</ul>
+<h3>DIVD forensic report (25 Nov)</h3>
+<ul>
+<li>Session hijack in 1.3 seconds is the lesson: review session-token handling on helpdesk/ticketing systems (Zammad CVE-2026-102489 / CVE-2026-102490, already in KEV). Detection took 15 minutes, response 19 hours, containment 28 hours — test your own response clock, not just detection. Patch Zammad to 7.2 / 7.2.2.</li>
+</ul>
+<h3>Unit 42 agentic trends (24 Nov)</h3>
+<ul>
+<li>IOCs in the post include 150.242.254[.]199 and 204.194.54[.]240 (per secondary reporting; full list in the Unit 42 post). Every observed campaign entered through web shells on vulnerable web applications — patch web apps first; hunt for machine-readable output and chain-of-thought comments in shell commands.</li>
+</ul>
+<h3>Herring Bank (bank notice; Texas AG filing, 24 Nov; carried)</h3>
+<ul>
+<li>No IOCs published. Expect breach-themed phishing and impersonation using leaked names, SSNs and account data; notifications began 24 November. Watch for the confirmation-date discrepancy (19 Oct per the bank notice; 13 Oct per one secondary source) to be resolved.</li>
+</ul>
+<h3>Rakuten Securities (company second report, 24 Nov; carried, updated)</h3>
+<ul>
+<li>No IOCs published. Push passkey authentication; warn customers about fake lawsuit-fee contacts and the fake compensation screenshot in circulation — no compensation has been announced. Asset-balance data for ~1.68m accounts is now in the leak; expect targeted phishing using product and balance details. Japan&rsquo;s FSA issued a reporting order on 19 November (reported 25 Nov). The &ldquo;up to ~16.39m&rdquo; figure is a derived sum, not a company-stated total — present the 4.41m and 11.98m groups separately.</li>
+</ul>
+<h3>Hana Savings Bank (bank notice, 19 Nov; press 24 Nov; carried)</h3>
+<ul>
+<li>No IOCs published. Warn customers about voice-phishing using leaked resident registration numbers and contact details; only re-verification-system users are affected. Review access logging on customer re-verification and other AML systems; the sector wave now stands at six savings banks.</li>
+</ul>
+<h3>GT13 (GreyNoise, 23 Nov; carried)</h3>
+<ul>
+<li>Domains <code>newpayapp[.]com</code>, <code>data-zt.newpayapp[.]com</code>, <code>api-zt.newpayapp[.]com</code>, <code>2ev5.newpayapp[.]com</code>; OpenSSH HASSH <code>eeca2460550b9ded084ecf2f70a75356</code>. Confirm the Check Point sk185169 fix for CVE-2026-16232; restrict Trusted Clients to admin workstations; audit SmartConsole logs for application-token authentication; hunt for bulk certificate-management tasks and newly minted certificates.</li>
+</ul>
+<h3>VMSA-2026-0011 (Broadcom, 24 Nov; carried)</h3>
+<ul>
+<li>vCenter 9.1.2 / 9.0.2.0300 / 8.0 U3m / VCF 5.2.5; ESXi 9.1.2.0 / 8.0 U3m; KB463535 interim mitigation for CVE-2026-123910/123911 on ESX 8.0; Workstation/Fusion 26H1u1; VMware Tools 13.1.10.0 / 12.5.6.0; Avi 32.1.4 / 31.2.3 / 30.2.7. vCenter 8.0 U3m already covers both vCenter advisories (CVE-2026-123890 and CVE-2026-123903). MS-ISAC (25 Nov): no reports of exploitation in the wild for any of the 23 flaws — but Rapid7 has now validated a public PoC for CVE-2026-123903 (see table row above). CSA re-alerted the advisory as AL-2026-171 on 27 Nov, with no new exploitation claim.</li>
+</ul>
+<h3>WHMCS trio (WHMCS, 23 Nov; carried)</h3>
+<ul>
+<li>Patch to 9.1.2 / 9.0.10 / 8.13.8; delete all planned and ongoing email campaigns and clear the template cache <strong>before</strong> upgrading; versions 8.0–8.12 must upgrade to a supported release.</li>
+</ul>
+<h3>Java4Shell CVE-2026-114938 (Elastic; PaperCut, 23 Nov; carried)</h3>
+<ul>
+<li>Upgrade Elasticsearch to 8.19.26 / 9.4.10 / 9.5.7 (bundle OpenJDK 27.0.1.1+4); 9.6.0 not released; OpenSearch has no fixed release yet. PaperCut 26.0.7 is out (Build 77024) — stated as shipped per the release history; the release-notes excerpt does not itself name the Java fix. GreyNoise unchanged: 261 sessions / 7 IPs / 0 intrusions; keep the <code>-XX:-UseBASE64Intrinsics</code> workaround where patching lags.</li>
+</ul>
+<h3>Inception / Okta (Okta; ReversingLabs, 23 Nov; carried)</h3>
+<ul>
+<li>Move to phishing-resistant authentication (FIDO2 / passkeys); watch for legal-themed domains (<code>legal-&lt;target&gt;.com</code> / <code>&lt;target&gt;-legal.com</code>) and web-only domains with no MX/DKIM/DMARC in brand-abuse monitoring; verify help-desk caller identity out of band.</li>
+</ul>
+<h3>Banque Delubac &amp; Cie (bank press release, 23 Nov; carried)</h3>
+<ul>
+<li>No IOCs published. Expect targeted phishing and impersonation using leaked client data (fake bank-adviser calls); the bank warned on 20 November about fake SMS messages sent in its name. Watch for the leak scope (data types, client count) and the entry method — still undisclosed.</li>
+</ul>
+<h3>Samsung Securities (Yonhap / YTN, 23 Nov; carried, updated)</h3>
+<ul>
+<li>No IOCs published. Warn customers about voice-phishing and malware spam using leaked account numbers and driver&rsquo;s licence numbers; only Voice of Customer filers are affected; e-voting service suspended from 23 November — warn shareholders about fake meeting or proxy messages.</li>
+</ul>
+<h3>Hunt.io (19 Nov; carried)</h3>
+<ul>
+<li>145.63.138[.]67, 66.165.246[.]77, 146.70.24.172; Cloudflare Workers domains incl. sync-node-serv.com and 11 *.workers.dev domains. Hunt for Microsoft 365 session-cookie replay past MFA; step up authentication on anomalous sessions; check for Level.io / ScreenConnect RMM persistence on customer endpoints.</li>
+</ul>
+<h3>Azure APIM Classic (Microsoft / NSM, 18–20 Nov; carried)</h3>
+<ul>
+<li>No IOCs. Rotate every secret stored in APIM Named Values, IdP/OIDC client secrets, subscription keys and management-API tokens at the issuer, then update APIM — Microsoft&rsquo;s mitigation does not invalidate credentials taken before 19 Nov. Check the runtime build via the internal-status endpoint (vulnerable below 0.52.x.31936 / 0.53.x.31938 per NSM); move secrets to Azure Key Vault references.</li>
+</ul>
+<h3>Idunno.AntiCsrf CVE-2026-131914 (Mandiant; KEV 24 Nov; carried)</h3>
+<ul>
+<li>No IOCs. Remove the module and replace it with a supported anti-CSRF mechanism; audit Web.config/bin for Idunno.AntiCsrf / AntiCsrfModule. Review IIS logs for anomalous POSTs to .aspx endpoints returning 302/500 with elevated cs-bytes; rotate machine keys and stored credentials if compromise is suspected. KEV due date is today, 27 Nov — due date alone is not a development.</li>
+</ul>
+<h3>Synology CVE-2026-120382 (Synology, 19 Nov; carried)</h3>
+<ul>
+<li>Upgrade DSM to 7.4.1-90080-2 / 7.3.2-86009-6; where no fix exists, deactivate the OAuth Service package.</li>
+</ul>
+<h3>GPGME CVE-2026-129975 (GnuPG; Red Hat, 23 Nov; carried)</h3>
+<ul>
+<li>Upgrade GPGME to 2.3.1 (legacy 1.24.4; Gpg4win 5.1.2); inventory bundled GPGME in mail clients and document workflows. CVSS 3.1 8.1 now published.</li>
+</ul>
+<h3>Ghostscript CVE-2026-125396 (Debian, 23 Nov; carried)</h3>
+<ul>
+<li>Upgrade Ghostscript to 10.08.0+ everywhere it is bundled; Debian bookworm 10.0.0~dfsg-11+deb12u9, trixie 10.05.1~dfsg-1+deb13u2; restrict Ghostscript in the ImageMagick policy where patching lags.</li>
+</ul>
+<h3>ScreenConnect CVE-2026-84869 (Huntress, 16 Nov; re-reported 23 Nov; carried)</h3>
+<ul>
+<li>Upgrade host client to 26.6.5+; remove TransferFiles permission from session group roles as interim mitigation.</li>
+</ul>
+<h3>Splunk detection content (Splunk, 23 Nov; carried)</h3>
+<ul>
+<li>Splunk security_content PR #4443 adds detections for ruby2shell, Upload2Shell and the PHP November batch — bank SOCs on Splunk/ES should pull it in.</li>
+</ul>
+<h3>Wiz agentic-framework IOCs (Wiz, 23 Nov; carried, updated)</h3>
+<ul>
+<li>200+ IOCs in the wiz-research-iocs repository; hunt for <code>pentest-</code> / <code>probe-</code> / <code>recon-</code> labelled user agents, <code>pentest-*</code> workspaces and pods, and <code>pentest-iNNNNNN</code> step counters; treat residential-proxy rotation as the norm, not an anomaly; CyberStrikeAI resource names <code>csai-escape</code>, <code>csai-pentest-role</code>, <code>csai-probe</code>; IOCs 192.236.187[.]90 and 104.223.50[.]72. Wiz lists 74 IP indicators at the end of the post, downloadable as CSV.</li>
+</ul>
+<h3>Cleverbridge (BleepingComputer, 22 Nov; carried)</h3>
+<ul>
+<li>Watch card statements for unauthorised transactions; consider replacing cards used through Cleverbridge merchants; warn customers about breach-themed phishing using the Cleverbridge name.</li>
+</ul>
+<h3>Rackspace Spot (Rackspace, 21 Nov; carried)</h3>
+<ul>
+<li>IP 23.224.79.106; range 23.224.0.0/15; suspicious pod/object name prefixes <code>i1</code>, <code>glm-</code>, <code>probe</code>. Treat every secret in hit clusters as compromised — reissue Spot API tokens, replace automation refresh tokens, download fresh kubeconfigs, rotate every stored credential, and review logs back to 17 November.</li>
+</ul>
+<h3>Entra Connect Health (Microsoft, 19–20 Nov; carried)</h3>
+<ul>
+<li>Run Microsoft&rsquo;s PowerShell script (aka.ms/ConnectHealth/scripts) to see what metadata could have been exposed for your tenant; expect targeted phishing using exposed administrator email addresses; no patching needed (server-side fix deployed).</li>
+</ul>
+<h3>Dragos / OpenRouter (Dragos, 19 Nov; OpenRouter, 22–23 Nov; carried)</h3>
+<ul>
+<li>Rotate any key, token or password ever sent in a prompt to Together AI, Phala or Novita in the stated windows; Atlas Cloud models were voluntarily withdrawn. ARTEX user agents <code>artex-agent</code> and <code>artex-judge-r121</code> (Dragos says they appear in no public indicator list — worth adding to detections).</li>
+</ul>
+<h3>Operation ArgonHunt (SOCRadar, 17/20 Nov; carried)</h3>
+<ul>
+<li>Staging server 176.65.148[.]2:8099 (exposed /tmp over HTTP). Rotate any AI provider key that may have transited a shared or third-party service; review AI API billing for anomalies.</li>
+</ul>
+</div>
+</section>
+
+<section aria-labelledby="unv-h">
+<div class="sec-head"><h2 id="unv-h">Could not verify</h2><p>Claims, figures and gaps that remain open after checking — stated plainly rather than smoothed over.</p></div>
+<div class="panel">
+<ul>
+<li><strong>Sanitas — affected count and entry method</strong> — not disclosed: how many people are affected, or how the attackers got in. No statement has been published on the company&rsquo;s website — it has communicated by customer email and through its X support account. The diagnoses-and-test-results exclusion is the company&rsquo;s own statement.</li>
+<li><strong>Pluxee Brazil — affected count and cards cancelled</strong> — not disclosed: how many people are affected or how many virtual cards were cancelled on 29 November. No unauthorised transactions have been identified, per the company.</li>
+<li><strong>Bank of Ghana — which entities, entry method and restoration</strong> — not disclosed: which entities were attacked, how, or when services will be fully restored — no 30 November restoration update was found. The &ldquo;millions of cedis stolen&rdquo; social claim is uncorroborated and contradicted by the central bank — do not report it as fact.</li>
+<li><strong>Kenya eCitizen — 32-million-record claim</strong> — unconfirmed: the operator (ECS) denies any data loss; the government acknowledged reports on 24 November and has said nothing since; the claim is classified as alleged/unverified by VECERT. Inconsistencies flagged, not merged: screenshots show ~11.5 GB against 740 GB claimed, and 32m records against ~13.5m registered accounts (the eKYC database covers ~35m issued IDs, which may explain the figure). No payment or M-PESA details were seen in the files reviewed.</li>
+<li><strong>College Board — ARTEX link and user count</strong> — the ARTEX link is reported/suspected (Korean press, 29 Nov), not confirmed by the College Board&rsquo;s own notice; do not present ARTEX as confirmed. No user count disclosed. The third-party vendor breach is &ldquo;believed-linked&rdquo;, not confirmed-linked.</li>
+<li><strong>easyDNS — entry method and customer count</strong> — not disclosed: how the attacker logged in to easyDNS&rsquo;s AWS account, or how many customers are affected. A post-mortem is promised.</li>
+<li><strong>CIA / ODNI intrusions reportedly linked to ARTEX</strong> — unnamed sources only (Fox News, 29 Nov, citing the NYT as first reporter); no primary, no official statement, no corroboration in-window. Attribution to ARTEX is &ldquo;reportedly / may have used&rdquo;; the suggestion that China &ldquo;may be responsible&rdquo; is sourced speculation. Stays unconfirmed.</li>
+<li><strong>AI-breaks-encryption rumour</strong> — no break has been demonstrated; the largest RSA factored in public remains RSA-896. CIRG&rsquo;s statement is forthcoming with no date; no statement from NIST, CISA, NCSC UK, ENISA or ANSSI, and none from Anthropic, OpenAI or Google, as of 29 November. Present as rumour only.</li>
+<li><strong>OpenHands / PicoClaw — PicoClaw CVSS discrepancy</strong> — NVD-derived records score PicoClaw CVE-2026-138106 at 2.1 Low; one aggregator scores it 6.3 Medium. Do not pick one without noting the discrepancy. PicoClaw&rsquo;s fix (0.5.4) exists only in a fork, not upstream; OpenHands&rsquo; fix PR is unmerged, no release.</li>
+<li><strong>Jeonbuk Bank — AI-agent characterisation</strong> — the AI-agent characterisation comes from the reporting (MoneyToday headline and text); no detail has been published about what the agent did, which framework was used, or how AI involvement was established. A Korean aggregator summary notes the specific vulnerability and attack method are undisclosed. Do not present the AI element as confirmed by the bank or the regulator.</li>
+<li><strong>SH Suhyup Bank — &ldquo;AI-assisted&rdquo; and system identification</strong> — &ldquo;AI-assisted&rdquo; is suspected only, not confirmed. Newsis describes the affected system as &ldquo;an external, separate tuition payment management system&rdquo; unrelated to internet banking, while other outlets describe loan/credit data from a customer-information inquiry system — the two descriptions are not reconciled in the sources read. Do not present the system identification as settled. The October tuition-system incident (5,108 people) is separate.</li>
+<li><strong>Octopus Cards scope</strong> — no actor, entry method or detection date disclosed; the Automatic Add Value Service bank codes and top-up amounts were exposed for &ldquo;some&rdquo; customers — no count given for that subset. Carry as a confirmed incident with open scope.</li>
+<li><strong>MINKABU counts</strong> — ~153,000 emails and ~19,000 bank/brokerage account-and-amount records &ldquo;possibly leaked&rdquo;; the counts may include duplicates. No traces of password leaks confirmed; no actor or entry method disclosed.</li>
+<li><strong>UK DWP incident</strong> — the GOV.UK notice was updated 29 Nov 18:52 GMT and now confirms the incident was a deliberate attack, not an accident; services remain offline with no restoration date given. No entry method, no data-loss confirmation; &ldquo;currently no evidence of data loss&rdquo;. Carry as a confirmed attack with open cause and scope — the entry method, attribution and whether any data was taken remain undisclosed. One outlet&rsquo;s headline claiming payments were stopped contradicts DWP&rsquo;s own statement — treat it as a mistranslation, not fact.</li>
+<li><strong>Korea Post — final total</strong> — the 113,855 figure covers only one of the eight days analysed; the total will grow as the other seven days are analysed, and the full 8-day figure is still not published (30 Nov morning reporting still repeats 113,855). <strong>Do not present 113,855 as the final total.</strong> Entry route, full scope and whether data beyond mailing records was accessed are not disclosed.</li>
+<li><strong>PNB Haryana — the &ldquo;Crafty Falcon&rdquo; gang and any China link</strong> — police suspicion only, under investigation, not established. Arrests are now 15 (Sunday Guardian, 29 Nov) and Rs 26 crore is on hold; the totals differ between outlets (&#8377;100.85 crore / 1,897 transactions per the Times of India against over &#8377;100 crore / 1,827 transactions per the Sunday Guardian against &#8377;109 crore per ThePrint) — flagged, not merged. The gang attribution is not established.</li>
+<li><strong>PNB Haryana — the hacker&rsquo;s threatened 3 December portal attacks</strong> — a threat in an email to the government, not an observed attack. The next edition should watch whether anything materialises on 3 December.</li>
+<li><strong>Cryptio — entry route, affected customers and keys</strong> — not disclosed: how the attacker gained access, how many customers or keys were affected, or what permissions the credentials carried. The company says all identified attempts failed and no losses were found; no independent verification of that claim is available.</li>
+<li><strong>Cryptio — the &ldquo;frontier AI tools&rdquo; characterisation</strong> — the company&rsquo;s own description of the tooling used; no independent detail on which tools or how they were used.</li>
+<li><strong>Yamagata Bank / CrossMeetz — whether any other bank&rsquo;s CrossMeetz environment was accessed</strong> — NS Solutions says no unauthorised access was confirmed in other banks&rsquo; environments; that is the vendor&rsquo;s statement, not an independent audit.</li>
+<li><strong>Hokkoku Bank — whether the 291 user IDs were actually taken</strong> — the bank says the IDs &ldquo;may have leaked&rdquo; via unauthorised access at a contractor; it is not confirmed that they were exfiltrated. No names, addresses or account numbers are included in the possible leak.</li>
+<li><strong>Douzone Bizon Seoul centre — whether data was actually exfiltrated and how many people are affected</strong> — the centre says data &ldquo;may have leaked&rdquo; after unauthorised access to a Douzone Bizon backup-service server; neither exfiltration nor an affected count is confirmed.</li>
+<li><strong>Uwharrie Bank — scope, actor and method</strong> — the notice dated 28 November (date only, no time) states only that portions of the internal technology environment were affected; no data loss, no number affected, no actor and no method are stated; the review is ongoing.</li>
+<li><strong>United Fidelity Bank — any cyber cause for the closure</strong> — none is stated in the OCC/FDIC material. Social speculation linking the closure to the wave of cyberattacks is uncorroborated commentary, not reporting; do not carry it as fact.</li>
+<li><strong>KELA &ldquo;I See You&rdquo; — how many of the 818 domains are still live and which banks&rsquo; customers were hit</strong> — the report counts 818 domains and 67 live login pages; no victim count or takedown status is published.</li>
+<li><strong>SoftwareOK — number of affected users and whether the trojanised installers reached financial firms</strong> — AhnLab names no victim and no affected count; the installers were distributed from the official site and via built-in updates.</li>
+<li><strong>pCloud Pass — whether any encrypted vaults were copied</strong> — not disclosed; the company says vault contents are end-to-end encrypted and only the account holder can access them.</li>
+<li><strong>WP Rocket — how many sites were compromised</strong> — Patchstack reports tens of thousands of blocked attempts on 26 November but no confirmed compromised-site count; no public PoC; not in CISA KEV.</li>
+<li><strong>RealVNC — whether the flaw has been exploited</strong> — no exploitation known; no PoC; not in CISA KEV. The CVE number went public 27 November, after the fixes shipped 19–20 November.</li>
+<li><strong>Check Point India figures — the underlying dataset</strong> — 4,122 attacks per week per organisation (Indian financial services) versus 2,341 globally, and 5.0% versus 1.7% banking-malware impact, are six-month averages reported 28 November, not an incident and not this week&rsquo;s count.</li>
+<li><strong>SAP &ldquo;Project Granite&rdquo; — scope</strong> — SAP has confirmed suspicious activity in its software-development environment and says no customer business data access has been found so far. The token theft, source-code copying and alteration, and AI-agent use are reported by Der Spiegel and Handelsblatt, not confirmed by SAP; which repositories were affected and whether altered code reached customer builds are undisclosed. Carry the incident as confirmed, the details as reported.</li>
+<li><strong>PolinRider attribution and payloads</strong> — the North Korea link is the researchers&rsquo; assessment (Apiiro / SafeDep, sub-cluster of Contagious Interview); the contents of the second-stage payloads (/0x/cls, /0x/ls) are undetermined — no live copies have been captured. The 7,609-repo figure is Apiiro&rsquo;s estimate from GitHub push logs; SafeDep independently found the loader in 375 public repos.</li>
+<li><strong>Cacti 4HTTP2ROOT — scope</strong> — GitHub advisory GHSA-5x85-g4vc-gq53 published 29 Nov with CVSS 3.1 8.8 for the <strong>authenticated</strong> Normal-User variant only; the unauthenticated guest chain has no CVE and no score — do not present 8.8 as its score. No packaged release yet (1.2.32 listed but unshipped); maintenance patches merged 28 Nov (PRs #9013 / #9014 / #9015) must be applied by hand. watchTowr reports exploitation in the wild, captured 27 Nov — <strong>vendor-reported only, with no IOCs published</strong>; label it as such. The chain requires the guest account to be enabled (disabled by default since Cacti 0.8.7) and was confirmed only against Cacti Core 1.2.31. Previdian honeypots saw 22 time-based SQL injection attempts from a single IP on 27 Nov — no confirmed command execution; Previdian reproduced the chain in the lab.</li>
+<li><strong>GeoServer chain score</strong> — the highest individual score is 9.2 (CVE-2026-129245); no 9.8 chain score is stated in the sources read — do not print one. Only CVE-2026-120705 and CVE-2026-129243 are in CISA KEV; the other three chain CVEs are not. watchTowr&rsquo;s observation is of PoC-mirroring traffic against honeypots (User-Agent &ldquo;GeoServer-RCE-PoC&rdquo;) — probes, not confirmed compromise. CVE-2026-129242 carries no score in the sources read.</li>
+<li><strong>NFS2ROOT timing</strong> — the CVE record was published 19 November and OpenSec&rsquo;s technical disclosure was 25 November; what is in-window is the BleepingComputer report of 27 November (16:06 SGT). No public exploit code (OpenSec kept its exploit private) and no in-the-wild exploitation reported as of 26 November.</li>
+<li><strong>KEPCO class action</strong> — law firm Ji-eum has been recruiting plaintiffs since 25 November and plans the first filing for the second week of December; the suit has not been filed yet. The government&rsquo;s public-service inspection is under consideration, not ordered.</li>
+<li><strong>Pixelleaks 26 Nov listings</strong> — publication deadline 30 November still pending; no victim confirmation, data sample or corroboration in-window.</li>
+<li><strong>Taiwan phone-malware bank/securities split</strong> — CNA gives 18 banks + 1 securities firm + 3 e-payment providers = 22 institutions; BusinessToday gives 19 banks/securities + 3 e-payment providers. The split is not reconciled in the sources read; the totals (22 institutions; 100+ cases; NT$17.42m) agree.</li>
+<li><strong>Korean bank wave — seventh bank — resolved.</strong> Financial News (25 Nov) names <strong>Hanseong Savings Bank</strong> as the seventh savings bank with a confirmed intrusion since late September — but <strong>no personal-data leak has been confirmed there</strong>. The counts are now: <strong>six banks and six savings banks with confirmed leaks</strong>, and seven savings banks with confirmed intrusions. NewsWorks&rsquo; 86,433 for Korea Investment Savings Bank reconciles as the first-episode count against the 86,611 total (+178 second episode).</li>
+<li><strong>n0n claims it uses independent AI agents</strong> — the group&rsquo;s own characterisation as relayed by a law-firm blog (25 Nov), no evidence, tooling detail or victim-side confirmation published. Do not present as established fact. The blog&rsquo;s advice to deploy offensive AI agents defensively is editorial opinion, not a vendor or agency recommendation.</li>
+<li><strong>Renta 4 Banco scale</strong> — no customer count, no data types, no entry method disclosed. Carry as a confirmed incident with open scale.</li>
+<li><strong>EasyEquities — whether personal information was accessed</strong> — still under assessment by the company beyond the &ldquo;small number targeted&rdquo;. The company now says it was not ransomware and no data was encrypted. Do not state data was taken. No detection date, affected systems or duration disclosed.</li>
+<li><strong>NRW.Bank / Planet IC link</strong> — neither the bank nor Planet IC has publicly confirmed that Planet IC is NRW.Bank&rsquo;s provider; the link is reported by B&ouml;rsen-Zeitung / NDR. No customer data leak confirmed at NRW.Bank. WEMAG says attackers &ldquo;may have had access&rdquo; to customer data in its portals — not confirmed.</li>
+<li><strong>Barclays Bank Delaware total — resolved.</strong> The California Department of Justice filing (letter dated 24 Nov 2026; Cybernews, 27 Nov) confirms <strong>27,272 people</strong> as the total, with 1,064 in Texas and 227 in Massachusetts; &ldquo;about 28,000&rdquo; was the rounded press figure. Yesterday&rsquo;s discrepancy is closed. Best Egg (791,852; detected 26 Oct) is a separate, unconnected breach — do not merge the two.</li>
+<li><strong>Mizuho Bank KARTE figure — resolved.</strong> The Rocket-boys roundup confirms the company figure is <strong>33,224</strong>; &ldquo;up to 30,000&rdquo; was a Nikkei-based summary. Carry 33,224 as the company figure. Yesterday&rsquo;s discrepancy is closed.</li>
+<li><strong>Rakuten Securities 16.39m</strong> — a derived sum of the two groups (4.41m + 11.98m), not a company-stated total; the second report itself states no combined total, and the groups may overlap. Present the groups separately. Class-action registrations (&ldquo;more than 60,000&rdquo; vs &ldquo;more than 70,000&rdquo;) remain unreconciled between outlets.</li>
+<li><strong>Korea Investment Savings Bank count (seven vs six)</strong> — one News1 headline says savings-bank intrusion incidents have risen to seven, while the named list stands at six and another Korean outlet the same day calls Korea Investment the sixth in two months. The seventh is now identified as Hanseong Savings Bank — see &ldquo;Korean bank wave — seventh bank&rdquo; above. The 86,611 total itself is now confirmed by Chosun Biz (26 Nov 09:44), resolving yesterday&rsquo;s flagged discrepancy.</li>
+<li><strong>KEPCO Telegram sale — seller&rsquo;s ~1.04m-record claim</strong> — the sale post is 23 Nov; the in-window fact is SBS&rsquo;s 26 Nov verification and KEPCO&rsquo;s confirmation. SBS verified only a sample; the seller&rsquo;s ~1.04m-record claim is unverified. The &ldquo;two teams&rdquo; claim is the seller&rsquo;s own statement. Noiem&rsquo;s 19 Nov claim remains the only named actor claim and is still unconfirmed; this seller is not identified as Noiem.</li>
+<li><strong>NGINX CVE-2026-123007 exploitation</strong> — CSA says &ldquo;reportedly being actively exploited&rdquo; but names no victim, actor or source, and neither F5 nor CISA has confirmed it. State as reported, not confirmed. Not in CISA KEV.</li>
+<li><strong>Budibase / Traefik timing</strong> — advisories and fixes shipped 10–12 Nov; only the CVE IDs are new (NVD publication 26 Nov). Do not present them as fresh disclosures. Budibase CVE-2026-137499 scores differ by scorer (GHSA CVSS 3.1 9.8; NVD CVSS 3.1 9.3) — quote with scorer.</li>
+<li><strong>F5 BIG-IP — &ldquo;six critical TMM flaws&rdquo; vs CSA&rsquo;s five 9.8 CVEs</strong> — not reconciled in this run; the five CVE IDs are now identified for the carried row. CSA AL-2026-169 is a 26 Nov re-alert of the 18 Nov F5 batch, not a new disclosure.</li>
+<li><strong>Mitel MiCollab — cveForge PoC and Accenture assessment</strong> — the <code>cveForge/CVE-2026-133323</code> repository (created 24 Nov, pre-window) was NOT verified as genuine in this run — do not link it. The foxcornlab scanner is detection-only, not a PoC. Accenture APEX Labs&rsquo; exploitation assessment is dated only &ldquo;November 2026&rdquo; and predates the 26 Nov scanner that references it — the assessment itself cannot be claimed as in-window, but it was re-reported on 27 Nov (SecurityWeek via SecNews), adding a second breached organisation (link to MiCollab unconfirmed) and the AI-use caveat: attacker infrastructure communicated with two commercial AI services via APIs, but the telemetry does not show how AI was used.</li>
+<li><strong>ruby2shell Veria Labs PoC</strong> — due 25 November, still not published at the 09:00 SGT cut-off (page read 30 Nov 01:10 UTC). The page was updated <strong>29 Nov 16:31 UTC</strong> and the GHES row now reads correctly (3.22.6, 3.21.11, 3.20.13, 3.19.17 — Patched); a Discourse base-image row has been added — the 29 November edition&rsquo;s &lsquo;GHES row still stale&rsquo; caveat is now resolved. The 1 December edition must re-check; do not state the PoC as published.</li>
+<li><strong>Tomcat cveForge repository</strong> — verified as a mislabelled scanner, not a working exploit (wrong versions, wrong CVSS, generic /api/v1/keys + self-signed-cert probe, no cluster exploitation) — do not link it as a PoC. LLCForge/CVE-2026-133325 still returns 404.</li>
+<li><strong>Optimizely PoC repositories</strong> — GitHub code search for CVE-2026-132224 returns 0 repositories; the aggregator claim of 6 public PoC repositories (2 of 5 sampled weaponised) is not corroborated. Link none.</li>
+<li><strong>Drupal CVE-2026-132165</strong> — an NVD record now exists (published 26 Nov 01:17 UTC) and NVD has now scored it CVSS 3.1 9.8 (added 27 Nov); CISA&rsquo;s ADP scores it 8.1, rating attack complexity High. The &ldquo;exploited on live sites as early as 19 Nov 19:00 UTC&rdquo; line is a vendor-advisory update whose own edit date is not shown — report it as the advisory&rsquo;s current statement, not as a newly dated event. The <code>abraxas/drupal-install-takeover</code> repository is <strong>verified</strong> as a genuine loopback lab reproducer and is linked with its caveats — it is not a weaponised exploit and requires a pre-existing stuck installer state.</li>
+<li><strong>MONAI Label PoC / scanner repositories (cveForge, googlesky, foxcornlab/monai-label-scanner)</strong> — contents not verified; the last is detection-only by its own description. Do not link any as a genuine PoC.</li>
+<li><strong>Danfoss DSA-2026-12-01 / CVE-2026-127057</strong> — appears in Danfoss&rsquo;s 2026 advisories list (stack-based buffer overflow in AK-SM 8xxA unauthenticated CGI handler, fix in upcoming 5.5.x), but its publication date could not be established and it is not a KEV item; OT refrigeration, not BFSI. Not tabled. Midnight Blue&rsquo;s six Danfoss pre-auth RCE zero-days (13 Nov, CVEs pending, details withheld) are not any of the three KEV-listed Danfoss CVEs — do not conflate them. CISA ICS advisory on Danfoss CVE-2026-129713 (unpatched, 9.8, fix planned in 5.5.x) is dated 24 Nov, pre-window, refrigeration OT — not tabled.</li>
+<li><strong>KEV items due 30 Nov (the 27 Nov trio: GeoServer CVE-2026-120705, CVE-2026-129243; Drupal CVE-2026-136716)</strong> — due dates fall on 30 Nov with no new development on any item; due date alone is not a new development under the standing rule; not re-tabled. No new KEV additions on 29 or 30 Nov; catalogue version 2026.11.27, 1,808 entries.</li>
+<li><strong>Wiz &ldquo;Agentic Attacks&rdquo; date</strong> — dated 23 November, not 25 November; 25 November items are re-reporting of the 23 November post. Do not re-table as new.</li>
+<li><strong>Microsoft ARTEX field guide</strong> — the 25 November Microsoft Threat Intelligence post on ARTEX is the defender guide covered in this edition; no other new Microsoft ARTEX publication dated 25 November was found.</li>
+<li><strong>BleepingComputer&rsquo;s &ldquo;both agencies named four frameworks&rdquo;</strong> — inaccurate against the primaries as read: only Italy names all four as used in its campaigns; Switzerland names ARTEX/CyberStrikeAI as examples only.</li>
+<li><strong>DIVD figures</strong> — use DIVD&rsquo;s own numbers (4,121 personal emails; ~990 scripts; full control ~20 min); the October LinkedIn counts (2,500+ scripts, 450k requests, root in 12 min) and one secondary summary&rsquo;s &ldquo;nearly 49,000 email addresses&rdquo; conflict with the forensic report — do not merge them.</li>
+<li><strong>CSIRT Italia bulletin primary page</strong> — not fetched directly; the bulletin was read via a full read/translation and BleepingComputer. Do not cite a guessed ACN URL. The 81-CVE list and feed counts are that secondary read&rsquo;s own work, not the bulletin&rsquo;s text. Cisco Talos &ldquo;The Great Escape&rdquo; primary blog URL was not returned by search — cite the title and secondary summaries, do not guess the URL.</li>
+<li><strong>&ldquo;Banks updating their terms&rdquo; social video</strong> — unverified conspiratorial claim (Wells Fargo, JPMorgan Chase, Bank of America, Citibank, PNC, Citizens Bank changing terms effective 25 November 2026 so the bank will not be liable if an AI tool obtains a user&rsquo;s banking password); no bank source, no document, no corroboration; from an 8-follower account. Do not include.</li>
+<li><strong>Flemish recycling-parks breach — &ldquo;50 financial institutions&rdquo;</strong> — one secondary outlet claims more than 50 financial institutions in France and Switzerland were targeted; that appears to overstate SOCRadar&rsquo;s &ldquo;50+ organisations across Belgium, France and Switzerland&rdquo; and is uncorroborated. Do not upgrade the item on that basis. The breach itself (~1.2m people incl. IBANs) is watch-only: no financial institution named.</li>
+<li><strong>Pixelleaks — MT5 algo-trading farm publication (deadline 24 Nov 22:22 UTC / 06:22 SGT 25 Nov)</strong> — deadline now passed per the GalaxyWarden tracker; the group claims a &ldquo;verified set of records&rdquo; from an MT5 / Westernpips HFT arbitrage farm linked to a OneFunded funded account on WINSERVER (location given as China by one tracker, US by one aggregator — inconsistent). No data volume, no domain, no corroborating identifier, no victim statement. Still entirely unverified; watch note at most.</li>
+<li><strong>Falcon — CSG Systems International (1.3 TB claim, discovered 24 Nov 21:22 UTC)</strong> — unverified actor claim; CSG is telecom/BSS billing software, not BFSI. One secondary write-up says the listing contains no data-volume detail, contradicting the tracker&rsquo;s record of the claim — treat the 1.3 TB figure as the tracker&rsquo;s record of the claim, not as verified. Out.</li>
+<li><strong>Banco Pichincha Perú — 200,000-record database offered for sale (forum post 23 Nov)</strong> — no bank comment; a similar database advertisement circulated in October 2026, so the records may be recycled rather than new; the seller appears to be a multi-country data reseller. Do not present as a confirmed breach.</li>
+<li><strong>AU Small Finance Bank claim (1.2 TB / 22 lakh accounts)</strong> — no second source; the bank said 27 Nov it is investigating a possible vehicle-loan data leak on a Salesforce-hosted platform — that corroborates only an investigation, not the actor&rsquo;s figures. Stays out.</li>
+<li><strong>Qilin — Ipsos listed 24 Nov (screenshots allegedly show KPMG client material)</strong> — Ipsos disclosed a breach of one internal system on 17 November and says it is contained; neither ransomware deployment nor data-theft scope is confirmed. Not a BFSI victim; relevance is only that KPMG client material appears in the samples.</li>
+<li><strong>IncRansom — Foundations Investment Advisors (fiwealth.com), listing 24 Nov</strong> — no descriptive text, screenshots, ransom demand or figure in the listing. Watch note at most.</li>
+<li><strong>Hana savings-bank wave total (46,514 cases)</strong> — quoted by Hankyung and Aju, but the published per-bank figures do not reconcile to it by simple addition and the breakdown behind the total is not published. Carried only with the caveat.</li>
+<li><strong>DOJ $8bn vs Operation Blackout $17bn</strong> — the announcements do not explain whether the figures overlap, and give no breakdown of recovered assets versus case losses. Do not add them together.</li>
+<li><strong>Optimizely CVSS 9.8 (one aggregator)</strong> — no primary supports it; the published scores are 7.1 (CVSS 4.0, CNA) and 8.7 (CVSS 3.1, NVD).</li>
+<li><strong>GT13 AI involvement</strong> — GreyNoise&rsquo;s assessment, explicitly unconfirmed; no specific models or agent frameworks identified; no attribution to a known group.</li>
+<li><strong>Herring Bank confirmation date</strong> — 19 October per the bank notice as reported by two sources; 13 October per one secondary source. The entry uses 19 October and flags the discrepancy.</li>
+<li><strong>n0n anonymous placeholders #251 / #253 / #255 (non-BFSI) and #242 / #243 (healthcare, US)</strong> — no de-anonymisation; record only on naming.</li>
+<li><strong>Space Bears claims (MASTER RESULT accounting firm, Brazil; DICS, India), 23 Nov</strong> — single-source leak-site claims via ThreatMon; no victim confirmation, no sample, no data volume, no second source. Watch only.</li>
+<li><strong>EndZone / UCA General Insurance (250 GB claim, 22 Nov)</strong> — no victim confirmation, no data sample, no second source; publication countdown runs to 12 December 2026.</li>
+<li><strong>Wells Fargo bank logs and RDP access offered for sale (lukineX, 21 Nov)</strong> — single-source darknet-forum listing; no verification of the data, no victim confirmation, no scale.</li>
+<li><strong>Banco do Brasil 22.7 million forum-sale claim</strong> — no bank statement or corroboration in-window; one aggregator now claims &ldquo;200M+&rdquo; affected — unsourced and inconsistent with every other report; rejected.</li>
+<li><strong>FBI NCIC database breach</strong> — the FBI has not publicly confirmed it; scope, data accessed, entry point and attribution all unknown; no group has claimed it. The 29 Nov Fox News report on the CIA/ODNI intrusions says the NCIC attack happened on the same day — unnamed sources only, still no FBI confirmation.</li>
+<li><strong>Fusionist cross-chain theft (about $5.7 million reported, 22 Nov)</strong> — single secondary source (ChangeNow roundup); not verified in this run.</li>
+<li><strong>KEPCO encryption question</strong> — one report says resident registration and card numbers were stored encrypted, but whether the encryption was broken is unconfirmed; not stated as fact.</li>
+<li><strong>Azure API Management Classic</strong> — Microsoft&rsquo;s advisory (MZK9-GH0) is not public; no CVE, no score, no tenant count disclosed.</li>
+<li><strong>CERT-In CIAD-2026-0062 primary page</strong> — could not be verified directly (timed out on fetch, rendered blank in the live browser); the item rests on consistent reputable reporting and a full-text mirror.</li>
+<li><strong>n0n claim of responsibility for Cleverbridge</strong> — single-source aggregator reporting; conflicts with Cleverbridge&rsquo;s non-ransomware statement; no primary leak-site evidence seen.</li>
+<li><strong>FBI traffic-distribution-system scam warning</strong> — stories circulating 24 November re-report the FBI IC3 PSA of 18 June 2026 (PSA260618), not a new advisory.</li>
+<li><strong>National Bank of Kazakhstan alleged data sale</strong> — two dark-web seller listings detected 26 Nov (29 GB of transaction files; 100,000 personal records), still single-aggregator (Kalir Brief), no bank, regulator or reputable-press corroboration. Stays out. A separate, different claim under government investigation (database allegedly from Kazakhstan&rsquo;s Unified Judicial Portal, ~16.6m citizens / 507m records) is not the bank — do not conflate the two.</li>
+<li><strong>CIA OSINT-system breach / ARTEX</strong> — unnamed NYT sources only, no primary, no official statement, no corroboration in-window. Stays unconfirmed.</li>
+<li><strong>Dutch &euro;380,000 AI-voice bank vishing</strong> — genuine AI-vishing against bank customers, but reported 20–21 October 2026, five weeks old — do not present as in-window.</li>
+<li><strong>$129m AI-voice case</strong> — 5–6 November indictment; 26 November items are re-reports — no new development.</li>
+</ul>
+</div>
+</section>
+
+<section aria-labelledby="src-h" id="sources"><div class="sec-head"><h2 id="src-h">Sources</h2></div>
+<ol>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA — Known Exploited Vulnerabilities catalogue (web; version 2026.11.27, 1,808 entries; no additions 29–30 Nov)</a></li>
+<li><a href="https://www.graphic.com.gh/business/business-news/deposits-not-compromised-bank-of-ghana-moves-to-calm-fears-after-banks-suffer-cyber-attacks.html" target="_blank" rel="noopener noreferrer">Graphic Online — Deposits not compromised: Bank of Ghana moves to calm fears after banks suffer cyber attacks (29 Nov)</a></li>
+<li><a href="https://www.myjoyonline.com/bog-intensifies-moves-to-protect-customers-funds-after-cyber-attacks/" target="_blank" rel="noopener noreferrer">MyJoyOnline — BoG intensifies moves to protect customers&rsquo; funds after cyber attacks (29 Nov)</a></li>
+<li><a href="https://www.graphic.com.gh/news/general-news/bog-temporarily-cuts-daily-momo-bank-limits-after-cyber-attacks-above-limit-customers-to-visit-branches-for-verification.html" target="_blank" rel="noopener noreferrer">Graphic Online — BoG temporarily cuts daily momo, bank limits after cyber attacks (29 Nov)</a></li>
+<li><a href="https://newsghana.com.gh/cyber-security-authority-warns-banks-over-payment-system-attacks/" target="_blank" rel="noopener noreferrer">News Ghana — Cyber Security Authority warns banks over payment system attacks (29 Nov)</a></li>
+<li><a href="https://cybersixt.com/originals/sanitas-data-breach" target="_blank" rel="noopener noreferrer">CyberSIXT — Sanitas data breach: MiSanitas data theft confirmed (29 Nov)</a></li>
+<li><a href="https://ma-no.org/en/security/sanitas-confirms-exfiltration-of-misanitas-users-data" target="_blank" rel="noopener noreferrer">Ma-No — Sanitas confirms exfiltration of MiSanitas users&rsquo; data (29 Nov)</a></li>
+<li><a href="https://grom.press/en/read/pluxee-cancels-virtual-cards-after-unauthorized-access-to-part-of-its-technology-environment-in-brazil-ab8434bb1c72/" target="_blank" rel="noopener noreferrer">Grom Press — Pluxee cancels virtual cards after unauthorized access to part of its technology environment in Brazil (29 Nov)</a></li>
+<li><a href="https://www.nation.africa/kenya/news/ecitizen-hackers-begin-leaking-data-of-32-million-kenyans-on-dark-web-5687214" target="_blank" rel="noopener noreferrer">Daily Nation — eCitizen hackers begin leaking data of 32 million Kenyans on dark web (28 Nov)</a></li>
+<li><a href="https://cybersecuritynews.com/kenya-ecitizen-data-breach/" target="_blank" rel="noopener noreferrer">Cyber Security News — Kenya eCitizen data breach: ByteToBreach claims 32 million records (28 Nov)</a></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/" target="_blank" rel="noopener noreferrer">BleepingComputer — College Board confirms data breach after unauthorized password changes (28 Nov)</a></li>
+<li><a href="https://newsroom.collegeboard.org/securityupdate" target="_blank" rel="noopener noreferrer">College Board — Security update (last updated 27 Nov 20:30 EST)</a></li>
+<li><a href="https://intel.threadlinqs.com/threat/TL-2026-7026" target="_blank" rel="noopener noreferrer">Threadlinqs — College Board breach, AI-tool detail (TL-2026-7026)</a></li>
+<li><a href="https://privacyaffairs.com/easydns-data-breach/" target="_blank" rel="noopener noreferrer">Privacy Affairs — easyDNS data breach: AWS account compromise, easyMail hashes exposed (27 Nov)</a></li>
+<li><a href="https://smtpedia.com/easydns-breach-easymail-unsalted-password-hashes/" target="_blank" rel="noopener noreferrer">SMTPedia — easyDNS breach: easyMail unsalted password hashes (27 Nov)</a></li>
+<li><a href="https://watchtowr.com/intelligence/4http2root-cacti-zero-day-faq/" target="_blank" rel="noopener noreferrer">watchTowr — 4HTTP2ROOT Cacti zero-day FAQ (updated 29 Nov; exploitation in the wild)</a></li>
+<li><a href="https://www.thehackernews.com/2026/11/unpatched-cacti-zero-day-enables-rce-in.html" target="_blank" rel="noopener noreferrer">The Hacker News — Unpatched Cacti zero-day enables RCE (29 Nov)</a></li>
+<li><a href="https://blog.previdian.com/cacti-zero-day-what-we-know-so-far/" target="_blank" rel="noopener noreferrer">Previdian — Cacti zero-day: what we know so far (29 Nov)</a></li>
+<li><a href="https://tsnmedia.org/cacti-4http2shell/" target="_blank" rel="noopener noreferrer">TSN Media — Cacti 4HTTP2SHELL (29 Nov)</a></li>
+<li><a href="https://github.com/ronf/asyncssh/security/advisories/GHSA-54qj-68m2-5346" target="_blank" rel="noopener noreferrer">GitHub — GHSA-54qj-68m2-5346, AsyncSSH argument injection (CVE-2026-138374)</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-138374" target="_blank" rel="noopener noreferrer">NVD — CVE-2026-138374, AsyncSSH (7.5)</a></li>
+<li><a href="https://www.wordfence.com/blog/2026/11/supply-chain-compromise-backdoors-six-wp-connect-plugins-blocked-by-wordpress-orgs-release-hold/" target="_blank" rel="noopener noreferrer">Wordfence — Supply-chain compromise backdoors six WP Connect plugins, blocked by WordPress.org&rsquo;s release hold (23 Nov)</a></li>
+<li><a href="https://www.wordfence.com/threat-intel/vulnerabilities/detail/wp-connect-plugins-various-versions-unauthenticated-remote-code-execution-via-backdoored-software" target="_blank" rel="noopener noreferrer">Wordfence Threat Intel — WP Connect plugins backdoored software, CVE-2026-135202 (9.8)</a></li>
+<li><a href="https://www.thehackernews.com/2026/11/wordpress-blocks-six-backdoored-wp.html" target="_blank" rel="noopener noreferrer">The Hacker News — WordPress blocks six backdoored WP Connect plugins (23 Nov)</a></li>
+<li><a href="https://cybersecuritynews.com/critical-erlang-otp-flaw/" target="_blank" rel="noopener noreferrer">Cyber Security News — Critical Erlang/OTP flaw, CVE-2026-124286 (24 Nov)</a></li>
+<li><a href="https://securityonline.info/erlang-otp-security-vulnerabilities-cve-2026-124286/" target="_blank" rel="noopener noreferrer">Security Online — Erlang/OTP security vulnerabilities, CVE-2026-124286 (24 Nov)</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124286" target="_blank" rel="noopener noreferrer">NVD — CVE-2026-124286, Erlang/OTP (CVSS 4.0 9.1)</a></li>
+<li><a href="https://www.microsoft.com/en-us/security/blog/2026/11/29/defending-against-artex-with-microsoft-perception/" target="_blank" rel="noopener noreferrer">Microsoft Security — Defending against ARTEX with Microsoft Perception (29 Nov)</a></li>
+<li><a href="https://www.coinbase.com/blog/ai-and-cryptography-what-we-know-and-how-we-protect-client-assets" target="_blank" rel="noopener noreferrer">Coinbase — AI and cryptography: what we know and how we protect client assets (28 Nov)</a></li>
+<li><a href="https://www.coindesk.com/tech/2026/11/29/top-cryptographers-form-review-group-as-rumors-swirl-over-ai-breakthroughs-in-encryption" target="_blank" rel="noopener noreferrer">CoinDesk — Top cryptographers form review group as rumors swirl over AI breakthroughs in encryption (29 Nov)</a></li>
+<li><a href="https://piszczek.pl/blog/did-ai-break-rsa-2048" target="_blank" rel="noopener noreferrer">Piszczek — Did AI break RSA-2048? (29 Nov)</a></li>
+<li><a href="https://www.sundayguardianlive.com/news/top-5/haryana-panchayat-department-loses-over-rs-100-crore-in-cyber-fraud-329211/amp/" target="_blank" rel="noopener noreferrer">Sunday Guardian — Haryana panchayat department loses over Rs 100 crore in cyber fraud; 15 arrested (29 Nov)</a></li>
+<li><a href="https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services" target="_blank" rel="noopener noreferrer">GOV.UK — Temporary disruption to some DWP online services (updated 29 Nov 18:52 GMT)</a></li>
+<li><a href="https://www.computerweekly.com/news/366655538/Investigation-underway-into-DWP-cyber-security-incident-as-services-taken-offline" target="_blank" rel="noopener noreferrer">Computer Weekly — Investigation underway into DWP cyber security incident as services taken offline (29 Nov)</a></li>
+<li><a href="https://www.glasgowtimes.co.uk/news/national/26771959.dwp-confirms-targeted-cyber-attack/" target="_blank" rel="noopener noreferrer">Glasgow Times — DWP confirms targeted cyber attack (29 Nov)</a></li>
+<li><a href="https://www.edaily.co.kr/News/Read?newsId=01718726645650640&amp;mediaCodeNo=257" target="_blank" rel="noopener noreferrer">EDaily — Korea Post containment measures (Korean, translated, 29 Nov)</a></li>
+<li><a href="https://m.nocutnews.co.kr/news/6614145" target="_blank" rel="noopener noreferrer">NoCut News — Korea Post victim notification (Korean, translated, 29 Nov)</a></li>
+<li><a href="https://verialabs.com/ruby2shell/" target="_blank" rel="noopener noreferrer">Veria Labs — ruby2shell status (page updated 29 Nov 16:31 UTC; PoC still not published at 30 Nov 01:10 UTC)</a></li>
+<li><a href="https://tomcat.apache.org/security-11.html" target="_blank" rel="noopener noreferrer">Apache Tomcat — Security, Tomcat 11 (fixed builds still not released, checked 30 Nov 01:05 UTC)</a></li>
+<li><a href="https://mezha.net/eng/news/mezha-67eab7ca04bb729b1026fdf9_new_balance_japan/" target="_blank" rel="noopener noreferrer">Mezha — New Balance Japan, 3.74m records in KARTE incident (29 Nov)</a></li>
+<li><a href="https://thecryptoguide.org/blog/safepal-data-breach-expands-older-orders-2022-2025-phishing/" target="_blank" rel="noopener noreferrer">The Crypto Guide — SafePal data breach expands: older orders 2022–2025, phishing risk (28 Nov)</a></li>
+<li><a href="https://opencve.oovoom.com/cve/CVE-2026-138167" target="_blank" rel="noopener noreferrer">OpenCVE — CVE-2026-138167, OpenHands software-agent-sdk (CVSS 4.0 1.9)</a></li>
+<li><a href="https://cvefeed.io/vuln/detail/CVE-2026-138106" target="_blank" rel="noopener noreferrer">CVEFeed — CVE-2026-138106, Sipeed PicoClaw (CVSS 4.0 2.1)</a></li>
+<li><a href="https://pranava0x0.github.io/vibe-coding-security/alerts.html" target="_blank" rel="noopener noreferrer">Vibe Coding Security tracker — OpenHands and PicoClaw fail-open alerts (29 Nov)</a></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/hackers-pull-off-133-million-french-bank-heist-via-service-provider/" target="_blank" rel="noopener noreferrer">BleepingComputer — Hackers pull off $133 million French bank heist via service provider (Cr&eacute;dit Mutuel Ark&eacute;a, confirmed 4 Nov)</a></li>
+<li><a href="https://www.theblock.co/news/business/2026-11-04-french-bank-confirms-cyberattack-434372" target="_blank" rel="noopener noreferrer">The Block — French bank confirms cyberattack (4 Nov)</a></li>
+<li><a href="https://helpnetsecurity.com/2026/11/09/credit-mutuel-arkea-cyberattack-133-million/" target="_blank" rel="noopener noreferrer">Help Net Security — Cr&eacute;dit Mutuel Ark&eacute;a cyberattack: $133 million (9 Nov)</a></li>
+<li><a href="https://b2b-ch.infomart.co.jp/news/detail.page?IMNEWS1=7075370" target="_blank" rel="noopener noreferrer">Infomart — au PAY Card / au PAY Smart Loan KARTE disclosure, 36,416 records (Japanese, translated, 27 Nov)</a></li>
+<li><a href="https://rocket-boys.co.jp/security-measures-lab/lifenet_seimei_karte_data_breach_1110000_202611/" target="_blank" rel="noopener noreferrer">Rocket-boys — Lifenet Life Insurance KARTE disclosure, max ~1.11m records (Japanese, translated, 27 Nov)</a></li>
+<li><a href="https://news.infoseek.co.jp/article/yomiuri_20261127_gyt1t00192/" target="_blank" rel="noopener noreferrer">Yomiuri (via Infoseek) — Sumitomo Mitsui Trust Bank KARTE disclosure (Japanese, translated, 27 Nov)</a></li>
+<li><a href="https://news.infoseek.co.jp/article/yomiuri_20261127_gyt1t00199/" target="_blank" rel="noopener noreferrer">Yomiuri (via Infoseek) — Japan Post KARTE disclosure (Japanese, translated, 27 Nov)</a></li>
+<li><a href="https://updatefoxnews.com/news/825/cia-and-odni-hacked-as-ai-tool-artex-used-in-government-cyber-intrusion?sec=4" target="_blank" rel="noopener noreferrer">Fox News (via UpdateFoxNews) — CIA and ODNI hacked as AI tool ARTEX used in government cyber intrusion (29 Nov; reported, unconfirmed)</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-135202" target="_blank" rel="noopener noreferrer">NVD — CVE-2026-135202, WP Connect plugins (9.8)</a></li>
+<li>Carried sources: see the 28 and 29 November editions&rsquo; Sources lists and the web pages 11282026.html and 11292026.html.</li>
+</ol>
+</section>
+
+<footer><p>BFSI Cyber Threat Intelligence Briefing — Monday 30 November 2026. Window approximately 29 November 09:00 SGT to 30 November 09:00 SGT (24 hours). Items are included only where reporting, an update or a follow-up fell in that window; gaps and conflicts are stated rather than smoothed over. Sources are hyperlinked to the original vendor, government or primary reporting; translated items link to the original-language article.</p></footer>
+
+</div>
+
+<style>.bfsi-back-btn{position:fixed;left:18px;bottom:18px;z-index:9999;display:inline-block;padding:10px 16px;border-radius:999px;background:#1c1e22;color:#fff !important;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.25)} .bfsi-back-btn:hover,.bfsi-back-btn:focus{opacity:.9}</style>
+<a class="bfsi-back-btn" href="index.html" aria-label="Back to main page">← Back to main page</a><script>
+(function(){
+  var actorBtns=document.querySelectorAll('.filters [data-filter]');
+  var cards=document.querySelectorAll('#actorGrid .actor');
+  actorBtns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      actorBtns.forEach(function(b){b.setAttribute('aria-pressed','false');});
+      btn.setAttribute('aria-pressed','true');
+      var f=btn.getAttribute('data-filter');
+      cards.forEach(function(card){
+        card.style.display=(f==='all'||card.getAttribute('data-status')===f)?'':'none';
+      });
+    });
+  });
+  if(actorBtns.length){actorBtns[0].setAttribute('aria-pressed','true');}
+  var search=document.getElementById('vulnSearch');
+  var rows=document.querySelectorAll('#vulnTable tbody tr');
+  var count=document.getElementById('vulnCount');
+  function applyVuln(){
+    var q=(search.value||'').trim().toLowerCase();
+    var shown=0;
+    rows.forEach(function(row){
+      var vis=!q||row.textContent.toLowerCase().indexOf(q)!==-1;
+      row.style.display=vis?'':'none';
+      if(vis)shown++;
+    });
+    if(count){count.textContent=shown===rows.length?'Showing all '+rows.length+' watchlist rows.':'Showing '+shown+' of '+rows.length+' watchlist rows.';}
+  }
+  if(search){search.addEventListener('input',applyVuln);applyVuln();}
+})();
+</script>
+</body>
+</html>
