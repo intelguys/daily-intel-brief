@@ -1,6 +1,20 @@
 {
  "breaking": [
   {
+   "bfsi_impact": "KRX is South Korea's national stock exchange — financial market infrastructure — and KIND is the official listed-company disclosure platform, so a confirmed breach there matters even at small scale. The leak itself is limited (138 people, names and company telephone numbers only; no financial data, no customer accounts, no trading-system impact reported), but the exposed contact details could be used for voice phishing and website impersonation targeting disclosure officers, and the incident sits in the Korean financial-sector wave of AI-driven attacks (19 institutions, 20 incidents, about 110,000 people, per a civic-group tally). Banks and brokers should watch for phishing using the leaked contact details and for the Financial Security Institute's inspection findings.",
+   "headline": "Korea Exchange confirms malicious code in KIND disclosure system; data of 138 people leaked",
+   "id": "breaking-korea-exchange-krx-kind-20261130",
+   "known": "The Korea Exchange (KRX) said on 30 November 2026 that malicious code was embedded in its Korea Investors' Network for Disclosure System (KIND), the official listed-company disclosure platform, around 27 November, and that personal information of 138 people was leaked. The leaked data was names and company telephone numbers; eDaily lists company name, extension number, company address and email as the fuller enumeration of the same 138 disclosure-officer records. KRX said it had blocked access to the affected path, was inspecting the system for vulnerabilities, was notifying the affected individuals individually by email, and was preserving logs and strengthening 24-hour monitoring to determine whether any further damage had occurred. Financial authorities and the Financial Security Institute conducted a three-day on-site inspection (28-30 November) and found no further signs of intrusion. KRX warned the leaked data could be misused for voice phishing or website impersonation. (Yonhap News Agency, 30 November 2026; Korea Times, 30 November 2026; Newsis and eDaily, 30 November 2026, translated from Korean.)",
+   "severity": "high",
+   "source_name": "Yonhap News Agency, 30 November 2026; Korea Times, 30 November 2026; Newsis and eDaily, 30 November 2026 (translated from Korean)",
+   "source_url": "https://en.yna.co.kr/view/AEN20261130003951320",
+   "status": "confirmed",
+   "summary": "The Korea Exchange confirmed on 30 November 2026 that malicious code was inserted into its KIND listed-company disclosure system around 27 November, leaking names and company telephone numbers of 138 people. Access to the affected path is blocked, victims are being notified, and a three-day on-site inspection by financial authorities found no further intrusion; no trading-system impact or financial data exposure has been reported.",
+   "timestamp_sgt": "2026-11-30T10:03:00+08:00",
+   "type": "Confirmed breach — national stock exchange, disclosure system",
+   "unknown": "How the malicious code was embedded in KIND; whether any data beyond the 138 records was accessed; the Financial Security Institute's inspection findings; whether the incident is linked to the wider Korean financial-sector wave of attacks."
+  },
+  {
    "bfsi_impact": "Sanitas is one of Spain's largest health insurers, in the Bupa group, so the theft of customers' names and DNI national identity numbers creates a durable identity-fraud and phishing risk — DNI numbers are a core identity credential in Spain. Banks and insurers should watch for impersonation and fraud using the exposed identity details, and for a Sanitas statement giving an affected count.",
    "headline": "Spanish health insurer Sanitas confirms data theft from MiSanitas app; names and national ID numbers exposed",
    "id": "breaking-sanitas-misanitas-data-theft-20261129",
@@ -716,6 +730,20 @@
   }
  ],
  "entries": [
+  {
+   "bfsi_impact": "KOFIA is a Korean financial-industry association; hacking attempts with no confirmed breach do not meet the breaking threshold, but the timing — attempts from 27 November through the weekend, the same window as the confirmed KRX breach, with a suspected AI-driven pattern — makes it worth watching. A confirmed breach at KOFIA would matter; watch for an FSS finding or a company confirmation.",
+   "headline": "Korea Financial Investment Association reports hacking attempts since 27 November; no confirmed damage",
+   "id": "entry-kofia-hacking-attempts-20261130",
+   "known": "The Korea Financial Investment Association (KOFIA) detected hacking attempts from 27 November 2026 through the weekend and reported them to the Financial Supervisory Service, according to Newsis citing industry sources. The attacks are suspected to be AI-driven. Actual damage and scale have not been confirmed and an internal systems check is under way. The report is single-source (Newsis); the same article also reports the confirmed Korea Exchange breach. (Newsis, 30 November 2026, translated from Korean.)",
+   "severity": "watch",
+   "source_name": "Newsis, 30 November 2026 (translated from Korean)",
+   "source_url": "https://mobile.newsis.com/view_amp.html?ar_id=NISX20261130_0003888694",
+   "status": "reported / unconfirmed",
+   "summary": "The Korea Financial Investment Association detected hacking attempts from 27 November through the weekend and reported them to the Financial Supervisory Service; the attacks are suspected to be AI-driven, but no damage or breach has been confirmed and an internal check is under way.",
+   "timestamp_sgt": "2026-11-30T10:38:00+08:00",
+   "type": "Reported hacking attempts — Korean financial-industry association",
+   "unknown": "Whether any KOFIA system was actually breached; what data, if any, was accessed; attribution; the Financial Supervisory Service's findings."
+  },
   {
    "bfsi_impact": "A Qilin listing naming a US financial firm is a significant BFSI claim if genuine; treat as unverified until the company or a primary source confirms it. Watch for a company statement, a published data sample or corroboration, and warn staff and customers about phishing using the claimed data.",
    "headline": "Qilin ransomware group lists High Rise Financial LLC, US financial firm; claim unverified",
@@ -2607,8 +2635,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2026-11-30T08:00:00+08:00",
- "next_check_sgt": "2026-11-30T12:00:00+08:00",
- "updated_sgt": "2026-11-30T04:00:00+08:00",
+ "last_checked_sgt": "2026-11-30T12:00:00+08:00",
+ "next_check_sgt": "2026-11-30T16:00:00+08:00",
+ "updated_sgt": "2026-11-30T12:00:00+08:00",
  "version": 1
 }
