@@ -1,18 +1,32 @@
 {
  "breaking": [
   {
+   "bfsi_impact": "Sanitas is one of Spain's largest health insurers, in the Bupa group, so the theft of customers' names and DNI national identity numbers creates a durable identity-fraud and phishing risk — DNI numbers are a core identity credential in Spain. Banks and insurers should watch for impersonation and fraud using the exposed identity details, and for a Sanitas statement giving an affected count.",
+   "headline": "Spanish health insurer Sanitas confirms data theft from MiSanitas app; names and national ID numbers exposed",
+   "id": "breaking-sanitas-misanitas-data-theft-20261129",
+   "known": "Sanitas, a Spanish health insurer in the Bupa group, said on 27 November 2026 via its customer service account on X that it had suffered \"a security incident with data exfiltration\" and had \"immediately implemented extraordinary security measures to stop this incident\". On 28 November it said it was still working to establish the scope, and that it had informed the authorities, including Spain's insurance supervisor (Dirección General de Seguros y Fondos de Pensiones) and the data protection agency (AEPD), and had filed a complaint with the police. Sanitas has begun writing to customers; according to Xataka, which saw the email, the company detected mass attempts at unauthorised access to some users' profiles in its MiSanitas app on Tuesday 24 November, and some of them succeeded. The data exposed was names, surnames, DNI national identity numbers and the list of documents in the app's \"Informes médicos\" (medical reports) section. The email warns of a high risk of identity theft, spam or phishing, social engineering and misuse of identification data. According to the email, the situation was brought under control hours after it was detected, systems are working normally, and Sanitas has no evidence so far that customers' data has been misused. Access to the app and website was restored on 27 November after several days of customer complaints about outages. The company has not published a statement on its website. (Cybersixt, 29 November 2026; Xataka, 29 November 2026, via Cybersixt.)",
+   "severity": "high",
+   "source_name": "Cybersixt, 29 November 2026; Xataka, 29 November 2026",
+   "source_url": "https://cybersixt.com/originals/sanitas-data-breach",
+   "status": "confirmed",
+   "summary": "Sanitas, the Spanish health insurer in the Bupa group, confirmed on 27 November 2026 that a security incident led to data theft from its MiSanitas app. A customer email seen by Xataka says attackers made mass unauthorised-access attempts against user profiles on 24 November, some of which succeeded, exposing names, DNI national identity numbers and lists of medical reports. Sanitas says the situation was brought under control within hours, systems are working normally, and it has no evidence so far that customers' data has been misused.",
+   "timestamp_sgt": "2026-11-30T02:06:00+08:00",
+   "type": "Confirmed breach — health insurer, customer identity data",
+   "unknown": "How many customers are affected; how the attackers got in; whether any of the exposed data has been misused."
+  },
+  {
    "bfsi_impact": "Pluxee is a payment-card and benefits operator serving 156,000 companies and 7.7 million users in Brazil, so exposed card numbers combined with CPFs (Brazilian tax IDs) enable targeted fraud and social engineering even though passwords and security codes were not taken. Banks and payment firms should watch for fraud using the exposed card and CPF data, and for the ANPD filing and any official affected-count.",
    "headline": "Pluxee confirms security incident; card numbers and CPFs of customers in Brazil exposed",
    "id": "breaking-pluxee-brazil-20261129",
-   "known": "Pluxee, the Brazilian corporate-benefits and payment-card operator formerly known as Sodexo Benefícios, confirmed on Sunday 29 November 2026 that unauthorised access on 25 November exposed customers' names, card numbers and CPFs (Brazilian tax IDs). Customer notification emails began on the evening of Saturday 28 November. The company says passwords, security codes and biometric data were not accessed, balances are unaffected, and no fraud linked to the incident has been identified so far. As a containment measure it cancelled virtual cards and temporarily suspended integrated payments on partner delivery platforms (iFood, 99Food, Keeta), while physical cards keep working. Formal notification to Brazil's data-protection authority (ANPD) is to follow. No official figure for the number of people affected has been given. (katavNews, 29 November 2026, 11:26 BRT, translated from Portuguese; also Folha de S.Paulo via C-Level, UOL, Caderno Mercado, Times Brasil.)",
+   "known": "Pluxee, the Brazilian corporate-benefits and payment-card operator formerly known as Sodexo Benefícios, confirmed on Sunday 29 November 2026 that unauthorised access on 25 November exposed customers' names, card numbers and CPFs (Brazilian tax IDs). Customer notification emails began on the evening of Saturday 28 November. The company says passwords, security codes, biometric data and authentication credentials were not accessed, balances are unaffected, and no unauthorised transactions or fraud linked to the incident have been identified so far. As a containment measure it cancelled virtual cards preventively — the company says the cancellation does not necessarily mean every affected holder's data was compromised — and temporarily suspended integrated payments on partner delivery platforms (iFood, 99Food, Keeta), while physical cards keep working; the company says services have now been re-established. The company has notified Brazil's data-protection authority (ANPD). No official figure for the number of people affected has been given. (katavNews, 29 November 2026, 11:26 BRT, translated from Portuguese; 13news / Agência Brasil, 29 November 2026, translated from Portuguese; also Folha de S.Paulo via C-Level, UOL, Caderno Mercado, Times Brasil.)",
    "severity": "high",
-   "source_name": "katavNews, 29 November 2026 (translated from Portuguese); Folha de S.Paulo via C-Level; UOL",
+   "source_name": "katavNews, 29 November 2026 (translated from Portuguese); 13news / Agência Brasil, 29 November 2026 (translated from Portuguese); Folha de S.Paulo via C-Level; UOL",
    "source_url": "https://katavnews.com.br/noticia/pluxee-confirma-vazamento-de-dados-com-exposicao-de-cpfs-e-cartoes-de-clientes",
    "status": "confirmed",
-   "summary": "Pluxee confirmed on 29 November 2026 that unauthorised access on 25 November exposed customers' names, card numbers and CPFs. Passwords, security codes and biometric data were not accessed and no fraud has been linked to the incident so far; virtual cards were cancelled and integrated payments on partner delivery platforms suspended.",
+   "summary": "Pluxee confirmed on 29 November 2026 that unauthorised access on 25 November exposed customers' names, card numbers and CPFs. Passwords, security codes, biometric data and authentication credentials were not accessed and no unauthorised transactions or fraud have been identified so far; virtual cards were cancelled preventively, partner-platform services have been re-established, and the company has notified Brazil's data-protection authority (ANPD).",
    "timestamp_sgt": "2026-11-29T22:26:00+08:00",
    "type": "Confirmed breach — payment-card and benefits operator, card numbers and CPFs",
-   "unknown": "How many people are affected — no official figure has been given; how the attackers gained access; whether the exposed data has been sold or misused; and when the ANPD notification will be filed."
+   "unknown": "How many people are affected — no official figure has been given; how the attackers gained access; whether the exposed data has been sold or misused."
   },
   {
    "bfsi_impact": "A central bank confirming cyberattacks across its banking sector and imposing emergency transaction limits is a sector-wide event — banks and payment providers with Ghana exposure should watch service-restoration timing, fraud patterns on the affected channels, and any follow-on Bank of Ghana or Cyber Security Authority measures.",
@@ -144,9 +158,9 @@
    "bfsi_impact": "DWP administers pensions and benefits for more than 20 million people, so a disruption to its online services is a payments-system incident at national scale even though payments themselves are unaffected. Banks and payment firms should watch for phishing impersonating DWP — the department warned it will never message claimants to ask for bank details — and for any DWP update on scope, including whether personal data was accessed.",
    "headline": "UK Department for Work and Pensions confirms deliberate cyberattack; online services offline, payments unaffected",
    "id": "breaking-dwp-cyber-incident-20261127",
-   "known": "The UK Department for Work and Pensions (DWP) said on 27 November 2026 that it has taken some online services offline as a precaution after identifying a cyber incident affecting its systems. It is working with the National Cyber Security Centre and the Government Cyber Coordination Centre to investigate and bring services back online as quickly as possible. Regular benefit and pension payments are not affected and will be paid as normal. DWP warned that it will never message claimants to ask for bank details or to click on links. Press reports said Universal Credit sign-in, pension and Personal Independence Payment applications and the Tell Us Once service were inaccessible (BBC, Glasgow Times, 27 November 2026). On Sunday 29 November DWP confirmed the incident was a deliberate cyberattack — “an attempt to gain unauthorised access to our systems” — and said its team and specialist cyber experts continue to investigate with the National Cyber Security Centre and the Government Cyber Coordination Centre. Some services remained offline on Saturday and there was still no evidence of personal details being compromised. (GOV.UK statement, 27 November 2026, published 08:11 UTC; 1News, 29 November 2026, via Reuters.)",
+   "known": "The UK Department for Work and Pensions (DWP) said on 27 November 2026 that it has taken some online services offline as a precaution after identifying a cyber incident affecting its systems. It is working with the National Cyber Security Centre and the Government Cyber Coordination Centre to investigate and bring services back online as quickly as possible. Regular benefit and pension payments are not affected and will be paid as normal. DWP warned that it will never message claimants to ask for bank details or to click on links. Press reports said Universal Credit sign-in, pension and Personal Independence Payment applications and the Tell Us Once service were inaccessible (BBC, Glasgow Times, 27 November 2026). On Sunday 29 November DWP confirmed the incident was a deliberate cyberattack — “an attempt to gain unauthorised access to our systems” — and said its team and specialist cyber experts continue to investigate with the National Cyber Security Centre and the Government Cyber Coordination Centre. Some services remained offline on Saturday and there was still no evidence of personal details being compromised. (GOV.UK statement, 27 November 2026, published 08:11 UTC; 1News, 29 November 2026, via Reuters.) Services were still offline on Sunday 29 November, more than 48 hours after detection; DWP said extra staff would operate helplines on Monday and that about 2.5 million scheduled payments would go out as normal, with no restoration date given. (Hillingdon Times / PA, 29 November 2026; Sky News via The News, 29 November 2026.)",
    "severity": "high",
-   "source_name": "GOV.UK statement, 27 November 2026; 1News, 29 November 2026",
+   "source_name": "GOV.UK statement, 27 November 2026; 1News, 29 November 2026; Hillingdon Times / PA, 29 November 2026",
    "source_url": "https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services",
    "status": "confirmed",
    "summary": "The UK Department for Work and Pensions said on 27 November 2026 that it took some online services offline as a precaution after identifying a cyber incident, and is investigating with the National Cyber Security Centre and the Government Cyber Coordination Centre. On 29 November it confirmed the incident was a deliberate cyberattack — an attempt to gain unauthorised access. Regular benefit and pension payments are unaffected and will be paid as normal; there is still no evidence of personal details being compromised.",
@@ -702,6 +716,20 @@
   }
  ],
  "entries": [
+  {
+   "bfsi_impact": "A Qilin listing naming a US financial firm is a significant BFSI claim if genuine; treat as unverified until the company or a primary source confirms it. Watch for a company statement, a published data sample or corroboration, and warn staff and customers about phishing using the claimed data.",
+   "headline": "Qilin ransomware group lists High Rise Financial LLC, US financial firm; claim unverified",
+   "id": "entry-high-rise-financial-qilin-20261129",
+   "known": "The Qilin ransomware group listed High Rise Financial LLC, a US financial firm, as a new victim on its leak site on 29 November 2026, according to the Ransomware.live tracker (QPulse summary, crawled 20:04 UTC on 29 November, i.e. 04:04 SGT on 30 November, at the close of this check's window). No data sample, data volume, file count or technical description of the alleged compromise has been disclosed, and it is unclear whether Qilin claims data exfiltration, encryption, operational disruption or a combination. The company has not confirmed an incident. Background infostealer telemetry attached to the listing (ParanoidLab: 17,114,552 passwords and 13,852,939 cookies) is exposure data for the organisation's external attack surface, not confirmation of a breach - QPulse itself notes it is unclear whether those figures relate to data stolen from High Rise Financial. (QPulse, 29 November 2026, summarising Ransomware.live.)",
+   "severity": "watch",
+   "source_name": "QPulse, 29 November 2026, summarising Ransomware.live",
+   "source_url": "https://qpulse.quasarcybertech.com/news/9370/qilin-ransomware-group-claims-attack-on-high-rise-financial-llc",
+   "status": "reported / unconfirmed",
+   "summary": "The Qilin ransomware group listed High Rise Financial LLC, a US financial firm, as an alleged victim on its leak site on 29 November 2026. The claim is unverified: no data sample, data volume or evidence of intrusion or encryption has been published, and the company has not confirmed an incident.",
+   "timestamp_sgt": "2026-11-30T04:04:00+08:00",
+   "type": "Unverified ransomware claim - US financial firm",
+   "unknown": "Whether Qilin actually breached High Rise Financial, what data if any it holds, whether systems were encrypted, whether any ransom was demanded, and the exact time the listing appeared."
+  },
   {
    "bfsi_impact": "Bank account numbers (IBANs) for about 1.2 million people enable direct-debit and payment fraud and highly targeted phishing impersonating banks or municipalities; Belgian banks should watch for fraudulent direct debits and impersonation using the exposed names, addresses and IBANs. The breach was at a waste-services provider's server, not a bank, so the risk is fraud using the data rather than a compromise of banking systems.",
    "headline": "Belgium Flemish municipalities breach widens to 120+ municipalities; data of about 1.2 million people stolen, including IBANs",
@@ -2579,8 +2607,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2026-11-30T00:00:00+08:00",
- "next_check_sgt": "2026-11-30T04:00:00+08:00",
- "updated_sgt": "2026-11-30T00:00:00+08:00",
+ "last_checked_sgt": "2026-11-30T08:00:00+08:00",
+ "next_check_sgt": "2026-11-30T12:00:00+08:00",
+ "updated_sgt": "2026-11-30T04:00:00+08:00",
  "version": 1
 }
