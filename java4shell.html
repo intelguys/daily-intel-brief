@@ -543,7 +543,7 @@ section > p { margin-bottom: 14px; }
 
   <section id="status-board">
     <p class="eyebrow">Status board</p>
-    <h2>Where this stands, 29 November</h2>
+    <h2>Where this stands, 30 November</h2>
     <div class="board">
       <div class="tile">
         <div class="k">Vendor advisory</div>
@@ -610,8 +610,19 @@ section > p { margin-bottom: 14px; }
         <p class="to-contents"><a href="#toc">↑ Back to contents</a></p>
     </section>
 
-  <section id="update-29-nov">
+  <section id="update-30-nov">
     <details class="upd-details" open>
+      <summary><span class="upd-head"><span class="eyebrow">Update &middot; 30 November</span><span class="upd-title">Hitachi names Cosminexus affected; fixes scheduled for mid-December</span></span><span class="upd-toggle"><span class="upd-show">Show update</span><span class="upd-hide">Hide update</span></span></summary>
+
+      <p class="lede">Hitachi publishes its Java4Shell advisory for Cosminexus, with fixed versions scheduled for mid-December and a workaround in the meantime. Still no exploitation in the wild, and the flaw is still not in CISA KEV.</p>
+      <p><strong>Hitachi names Cosminexus affected (advisory hitachi-sec-2026-1109, 25 November; caught up 30 November).</strong> Hitachi&rsquo;s advisory, released 25 November, says Cosminexus Developer&rsquo;s Kit for Java is affected by CVE-2026-114938, with the uCosminexus Application Server family and uCosminexus Application Runtime also listed as affected. Fixed versions of the Developer&rsquo;s Kit &mdash; 11-70-03, 11-60-03, 11-45-10, 11-40-10 and 11-30-10 &mdash; are scheduled for mid-December 2026; until then Hitachi advises disabling the Base64 intrinsic with <code>-XX:-UseBASE64Intrinsics</code> in <code>JAVA_TOOL_OPTIONS</code> or the Java startup options. Hitachi assesses the flaw at a CVSS 3.1 environmental score of 7.7 (High) for its products.</p>
+<p class="subtle">Sources: Hitachi advisory hitachi-sec-2026-1109 (25 Nov); CISA KEV catalogue; GreyNoise tracker; Cisco advisory revision 1.4.</p>
+    </details>
+        <p class="to-contents"><a href="#toc">&uarr; Back to contents</a></p>
+    </section>
+
+  <section id="update-29-nov">
+    <details class="upd-details">
       <summary><span class="upd-head"><span class="eyebrow">Update &middot; 29 November</span><span class="upd-title">Bosch ships a fix for MATRIX; dormakaba is the upstream advisory</span></span><span class="upd-toggle"><span class="upd-show">Show update</span><span class="upd-hide">Hide update</span></span></summary>
 
       <p class="lede">Bosch publishes the first Java4Shell advisory for its MATRIX access-control line, with a configuration fix tool that covers every version including unmaintained ones, and dormakaba &mdash; the upstream vendor &mdash; has its own advisory for the same flaw. Still no exploitation in the wild, and the flaw is still not in CISA KEV.</p>
@@ -1165,6 +1176,7 @@ output_mask := bzhiq(-1, output_len)</code></pre>
       <li><span class="src-title"><a href="https://www.canon-europe.com/psirt/advisory-information/" target="_blank" rel="noopener noreferrer">Canon Europe &mdash; PSIRT advisory CPE2026-011: Critical Vulnerabilities in Java4Shell</a></span><span class="src-meta">Vendor &middot; 26 Nov 2026 &middot; uniFLOW sysHUB named as impacted alongside the PRISMAproduction product; uniFLOW Server, uniFLOW Online and Cloud Connector listed as not impacted; no fix version stated for sysHUB</span></li>
       <li><span class="src-title"><a href="https://psirt.bosch.com/security-advisories/bosch-sa-368530.html" target="_blank" rel="noopener noreferrer">Bosch &mdash; BOSCH-SA-368530: Java4Shell Vulnerability in Bosch MATRIX</a></span><span class="src-meta">Vendor &middot; 27 Nov 2026 &middot; MATRIX affected via bundled Java runtime on x86-64 AVX-512 VBMI; configuration fix tool matrix-java4shell-fix_windows-x64.exe for all versions including unmaintained ones; same fix in MATRIX 4.6.8, 4.7.6, 4.8.2 or later; MATRIX 4.5 and earlier no fixed release; cites dormakaba DKSA-26-19-111 as upstream</span></li>
       <li><span class="src-title"><a href="https://assets.ctfassets.net/y0dk4vkszqeh/4F51Ey69iW43D6vCG5Y4Qu/2ad71133a86f277a14c6f66ab25016b3/DKSA-26-19-111_Java4Shell_OpenJDK.pdf" target="_blank" rel="noopener noreferrer">dormakaba &mdash; DKSA-26-19-111: Java4Shell OpenJDK Vulnerability</a></span><span class="src-meta">Vendor &middot; 19 Nov 2026 &middot; B-COMM, B-COMM 7, B-COMM HCM, MATRIX ONE, MATRIX Professional and MATRIX Cloud affected; CVSS 4.0 9.2; script for B-COMM HCM 2026.2, configuration tool for MATRIX ONE/Professional, fixed Java for B-COMM/7, MATRIX Cloud fixed by vendor; fix also in MATRIX 4.6.8, 4.7.6, 4.8.2</span></li>
+      <li><span class="src-title"><a href="https://www.hitachi.com/products/it/software/security/info/vuls/hitachi-sec-2026-1109/index.html" target="_blank" rel="noopener noreferrer">Hitachi &mdash; hitachi-sec-2026-1109: Vulnerability in Cosminexus</a></span><span class="src-meta">Vendor &middot; 25 Nov 2026 &middot; Cosminexus Developer&rsquo;s Kit for Java affected; uCosminexus Application Server and Application Runtime also listed; fixed Developer&rsquo;s Kit versions 11-70-03, 11-60-03, 11-45-10, 11-40-10, 11-30-10 scheduled mid-Dec 2026; workaround -XX:-UseBASE64Intrinsics; CVSS 3.1 environmental 7.7</span></li>
 </ul>
     </details>
         <p class="to-contents"><a href="#toc">↑ Back to contents</a></p>
