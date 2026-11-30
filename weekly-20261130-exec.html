@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Weekly strategic cyber intelligence report — Executive edition, 23–30 November 2026</title>
+<style>
+:root{
+  --bg:#f4f2ec; --surface:#fffdf8; --surface2:#eceadf; --ink:#1c1e22; --muted:#5c6068;
+  --line:#d8d3c4; --accent:#8a3324; --accent2:#1f4e5f; --warn:#9a6a12; --ok:#2e6b4f;
+  --chip:#efe9db; --crit:#8a3324; --high:#b35c1e; --med:#9a6a12;
+  --shadow:0 1px 3px rgba(28,30,34,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14161a; --surface:#1d2025; --surface2:#262a31; --ink:#ece9e2; --muted:#a7abb3;
+    --line:#3a3e46; --accent:#e08a76; --accent2:#7fb8c9; --warn:#d9b45c; --ok:#7fc79e;
+    --chip:#2b2f36; --crit:#f0927f; --high:#eda26a; --med:#d9b45c;
+    --shadow:0 1px 3px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:16px;line-height:1.55;}
+.wrap{max-width:min(1180px,94vw);margin:0 auto;padding:0 18px 64px}
+h1,h2,h3{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;line-height:1.15;margin:0}
+h2{font-size:1.55rem;margin:0 0 6px}
+h3{font-size:1.12rem}
+a{color:var(--accent2);text-decoration:underline;text-underline-offset:2px}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+section{margin-top:44px}
+.sec-head{border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:18px}
+.sec-head p{margin:4px 0 0;color:var(--muted);max-width:72ch}
+
+/* Masthead */
+.mast{padding:34px 0 8px}
+.kicker{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.mast h1{font-size:2.35rem;margin:10px 0 8px;max-width:20ch}
+.mast .sub{color:var(--muted);max-width:68ch;font-size:1.02rem}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.meta{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:7px 12px;font-size:.83rem;box-shadow:var(--shadow)}
+.meta b{font-weight:700}
+
+/* Follow-up tracker */
+.tracker{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.track{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:14px;box-shadow:var(--shadow)}
+.track .t-label{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.track .t-status{font-family:Georgia,serif;font-size:1.15rem;margin:5px 0 4px}
+.track p{margin:0;font-size:.86rem;color:var(--muted)}
+.st-passed{color:var(--crit)} .st-due{color:var(--high)} .st-pending{color:var(--warn)} .st-done{color:var(--ok)}
+
+/* Executive summary */
+.exec{display:grid;gap:12px}
+.exec-card{display:flex;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;box-shadow:var(--shadow)}
+.exec-num{font-family:Georgia,serif;font-size:2rem;line-height:1;color:var(--accent);flex:0 0 auto}
+.exec-card p{margin:0}
+.exec-card b{font-weight:700}
+
+/* Badges */
+.badge{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  border-radius:999px;padding:3px 9px;background:var(--chip);color:var(--ink);vertical-align:middle}
+.badge.red{background:var(--crit);color:#fff}
+.badge.amber{background:var(--warn);color:#fff}
+.badge.teal{background:var(--accent2);color:#fff}
+.badge.grey{background:var(--chip);color:var(--muted)}
+@media (prefers-color-scheme: dark){.badge.red,.badge.amber,.badge.teal{color:#14161a}}
+
+/* Actor cards */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.filters button{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--surface);
+  color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.actor-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.actor{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;box-shadow:var(--shadow)}
+.actor .badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.actor h3{margin-bottom:4px}
+.actor .target{color:var(--accent2);font-weight:600;font-size:.92rem;margin:0 0 10px}
+.actor dl{margin:0;display:grid;gap:8px}
+.actor dt{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.actor dd{margin:2px 0 0;font-size:.93rem}
+.actor .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem;background:var(--surface2);border-radius:4px;padding:1px 5px}
+.none-card{border:1px dashed var(--line);border-radius:8px;padding:16px 18px;color:var(--muted);background:transparent;margin-top:14px}
+.none-card b{color:var(--ink)}
+
+/* Vuln table */
+.vuln-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.vuln-tools input{font:inherit;font-size:.9rem;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);min-width:220px;flex:1}
+.vuln-tools input:focus-visible{outline:3px solid var(--accent2);outline-offset:1px}
+table{width:100%;table-layout:fixed;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:var(--shadow)}
+th,td{text-align:left;padding:11px 12px;vertical-align:top;font-size:.9rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:var(--surface2);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase}
+tbody tr:last-child td{border-bottom:none}
+td.cve{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.84rem;font-weight:700;white-space:normal}
+.score{font-weight:700}
+.score.crit{color:var(--crit)} .score.high{color:var(--high)} .score.med{color:var(--med)}
+.status{font-size:.78rem;font-weight:700}
+.status.wild{color:var(--crit)} .status.none{color:var(--ok)} .status.verify{color:var(--warn)}
+.count-note{font-size:.85rem;color:var(--muted);margin-top:8px}
+
+.table-scroll{overflow-x:auto}
+/* Two-col panels */
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;box-shadow:var(--shadow)}
+.panel h3{margin-bottom:8px}
+.panel p,.panel li{font-size:.94rem}
+.panel ul{margin:6px 0 0;padding-left:20px}
+.panel li{margin-bottom:7px}
+
+/* IOC + actions */
+.ioc{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
+.ioc h3{margin-bottom:8px}
+.ioc ul{margin:6px 0 0;padding-left:20px}
+.ioc li{margin-bottom:8px;font-size:.94rem}
+.ioc .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.84rem;background:var(--surface2);border-radius:4px;padding:1px 5px}
+ol.actions{counter-reset:step;list-style:none;margin:0;padding:0;display:grid;gap:10px}
+ol.actions li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px 14px 52px;position:relative;box-shadow:var(--shadow);font-size:.95rem}
+ol.actions li::before{counter-increment:step;content:counter(step);position:absolute;left:14px;top:13px;
+  width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:.85rem;
+  display:flex;align-items:center;justify-content:center}
+@media (prefers-color-scheme: dark){ol.actions li::before{color:#14161a}}
+
+/* Unverified */
+.unverified{border:1px solid var(--warn);border-radius:8px;padding:18px;background:var(--surface)}
+.unverified ul{margin:8px 0 0;padding-left:20px}
+.unverified li{margin-bottom:8px;font-size:.94rem}
+
+/* Sources */
+.sources{font-size:.88rem}
+.sources li{margin-bottom:6px;overflow-wrap:anywhere}
+footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:.85rem}
+
+@media (max-width:820px){
+  .tracker{grid-template-columns:1fr 1fr}
+  .actor-grid,.panels{grid-template-columns:1fr}
+  .mast h1{font-size:1.9rem}
+  table,thead,tbody,tr,td{display:block}
+  thead{display:none}
+  tbody tr{border-bottom:2px solid var(--line);padding:8px 0}
+  td{border-bottom:none;padding:5px 12px}
+  td.cve{white-space:normal;font-size:.95rem}
+  td::before{content:attr(data-l);display:block;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:1px}
+}
+@media (max-width:460px){.tracker{grid-template-columns:1fr}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+<style>
+/* Weekly report additions — chart, timeline and story components; theme variables only */
+.chart{margin:0 0 8px}
+.chart svg{width:100%;height:auto;display:block}
+.chart-note{font-size:.88rem;color:var(--muted);margin:6px 0 0}
+.chart-note b{color:var(--ink)}
+.chart-src{font-size:.82rem;color:var(--muted);margin:4px 0 0}
+.viz-grid{display:grid;gap:30px}
+.story{margin-bottom:14px}
+.story h3{margin-bottom:6px}
+.story .status{font-size:.82rem;font-weight:700;margin:0 0 8px}
+.status.confirmed{color:var(--ok)} .status.reported{color:var(--warn)} .status.unconfirmed{color:var(--crit)}
+.story p{margin:0 0 10px;font-size:.95rem}
+.story .src{font-size:.86rem;color:var(--muted)}
+.story .src a{overflow-wrap:anywhere}
+.geo{margin-bottom:14px}
+.geo h3{margin-bottom:6px}
+.geo h4{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:16px 0 4px;font-family:inherit}
+.geo p{margin:0 0 10px;font-size:.95rem}
+.geo .src{font-size:.86rem;color:var(--muted)}
+.geo .src a{overflow-wrap:anywhere}
+details.notincl{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:16px 18px;box-shadow:var(--shadow)}
+details.notincl summary{cursor:pointer;font-weight:700;font-size:1.05rem}
+details.notincl ul{margin:10px 0 0;padding-left:20px}
+details.notincl li{margin-bottom:8px;font-size:.94rem}
+.watch li{margin-bottom:8px}
+.trend h3{margin:22px 0 8px}
+.trend p{margin:0 0 10px;font-size:.95rem}
+@media (max-width:820px){.viz-grid{gap:24px}}
+.chart-tip{position:fixed;display:none;z-index:60;max-width:340px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:.88rem;line-height:1.45;box-shadow:var(--shadow);pointer-events:none}
+.chart-tip.show{display:block}
+
+
+/* v3 treatment — restrained: only the takeaway line is bold, with an
+   accent left border; key figures inside it take the accent colour.
+   Design pass: the takeaway is now the story headline (h3); the old
+   label heading becomes a small eyebrow above it. */
+.takeaway{font-weight:700;border-left:4px solid var(--accent);padding:6px 0 6px 12px;margin:10px 0}
+.takeaway-head{font-size:1.28rem;line-height:1.32;margin:0 0 8px}
+.story-eyebrow{font-size:.82rem;font-weight:700;color:var(--muted);margin:0 0 5px}
+.meta-chips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px}
+.mchip{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.03em;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--surface)}
+/* Colour-coded by value: filled pills, following the site's .badge pattern
+   (filled background, high-contrast text). An outline alone was too subtle:
+   at 1px the warm tones read as one red-brown. Text uses var(--surface),
+   which is near-white in light mode and near-black in dark mode, so the
+   same rule stays legible in both schemes with no extra media query. */
+.mchip.conf-high,.mchip.pri-act{background:var(--crit);border-color:var(--crit);color:var(--surface)}
+.mchip.conf-medium{background:var(--warn);border-color:var(--warn);color:var(--surface)}
+.mchip.pri-monitor{background:var(--accent2);border-color:var(--accent2);color:var(--surface)}
+.mchip.conf-low,.mchip.pri-context{background:var(--chip);border-color:var(--line);color:var(--muted)}
+/* Type scale + measure: 17px body, prose capped near 70 characters,
+   hairline rules between stories, larger section numerals. */
+body{font-size:17px;line-height:1.62}
+.main p,.main li{max-width:70ch}
+.story p,.story li{font-size:1rem;line-height:1.62}
+.story{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+.story:last-child{border-bottom:none}
+.sec-head h2{font-size:2rem}
+.sec-num{font-size:1.35em;color:var(--accent);font-weight:700;margin-right:.3em;font-family:Georgia,"Iowan Old Style","Times New Roman",serif}
+/* Tables: light horizontal rules only, short cells. */
+.table-scroll table{border:none;border-radius:0;box-shadow:none}
+.table-scroll th,.table-scroll td{border:none;border-bottom:1px solid var(--line);padding:8px 10px;font-size:.9rem;line-height:1.45}
+.table-scroll th{background:transparent}
+.table-scroll tbody tr:last-child td{border-bottom:none}
+/* Stat strip at the top of Read this first. */
+.stat-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:18px 0 20px}
+.stat{border:1px solid var(--line);border-top:3px solid var(--accent);background:var(--surface);border-radius:8px;padding:12px 14px;box-shadow:var(--shadow)}
+.stat-num{display:block;font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-size:1.7rem;font-weight:700;color:var(--accent);line-height:1.1}
+.stat-label{display:block;font-size:.85rem;color:var(--muted);line-height:1.4;margin-top:4px}
+/* Top 5 actions as cards. */
+.action-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:12px 0 20px}
+.action-card{border:1px solid var(--line);border-top:4px solid var(--accent);background:var(--surface);border-radius:8px;padding:14px 16px;box-shadow:var(--shadow)}
+.action-num{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-size:1.9rem;line-height:1;color:var(--accent);font-weight:700}
+.action-card h4{margin:8px 0;font-size:1.02rem;line-height:1.35}
+.action-card p{font-size:.92rem;margin:0 0 10px}
+.action-meta{display:flex;flex-wrap:wrap;gap:6px}
+.owner-chip,.due-chip{display:inline-block;font-size:.78rem;font-weight:700;line-height:1.4;border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.owner-chip{color:var(--muted)}
+.due-chip{border-color:var(--accent);color:var(--accent)}
+/* Executive-edition link, after the cover. */
+.exec-link{margin:20px 0 4px}
+.exec-link a{display:inline-block;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:10px 16px;text-decoration:none;box-shadow:var(--shadow)}
+@media (max-width:900px){
+  .stat-strip{grid-template-columns:repeat(2,1fr)}
+}
+.kfig{color:var(--accent);font-weight:700}
+.chips-wrap{margin:4px 0 18px}
+.chips-wrap h3{margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--surface);border-radius:8px;padding:8px 12px;font-size:.88rem;line-height:1.45;box-shadow:var(--shadow)}
+.meta-line{font-size:.95rem}
+.meta-label{color:var(--muted)}
+.src{font-size:.86rem;color:var(--muted)}
+.src a{overflow-wrap:anywhere}
+.xref{color:var(--muted);font-size:.92rem}
+.xref-box{border:1px solid var(--line);border-left:4px solid var(--accent2);background:var(--surface);border-radius:8px;padding:12px 16px;margin:18px 0;box-shadow:var(--shadow)}
+.xref-box h3{margin:0 0 8px}
+.xref-box ul{margin:0;padding-left:20px}
+.xref-box li{margin-bottom:6px;font-size:.94rem}
+.lede{color:var(--muted);font-size:1.02rem}
+/* Cover and contents page */
+.cover{padding:48px 0 24px}
+.cover h1{font-size:2.6rem;max-width:22ch}
+.contents-page{margin-top:8px}
+.contents-page h2{margin-bottom:4px}
+.contents-page .toc-lede{color:var(--muted);margin:0 0 16px}
+.toc-group{margin:0 0 14px}
+.toc-group h3{font-size:.95rem;margin:0 0 4px}
+.toc-group ul{list-style:none;margin:0;padding:0}
+.toc-group li{margin:2px 0;font-size:.93rem}
+.toc-group a{text-decoration:none}
+.toc-group a:hover{text-decoration:underline}
+.contents-page a::after{content:""}
+/* Sticky contents sidebar (web only) */
+.layout{display:grid;grid-template-columns:232px minmax(0,1fr);gap:30px;align-items:start}
+.sidebar{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:14px 16px;box-shadow:var(--shadow);font-size:.86rem}
+.sidebar h2{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.sidebar ul{list-style:none;margin:0 0 10px;padding:0}
+.sidebar li{margin:3px 0}
+.sidebar a{text-decoration:none;color:var(--ink)}
+.sidebar a:hover{color:var(--accent2);text-decoration:underline}
+.sidebar .side-sec{font-weight:700;margin-top:8px}
+.back-top{margin:28px 0 0;text-align:right;font-size:.9rem}
+figure.viz{border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:20px 0;background:var(--surface);box-shadow:var(--shadow)}
+figure.viz h3{margin:0 0 10px}
+figure.viz .chart-note,figure.viz .chart-src{font-size:.88rem;color:var(--muted);margin:6px 0 0}
+figure.viz .chart-label{color:var(--ink)}
+details.app{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:14px 18px;margin:0 0 16px;box-shadow:var(--shadow)}
+details.app summary{cursor:pointer;font-size:1.25rem;font-family:Georgia,"Iowan Old Style","Times New Roman",serif;line-height:1.15}
+details.app summary:hover{color:var(--accent2)}
+details.app h3{margin-top:18px}
+.print-header,.print-footer{display:none}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none}
+}
+/* Print */
+@page{size:A4;margin:22mm 18mm 20mm 18mm}
+@page{
+  @top-center{content:"Weekly strategic cyber intelligence report \2014 16-23 November 2026"}
+  @bottom-center{content:"Page " counter(page)}
+}
+@media print{
+  body{background:var(--surface)}
+  .wrap{max-width:none;padding:0}
+  .bfsi-back-btn,.sidebar,.back-top,.chart-tip{display:none !important}
+  .layout{display:block}
+  .cover{page-break-after:always;padding-top:0}
+  .contents-page{page-break-after:always;columns:2;column-gap:28px;font-size:.88rem}
+  .contents-page .sec-head{column-span:all}
+  .contents-page a::after{content:" \2014 p. " target-counter(attr(href), page)}
+  section,.story,.geo,details.app{page-break-inside:auto}
+  figure.viz,.xref-box,.chips-wrap{page-break-inside:avoid}
+  table{page-break-inside:auto}
+  thead{display:table-header-group}
+  tfoot{display:table-footer-group}
+  table{display:table}
+  tbody{display:table-row-group}
+  tr{display:table-row}
+  td,th{display:table-cell}
+  td::before{display:none}
+  .table-scroll{overflow:visible}
+  tr{page-break-inside:avoid}
+  .sec-head,h2,h3,h4{page-break-after:avoid;page-break-inside:avoid}
+  details.app summary{list-style:none;cursor:default}
+  details.app summary::-webkit-details-marker{display:none}
+  a{color:var(--ink)}
+}
+</style>
+<style>.bfsi-back-btn{position:fixed;left:18px;bottom:18px;z-index:9999;display:inline-block;padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--surface) !important;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.25)} .bfsi-back-btn:hover,.bfsi-back-btn:focus{opacity:.9}</style>
+<style>
+/* Framework edition: posture indicator, gap boxes, edition note. */
+.edition-note{border:2px solid var(--crit);background:var(--surface);border-radius:8px;padding:10px 14px;margin:14px 0;font-weight:700}
+.posture{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;border:1px solid var(--line);border-left:4px solid var(--crit);background:var(--surface);border-radius:8px;padding:14px 16px;margin:16px 0;box-shadow:var(--shadow)}
+.posture-word{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-size:2rem;font-weight:700;color:var(--crit);line-height:1}
+.posture-note{font-size:.9rem;color:var(--muted)}
+.gap-box{border:1px dashed var(--line);background:var(--surface);border-radius:8px;padding:12px 16px;margin:16px 0}
+.gap-box h3{margin:0 0 6px}
+.gap-box ul{margin:6px 0}
+.stat-note{font-size:.86rem;color:var(--muted);margin:0 0 6px}
+.charts-index{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:10px 14px;margin:14px 0;font-size:.9rem}
+.charts-index a{white-space:nowrap}
+@media (max-width:700px){.stat-strip{grid-template-columns:repeat(2,1fr)}}
+/* TTP tracker (Section 6): theme variables only, no fixed colours. */
+.ttp-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin-bottom:16px}
+.ttp-matrix{display:grid;grid-template-columns:repeat(14,minmax(118px,1fr));min-width:1680px;background:var(--line);gap:1px}
+.ttp-head{font:inherit;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center;line-height:1.3;background:var(--surface2);padding:9px 8px;border:0;cursor:pointer;width:100%}
+.ttp-head:hover{background:var(--chip)}
+.ttp-head[aria-pressed="true"]{background:var(--accent);color:#fff}
+.ttp-col{display:flex;flex-direction:column;gap:1px;background:var(--line)}
+.ttp-cell{display:block;width:100%;text-align:left;padding:8px;min-height:52px;background:var(--surface);border:0;border-left:3px solid var(--muted);cursor:pointer;font-size:.78rem;line-height:1.3;color:var(--ink)}
+.ttp-cell:hover{background:var(--chip)}
+.ttp-cell.is-selected{background:var(--accent);color:#fff}
+.ttp-cell .ttp-tid{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.72rem;font-weight:500}
+.ttp-cell.ttp-ctx-fbi{border-left-color:var(--accent)}
+.ttp-cell.ttp-ctx-party{border-left-color:var(--accent2)}
+.ttp-cell.ttp-ctx-m365{border-left-color:var(--warn)}
+.ttp-cell.ttp-ctx-qubole{border-left:3px dashed var(--muted)}
+.ttp-cell.ttp-ctx-apify{border-left:3px dashed var(--muted)}
+.ttp-cell.ttp-ctx-msft{border-left-color:var(--ok)}
+.ttp-cell.ttp-ctx-jfrog{border-left-color:var(--crit)}
+.ttp-cell.ttp-dropped{opacity:.55}
+.ttp-status-dropped{color:var(--muted)}
+.ttp-sw-msft{background:var(--ok)}
+.ttp-sw-jfrog{background:var(--crit)}
+.ttp-empty{padding:8px;min-height:52px;background:var(--surface);color:var(--muted);font-size:.78rem;display:flex;align-items:center;justify-content:center;text-align:center}
+.ttp-hidden{display:none !important}
+.ttp-legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.82rem;color:var(--muted);margin:0 0 16px}
+.ttp-legend .ttp-sw{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.ttp-sw-fbi{background:var(--accent)}
+.ttp-sw-party{background:var(--accent2)}
+.ttp-sw-m365{background:var(--warn)}
+.ttp-sw-single{background:var(--muted)}
+.ttp-detail{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:16px 18px;margin-bottom:24px;box-shadow:var(--shadow)}
+.ttp-detail h3{margin:0 0 4px;font-size:1.05rem}
+.ttp-meta{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.75rem;color:var(--muted);margin-bottom:10px}
+.ttp-note{font-size:.86rem;color:var(--muted);margin:0 0 6px}
+.ttp-status{color:var(--ok);font-weight:700}
+.ttp-row-sel{background:var(--chip)}
+@media (prefers-color-scheme: dark){.ttp-head[aria-pressed="true"]{color:#14161a}.ttp-cell.is-selected{color:#14161a}}
+@media print{.ttp-scroll{overflow:visible}.ttp-matrix{min-width:0;grid-template-columns:repeat(2,1fr)}.ttp-detail{page-break-inside:avoid}}
+</style>
+<style>
+/* Executive edition only: stat strip, board box, compact spacing, 1-page print. */
+.wrap{max-width:min(960px,94vw);padding-bottom:32px}
+h2{margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0 4px}
+.stat{border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--surface);border-radius:8px;padding:10px 12px;box-shadow:var(--shadow)}
+.stat-num{display:block;font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-size:1.45rem;font-weight:700;color:var(--accent);line-height:1.1}
+.stat-label{display:block;font-size:.85rem;color:var(--muted);line-height:1.4;margin-top:4px}
+.stat-note{font-size:.86rem;color:var(--muted);margin:0 0 6px}
+.board-box{border:1px solid var(--line);border-left:4px solid var(--accent2);background:var(--surface);border-radius:8px;padding:12px 16px;margin:18px 0;box-shadow:var(--shadow)}
+.board-box h2{margin-top:0}
+.board-box ol{margin:0;padding-left:20px}
+.board-box li{margin-bottom:6px}
+.full-link{margin-top:20px}
+/* Print-only condensed action cells: hidden on screen, shown in print. */
+.short{display:none}
+@media (max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+@page{size:A4;margin:10mm 12mm}
+@page{ @top-center{content:none} @bottom-center{content:none} }
+@media print{
+  body{font-size:10px;line-height:1.35}
+  .wrap{max-width:none;padding:0}
+  .bfsi-back-btn{display:none !important}
+  .mast{padding:0 0 2px}
+  .kicker{font-size:9px}
+  .mast h1{font-size:19px;margin:5px 0;max-width:none}
+  .mast .sub{font-size:10px;margin:2px 0;max-width:none}
+  .meta-row{margin-top:6px;gap:6px}
+  .meta{font-size:9px;padding:4px 8px}
+  section{margin-top:8px}
+  .sec-head{padding-bottom:4px;margin-bottom:5px}
+  .sec-head h2{font-size:13px;margin:0 0 4px}
+  h2{font-size:13px;margin-top:0}
+  .takeaway{padding:4px 0 4px 10px;margin:6px 0}
+  .stats{grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0 2px}
+  .stat{padding:5px 8px}
+  .stat-num{font-size:13px}
+  .stat-label{font-size:9px;line-height:1.3;margin-top:2px}
+  .stat-note{font-size:9px;margin:2px 0 0}
+  .table-scroll{overflow:visible}
+  .table-scroll th,.table-scroll td{font-size:10px;line-height:1.35;padding:5px 8px}
+  .table-scroll th{font-size:8.5px;padding:4px 8px}
+  th:nth-child(1),td:nth-child(1){width:56%}
+  th:nth-child(2),td:nth-child(2){width:20%}
+  th:nth-child(3),td:nth-child(3){width:24%}
+  .board-box{padding:6px 12px;margin:8px 0}
+  .board-box li{margin-bottom:3px}
+  ol{margin:4px 0}
+  li{margin-bottom:3px}
+  .full-link{margin-top:6px}
+  /* Swap action/deadline cells: full text on screen, condensed in print. */
+  .full{display:none}
+  .short{display:inline}
+  a{color:var(--ink)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="mast" id="top">
+<div class="kicker">Weekly intelligence — Executive edition</div>
+<h1>Weekly strategic cyber intelligence report — Executive edition, 23–30 November 2026</h1>
+<p class="sub">One page from the full report: bottom line, five actions, five developments, big numbers.</p>
+<div class="meta-row"><span class="meta">Window: Mon 23 &ndash; Mon 30 Nov 2026 (SGT)</span><span class="meta">Lens: BFSI cyber, Asia/Singapore</span><span class="meta">Source: the full report</span></div>
+</header>
+<main>
+<section aria-labelledby="bottom-line">
+<div class="sec-head"><h2 id="bottom-line">Bottom line</h2></div>
+<p class="takeaway">Five national agencies warned on AI-agent attacks in one week, Microsoft named six actors using the ARTEX framework, an ARTEX-linked operation exploited a named flaw against a live target, 18 flaws entered CISA's exploited-vulnerabilities catalogue, and government systems — FinCEN, the UK Department for Work and Pensions, the Bank of Ghana — were hit alongside banks.</p>
+</section>
+<section aria-labelledby="big-numbers">
+<div class="sec-head"><h2 id="big-numbers">The week in numbers</h2></div>
+<div class="stats">
+<div class="stat"><span class="stat-num">140m+</span><span class="stat-label">KARTE records in published per-company tallies</span></div>
+<div class="stat"><span class="stat-num">18</span><span class="stat-label">flaws added to CISA's exploited-vulnerabilities catalogue</span></div>
+<div class="stat"><span class="stat-num">31</span><span class="stat-label">published MITRE technique IDs this week</span></div>
+<div class="stat"><span class="stat-num">754</span><span class="stat-label">leaked KARTE integration credentials</span></div>
+<div class="stat"><span class="stat-num">20 of 27</span><span class="stat-label">tracked flaws already exploited</span></div>
+</div>
+<p class="stat-note">The KARTE figure tallies per-company disclosures, not a headcount. 30 of the 31 published technique IDs come from one Microsoft document.</p>
+</section>
+<section aria-labelledby="actions">
+<div class="sec-head"><h2 id="actions">Top 5 actions</h2></div>
+<div class="table-scroll"><table><thead><tr><th>Action</th><th>Owner</th><th>Deadline</th></tr></thead><tbody>
+<tr><td><span class="full">Close the exploited-infrastructure backlog and fund hunt capability, not just patching — Patch this week's 18 KEV additions (see Section 5, Theme C) and hunt vCenter ( CVE-2026-123890 ) as well as patch it. Disable the Cacti guest account and restrict the web interface to trusted networks.</span><span class="short">Patch this week's 18 KEV additions and hunt vCenter (CVE-2026-123890) as well as patch it; disable the Cacti guest account.</span></td><td>Vulnerability management + SOC</td><td><span class="full">30 November 2026 (today) for this week's KEV batch; 9 December 2026 for Mitel CVE-2026-133311 and Danfoss CVE-2025-41450</span><span class="short">30 Nov 2026; 9 Dec 2026</span></td></tr>
+<tr><td><span class="full">Treat vendor and AI-agent credentials as a governed asset class — Rotate the 754 leaked KARTE integration credentials and check for misuse; check SAP GitHub tokens and code-signing keys; revoke Cryptio API keys at source , including read-only keys; rotate Hex.pm credentials and reset 2FA; force easyDNS password changes.</span><span class="short">Rotate the 754 leaked KARTE credentials and check for misuse; check SAP tokens, revoke Cryptio keys, rotate Hex.pm credentials.</span></td><td>Third-party risk + IAM</td><td><span class="full">Immediately ; complete before the 3 December PNB threat date and the 2 December n0n countdown</span><span class="short">Immediately; before 3 Dec</span></td></tr>
+<tr><td><span class="full">Govern the AI-agent estate as critical infrastructure — Block disposable mail.tm sign-ups on public registration; detect the ARTEX weak signals (artex-enrich/* user agents, rotating webhook.site URLs, short-lived web shells with incrementing names); apply the Swiss NCSC's 24-hour rule for critical updates on internet-facing systems.</span><span class="short">Block disposable mail.tm sign-ups; detect ARTEX weak signals; apply the Swiss 24-hour rule for critical updates.</span></td><td>IAM + SOC</td><td><span class="full">1 February 2027 — Google's Workspace agent-access mandate (MCP/CLI only); help-desk callback verification immediately</span><span class="short">1 Feb 2027</span></td></tr>
+<tr><td><span class="full">Harden payment-file and fraud controls — Review payment-file approval workflows against the PNB Haryana case; add phone-malware and OTP-interception detection to fraud monitoring; check the KELA fake-bank domain list against the firm's own brand; confirm Cleverbridge exposure with the firm's own payment processor.</span><span class="short">Review payment-file workflows against the PNB case; add phone-malware and OTP detection; check the KELA fake-bank list.</span></td><td>Fraud + Payments operations</td><td><span class="full">31 December 2026 , alongside the Taiwan FSC 14-item self-assessment</span><span class="short">31 Dec 2026</span></td></tr>
+<tr><td><span class="full">Fund the exit from end-of-life and unpatchable platforms — Patch PHP to the 19 November release (8.5.13 / 8.4.28 / 8.3.37 / 8.2.36) and start the PHP 8.2 exit; remove the Idunno AntiCsrf module; move off end-of-life Axis 1.x; finish ruby2shell patching, internet-facing first ( fixed Ruby releases 3.3.14 / 3.4.13 / 4.0.10 ).</span><span class="short">Patch PHP to the 19 Nov release (8.5.13 / 8.4.28 / 8.3.37 / 8.2.36); remove Idunno; move off Axis 1.x; finish ruby2shell patching.</span></td><td>Vulnerability management + application owners</td><td><span class="full">Patch now; 31 December 2026 (PHP 8.2 security support ends)</span><span class="short">Now; 31 Dec 2026</span></td></tr>
+</tbody></table></div>
+</section>
+<section aria-labelledby="developments">
+<div class="sec-head"><h2 id="developments">5 key developments</h2></div>
+<ol>
+<li>It is almost certain that agentic AI is now a confirmed operational threat, not an emerging one. <span class="meta-label">Confidence:</span> High</li>
+<li>It is likely that supplier concentration is still banks' main incident route. <span class="meta-label">Confidence:</span> High</li>
+<li>It is almost certain that exploited — not new — flaws set the patching order. <span class="meta-label">Confidence:</span> High</li>
+<li>It is likely that government and central-bank systems are now in scope for the same attacks as banks. <span class="meta-label">Confidence:</span> High</li>
+<li>It is likely that fraud is industrialising around AI and payment rails. <span class="meta-label">Confidence:</span> Medium</li>
+</ol>
+</section>
+<section aria-labelledby="board">
+<div class="board-box"><h2 id="board">For the board</h2>
+<ol>
+<li>Agentic AI moved from warning to exploitation in a week — do our help-desk, registration and agent-access controls still assume a human on the other end?</li>
+<li>FinCEN, the DWP and the Bank of Ghana were hit alongside banks — are our counterparties' incident notices treated as concentration risk, and do we know which of our payment files depend on them?</li>
+<li>Twenty of 27 tracked flaws were already exploited, with 18 new KEV additions — is our patching order set by exploitation evidence, or by severity scores?</li>
+</ol></div>
+</section>
+<p class="full-link">Full detail, sources and the appendix: <a href="weekly-20261130.html">Weekly strategic cyber intelligence report — 23–30 November 2026 (full report)</a>.</p>
+</main>
+</div>
+<a class="bfsi-back-btn" href="index.html" aria-label="Back to main page">← Back to main page</a>
+</body>
+</html>
