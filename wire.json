@@ -1,6 +1,20 @@
 {
  "breaking": [
   {
+   "bfsi_impact": "Hanwha Life is a major South Korean life insurer, so a confirmed breach there extends the Korean financial hacking wave from banks, exchanges and securities firms into insurance - the second life insurer after Mirae Asset Life. The leaked customer and planner data (names, dates of birth, addresses, gender) is directly usable for targeted phishing and smishing; watch for any wider scope disclosure and for the FSC/FSS response.",
+   "headline": "Hanwha Life confirms hack; personal data of 288 people leaked",
+   "id": "breaking-hanwha-life-insurance-20261201",
+   "known": "Hanwha Life said on 1 December 2026 that unauthorised external access to its direct-sales homepage leaked personal data of 288 people: 169 customers and 119 insurance planners. The leaked fields are name, date of birth, address and gender; no account numbers, passwords or financial data were reported leaked. The company detected the unauthorised access at 11:00 KST (10:00 SGT) on 30 November, confirmed the leak at 17:00 KST (16:00 SGT) the same day, blocked the IP and suspended the homepage from 19:00 KST on 30 November; inspection runs until 19:00 KST (18:00 SGT) on 1 December. The company apologised and said it is investigating the exact circumstances and any further damage and cooperating with the relevant authorities. It is the second Korean insurer with a confirmed personal-data leak after Mirae Asset Life. (Money Today, 1 December 2026, filed 15:24 KST / 14:24 SGT, translated from Korean; Newsis, ETNews, etoday and Financial Post corroborate the 288 / 169 / 119 figures.)",
+   "severity": "high",
+   "source_name": "Money Today, 1 December 2026 (translated from Korean)",
+   "source_url": "https://www.mt.co.kr/finance/2026/12/01/2026120115243873238",
+   "status": "confirmed",
+   "summary": "Hanwha Life confirmed on 1 December 2026 that unauthorised access to its direct-sales homepage leaked personal data of 288 people - 169 customers and 119 insurance planners (names, dates of birth, addresses, gender). The access was detected on 30 November and the homepage has been suspended since that evening; no account numbers, passwords or financial data were reported leaked.",
+   "timestamp_sgt": "2026-12-01T14:24:00+08:00",
+   "type": "Major breach — life insurer, customer and planner data",
+   "unknown": "How the attackers gained access; whether AI technology was used; whether the scope grows as the investigation proceeds - the 288 figure is confirmed so far and the final scale may change."
+  },
+  {
    "bfsi_impact": "NH Investment & Securities is a major South Korean securities firm, so a confirmed breach there extends the Korean AI-assisted hacking wave from banks and exchanges into brokerages. The confirmed customer impact is small (about 60 customers, names and internal management numbers only) and the bulk of the leak is staff data, so the immediate risk is impersonation and phishing using employee details; watch for any wider scope disclosure and for the FSC/FSS response.",
    "headline": "NH Investment & Securities confirms hack; data of 5,102 people leaked",
    "id": "breaking-nh-investment-securities-20261201",
@@ -13,6 +27,20 @@
    "timestamp_sgt": "2026-12-01T11:01:00+08:00",
    "type": "Major breach — securities firm, staff and customer data",
    "unknown": "How the attackers gained access; whether AI technology was used in the attack; whether the scope grows as the investigation proceeds."
+  },
+  {
+   "bfsi_impact": "Unlock Protocol runs on-chain memberships, tickets and certifications on Base, so a governance capture that emptied its treasury and handed the attacker the protocol's upgrade keys puts member funds directly at risk: 57 locks hold USDC allowances from wallets (34 unlimited), and the attacker could upgrade locks to pull those funds. Crypto-payment and membership rails on Base face direct loss; lock managers should withdraw funds and members revoke approvals.",
+   "headline": "Malicious Unlock Protocol proposal executed; DAO treasury drained on Base",
+   "id": "breaking-unlock-protocol-treasury-drain-20261201",
+   "known": "A malicious governance proposal targeting Unlock Protocol's treasury passed its DAO vote on 29 November 2026, transferring ownership of the protocol's ProxyAdmin contracts to the proposer address 0xbFb2...Bc18. The same address executed it at 02:28 UTC (10:28 SGT) on 1 December, a minute after the timelock allowed, and the three ProxyAdmins passed to it; at 02:30 UTC it upgraded the timelock to new code naming it the timelock's owner, and at 02:46 UTC (10:46 SGT) it moved the timelock's 26.6m UP and 2.46m ICHI vault liquidity tokens to itself. The timelock also held 6.4 ETH and about 2,700 USDC before execution; by 05:50 UTC (13:50 SGT) it held none of the four assets and the address held 50.2m UP. Unlock Labs says the new owner could upgrade every lock on Base to code that pulls USDC from wallets that approved a lock for recurring memberships: 57 locks hold a USDC allowance from at least one wallet, 34 of them unlimited, and about 130 wallets are exposed. The Unlock factory, which upgrades locks, is owned by the timelock and its code was unchanged at 05:50 UTC. Unlock's dashboard tells lock managers to withdraw the funds their locks hold on Base and members to revoke the token approvals they granted to locks there. The 12:00 wire check had recorded no execution or fund movement as of about 12:05 SGT; the drain was confirmed in-window. (Caper.network on-chain reconstruction with Basescan transaction references, 1 December 2026; Unlock Protocol security alert on X, 30 November 2026.)",
+   "severity": "high",
+   "source_name": "Caper.network, 1 December 2026 (on-chain reconstruction)",
+   "source_url": "https://Caper.network/wiki/dao-governance/tooling/membership/unlock-protocol",
+   "status": "confirmed",
+   "summary": "The malicious Unlock Protocol governance proposal that passed on 29 November was executed at 10:28 SGT on 1 December, and the DAO treasury was drained: 26.6m UP, 2.46m ICHI vault tokens, 6.4 ETH and about 2,700 USDC moved to the attacker address, which also holds the protocol's upgrade keys. The timelock was confirmed empty at 13:50 SGT; 57 locks hold USDC allowances (34 unlimited) that the attacker could exploit.",
+   "timestamp_sgt": "2026-12-01T10:28:00+08:00",
+   "type": "Governance capture — crypto membership protocol, treasury drained",
+   "unknown": "Whether any user funds are pulled through lock upgrades; whether the stolen UP is sold or recovered; whether any mitigation or law-enforcement action follows."
   },
   {
    "bfsi_impact": "Entoria is a French insurance broker, so the exposure of policyholders' IBANs, social security numbers and health data creates a durable identity-fraud, bank-fraud and targeted-phishing risk - the combination of real contract, pension and health details makes impersonation attempts unusually credible. Banks and insurers should watch for fraud using the exposed identity and banking details, and for Entoria or the CNIL to confirm an affected count.",
@@ -787,18 +815,32 @@
  ],
  "entries": [
   {
-   "bfsi_impact": "Unlock Protocol runs on-chain memberships, tickets and certifications on Base, so if the proposal executes the attacker gains upgrade control and could drain USDC from wallets that approved the locks. Crypto-payment and membership rails on Base face direct loss from 10:27 SGT today; watch for execution and any fund movement.",
-   "headline": "Malicious Unlock Protocol governance proposal becomes executable 1 Dec 10:27 SGT; user funds at risk on Base",
-   "id": "entry-unlock-protocol-malicious-proposal-20261130",
-   "known": "A malicious governance proposal targeting Unlock Protocol's treasury passed its DAO vote on 29 November 2026 (about 12.79 million UP for, 8.25 million against) and becomes executable on 1 December at 02:27 UTC (10:27 SGT). The encoded actions transfer ownership of the protocol's contracts three times to the proposer address, which would hand upgrade control to the attacker; Unlock says the timelock has no canceller, so the proposal cannot be stopped on-chain. Unlock issued a security alert on X on 30 November urging Base users to review active memberships, subscriptions, event tickets and certifications, disconnect payment methods, revoke approvals and move funds: 57 Locks have active USDC approvals, 34 of them unlimited, and about 130 wallets are exposed. No funds had been taken as of 30 November. The proposal became executable at 10:27 SGT on 1 December, but as of about 12:05 SGT no source had reported it executed or any funds moved. (Unlock Protocol security alert on X, 30 November 2026; Crypto Briefing, 30 November 2026; vendor and social sweeps, 1 December 2026.)",
+   "bfsi_impact": "JTN Map and Tokibo Library are used by real-estate firms, financial institutions and judicial scriveners, so login credentials and bank account details for about 280,000 users and contractors create business-email-compromise and fraudulent-payment risk around property transactions. Banks should watch for impersonation and fake payment-change messages using the exposed account details.",
+   "headline": "Japanese real-estate services JTN Map and Tokibo Library confirm cyberattack; about 280,000 records possibly taken, including bank account details",
+   "id": "entry-jtn-map-tokibo-library-20261201",
+   "known": "Information Communication Network Co. and Tokibo Library Co. published a second notice on 1 December 2026 that a cyberattack on the JTN Map server may have exposed customer information: about 180,000 user records and about 100,000 contractor records, including login IDs, passwords, bank account information and company representative names. Unauthorised access ran from 20 November, an external data-transmission operation was confirmed on 23 November, and malware was found in a server inspection on 30 November; all customer passwords were invalidated on 30 November. Whether the transmission completed has not been established, and the companies are responding on the assumption the data was taken. No credit-card data is held, and no secondary damage had been confirmed as of 30 November. The legal-affairs registry system itself was not breached. (Security Measures Lab write-up of the companies' 1 December second notice, 1 December 2026, translated from Japanese.)",
    "severity": "watch",
-   "source_name": "Unlock Protocol security alert on X, 30 November 2026; Crypto Briefing, 30 November 2026",
-   "source_url": "https://cryptobriefing.com/unlock-protocol-malicious-governance-proposal-base/",
-   "status": "confirmed threat — no loss yet",
-   "summary": "A malicious Unlock Protocol governance proposal passed its DAO vote on 29 November and becomes executable at 10:27 SGT today, 1 December; it would hand upgrade control to the proposer, and 57 Locks hold active USDC approvals. No funds had been taken as of 30 November, and no execution or fund movement had been reported by about 12:05 SGT on 1 December, after the proposal became executable at 10:27 SGT.",
-   "timestamp_sgt": "2026-12-01T08:00:00+08:00",
-   "type": "Governance attack — crypto membership protocol, execution imminent",
-   "unknown": "Whether the proposal is executed and whether any funds move; the full value at risk; whether any mitigation lands."
+   "source_name": "Security Measures Lab, 1 December 2026 (translated from Japanese)",
+   "source_url": "https://rocket-boys.co.jp/security-measures-lab/jtn-map-tokibo-library-data-breach-280000-202612/",
+   "status": "confirmed — possible leak",
+   "summary": "Japanese real-estate and registry information services JTN Map and Tokibo Library confirmed on 1 December 2026 that a cyberattack on the JTN Map server may have exposed about 280,000 user and contractor records, including login IDs, passwords and bank account details. External transmission was confirmed on 23 November; completion of the exfiltration is unconfirmed.",
+   "timestamp_sgt": "2026-12-01T14:20:00+08:00",
+   "type": "Confirmed breach — real-estate services, bank account data (exfiltration unconfirmed)",
+   "unknown": "Whether the external transmission completed and the full volume taken; the entry vulnerability; whether any secondary damage emerges."
+  },
+  {
+   "bfsi_impact": "Softlogic Life is a listed Sri Lankan insurer, so unauthorised access at its subsidiary that may have exposed customer and financial information is a BFSI breach disclosure to watch: the volume is undetermined, so the exposure could widen as the investigation proceeds. Banks and insurers should watch for the investigation's scope finding and any regulator action.",
+   "headline": "Softlogic Life discloses unauthorised access at Sri Lankan subsidiary; customer and financial data may be exposed",
+   "id": "entry-softlogic-life-subsidiary-20261201",
+   "known": "Softlogic Life Insurance PLC said in a public notice on 29 November 2026 and a Colombo Stock Exchange filing on 30 November that unauthorised access was detected to certain information systems at its subsidiary, Softlogic Life Insurance Lanka Limited (SLILL), and that an undetermined volume of data, possibly including customer and other financial information, may have been compromised. The incident was confined to the subsidiary and did not affect the parent company's systems. The company said the incident has caused no financial loss to SLILL or its customers, that relevant law-enforcement and regulatory authorities have been notified, and that a comprehensive investigation is under way. Press coverage reached 1 December at 08:43 SGT; the item was missed by the 12:00 wire check and is recovered here. (Newswire, 1 December 2026; Ada Derana Biz and BizFocus corroborate the CSE filing.)",
+   "severity": "watch",
+   "source_name": "Newswire, 1 December 2026",
+   "source_url": "https://www.newswire.lk/2026/12/01/sri-lankan-company-reports-data-breach-sparks-investigation/",
+   "status": "confirmed",
+   "summary": "Softlogic Life Insurance PLC disclosed that unauthorised access was detected at its Sri Lankan subsidiary, Softlogic Life Insurance Lanka Limited, and that an undetermined volume of data, possibly including customer and financial information, may have been compromised. The incident was confined to the subsidiary; no financial loss has been reported.",
+   "timestamp_sgt": "2026-12-01T08:43:00+08:00",
+   "type": "Confirmed breach — insurer subsidiary, customer and financial data (scope undetermined)",
+   "unknown": "What data was actually taken and how much; how the attackers gained access; the outcome of the investigation."
   },
   {
    "bfsi_impact": "Wolters Kluwer supplies legal, tax, accounting and health information and software in more than 40 countries and serves about 90% of the world's biggest banks (per Cyber Daily), so a confirmed 17.92 TB loss spanning customer profiles and financial and tax records would be a major third-party risk event. As it stands only an investigation is confirmed, so banks should watch for a company confirmation, a data sample or a customer notice before treating it as a breach.",
@@ -2747,8 +2789,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2026-12-01T12:00:00+08:00",
- "next_check_sgt": "2026-12-01T16:00:00+08:00",
- "updated_sgt": "2026-12-01T12:00:00+08:00",
+ "last_checked_sgt": "2026-12-01T16:00:00+08:00",
+ "next_check_sgt": "2026-12-01T20:00:00+08:00",
+ "updated_sgt": "2026-12-01T16:00:00+08:00",
  "version": 1
 }
