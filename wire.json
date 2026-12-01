@@ -1,6 +1,20 @@
 {
  "breaking": [
   {
+   "bfsi_impact": "A named private bank lost client and employee data including IBANs through a misconfiguration at an external IT provider, a further third-party-risk case for the sector: core banking was untouched and no funds are at risk, but the stolen data is directly usable for impersonation fraud against the bank's clients, and the bank has warned them to treat unexpected calls, emails, texts and letters with caution.",
+   "headline": "Zurich private bank Maerki Baumann confirms data leak after attack on external IT provider",
+   "id": "breaking-maerki-baumann-20261201",
+   "known": "Maerki Baumann published a statement on its website on Tuesday 1 December 2026 saying a cyberattack on an external IT service provider had leaked data. According to finews, the attack was triggered by a misconfiguration at the provider, which temporarily created a security vulnerability, and criminals then stole archived data; the stolen data includes information on clients and employees, including IBANs, and is described as unstructured. The bank was informed about the incident in the middle of last week and immediately took measures; the vulnerability was identified and remedied. The Swiss Financial Market Supervisory Authority (FINMA) and the police were notified, an external IT forensics team was brought in, and the bank filed a criminal complaint. The core banking system, operated by Incore, was not affected; the perpetrators had no access to accounts or access credentials at any time, customer assets were never at risk and banking services remained available. The bank began informing clients personally on 1 December and warned that criminals could use the stolen data to impersonate bank employees. Maerki Baumann, founded in 1932 and owned by the Zurich Syz family, employs more than 100 staff and manages about CHF 13 billion in client assets, mainly from Switzerland and Germany. (finews, 1 December 2026, 10:26 CET / 17:26 SGT; corroborated by inside-it.ch and NZZ the same day.)",
+   "severity": "high",
+   "source_name": "finews, 1 December 2026",
+   "source_url": "https://www.finews.com/news/english-news/74756-maerki-baumann-cyberattack-data-breach-private-bank-zurich-it-provider",
+   "status": "confirmed",
+   "summary": "Zurich private bank Maerki Baumann said on 1 December 2026 that a cyberattack on an external IT service provider leaked client and employee data, including IBANs. The bank's core banking system was not affected, no accounts or credentials were accessed and no client funds were at risk; FINMA and the police were notified and a criminal complaint was filed.",
+   "timestamp_sgt": "2026-12-01T17:26:00+08:00",
+   "type": "Major breach — private bank, client and employee data via third-party provider",
+   "unknown": "Which clients and employees are affected and how much data was taken; who the attackers are; whether the stolen data is published or used for fraud."
+  },
+  {
    "bfsi_impact": "Hanwha Life is a major South Korean life insurer, so a confirmed breach there extends the Korean financial hacking wave from banks, exchanges and securities firms into insurance - the second life insurer after Mirae Asset Life. The leaked customer and planner data (names, dates of birth, addresses, gender) is directly usable for targeted phishing and smishing; watch for any wider scope disclosure and for the FSC/FSS response.",
    "headline": "Hanwha Life confirms hack; personal data of 288 people leaked",
    "id": "breaking-hanwha-life-insurance-20261201",
@@ -815,6 +829,20 @@
  ],
  "entries": [
   {
+   "bfsi_impact": "Bank and fintech marketing and content sites running WordPress with a vulnerable WP Rocket version and either affected feature enabled are exposed to site takeover; the exploitation is automated and ongoing, so unpatched sites should upgrade to 3.24.2 and check for planted PHP files. No named BFSI victim and no KEV listing so far.",
+   "headline": "Critical WP Rocket flaw CVE-2026-125812 under active mass exploitation",
+   "id": "entry-wp-rocket-cve-2026-125812-20261201",
+   "known": "Patchstack disclosed CVE-2026-125812, a critical flaw in the WP Rocket caching plugin for WordPress that lets unauthenticated attackers write and execute PHP code on affected sites. It affects all versions before 3.24.2, released on 19 November 2026, on sites with either LazyLoad for CSS background images or Host Fonts Locally turned on; both features are off by default but common on performance-tuned sites. The flaw is in a script the plugin runs in visitors' browsers to measure pages and report to a public AJAX endpoint; insufficient URL validation lets an attacker make the site download content from an attacker-controlled server and save it as a PHP file. Patchstack recorded the first exploitation attempt on 25 November 2026 at 15:27 UTC, with tens of thousands of attempts blocked on 26 November alone; Wordfence said it blocked 135 attacks in the past 24 hours. WP Rocket is used by more than 5.5 million WordPress sites. Patchstack published indicators of compromise, including 'rocket_beacon' requests from clients that never loaded the reported page and unexpected wp-media-*.php files; the update stops new attacks but does not remove files already planted. (The Hacker News, 1 December 2026; SecurityWeek, 1 December 2026, 18:59 SGT; Patchstack and Wordfence advisories.)",
+   "severity": "watch",
+   "source_name": "The Hacker News / SecurityWeek, 1 December 2026",
+   "source_url": "https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html",
+   "status": "confirmed",
+   "summary": "A critical unauthenticated remote-code-execution flaw in the WP Rocket WordPress caching plugin, CVE-2026-125812 (CVSS 9.8), is under active mass exploitation. The first exploitation attempt was recorded on 25 November; Wordfence blocked 135 attacks in the past 24 hours. A fix was released on 19 November in version 3.24.2; sites running older versions with either of two optimisation features enabled are exposed.",
+   "timestamp_sgt": "2026-12-01T18:59:00+08:00",
+   "type": "Actively exploited vulnerability — WordPress plugin, unauthenticated RCE",
+   "unknown": "How many sites remain unpatched and have been compromised; whether any BFSI site is among the victims — no named BFSI victim has been reported."
+  },
+  {
    "bfsi_impact": "JTN Map and Tokibo Library are used by real-estate firms, financial institutions and judicial scriveners, so login credentials and bank account details for about 280,000 users and contractors create business-email-compromise and fraudulent-payment risk around property transactions. Banks should watch for impersonation and fake payment-change messages using the exposed account details.",
    "headline": "Japanese real-estate services JTN Map and Tokibo Library confirm cyberattack; about 280,000 records possibly taken, including bank account details",
    "id": "entry-jtn-map-tokibo-library-20261201",
@@ -1081,15 +1109,15 @@
    "unknown": "How the attacker got into the EF system; whether the leaked data has been misused; and whether any data beyond the 155 users was accessed."
   },
   {
-   "bfsi_impact": "Remote-control phone malware is draining deposits from customers of 22 Taiwanese financial institutions, mostly late at night. No bank's systems were breached — the compromise is on victims' phones — so the control problem is customer-device hygiene and late-night transaction monitoring, and the FSC Banking Bureau is studying stronger late-night controls with the Bankers Association. Eight banks have now filed major-incident reports — CTBC, E.SUN, Hua Nan, Taipei Fubon, Cooperative Bank, Chang Hwa Bank, First Bank and Taishin Bank — with bank-reported losses of NT$1.82 million across 10 customers, well below the police count of more than 100 cases and NT$17.42 million, so the two counts measure different things.",
+   "bfsi_impact": "Remote-control phone malware is draining deposits from customers of 22 Taiwanese financial institutions, mostly late at night. No bank's systems were breached — the compromise is on victims' phones — so the control problem is customer-device hygiene and late-night transaction monitoring, and the FSC Banking Bureau is studying stronger late-night controls with the Bankers Association. Nine banks have now filed major-incident reports — the original eight plus Rakuten Bank — with bank-reported losses of NT$1,992,875 across 13 customers, well below the police count of more than 100 cases and NT$17.42 million, so the two counts measure different things.",
    "headline": "Taiwan police: phone malware remotely drained NT$17.42m from users of 22 financial institutions",
    "id": "entry-taiwan-phone-malware-theft-20261126",
-   "known": "Taiwan's Criminal Investigation Bureau said on 26 November 2026 that malware planted on victims' phones was remotely controlled to steal NT$17.42 million from users of 22 domestic financial institutions. Victims were mostly drained late at night into the early hours, which police assess was to avoid prompt detection. The Financial Supervisory Commission's Banking Bureau said the Bankers Association will study stronger controls, including additional late-night transaction measures, and that the FSC will keep pressing financial institutions to strengthen cyber-security defences and incident response, liaise with police and warn customers about malicious apps and links. No bank's own systems were reported breached. (UDN, 26 November 2026, translated from Chinese.) At its regular press conference later on 26 November, the FSC said eight banks had now filed major-incident reports — the original four (CTBC, E.SUN, Hua Nan, Taipei Fubon) plus Cooperative Bank, Chang Hwa Bank, First Bank and Taishin Bank — with bank-reported losses of NT$1.82 million across 10 customers, against police figures of more than 100 cases and NT$17.42 million across 22 institutions. (CNA, 26 November 2026, translated from Chinese.)",
+   "known": "Taiwan's Criminal Investigation Bureau said on 26 November 2026 that malware planted on victims' phones was remotely controlled to steal NT$17.42 million from users of 22 domestic financial institutions. Victims were mostly drained late at night into the early hours, which police assess was to avoid prompt detection. The Financial Supervisory Commission's Banking Bureau said the Bankers Association will study stronger controls, including additional late-night transaction measures, and that the FSC will keep pressing financial institutions to strengthen cyber-security defences and incident response, liaise with police and warn customers about malicious apps and links. No bank's own systems were reported breached. (UDN, 26 November 2026, translated from Chinese.) At its regular press conference later on 26 November, the FSC said eight banks had now filed major-incident reports — the original four (CTBC, E.SUN, Hua Nan, Taipei Fubon) plus Cooperative Bank, Chang Hwa Bank, First Bank and Taishin Bank — with bank-reported losses of NT$1.82 million across 10 customers, against police figures of more than 100 cases and NT$17.42 million across 22 institutions. (CNA, 26 November 2026, translated from Chinese.) On 1 December 2026 the FSC said nine banks had now filed major-incident reports — the original eight plus Rakuten Bank — with bank-reported losses of NT$1,992,875 across 13 customers. The FSC said all bank reports so far comply with the rules and there is no need to adjust the major-incident reporting rules; it also said this is not a bank-system problem, and that banks judge case by case whether to file. (CNA, 1 December 2026, 19:02 SGT, translated from Chinese.)",
    "severity": "watch",
-   "source_name": "UDN (United Daily News), 26 November 2026 (translated from Chinese); CNA, 26 November 2026 (translated from Chinese) — FSC update",
+   "source_name": "UDN (United Daily News), 26 November 2026 (translated from Chinese); CNA, 26 November 2026 (translated from Chinese) — FSC update; CNA, 1 December 2026 (translated from Chinese) — FSC update (Rakuten Bank added)",
    "source_url": "https://udn.com/news/amp/story/124490/9903287",
    "status": "confirmed",
-   "summary": "Taiwan police said on 26 November 2026 that malware on victims' phones was remotely controlled to steal NT$17.42 million from users of 22 domestic financial institutions, mostly late at night. No bank's systems were breached; the FSC Banking Bureau said the Bankers Association will study stronger late-night controls. The FSC said later on 26 November that eight banks had now filed major-incident reports, with bank-reported losses of NT$1.82 million across 10 customers.",
+   "summary": "Taiwan police said on 26 November 2026 that malware on victims' phones was remotely controlled to steal NT$17.42 million from users of 22 domestic financial institutions, mostly late at night. No bank's systems were breached; the FSC Banking Bureau said the Bankers Association will study stronger late-night controls. The FSC said on 1 December that nine banks had now filed major-incident reports, with bank-reported losses of NT$1,992,875 across 13 customers.",
    "timestamp_sgt": "2026-11-26T12:20:00+08:00",
    "type": "Fraud — phone malware, deposit theft across 22 institutions",
    "unknown": "Which malware family was used and how it was distributed; why the bank-reported losses (NT$1.82 million, 10 customers) are far below the police count (more than 100 cases, NT$17.42 million); and whether the late-night controls under study will be mandatory."
@@ -2789,8 +2817,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2026-12-01T16:00:00+08:00",
- "next_check_sgt": "2026-12-01T20:00:00+08:00",
- "updated_sgt": "2026-12-01T16:00:00+08:00",
+ "last_checked_sgt": "2026-12-01T20:00:00+08:00",
+ "next_check_sgt": "2026-12-02T00:00:00+08:00",
+ "updated_sgt": "2026-12-01T20:00:00+08:00",
  "version": 1
 }
