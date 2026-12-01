@@ -759,6 +759,34 @@
  ],
  "entries": [
   {
+   "bfsi_impact": "Unlock Protocol runs on-chain memberships, tickets and certifications on Base, so if the proposal executes the attacker gains upgrade control and could drain USDC from wallets that approved the locks. Crypto-payment and membership rails on Base face direct loss from 10:27 SGT today; watch for execution and any fund movement.",
+   "headline": "Malicious Unlock Protocol governance proposal becomes executable 1 Dec 10:27 SGT; user funds at risk on Base",
+   "id": "entry-unlock-protocol-malicious-proposal-20261130",
+   "known": "A malicious governance proposal targeting Unlock Protocol's treasury passed its DAO vote on 29 November 2026 (about 12.79 million UP for, 8.25 million against) and becomes executable on 1 December at 02:27 UTC (10:27 SGT). The encoded actions transfer ownership of the protocol's contracts three times to the proposer address, which would hand upgrade control to the attacker; Unlock says the timelock has no canceller, so the proposal cannot be stopped on-chain. Unlock issued a security alert on X on 30 November urging Base users to review active memberships, subscriptions, event tickets and certifications, disconnect payment methods, revoke approvals and move funds: 57 Locks have active USDC approvals, 34 of them unlimited, and about 130 wallets are exposed. No funds had been taken as of 30 November. (Unlock Protocol security alert on X, 30 November 2026; Crypto Briefing, 30 November 2026.)",
+   "severity": "watch",
+   "source_name": "Unlock Protocol security alert on X, 30 November 2026; Crypto Briefing, 30 November 2026",
+   "source_url": "https://cryptobriefing.com/unlock-protocol-malicious-governance-proposal-base/",
+   "status": "confirmed threat — no loss yet",
+   "summary": "A malicious Unlock Protocol governance proposal passed its DAO vote on 29 November and becomes executable at 10:27 SGT today, 1 December; it would hand upgrade control to the proposer, and 57 Locks hold active USDC approvals. No funds had been taken as of 30 November.",
+   "timestamp_sgt": "2026-12-01T08:00:00+08:00",
+   "type": "Governance attack — crypto membership protocol, execution imminent",
+   "unknown": "Whether the proposal is executed at 10:27 SGT and whether any funds move; the full value at risk; whether any mitigation lands before execution."
+  },
+  {
+   "bfsi_impact": "Wolters Kluwer supplies legal, tax, accounting and health information and software in more than 40 countries and serves about 90% of the world's biggest banks (per Cyber Daily), so a confirmed 17.92 TB loss spanning customer profiles and financial and tax records would be a major third-party risk event. As it stands only an investigation is confirmed, so banks should watch for a company confirmation, a data sample or a customer notice before treating it as a breach.",
+   "headline": "Direwolf claims 17.92 TB from Wolters Kluwer; company confirms investigation, no data loss confirmed",
+   "id": "entry-wolters-kluwer-direwolf-20261130",
+   "known": "The Direwolf extortion group listed Wolters Kluwer on its leak site on 27 November 2026, claiming to have exfiltrated 17.92 TB across 13 datasets — source code, commercial contracts, legal documents, customer profiles and financial and tax records, including about 9,300 customers, 7,600–7,900 email addresses and 6,600–7,000 phone numbers in three snapshots. No files have been published as evidence, and Cyber Daily notes the inventory looks AI-compiled. Wolters Kluwer told Cyber Daily it is aware of a potential incident and is investigating with urgency with external specialists, and published a statement on its website saying its business continues to operate, all systems used by the company and its customers are operational, and it will contact customers directly if it finds they are affected. The company has not confirmed that any data was taken. (Cyber Daily, 30 November 2026; Wolters Kluwer incident statement, November 2026, quoted by NU.nl and Cyber Daily.)",
+   "severity": "watch",
+   "source_name": "Cyber Daily, 30 November 2026; Wolters Kluwer incident statement, November 2026 (via NU.nl)",
+   "source_url": "https://www.cyberdaily.au/security/14509-exclusive-wolters-kluwer-investigating-potential-cyber-incident-following-ransomware-claims",
+   "status": "reported / unconfirmed",
+   "summary": "The Direwolf extortion group listed Wolters Kluwer on its leak site on 27 November 2026, claiming 17.92 TB of data including customer profiles and financial and tax records. The company confirms it is investigating a potential incident; no data loss has been confirmed and no evidence files have been published.",
+   "timestamp_sgt": "2026-11-30T09:38:00+08:00",
+   "type": "Unverified ransomware claim — legal/tax information provider serving banks",
+   "unknown": "Whether Direwolf breached Wolters Kluwer; what data, if any, was taken; whether the Australian arm is affected; when the investigation concludes."
+  },
+  {
    "bfsi_impact": "A scope update to the already-breaking Plaid KARTE incident, whose largest single-bank figure is MUFG's ~6.5 million records disclosed 18 November. On its own this update is low-impact - no identifying or contactable personal data, no misuse, no bank-system compromise - but it shows the KARTE exposure is still being revised upward.",
    "headline": "MUFG Bank: a further ~50,000 KARTE records may have leaked - internal management numbers only",
    "id": "entry-mufg-karte-additional-50000-20261130",
@@ -832,43 +860,43 @@
    "bfsi_impact": "If genuine, a Pixelleaks listing naming a US financial-services firm extends the group's November campaign into another finance-sector target; treat as unverified until the firm or a primary source confirms it, and watch for publication at the group's stated deadline of 30 November 2026 at 22:21 UTC.",
    "headline": "Pixelleaks ransomware group lists Keyes Financial Strategies as victim; claim unverified",
    "id": "entry-keyes-financial-pixelleaks-20261126",
-   "known": "The Pixelleaks ransomware group listed Keyes Financial Strategies Inc., a US financial-services firm, on its leak site on 26 November 2026, per the Cyber Threat Intelligence ransomware-tracking record. No data sample, ransom demand or victim statement has been reported, and the claim has not been independently verified. Pixelleaks typically follows a double-extortion model, exfiltrating data before encrypting systems; its stated publication deadline for this batch is 30 November 2026 at 22:21 UTC.",
+   "known": "The Pixelleaks ransomware group listed Keyes Financial Strategies Inc., a US financial-services firm, on its leak site on 26 November 2026, per the Cyber Threat Intelligence ransomware-tracking record. No data sample, ransom demand or victim statement has been reported, and the claim has not been independently verified. Pixelleaks typically follows a double-extortion model, exfiltrating data before encrypting systems; its stated publication deadline for this batch is 30 November 2026 at 22:21 UTC. Update 1 December 2026: the group's stated publication deadline of 30 November at 22:21 UTC (06:21 SGT 1 December) has passed with no confirmed publication of the data reported by the trackers checked.",
    "severity": "watch",
    "source_name": "Cyber Threat Intelligence (ransomware-tracking record), 26 November 2026",
    "source_url": "https://cyberthreatintelligence.net/ransomware-group/pixelleaks",
    "status": "reported / unconfirmed",
-   "summary": "The Pixelleaks ransomware group listed US financial-services firm Keyes Financial Strategies on its leak site on 26 November 2026. The firm has not confirmed a breach and the claim is unverified; the group's stated publication deadline is 30 November 2026 at 22:21 UTC.",
+   "summary": "The Pixelleaks ransomware group listed US financial-services firm Keyes Financial Strategies on its leak site on 26 November 2026. The firm has not confirmed a breach and the claim is unverified; the group's stated publication deadline of 30 November 2026 at 22:21 UTC has passed with no confirmed publication.",
    "timestamp_sgt": "2026-11-27T00:00:00+08:00",
    "type": "Unverified ransomware claim — financial services firm",
-   "unknown": "Whether Pixelleaks actually breached Keyes Financial Strategies, what data if any it holds, and whether anything is published at the 30 November deadline."
+   "unknown": "Whether Pixelleaks actually breached Keyes Financial Strategies, what data if any it holds, and whether anything is published after the 30 November deadline passed with no confirmed publication."
   },
   {
    "bfsi_impact": "If genuine, a Pixelleaks listing naming a US middle-market M&A investment bank extends the group's November campaign into another finance-sector target; treat as unverified until the firm or a primary source confirms it, and watch for publication at the group's stated deadline of 30 November 2026 at 22:21 UTC.",
    "headline": "Pixelleaks ransomware group lists LockeBridge Capital Partners as victim; claim unverified",
    "id": "entry-lockebridge-capital-pixelleaks-20261126",
-   "known": "The Pixelleaks ransomware group listed LockeBridge Capital Partners, a US middle-market M&A investment bank, on its leak site on 26 November 2026, per the Cyber Threat Intelligence ransomware-tracking record and HookPhish (discovered 26 November 2026, 23:30 UTC). No data sample, ransom demand or victim statement has been reported, and the claim has not been independently verified. Pixelleaks typically follows a double-extortion model, exfiltrating data before encrypting systems; its stated publication deadline for this batch is 30 November 2026 at 22:21 UTC.",
+   "known": "The Pixelleaks ransomware group listed LockeBridge Capital Partners, a US middle-market M&A investment bank, on its leak site on 26 November 2026, per the Cyber Threat Intelligence ransomware-tracking record and HookPhish (discovered 26 November 2026, 23:30 UTC). No data sample, ransom demand or victim statement has been reported, and the claim has not been independently verified. Pixelleaks typically follows a double-extortion model, exfiltrating data before encrypting systems; its stated publication deadline for this batch is 30 November 2026 at 22:21 UTC. Update 1 December 2026: the group's stated publication deadline of 30 November at 22:21 UTC (06:21 SGT 1 December) has passed with no confirmed publication of the data reported by the trackers checked.",
    "severity": "watch",
    "source_name": "Cyber Threat Intelligence (ransomware-tracking record), 26 November 2026; HookPhish, 26 November 2026",
    "source_url": "https://www.hookphish.com/blog/ransomware-group-pixelleaks-hits-lockebridge-capital-partners/",
    "status": "reported / unconfirmed",
-   "summary": "The Pixelleaks ransomware group listed US investment bank LockeBridge Capital Partners on its leak site on 26 November 2026. The firm has not confirmed a breach and the claim is unverified; the group's stated publication deadline is 30 November 2026 at 22:21 UTC.",
+   "summary": "The Pixelleaks ransomware group listed US investment bank LockeBridge Capital Partners on its leak site on 26 November 2026. The firm has not confirmed a breach and the claim is unverified; the group's stated publication deadline of 30 November 2026 at 22:21 UTC has passed with no confirmed publication.",
    "timestamp_sgt": "2026-11-27T07:30:00+08:00",
    "type": "Unverified ransomware claim — financial services firm",
-   "unknown": "Whether Pixelleaks actually breached LockeBridge Capital Partners, what data if any it holds, and whether anything is published at the 30 November deadline."
+   "unknown": "Whether Pixelleaks actually breached LockeBridge Capital Partners, what data if any it holds, and whether anything is published after the 30 November deadline passed with no confirmed publication."
   },
   {
    "bfsi_impact": "If genuine, a Pixelleaks listing naming a US financial-services firm extends the group's November campaign into another finance-sector target; treat as unverified until the firm or a primary source confirms it, and watch for publication at the group's stated deadline of 30 November 2026 at 22:21 UTC.",
    "headline": "Pixelleaks ransomware group lists MHC Financial Inc as victim; claim unverified",
    "id": "entry-mhc-financial-pixelleaks-20261126",
-   "known": "The Pixelleaks ransomware group listed MHC Financial Inc, a US financial-services firm, on its leak site on 26 November 2026, per the Cyber Threat Intelligence ransomware-tracking record. No data sample, ransom demand or victim statement has been reported, and the claim has not been independently verified. Pixelleaks typically follows a double-extortion model, exfiltrating data before encrypting systems; its stated publication deadline for this batch is 30 November 2026 at 22:21 UTC.",
+   "known": "The Pixelleaks ransomware group listed MHC Financial Inc, a US financial-services firm, on its leak site on 26 November 2026, per the Cyber Threat Intelligence ransomware-tracking record. No data sample, ransom demand or victim statement has been reported, and the claim has not been independently verified. Pixelleaks typically follows a double-extortion model, exfiltrating data before encrypting systems; its stated publication deadline for this batch is 30 November 2026 at 22:21 UTC. Update 1 December 2026: the group's stated publication deadline of 30 November at 22:21 UTC (06:21 SGT 1 December) has passed with no confirmed publication of the data reported by the trackers checked.",
    "severity": "watch",
    "source_name": "Cyber Threat Intelligence (ransomware-tracking record), 26 November 2026",
    "source_url": "https://cyberthreatintelligence.net/ransomware-group/pixelleaks",
    "status": "reported / unconfirmed",
-   "summary": "The Pixelleaks ransomware group listed US financial-services firm MHC Financial Inc on its leak site on 26 November 2026. The firm has not confirmed a breach and the claim is unverified; the group's stated publication deadline is 30 November 2026 at 22:21 UTC.",
+   "summary": "The Pixelleaks ransomware group listed US financial-services firm MHC Financial Inc on its leak site on 26 November 2026. The firm has not confirmed a breach and the claim is unverified; the group's stated publication deadline of 30 November 2026 at 22:21 UTC has passed with no confirmed publication.",
    "timestamp_sgt": "2026-11-27T00:00:00+08:00",
    "type": "Unverified ransomware claim — financial services firm",
-   "unknown": "Whether Pixelleaks actually breached MHC Financial Inc, what data if any it holds, and whether anything is published at the 30 November deadline."
+   "unknown": "Whether Pixelleaks actually breached MHC Financial Inc, what data if any it holds, and whether anything is published after the 30 November deadline passed with no confirmed publication."
   },
   {
    "bfsi_impact": "A named US community bank (~$1.2bn assets) confirms a cybersecurity incident, but the stated scope is limited to internal systems with core banking separate and no customer-data loss stated, so direct fraud risk from this incident is low. Banks should watch for any follow-up disclosure that changes the scope.",
@@ -2691,8 +2719,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2026-12-01T04:00:00+08:00",
- "next_check_sgt": "2026-12-01T08:00:00+08:00",
- "updated_sgt": "2026-12-01T04:00:00+08:00",
+ "last_checked_sgt": "2026-12-01T08:00:00+08:00",
+ "next_check_sgt": "2026-12-01T12:00:00+08:00",
+ "updated_sgt": "2026-12-01T08:00:00+08:00",
  "version": 1
 }
