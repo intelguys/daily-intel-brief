@@ -1,6 +1,34 @@
 {
  "breaking": [
   {
+   "bfsi_impact": "NH Investment & Securities is a major South Korean securities firm, so a confirmed breach there extends the Korean AI-assisted hacking wave from banks and exchanges into brokerages. The confirmed customer impact is small (about 60 customers, names and internal management numbers only) and the bulk of the leak is staff data, so the immediate risk is impersonation and phishing using employee details; watch for any wider scope disclosure and for the FSC/FSS response.",
+   "headline": "NH Investment & Securities confirms hack; data of 5,102 people leaked",
+   "id": "breaking-nh-investment-securities-20261201",
+   "known": "NH Investment & Securities said on 1 December 2026 that abnormal external access between 28 and 30 November leaked information of 5,102 people: 5,042 employees and partner-company staff (names, employee numbers and department names) and about 60 customers (names and internal customer-management numbers). The company said no resident registration numbers, account numbers or contact details were leaked, there was no breach of its core systems, and no financial loss or secondary damage had been confirmed so far. It blocked the external access on discovery, reported to the authorities (FSC/FSS), is notifying the affected customers individually and is checking connected external systems. Whether AI technology was used in the attack has not been confirmed. The disclosure follows breaches at other Korean securities firms (Mirae Asset, Samsung Securities, Daishin) and at the Korea Exchange and KOFIA the previous day. (Yonhap News Agency, 1 December 2026, filed 12:01 KST / 11:01 SGT, translated from Korean; ChosunBiz, Hankyung and Herald Business corroborate.)",
+   "severity": "high",
+   "source_name": "Yonhap News Agency, 1 December 2026 (translated from Korean)",
+   "source_url": "https://www.yna.co.kr/view/AKR20261201098800008?section=economy/all",
+   "status": "confirmed",
+   "summary": "NH Investment & Securities confirmed on 1 December 2026 that abnormal external access between 28 and 30 November leaked data of 5,102 people - 5,042 employees and partner staff and about 60 customers. No resident registration numbers, account numbers or contact details were leaked, there was no core-system breach, and no financial loss has been confirmed so far.",
+   "timestamp_sgt": "2026-12-01T11:01:00+08:00",
+   "type": "Major breach — securities firm, staff and customer data",
+   "unknown": "How the attackers gained access; whether AI technology was used in the attack; whether the scope grows as the investigation proceeds."
+  },
+  {
+   "bfsi_impact": "Entoria is a French insurance broker, so the exposure of policyholders' IBANs, social security numbers and health data creates a durable identity-fraud, bank-fraud and targeted-phishing risk - the combination of real contract, pension and health details makes impersonation attempts unusually credible. Banks and insurers should watch for fraud using the exposed identity and banking details, and for Entoria or the CNIL to confirm an affected count.",
+   "headline": "French insurance broker Entoria confirms breach; health data, IBANs and social security numbers exposed",
+   "id": "breaking-entoria-monsiteassure-20261201",
+   "known": "French insurance broker Entoria, which runs the MonSiteAssure online platform, confirmed in a notification to policyholders that it suffered a data breach after illicit access to documents in a secondary document-archiving system hosted by a private cloud provider with health-data hosting (HDS) certification. The company says the intrusion was detected and blocked within hours, that its management systems, databases and extranets were not accessed, and that no massive data access or management operation was possible - but that illicit access to some documents was identified. The exposed documents may contain names, contact details, social security numbers, bank account details (RIB/IBAN), health data, emails and correspondence for policyholders and their beneficiaries. Login credentials for MonSiteAssure were not compromised, the company says. The confirmation follows actor 'Chimera' posting files attributed to MonSiteAssure on a criminal forum on 30 November 2026, claiming 56,472 records including 3,817 IBANs and 9,677 social security numbers; Entoria has not confirmed those volumes. FrenchBreaches examined a sample including a disability-pension payment certificate with a full social security number. (FrenchBreaches, 1 December 2026, published 00:20 CET / 07:20 SGT, translated from French.)",
+   "severity": "high",
+   "source_name": "FrenchBreaches, 1 December 2026 (translated from French)",
+   "source_url": "https://frenchbreaches.com/alertes/piratage-monsiteassure-entoria-fuite-donnees-sante-mx2jcr5p46n2djyvzks",
+   "status": "confirmed",
+   "summary": "French insurance broker Entoria confirmed on 1 December 2026 that a cyberattack gave illicit access to documents in a secondary archiving system, exposing policyholders' and beneficiaries' health data, bank details (RIB/IBAN) and social security numbers. Actor 'Chimera' claims 56,472 records were posted on a criminal forum on 30 November, including 3,817 IBANs and 9,677 social security numbers; Entoria has not confirmed those volumes and has not given an affected count.",
+   "timestamp_sgt": "2026-12-01T07:20:00+08:00",
+   "type": "Confirmed breach — insurance broker, health and banking data",
+   "unknown": "The exact number of policyholders and beneficiaries affected; the total volume of data actually taken; the precise date and technical circumstances of the intrusion; whether the actor-claimed volumes match the documents Entoria confirms were exposed."
+  },
+  {
    "bfsi_impact": "Korea Post runs postal savings and insurance alongside mail, so a breach now totalling about 730,000 people's names, addresses and phone numbers is a large-scale exposure at a state-run financial-services provider, usable for phishing and impersonation. Banks and payment firms should watch for fraud using the leaked recipient details, and for any follow-on claim that financial-account data was also taken - Korea Post has confirmed only mailing-record data so far.",
    "headline": "Korea Post confirms about 730,000 people's data leaked in Internet Post Office hack - up from 113,855",
    "id": "breaking-korea-post-internet-post-office-20261128",
@@ -762,15 +790,15 @@
    "bfsi_impact": "Unlock Protocol runs on-chain memberships, tickets and certifications on Base, so if the proposal executes the attacker gains upgrade control and could drain USDC from wallets that approved the locks. Crypto-payment and membership rails on Base face direct loss from 10:27 SGT today; watch for execution and any fund movement.",
    "headline": "Malicious Unlock Protocol governance proposal becomes executable 1 Dec 10:27 SGT; user funds at risk on Base",
    "id": "entry-unlock-protocol-malicious-proposal-20261130",
-   "known": "A malicious governance proposal targeting Unlock Protocol's treasury passed its DAO vote on 29 November 2026 (about 12.79 million UP for, 8.25 million against) and becomes executable on 1 December at 02:27 UTC (10:27 SGT). The encoded actions transfer ownership of the protocol's contracts three times to the proposer address, which would hand upgrade control to the attacker; Unlock says the timelock has no canceller, so the proposal cannot be stopped on-chain. Unlock issued a security alert on X on 30 November urging Base users to review active memberships, subscriptions, event tickets and certifications, disconnect payment methods, revoke approvals and move funds: 57 Locks have active USDC approvals, 34 of them unlimited, and about 130 wallets are exposed. No funds had been taken as of 30 November. (Unlock Protocol security alert on X, 30 November 2026; Crypto Briefing, 30 November 2026.)",
+   "known": "A malicious governance proposal targeting Unlock Protocol's treasury passed its DAO vote on 29 November 2026 (about 12.79 million UP for, 8.25 million against) and becomes executable on 1 December at 02:27 UTC (10:27 SGT). The encoded actions transfer ownership of the protocol's contracts three times to the proposer address, which would hand upgrade control to the attacker; Unlock says the timelock has no canceller, so the proposal cannot be stopped on-chain. Unlock issued a security alert on X on 30 November urging Base users to review active memberships, subscriptions, event tickets and certifications, disconnect payment methods, revoke approvals and move funds: 57 Locks have active USDC approvals, 34 of them unlimited, and about 130 wallets are exposed. No funds had been taken as of 30 November. The proposal became executable at 10:27 SGT on 1 December, but as of about 12:05 SGT no source had reported it executed or any funds moved. (Unlock Protocol security alert on X, 30 November 2026; Crypto Briefing, 30 November 2026; vendor and social sweeps, 1 December 2026.)",
    "severity": "watch",
    "source_name": "Unlock Protocol security alert on X, 30 November 2026; Crypto Briefing, 30 November 2026",
    "source_url": "https://cryptobriefing.com/unlock-protocol-malicious-governance-proposal-base/",
    "status": "confirmed threat — no loss yet",
-   "summary": "A malicious Unlock Protocol governance proposal passed its DAO vote on 29 November and becomes executable at 10:27 SGT today, 1 December; it would hand upgrade control to the proposer, and 57 Locks hold active USDC approvals. No funds had been taken as of 30 November.",
+   "summary": "A malicious Unlock Protocol governance proposal passed its DAO vote on 29 November and becomes executable at 10:27 SGT today, 1 December; it would hand upgrade control to the proposer, and 57 Locks hold active USDC approvals. No funds had been taken as of 30 November, and no execution or fund movement had been reported by about 12:05 SGT on 1 December, after the proposal became executable at 10:27 SGT.",
    "timestamp_sgt": "2026-12-01T08:00:00+08:00",
    "type": "Governance attack — crypto membership protocol, execution imminent",
-   "unknown": "Whether the proposal is executed at 10:27 SGT and whether any funds move; the full value at risk; whether any mitigation lands before execution."
+   "unknown": "Whether the proposal is executed and whether any funds move; the full value at risk; whether any mitigation lands."
   },
   {
    "bfsi_impact": "Wolters Kluwer supplies legal, tax, accounting and health information and software in more than 40 countries and serves about 90% of the world's biggest banks (per Cyber Daily), so a confirmed 17.92 TB loss spanning customer profiles and financial and tax records would be a major third-party risk event. As it stands only an investigation is confirmed, so banks should watch for a company confirmation, a data sample or a customer notice before treating it as a breach.",
@@ -2719,8 +2747,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2026-12-01T08:00:00+08:00",
- "next_check_sgt": "2026-12-01T12:00:00+08:00",
- "updated_sgt": "2026-12-01T08:00:00+08:00",
+ "last_checked_sgt": "2026-12-01T12:00:00+08:00",
+ "next_check_sgt": "2026-12-01T16:00:00+08:00",
+ "updated_sgt": "2026-12-01T12:00:00+08:00",
  "version": 1
 }
