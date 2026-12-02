@@ -24,7 +24,7 @@
    "source_url": "https://www.gov.br/pf/pt-br/assuntos/noticias/2026/12/pf-deflagra-operacao-contra-ataques-ciberneticos-a-instituicoes-financeiras",
    "status": "confirmed",
    "summary": "Brazil's Federal Police launched Operacao Black Token on 1 December against coordinated cyberattacks on Caixa Economica Federal, Itau Unibanco, Bradesco and Banco BV, with about R$3 million in fraud identified so far. The attacks involved unauthorised system access, compromised authentication, data extraction and fraudulent transactions; one person was arrested in Sao Paulo and search warrants were served in Sao Paulo and Formosa, Goias.",
-   "timestamp_sgt": "2026-12-01T22:51:00+08:00",
+   "timestamp_sgt": "2026-12-01T18:38:00+08:00",
    "type": "Law-enforcement operation - coordinated attacks on four Brazilian banks",
    "unknown": "Losses per bank; how many customers are affected; the extent of the data compromised; whether further arrests follow."
   },
@@ -2887,8 +2887,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2026-12-02T04:00:00+08:00",
- "next_check_sgt": "2026-12-02T08:00:00+08:00",
- "updated_sgt": "2026-12-02T04:00:00+08:00",
+ "last_checked_sgt": "2026-12-02T08:00:00+08:00",
+ "next_check_sgt": "2026-12-02T12:00:00+08:00",
+ "updated_sgt": "2026-12-02T08:00:00+08:00",
  "version": 1
 }
