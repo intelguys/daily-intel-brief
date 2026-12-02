@@ -73,14 +73,21 @@ button:hover { border-color: rgba(168,237,196,.45); }
   function render() {
     if (!lastData) return;
     var filter = filterEl.value;
-    var all = [].concat(lastData.breaking || [], lastData.entries || []);
-    var shown = all.filter(function (e) { return filter === 'all' || e.severity === filter; });
+    var bList = (lastData.breaking || []).filter(function (e) { return filter === 'all' || e.severity === filter; });
+    var eList = (lastData.entries || []).filter(function (e) { return filter === 'all' || e.severity === filter; });
+    var shown = bList.concat(eList);
     if (shown.length === 0) {
       stripEl.innerHTML = '';
       entriesEl.innerHTML = '<div class="empty">No entries at this filter. No active breaking item at the last check.</div>';
       return;
     }
-    var latest = shown.slice().sort(function (a, b) { return String(b.timestamp_sgt || '') < String(a.timestamp_sgt || '') ? -1 : 1; }).slice(0, 5);
+    var latest = [];
+    var bi = 0, ei = 0;
+    while (latest.length < 5 && (bi < bList.length || ei < eList.length)) {
+      if (bi < bList.length) latest.push(bList[bi++]);
+      if (latest.length >= 5) break;
+      if (ei < eList.length) latest.push(eList[ei++]);
+    }
     stripEl.innerHTML = '<section class="latest"><h2>Latest entries</h2><ul>' + latest.map(function (e) {
       var isNew = !firstLoad && !seen.has(e.id);
       return '<li><span class="badge ' + esc(e.severity) + '">' + esc(e.severity) + '</span> <a href="#' + esc(e.id) + '">' + esc(e.headline) + '</a>' + (isNew ? '<span class="badge new">NEW</span>' : '') + '<span class="meta">' + esc(e.timestamp_sgt || '') + '</span></li>';
@@ -95,7 +102,7 @@ button:hover { border-color: rgba(168,237,196,.45); }
         '<p><strong>BFSI impact:</strong> ' + esc(e.bfsi_impact || '') + '</p>' +
         '<p>Source: <a class="source" href="' + esc(e.source_url || '#') + '" target="_blank" rel="noopener noreferrer">' + esc(e.source_name || 'Source') + '</a></p></article>';
     }).join('');
-    all.forEach(function (e) { seen.add(e.id); });
+    shown.forEach(function (e) { seen.add(e.id); });
     firstLoad = false;
   }
   async function loadWire(manual) {
