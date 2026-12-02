@@ -32,6 +32,14 @@ button:hover { border-color: rgba(168,237,196,.45); }
 .meta { color: var(--muted); font-size: 12px; }
 .entry a.source { color: var(--mint); }
 .empty { border: 1px dashed var(--line); border-radius: 7px; padding: 24px; color: var(--muted); line-height: 1.7; }
+.latest { background: var(--panel); border: 1px solid var(--line); border-radius: 7px; padding: 16px 20px; margin: 0 0 14px; }
+.latest h2 { font-family: Georgia, serif; font-weight: 400; font-size: 18px; margin: 0 0 10px; }
+.latest ul { list-style: none; margin: 0; padding: 0; }
+.latest li { padding: 7px 0; border-top: 1px solid var(--line); line-height: 1.5; font-size: 14px; }
+.latest li:first-child { border-top: 0; }
+.latest a { text-decoration: none; }
+.latest a:hover { color: var(--mint); }
+.latest .meta { color: var(--muted); font-size: 12px; margin-left: 8px; }
 .back { display: inline-block; margin: 24px 0 40px; color: var(--mint); }
 </style>
 </head>
@@ -46,6 +54,7 @@ button:hover { border-color: rgba(168,237,196,.45); }
 <label>Filter <select id="filter"><option value="all">All</option><option value="critical">Critical</option><option value="high">High</option><option value="watch">Watch</option></select></label>
 <span id="wire-status">Loading wire&hellip;</span>
 </div>
+<div id="latest-strip"></div>
 <div id="wire-entries"></div>
 <a class="back" href="index.html">&larr; Back to main page</a>
 </main>
@@ -56,6 +65,7 @@ button:hover { border-color: rgba(168,237,196,.45); }
   var timer = null;
   var paused = false;
   var entriesEl = document.getElementById('wire-entries');
+  var stripEl = document.getElementById('latest-strip');
   var statusEl = document.getElementById('wire-status');
   var filterEl = document.getElementById('filter');
   var lastData = null;
@@ -66,12 +76,18 @@ button:hover { border-color: rgba(168,237,196,.45); }
     var all = [].concat(lastData.breaking || [], lastData.entries || []);
     var shown = all.filter(function (e) { return filter === 'all' || e.severity === filter; });
     if (shown.length === 0) {
+      stripEl.innerHTML = '';
       entriesEl.innerHTML = '<div class="empty">No entries at this filter. No active breaking item at the last check.</div>';
       return;
     }
+    var latest = shown.slice().sort(function (a, b) { return String(b.timestamp_sgt || '') < String(a.timestamp_sgt || '') ? -1 : 1; }).slice(0, 5);
+    stripEl.innerHTML = '<section class="latest"><h2>Latest entries</h2><ul>' + latest.map(function (e) {
+      var isNew = !firstLoad && !seen.has(e.id);
+      return '<li><span class="badge ' + esc(e.severity) + '">' + esc(e.severity) + '</span> <a href="#' + esc(e.id) + '">' + esc(e.headline) + '</a>' + (isNew ? '<span class="badge new">NEW</span>' : '') + '<span class="meta">' + esc(e.timestamp_sgt || '') + '</span></li>';
+    }).join('') + '</ul></section>';
     entriesEl.innerHTML = shown.map(function (e) {
       var isNew = !firstLoad && !seen.has(e.id);
-      return '<article class="entry"><span class="badge ' + esc(e.severity) + '">' + esc(e.severity) + '</span> <span class="badge">' + esc(e.status) + '</span>' + (isNew ? '<span class="badge new">NEW</span>' : '') +
+      return '<article class="entry" id="' + esc(e.id) + '"><span class="badge ' + esc(e.severity) + '">' + esc(e.severity) + '</span> <span class="badge">' + esc(e.status) + '</span>' + (isNew ? '<span class="badge new">NEW</span>' : '') +
         '<h2>' + esc(e.headline) + '</h2><p class="meta">' + esc(e.timestamp_sgt || '') + ' · ' + esc(e.type || '') + '</p>' +
         '<p>' + esc(e.summary || '') + '</p>' +
         '<p><strong>Known:</strong> ' + esc(e.known || '') + '</p>' +
