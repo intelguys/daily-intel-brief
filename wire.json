@@ -1,18 +1,46 @@
 {
  "breaking": [
   {
+   "bfsi_impact": "A named bank victim with customer-facing channels taken offline and a confirmed but unscoped data leak: the third French bank hit in about a month after Crédit Mutuel Arkéa and Banque Delubac, though no link between the three has been established. Customers should expect phishing using the leaked data once the scope is known; other French banks should watch for copycat targeting.",
+   "headline": "French bank BRED Banque Populaire confirms cyberattack and data leak; online banking and app suspended",
+   "id": "breaking-bred-banque-populaire-20261202",
+   "known": "BRED Banque Populaire (BPCE group, about 1.7 million clients) said in a statement on Wednesday 2 December 2026 that it was hit by a cyberattack on 1 December. As soon as the attack was detected, the bank activated its security procedures, temporarily suspended access to its online banking portal and mobile app, and suspended certain operations and transactions to prevent fraud and protect financial assets. The bank said the attack caused a data leak; it has not disclosed how many clients are affected or what data was compromised, and has reported the incident to the CNIL. No financial impact or fraud operation had been identified at this stage. (Reuters, 2 December 2026, 15:07 UTC / 23:07 SGT, based on the bank's statement; corroborated by Sortiraparis the same day, translated from French.)",
+   "severity": "high",
+   "source_name": "Reuters, 2 December 2026",
+   "source_url": "https://www.reuters.com/technology/french-bank-bred-banque-populaire-hit-by-cyberattack-december-1-2026-12-02/",
+   "status": "confirmed",
+   "summary": "BRED Banque Populaire confirmed on 2 December 2026 that a cyberattack detected on 1 December caused a data leak. It suspended its online banking portal and mobile app and some operations and transactions; no financial impact or fraud identified so far. The number of clients affected and the data types compromised have not been disclosed.",
+   "timestamp_sgt": "2026-12-02T23:07:00+08:00",
+   "type": "Confirmed cyberattack and data leak - French bank",
+   "unknown": "How many clients are affected; what data was compromised, including whether IBANs or identity documents are involved; who the attackers are and how they got in; when online banking and the app will be restored."
+  },
+  {
+   "bfsi_impact": "A confirmed insurer breach at large scale (nearly 1.5 million people) with the data types still undisclosed, so identity-theft exposure cannot yet be quantified; insurers and brokers should watch for the filing details and any extortion claim naming Omni.",
+   "headline": "US insurer Omni Insurance discloses breach affecting 1,491,437 people",
+   "id": "breaking-omni-insurance-20261202",
+   "known": "Omni Insurance Company, a US property-and-casualty insurer, reported to the Oregon Department of Justice on 25 November 2026 that a data breach affects 1,491,437 people. The company's investigation showed the intrusion occurred between 8 and 11 October 2026 and was detected on 10 October. The disclosure does not specify what types of information were compromised or the nature of the incident, and SecurityWeek has not seen any known cybercrime group take credit for the attack. The breach was first widely reported on 2 December 2026. (SecurityWeek, 2 December 2026, 13:11 UTC / 21:11 SGT.)",
+   "severity": "high",
+   "source_name": "SecurityWeek, 2 December 2026",
+   "source_url": "https://www.securityweek.com/proliance-surgeons-omni-insurance-data-breaches-each-affect-over-1-million/",
+   "status": "confirmed",
+   "summary": "Omni Insurance Company told the Oregon Department of Justice that a data breach affecting 1,491,437 people followed an intrusion between 8 and 11 October 2026, detected on 10 October. The filing does not specify what data was compromised or the nature of the incident, and no cybercrime group has claimed it.",
+   "timestamp_sgt": "2026-12-02T21:11:00+08:00",
+   "type": "Data breach - US insurer",
+   "unknown": "What data was compromised; whether the figure counts Oregon residents only or people in all states; the attack method and who is responsible; whether the data has been published or misused."
+  },
+  {
    "bfsi_impact": "A named bank victim with identity-document exposure: driving-licence, My Number card and health-insurance certificate images for 26 applicants enable high-quality identity fraud and account takeover, and the 10,638 leaked loan-application records enable targeted phishing. The breach sits in a shared NTT DATA platform used by eight banks, so the other seven banks should treat their applicant data as at risk until NTT DATA confirms the scope.",
-   "headline": "NTT DATA loan platform breach leaks 10,638 Bank of Kyoto loan applicants' records, including identity-document images for 26 people",
+   "headline": "NTT DATA loan platform breach leaks records of 10,664 Bank of Kyoto loan applicants, including identity-document images for 26 people",
    "id": "breaking-bank-of-kyoto-nttdata-20261202",
-   "known": "NTT DATA announced on 2 December 2026 that unauthorised access to the personal-loan application site on its Loan Digital Platform, provided to Bank of Kyoto, leaked message-box contents of web applicants since 1 June 2026: 10,638 records with names, addresses, phone numbers and loan-application details (fields vary by person), plus driving-licence, My Number card and health-insurance certificate images for 26 people. The unauthorised access was detected on 30 November and the platform was suspended the same day. Bank of Kyoto issued its own notice the same day and suspended loan applications. No misuse has been confirmed. The same platform serves seven other banks (Resona, Saitama Resona, Kansai Mirai, Minato, Sanjusan, Ehime and Hokuyo), which have also suspended the service; no leak has been confirmed at those banks. (Jiji Press, 2 December 2026, 19:15 JST / 18:15 SGT, translated from Japanese; corroborated by Asahi Shimbun and Kyoto Shimbun.)",
+   "known": "NTT DATA announced on 2 December 2026 that unauthorised access to the personal-loan application site on its Loan Digital Platform, provided to Bank of Kyoto, leaked message-box contents of web applicants since 1 June 2026: 10,638 records with names, addresses, phone numbers and loan-application details (fields vary by person). Identity-document images (driving licences, My Number cards and health-insurance certificates) for a further 26 people were also leaked, taking the total to 10,664 people. The unauthorised access was detected on 30 November and the platform was suspended the same day. Bank of Kyoto issued its own notice the same day and suspended loan applications. No misuse has been confirmed. The same platform serves seven other banks (Resona, Saitama Resona, Kansai Mirai, Minato, Sanjusan, Ehime and Hokuyo), which have also suspended the service; no leak has been confirmed at those banks. (Jiji Press, 2 December 2026, 19:15 JST / 18:15 SGT, translated from Japanese; corroborated by Asahi Shimbun and Kyoto Shimbun; Yomiuri Shimbun, 2 December 2026, 18:37 JST / 17:37 SGT, confirms the 26 are additional to the 10,638.)",
    "severity": "high",
    "source_name": "Jiji Press, 2 December 2026 (translated from Japanese)",
    "source_url": "https://www.jiji.com/jc/article?k=2026120200994&g=eco",
    "status": "confirmed",
-   "summary": "NTT DATA disclosed on 2 December 2026 that unauthorised access detected on 30 November to its Loan Digital Platform leaked the personal-loan application records of 10,638 Bank of Kyoto web applicants, plus identity-document images for 26 people; no misuse confirmed. The same platform serves seven other banks, which have also suspended the service; no leak has been confirmed at those banks.",
+   "summary": "NTT DATA disclosed on 2 December 2026 that unauthorised access detected on 30 November to its Loan Digital Platform leaked the personal-loan application records of 10,638 Bank of Kyoto web applicants, plus identity-document images for a further 26 people — 10,664 in total; no misuse confirmed. The same platform serves seven other banks, which have also suspended the service; no leak has been confirmed at those banks.",
    "timestamp_sgt": "2026-12-02T18:15:00+08:00",
    "type": "Data breach - Japanese bank via third-party platform",
-   "unknown": "Whether the 26 people whose identity-document images leaked are included in the 10,638 records or additional to them (most outlets report the figures separately; Yomiuri totals 10,664 people); whether bank account numbers are included is still under investigation; how the attacker gained access and who is responsible."
+   "unknown": "Whether bank account numbers are included is still under investigation; how the attacker gained access and who is responsible."
   },
   {
    "bfsi_impact": "One of the largest BFSI breaches of the current window: up to about 520,000 life-insurance policyholders with bank account numbers exposed, enabling direct-debit fraud, impersonation and targeted phishing at scale. Other Japanese insurers using similar policyholder portals should check for the same mass-access pattern.",
@@ -365,18 +393,18 @@
    "unknown": "The exact hour NS Solutions announced the incident on 27 November; the identity of the attacker; and whether any other data beyond the 22 transfer orders was read."
   },
   {
-   "bfsi_impact": "Octopus is Hong Kong's dominant stored-value payment system, used for transit and retail payments, so a breach of its customer and merchant data is a payment-system incident at city scale even though no card or bank account data was taken. Banks and payment firms should watch for phishing and impersonation using the leaked names, photographs and bank codes, and for any follow-on extortion claim naming Octopus.",
-   "headline": "Hong Kong payment operator Octopus confirms cyberattack; data of about 7,500 customers and 22,000 merchants compromised",
+   "bfsi_impact": "Octopus is Hong Kong's dominant stored-value payment system, used for transit and retail payments, so a breach now measured at about 600,000 FPS payee records plus 700 identity-document copies is a payment-system incident at city scale even though no card or bank account data was taken. Banks and payment firms should watch for phishing and impersonation using the leaked names, phone numbers and bank-operator details, and for any follow-on extortion claim naming Octopus.",
+   "headline": "Hong Kong payment operator Octopus says cyberattack accessed about 600,000 FPS payee records and 700 ID document copies",
    "id": "breaking-octopus-cards-cyberattack-20261127",
-   "known": "Octopus Cards Limited said on 27 November 2026 that it detected abnormal activity from a cyberattack on Friday morning. The compromised customer data included names and photographs; some users of the Automatic Add Value Service also had their bank codes and top-up amounts accessed. The company said no credit card or bank account information was leaked. Data of about 22,000 merchants was also compromised, including names, titles, email addresses and phone numbers of contact persons. Core Octopus services continue to operate normally, with only a small number of features temporarily affected as a precaution. The Hong Kong Privacy Commissioner received a breach notification on Friday and opened a compliance review. Affected customers will be contacted directly. (Octopus Cards statement, 27 November 2026, published 14:23 UTC.)",
+   "known": "Octopus Cards Limited said on 27 November 2026 that it detected abnormal activity from a cyberattack on Friday morning. The compromised customer data included names and photographs; some users of the Automatic Add Value Service also had their bank codes and top-up amounts accessed. The company said no credit card or bank account information was leaked. Data of about 22,000 merchants was also compromised, including names, titles, email addresses and phone numbers of contact persons. Core Octopus services continue to operate normally, with only a small number of features temporarily affected as a precaution. The Hong Kong Privacy Commissioner received a breach notification on Friday and opened a compliance review. Affected customers will be contacted directly. (Octopus Cards statement, 27 November 2026, published 14:23 UTC.) On 2 December 2026 Octopus gave the scale of the incident: a third party had accessed some 600,000 payee records via Octopus' connection to the Faster Payment System in the 27 November attack — the payees' names, mobile phone numbers and the bank or stored-value operator used — plus around 100 partial records relating to the Public Transport Fare Subsidy Scheme and about 700 copies of identity documents submitted by customers applying for a personalised Octopus. Octopus said the leaked information did not involve bank account numbers, credit card information, account login details or passwords, or any transfer of funds, and that it has not identified any customer financial loss to date. Transfers from Octopus Wallet to bank accounts using mobile phone numbers may be temporarily affected for some customers. Two independent cybersecurity firms have been engaged and the Privacy Commissioner and regulators notified. (HK Businesswire, 2 December 2026, 13:29 UTC / 21:29 SGT; corroborated by Sing Tao the same day, translated from Chinese.)",
    "severity": "high",
    "source_name": "Octopus Cards statement, 27 November 2026 (via HK Businesswire)",
    "source_url": "https://hkbusinesswire.com/personal-data-of-7500-octopus-users-leaked/",
    "status": "confirmed",
-   "summary": "Hong Kong payment operator Octopus Cards confirmed on 27 November 2026 that a cyberattack compromised personal data of about 7,500 customers and contact data of about 22,000 merchants. Core services continue to operate normally and no financial loss has been detected so far.",
+   "summary": "Octopus Cards said on 2 December 2026 that a cyberattack on 27 November gave a third party access to about 600,000 payee records via its Faster Payment System connection, plus about 100 partial subsidy records and about 700 copies of identity documents from personalised-Octopus applicants. No bank account numbers, card details, login credentials or passwords were involved and no customer financial loss has been identified; the original 27 November disclosure covered about 7,500 customers and 22,000 merchants.",
    "timestamp_sgt": "2026-11-27T22:23:52+08:00",
    "type": "Confirmed incident — payment operator, customer and merchant data compromised",
-   "unknown": "The intrusion route; which threat actor was responsible; whether the incident is linked to the earlier unconfirmed dark-web seller claim of 38.19 million Octopus records; and the full extent of the merchant data compromised."
+   "unknown": "The intrusion route; which threat actor was responsible; whether the 600,000 FPS payee records overlap with the 7,500 customers in the original disclosure; whether the incident is linked to the earlier unconfirmed dark-web seller claim of 38.19 million Octopus records; and the full extent of the merchant data compromised."
   },
   {
    "bfsi_impact": "Social Security numbers are a durable identity credential in the US, so the exposed application data creates a lasting account-takeover and synthetic-identity fraud risk for the 27,272 affected applicants. Banks and card issuers should watch for impersonation and new-account fraud using the exposed details.",
@@ -954,6 +982,34 @@
   }
  ],
  "entries": [
+  {
+   "bfsi_impact": "A credit bureau named in an extortion claim that the company firmly disputes, following the same third-party marketing-data pattern as the earlier Visa/JPMorgan Chase/Mastercard claims: treat as unconfirmed unless the third-party source is identified; if any of the claimed identity-graph data proves genuine, it would enable large-scale impersonation and phishing against consumers.",
+   "headline": "Credit bureau TransUnion named by n0n in extortion claim; company says the data is not its own and its systems were not compromised",
+   "id": "entry-transunion-n0n-20261202",
+   "known": "n0n listed TransUnion on 2 December 2026 (discovered 20:01 SGT), marking the claim NOT PAID — EXPOSED. The group claims 95 marketing linkage export files, 190,729,377 device-to-hashed-email records (exports 15 September–16 October 2026), an identity graph of 596,078,306 records (mobile advertising IDs linked to consumer emails hashed three ways, plus device platform, last-seen, home IP and source codes), demographic exports for 279,705 records and GPS location records. The listing was first posted anonymously as \"Company #256\", with an estimated attack date of 23 November 2026. TransUnion said in a statement on 2 December (22:57 SGT): \"It is not TransUnion data, and our systems have not been compromised. The data belongs to a third-party that periodically sends marketing information to TransUnion. There is no sensitive information or credit data involved.\" (ransomware.live; TransUnion newsroom, 2 December 2026.)",
+   "severity": "watch",
+   "source_name": "ransomware.live / TransUnion statement, 2 December 2026",
+   "source_url": "https://ransomware.live/id/VHJhbnNVbmlvbkBOMG4",
+   "status": "reported/disputed",
+   "summary": "The n0n group listed TransUnion on its leak site on 2 December 2026, claiming marketing linkage exports and an identity graph of about 596 million records. TransUnion said the same day that the data is not its own, its systems have not been compromised, and the data belongs to a third party that periodically sends marketing information to TransUnion, with no sensitive information or credit data involved.",
+   "timestamp_sgt": "2026-12-02T20:01:00+08:00",
+   "type": "Ransomware extortion claim - credit bureau (disputed)",
+   "unknown": "Which third party the data belongs to and how n0n obtained it; whether any of the claimed records are genuine TransUnion customer data; whether the group will publish further material."
+  },
+  {
+   "bfsi_impact": "The claimed data — full SSNs with bank account and routing numbers — would enable account takeover and direct-debit fraud at scale if genuine, so this is the most severe unconfirmed claim in the window; it stays at watch level until Avant responds or samples are verified.",
+   "headline": "Consumer lender Avant named by n0n, which claims applicant credit reports with full SSNs and bank account numbers",
+   "id": "entry-avant-n0n-20261202",
+   "known": "n0n listed Avant, Inc. on 2 December 2026 (discovered 20:01 SGT), marking the claim NOT PAID — EXPOSED. The group claims stored applicant credit reports (full names, addresses, dates of birth, complete tradelines, full 9-digit SSNs); payment gateway batch exports (consumer bank account numbers, routing numbers, account holder names); a production database dump of the customer communication system; production loan database logs; and collections contact strategy tables. The listing was first posted anonymously as \"Company #238\", with an estimated attack date of 18 November 2026. No statement from Avant has been found. (ransomware.live, 2 December 2026.)",
+   "severity": "watch",
+   "source_name": "ransomware.live, 2 December 2026",
+   "source_url": "https://ransomware.live/id/QXZhbnQsIEluYy5ATjBu",
+   "status": "reported/unconfirmed",
+   "summary": "The n0n group listed US consumer lender Avant on 2 December 2026, claiming applicant credit reports with full names, addresses, dates of birth, complete tradelines and full 9-digit Social Security numbers, plus payment gateway exports with bank account and routing numbers. No victim statement has been found.",
+   "timestamp_sgt": "2026-12-02T20:01:00+08:00",
+   "type": "Ransomware extortion claim - consumer lender",
+   "unknown": "Whether the claim is genuine and the data is Avant's; how many people are affected; whether the data has been published or sold; whether Avant will confirm or dispute the claim."
+  },
   {
    "bfsi_impact": "A confirmed intrusion at a regulated-adjacent investment platform, with client ID numbers among the data the attacker may have seen — but no confirmed data theft, no funds lost and the affected count undisclosed, so this stays at watch level. The reward-points fraud attempt is a reminder that loyalty and rewards balances are a monetisation route for intruders.",
    "headline": "South African crypto investment platform Altify confirms attacker breached its internal admin portal; client ID numbers may have been seen",
@@ -3083,8 +3139,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2026-12-02T20:00:00+08:00",
- "next_check_sgt": "2026-12-03T00:00:00+08:00",
- "updated_sgt": "2026-12-02T20:00:00+08:00",
+ "last_checked_sgt": "2026-12-03T00:00:00+08:00",
+ "next_check_sgt": "2026-12-03T04:00:00+08:00",
+ "updated_sgt": "2026-12-03T00:00:00+08:00",
  "version": 1
 }
