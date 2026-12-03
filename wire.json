@@ -1,6 +1,48 @@
 {
  "breaking": [
   {
+   "bfsi_impact": "A named Japanese regional bank has leaked customer account numbers alongside names, addresses and contact details; the bank says the data alone cannot move funds or show balances, but affected customers face phishing and impersonation risk. The same disclosure covers the group's leasing arm, hit through a subcontractor. This is a separate incident from Hokkoku's 27 November KARTE-linked exposure of 291 user IDs.",
+   "headline": "Hokkoku Bank discloses breach of branch-visit reservation system; data of 10,368 customers leaked, including account numbers",
+   "id": "breaking-hokkoku-bank-20261203",
+   "known": "Hokkoku Bank (Kanazawa, Japan) said on 3 December that its branch-visit reservation system on its website was hit by unauthorised external access. Unusual booking activity was noticed on 2 December; investigation confirmed the intrusion and the system was stopped the same day (2 December, 14:50 JST / 13:50 SGT). The access took place on the night of 1 December to the morning of 2 December. Affected are customers who booked a branch visit for 21 October 2026 to 28 February 2027 — 10,368 people. The data that may have leaked includes names, addresses, phone numbers, email addresses and account numbers where entered, plus booking date and purpose. The bank says the leaked data alone cannot be used to transfer deposits or view balances, and no secondary damage has been confirmed so far; the cause is still under investigation and no reopening date has been given. The same day, group leasing arm Hokkoku Sogo Lease disclosed that 3,391 customer records leaked after unauthorised access at subcontractor Prestige Core Solutions (via Sumitomo Mitsui Auto Service): names, addresses, phone numbers and vehicle plate/model details. (FNN Prime Online, 3 December 2026, 18:38 JST / 17:38 SGT; corroborated by Nikkei, 19:18 JST, and Hokkoku Shimbun.)",
+   "severity": "high",
+   "source_name": "FNN Prime Online, 3 December 2026",
+   "source_url": "https://www.fnn.jp/articles/-/1164536",
+   "status": "confirmed",
+   "summary": "Hokkoku Bank disclosed on 3 December that unauthorised access to its branch-visit reservation system leaked personal data — including account numbers where entered — for 10,368 customers who booked visits between 21 October 2026 and 28 February 2027. The system is suspended; the bank says the data alone cannot move funds or show balances and no secondary damage is confirmed. Group leasing arm Hokkoku Sogo Lease separately disclosed 3,391 customer records leaked via a subcontractor.",
+   "timestamp_sgt": "2026-12-03T17:38:00+08:00",
+   "type": "Bank data breach — Japan",
+   "unknown": "Whether account numbers were included for all 10,368 customers or only a subset — sources phrase it as 'may be included' rather than confirmed for all. The attacker, entry method and whether the data has been misused are not stated."
+  },
+  {
+   "bfsi_impact": "Polkadot's leading DeFi platform has paused operations after an active exploit drained user funds; remaining affected funds are frozen on-chain. DeFi users and firms with exposure to Hydration should watch for further outflows and for the attacker's on-chain movements, and treat the loss figure with care — independent analysis disputes the protocol's characterisation of it.",
+   "headline": "Hydration DeFi protocol discloses active exploit; about 1,421 ETH drained, operations paused",
+   "id": "breaking-hydration-defi-20261203",
+   "known": "Hydration, a decentralised exchange in the Polkadot ecosystem, said on 3 December it is responding to an ongoing attack: all security procedures were triggered, the affected operations were paused and the route used by the attacker was closed. About 1,421 ETH (roughly $2.23 million, per the protocol's own statement on X) left the protocol; the remaining affected funds were frozen on-chain and the protocol says they can be recovered. Hydration sent the attacker an on-chain message offering a 160 ETH bounty in exchange for returning the funds, with a Saturday deadline, and is working with security partners to trace the stolen assets. (The Defiant, 3 December 2026, 08:10 UTC / 16:10 SGT, reporting Hydration's statement; corroborated by TokenPost and PANews.)",
+   "severity": "high",
+   "source_name": "The Defiant, 3 December 2026",
+   "source_url": "https://thedefiant.io/news/hacks/hydration-reports-2-23-million-outflow-after-exploit",
+   "status": "confirmed",
+   "summary": "Hydration, Polkadot's leading DeFi platform, disclosed on 3 December that an active exploit drained about 1,421 ETH (roughly $2.23 million, per the protocol) from the platform. Affected operations are paused, remaining funds are frozen on-chain, and Hydration has offered the attacker a 160 ETH bounty to return the funds.",
+   "timestamp_sgt": "2026-12-03T16:10:00+08:00",
+   "type": "DeFi exploit — active",
+   "unknown": "The loss figure is disputed: independent analysis (Rekt, reported in Chinese-language coverage) puts the dotUSD-pool treasury liquidity loss at about $1.4 million plus about $3,700 of user cross-chain assets, and says the 1,421 ETH figure conflates different losses. Who carried out the exploit, how it was done and how much of the drained ETH can be recovered are not known."
+  },
+  {
+   "bfsi_impact": "A major crypto chain was halted after an attacker minted unbacked tokens and extracted nearly $10 million in real value through the official bridge — a reminder that bridge and native-yield accounting flaws can turn a single-chain bug into a cross-chain loss. Firms holding APE or using ApeChain should watch the recovery and the promised postmortem; APE fell about 21% on the news.",
+   "headline": "ApeChain halted after attacker turns 1 APE into 268 million and drains about $9.87 million",
+   "id": "breaking-apechain-exploit-20261202",
+   "known": "An attacker exploited a bug in ApeChain's native-yield code, which lets users direct the yield on their holdings to another address. By delegating yield to a smart contract and destroying it within the same transaction (a CREATE2/SELFDESTRUCT loop), the attacker doubled the balance 28 times in a single transaction, turning 1 APE into about 268 million native APE. About 138 million APE was then moved through the official LayerZero bridge to Ethereum, where the ApeCoin staking contract released an equivalent amount of real APE, valued at about $9.87 million when security firm Blockaid first flagged the attack. The team froze about 130 million APE still on ApeChain, paused the chain, and offered the attacker a 10% bounty (about $987,000) to return the funds by 4 December 13:00 ET. The attacker sold the bridged APE for about 4,432 ETH in total. Yuga Labs CEO Michael Figge said there is now 1.26 billion APE in circulation, 268 million of it unbacked, and the Otherside launch will be delayed. The attack took place on 2 December and was disclosed the same day by Yuga Labs VP of blockchain 'Quit' on X; it surfaced in this wire check as a recovered miss — the 12:00 and 16:00 checks on 3 December did not carry it. (Cointelegraph / crypto.news, 3 December 2026, reporting Blockaid and Yuga Labs.)",
+   "severity": "high",
+   "source_name": "Cointelegraph, 3 December 2026",
+   "source_url": "https://cointelegraph.com/news/apecoin-drops-18-after-exploiter-turns-1-ape-into-99m",
+   "status": "confirmed",
+   "summary": "ApeChain was halted after an attacker exploited a native-yield bug to turn 1 APE into about 268 million tokens in a single transaction, then bridged 138 million APE to Ethereum and sold them for about $9.87 million. The team froze 130 million APE on-chain and offered a 10% bounty for the return of the funds.",
+   "timestamp_sgt": "2026-12-03T11:28:00+08:00",
+   "type": "Crypto chain exploit — halted",
+   "unknown": "The attacker's identity; the full postmortem is still pending; how much of the roughly 4,432 ETH in sale proceeds can be recovered."
+  },
+  {
    "bfsi_impact": "A direct hit on the payment supply chain: the processors, not the banks, were breached, but the stolen cards belong to customers of named banks on three continents — Barclays worst hit (4,217 valid cards with CVVs), plus Bank of Scotland, Capital One, HSBC, Lloyds, Nationwide, NatWest, Santander, TSB, Bunq, Monzo, Revolut, Starling, BBVA, CaixaBank, CommBank, NAB and ANZ. Expect card reissuance, fraud monitoring and phishing built on the stolen personal data. The Cairn framework used here is one of the agentic offensive tools tracked in the deep-research tracker.",
    "headline": "AI agents steal 737,793 payment card numbers from three payment processors; Barclays customers worst hit",
    "id": "breaking-socradar-ai-payment-processors-20261202",
@@ -3237,8 +3279,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2026-12-03T16:00:00+08:00",
- "next_check_sgt": "2026-12-03T20:00:00+08:00",
- "updated_sgt": "2026-12-03T16:00:00+08:00",
+ "last_checked_sgt": "2026-12-03T20:00:00+08:00",
+ "next_check_sgt": "2026-12-04T00:00:00+08:00",
+ "updated_sgt": "2026-12-03T20:00:00+08:00",
  "version": 1
 }
