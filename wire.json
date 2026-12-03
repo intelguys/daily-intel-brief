@@ -1,6 +1,20 @@
 {
  "breaking": [
   {
+   "bfsi_impact": "A named insurer with about 1.7 million members and claims processing halted: peer health and life insurers should expect phishing impersonating Pacific Blue Cross — the insurer itself warned members it will never ask for passwords or banking details by call, text or social media — review claims-system resilience and member-communication plans, and watch extortion channels for member data.",
+   "headline": "Canadian health insurer Pacific Blue Cross hit by cyberattack; website and claims processing offline for 1.7 million members",
+   "id": "breaking-pacific-blue-cross-20261130",
+   "known": "Pacific Blue Cross, British Columbia and Yukon’s largest health benefits provider covering about 1.7 million members, detected a cyber incident on 25 November 2026 that took its website and contact centre offline and disrupted claims and administrative services; members were asked to hold claims and receipts until services resume, while disability benefit payments continue and coverage is unchanged. The insurer notified members by email late on 26 November, CBC News and the Vancouver Sun reported the incident on 27 November, and Pacific Blue Cross published a formal statement on 28 November. Clinic billing was also affected: clinic software provider Jane reported on 25 November that Pacific Blue Cross claims submitted through its integration were failing. No ransomware or extortion group had publicly claimed the attack as of 30 November. (BleepingComputer, 30 November 2026; corroborated by CBC News and the insurer’s own statement.)",
+   "severity": "high",
+   "source_name": "BleepingComputer, 30 November 2026",
+   "source_url": "https://www.bleepingcomputer.com/news/security/insurance-provider-pacific-blue-cross-investigates-cyberattack/",
+   "status": "confirmed",
+   "summary": "Pacific Blue Cross detected a cyber incident on 25 November 2026 that took its website offline and halted claims processing for about 1.7 million members; members were told to hold claims and receipts, disability payments continue, and the insurer has not confirmed whether member personal information or health records were accessed. No group has claimed the attack.",
+   "timestamp_sgt": "2026-11-30T21:08:00+08:00",
+   "type": "Confirmed cyberattack — health insurer, services offline",
+   "unknown": "What caused the incident and who is behind it; whether member personal information, health records or claims data was accessed or copied; when the website and claims processing will be restored."
+  },
+  {
    "bfsi_impact": "A named bank victim with customer-facing channels taken offline and a confirmed but unscoped data leak: the third French bank hit in about a month after Crédit Mutuel Arkéa and Banque Delubac, though no link between the three has been established. Customers should expect phishing using the leaked data once the scope is known; other French banks should watch for copycat targeting.",
    "headline": "French bank BRED Banque Populaire confirms cyberattack and data leak; online banking and app suspended",
    "id": "breaking-bred-banque-populaire-20261202",
@@ -982,6 +996,34 @@
   }
  ],
  "entries": [
+  {
+   "bfsi_impact": "Payment-service credentials were among the stolen material and a finance firm is among the most affected: banks, payment firms and insurers running Next.js or React Server Components should check exposure with CloudSEK’s validation tool, rotate any secret that may have been present in a compromised environment, and treat credentials in the exfiltration log as compromised.",
+   "headline": "React2Keys campaign stole 50,000+ credentials from 19,000 Next.js hosts at 400+ organisations, including finance firm Senkadagala Finance",
+   "id": "entry-react2keys-cloudsek-20261201",
+   "known": "CloudSEK’s React2Keys research, reported by SecurityWeek on 1 December 2026, describes a fully automated campaign exploiting React2Shell (CVE-2025-55182, CVSS 10.0, unauthenticated remote code execution in React Server Components) that stole more than 50,000 credentials from over 19,000 Next.js hosts and compromised the CI/CD, cloud and AI infrastructure of more than 400 organisations. The actor harvested and live-validated cloud credentials, Kubernetes service-account tokens, SSH keys, database credentials, AI provider keys and credentials for cryptocurrency and payment services, then reused stolen cloud tokens to expand scanning. Scanners went live on 9 November, mass exploitation ran 9–18 November and the last exfiltration was observed on 19 November. SecurityWeek names SoftBank, Mercell, Fonasa, Senkadagala Finance and Harvard University as the five most affected; CloudSEK’s own post does not list victims. CloudSEK recovered the actor’s toolkit, including a 1.9-million-line exfiltration log, and launched an exposure validation tool.",
+   "severity": "watch",
+   "source_name": "SecurityWeek, 1 December 2026",
+   "source_url": "https://www.securityweek.com/react2keys-campaign-steals-50000-credentials-via-react2shell-exploitation/",
+   "status": "confirmed",
+   "summary": "CloudSEK reports the automated React2Keys campaign exploited React2Shell (CVE-2025-55182, CVSS 10) to steal 50,000+ credentials — including payment-service credentials — from 19,000+ Next.js hosts at 400+ organisations between 9 and 19 November; SecurityWeek names Senkadagala Finance among the five most affected.",
+   "timestamp_sgt": "2026-12-01T19:22:00+08:00",
+   "type": "Vendor research — mass credential theft campaign (React2Shell)",
+   "unknown": "Whether Senkadagala Finance or any other named organisation confirms impact; how many stolen credentials have been used in follow-on fraud; the full victim list has not been published."
+  },
+  {
+   "bfsi_impact": "US banks and credit unions — especially regional and community institutions, which KELA notes often lack the staff and tooling to find copycat domains quickly — should check KELA’s free Bank Phishing Check, hunt the published indicators, and warn customers that fake fraud-alert texts may direct them to look-alike login pages; taking down a single domain leaves the origin servers behind it running.",
+   "headline": "KELA exposes “I See You” phishing campaign: 818 fake domains impersonating 170+ US banks and credit unions",
+   "id": "entry-kela-icu-phishing-20261125",
+   "known": "KELA’s Cyber Intelligence Center exposed the “I See You” (ICU) phishing campaign on 25 November 2026: 818 look-alike domains, most on .icu, impersonating more than 170 US banks and credit unions, mostly regional and community institutions. Fake fraud alerts directed customers to pages designed to steal online banking credentials. As of 25 November, 67 domains still served a fake bank login page, 171 showed the phishing kit’s expiry notice, 424 were on unreachable servers and 156 were dead. KELA traced 21 origin servers behind Cloudflare using historical DNS and network records, and shared the operator’s probable identity and supporting evidence with law enforcement. KELA published a redacted report with indicators and a free lookup tool for banks to check impersonation. (KELA, 25 November 2026; press coverage 1 December 2026.)",
+   "severity": "watch",
+   "source_name": "KELA, 25 November 2026",
+   "source_url": "https://www.kelacyber.com/blog/818-fake-us-banking-sites-pre-holiday-phishing-campaign-exposed/",
+   "status": "confirmed",
+   "summary": "KELA exposed the “I See You” phishing campaign: 818 fake domains impersonating more than 170 US banks and credit unions, harvesting online banking credentials via fake fraud alerts; 67 domains were still serving fake login pages on 25 November, and KELA traced 21 origin servers and shared the operator’s identity with law enforcement.",
+   "timestamp_sgt": "2026-11-25T08:00:00+08:00",
+   "type": "Phishing campaign — fake bank domains",
+   "unknown": "How many customers entered credentials or lost money; the full list of impersonated institutions and live domains is in KELA’s report and lookup tool, not in the public summary."
+  },
   {
    "bfsi_impact": "A credit bureau named in an extortion claim that the company firmly disputes, following the same third-party marketing-data pattern as the earlier Visa/JPMorgan Chase/Mastercard claims: treat as unconfirmed unless the third-party source is identified; if any of the claimed identity-graph data proves genuine, it would enable large-scale impersonation and phishing against consumers.",
    "headline": "Credit bureau TransUnion named by n0n in extortion claim; company says the data is not its own and its systems were not compromised",
@@ -3139,8 +3181,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2026-12-03T00:00:00+08:00",
- "next_check_sgt": "2026-12-03T04:00:00+08:00",
- "updated_sgt": "2026-12-03T00:00:00+08:00",
+ "last_checked_sgt": "2026-12-03T04:00:00+08:00",
+ "next_check_sgt": "2026-12-03T08:00:00+08:00",
+ "updated_sgt": "2026-12-03T04:00:00+08:00",
  "version": 1
 }
