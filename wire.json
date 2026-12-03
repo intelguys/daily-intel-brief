@@ -1025,6 +1025,34 @@
  ],
  "entries": [
   {
+   "bfsi_impact": "NVIDIA is a major supplier of AI infrastructure to banks and payment firms, and the claimed haul includes joint projects with Oracle, Meta and other customers plus NDA-protected software and technology roadmaps. If genuine, financial firms running NVIDIA-based AI or data-centre deployments should watch for downstream exposure of shared project material and for phishing or impersonation built on it. Until verified, treat this as an unconfirmed claim, not a confirmed breach.",
+   "headline": "INC Ransom claims about 650 GB theft from NVIDIA, including AI chip roadmaps",
+   "id": "entry-nvidia-inc-ransom-20261203",
+   "known": "The INC Ransom group listed nvidia.com on its leak site; the listing was discovered on 3 December at 06:28 UTC (14:28 SGT). The post claims unauthorised access to confidential NVIDIA materials and about 650 GB of data covering 2019 to 2026: project documentation, design kits, bills of materials, CAD files and validation materials, RFQ/RFP documents, proposals, agreements and correspondence, firmware and debugging materials for BIOS, BMC and CPLD, drivers, configurations and NDA-protected software packages, the technology development roadmap and prototype projects including Vera Rubin, data-centre expansion plans, and joint projects with Oracle, Meta and other customers of high-scale solutions based on NVIDIA chips. The group says the incident is new and unrelated to NVIDIA news of past weeks.",
+   "severity": "watch",
+   "source_name": "ransomware.live, 3 December 2026 (leak-site listing, unconfirmed)",
+   "source_url": "https://www.ransomware.live/id/bnZpZGlhLmNvbUBpbmNyYW5zb20",
+   "status": "reported / unconfirmed",
+   "summary": "The INC Ransom group claims it stole about 650 GB from NVIDIA — project documents, design kits, firmware, drivers, NDA-protected software and the technology roadmap including Vera Rubin, plus joint projects with Oracle, Meta and other customers. The claim rests on the group's own leak-site post only and is unconfirmed. It is separate from The Gentlemen's 18 November NVIDIA listing; whether the two relate to the same incident is unknown.",
+   "timestamp_sgt": "2026-12-03T14:28:00+08:00",
+   "type": "Unverified leak-site claim — ransomware",
+   "unknown": "No confirmation from NVIDIA and no independent verification that the data was exfiltrated or is genuine. The compromise date and method are not stated. Whether any of the claimed joint-project material involves financial-sector customers is not stated, and whether this relates to The Gentlemen's 18 November NVIDIA listing is unknown."
+  },
+  {
+   "bfsi_impact": "If genuine, a major US property and casualty insurer's customer records — names, home addresses, property details and claim information, plus customer home photos — are in a ransomware group's hands ahead of a 5 December publication deadline. Insurers should watch for the publication and for phishing built on the exposed personal data; banks and brokers that share customer data with Liberty Mutual should check their exposure. Until verified, treat this as an unconfirmed claim, not a confirmed breach.",
+   "headline": "Redwire claims 53 GB theft from US insurer Liberty Mutual",
+   "id": "entry-liberty-mutual-redwire-20261203",
+   "known": "The Redwire ransomware group listed Liberty Mutual on its leak site; the listing was discovered on 3 December at 04:45 UTC (12:45 SGT). The post claims the group holds 53 GB of data: about 165,000 insurance project records with customer names, home addresses, property details, conditions and claim information, and about 255,000 customer home photos (interiors, exteriors, roofs and property documentation). The group says it contacted the company privately and received no response, and gives a publication deadline of 2026-12-05 03:55 UTC. Liberty Mutual is a US insurer and one of the largest property and casualty insurers in the world, with about $50.5 billion in revenue.",
+   "severity": "watch",
+   "source_name": "ransomware.live, 3 December 2026 (leak-site listing, unconfirmed)",
+   "source_url": "https://www.ransomware.live/id/TGliZXJ0eSBNdXR1YWxAUmVkd2lyZQ",
+   "status": "reported / unconfirmed",
+   "summary": "The Redwire ransomware group claims it stole 53 GB from US insurer Liberty Mutual — about 165,000 insurance project records and about 255,000 customer home photos — with publication threatened for 5 December 2026. The claim rests on the group's own leak-site post only; Liberty Mutual has not confirmed it, and ransomware.live flags Redwire as an emerging group whose claims need independent verification.",
+   "timestamp_sgt": "2026-12-03T12:45:00+08:00",
+   "type": "Unverified leak-site claim — ransomware",
+   "unknown": "No confirmation from Liberty Mutual and no independent verification that the data was exfiltrated or is genuine. The compromise date and method are not stated — the listing date is not the compromise date. Whether any of the claimed records belong to customers of banks or brokers that share data with Liberty Mutual is not stated."
+  },
+  {
    "bfsi_impact": "Payment-service credentials were among the stolen material and a finance firm is among the most affected: banks, payment firms and insurers running Next.js or React Server Components should check exposure with CloudSEK’s validation tool, rotate any secret that may have been present in a compromised environment, and treat credentials in the exfiltration log as compromised.",
    "headline": "React2Keys campaign stole 50,000+ credentials from 19,000 Next.js hosts at 400+ organisations, including finance firm Senkadagala Finance",
    "id": "entry-react2keys-cloudsek-20261201",
@@ -3209,8 +3237,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2026-12-03T12:00:00+08:00",
- "next_check_sgt": "2026-12-03T16:00:00+08:00",
- "updated_sgt": "2026-12-03T12:00:00+08:00",
+ "last_checked_sgt": "2026-12-03T16:00:00+08:00",
+ "next_check_sgt": "2026-12-03T20:00:00+08:00",
+ "updated_sgt": "2026-12-03T16:00:00+08:00",
  "version": 1
 }
