@@ -1,6 +1,20 @@
 {
  "breaking": [
   {
+   "bfsi_impact": "A named Singapore brokerage has leaked client trading account numbers, holdings and transaction details alongside NRIC/FIN and passport numbers for about 85,000 clients and applicants — data directly usable for phishing, impersonation and account-takeover attempts against investors. MAS has placed Singapore's financial sector on heightened alert and is following up with UOB Kay Hian and Azalea, whose breach of about 87,000 users was disclosed on 1 December and is already on the wire.",
+   "headline": "UOB Kay Hian discloses breach affecting about 85,000 clients; MAS places financial sector on heightened alert",
+   "id": "breaking-uob-kay-hian-20261203",
+   "known": "UOB Kay Hian Holdings said in a Singapore Exchange filing at 20:50 SGT on 3 December that it identified a cybersecurity incident on 30 November, in which an unauthorised party accessed certain of its systems and the data within them. Evidence shows unauthorised access to, and exfiltration of, personal information held on systems supporting some of its account opening and e-Statement services. Preliminary findings indicate about 85,000 individuals may be affected: about 82,600 e-Statement clients, whose data may include trading account numbers, trust or margin balances, holdings and transaction details; and about 2,400 account applicants, whose data may include names, NRIC/FIN or passport numbers, email addresses, contact information, dates of birth, trading account numbers and employment details. The firm says its key trading and settlement operations continue normally, no login IDs, passwords or one-time passwords were compromised, and there is no evidence of unauthorised trading or movement of client assets. It has notified MAS, the Personal Data Protection Commission and the Singapore Police Force, engaged forensic specialists, and is contacting affected clients. MAS said late on 3 December that it is following up closely with UOB Kay Hian and Azalea Investment Management, that both firms confirmed customers' assets are safe with no unauthorised transactions identified, and that it has placed the financial sector on heightened alert. (SGX filing, 3 December 2026, 20:50 SGT; corroborated by Reuters, Channel News Asia, Business Times and The Straits Times.)",
+   "severity": "high",
+   "source_name": "Channel News Asia, 3 December 2026",
+   "source_url": "https://www.channelnewsasia.com/singapore/mas-uob-kay-hian-azalea-cybersecurity-financial-institution-6602616",
+   "status": "confirmed",
+   "summary": "UOB Kay Hian disclosed in an SGX filing at 20:50 SGT on 3 December that a cybersecurity incident identified on 30 November exfiltrated personal data — including trading account numbers, holdings and transaction details — for about 85,000 clients and applicants. Trading and settlement operations are unaffected and no credentials or client assets are compromised. MAS has placed Singapore's financial sector on heightened alert.",
+   "timestamp_sgt": "2026-12-03T20:50:00+08:00",
+   "type": "Brokerage data breach — Singapore",
+   "unknown": "The attacker, entry method and whether the exfiltrated data has been misused are not stated. The firm says about 85,000 individuals 'may' be affected — the final confirmed count is not yet known."
+  },
+  {
    "bfsi_impact": "A named Japanese regional bank has leaked customer account numbers alongside names, addresses and contact details; the bank says the data alone cannot move funds or show balances, but affected customers face phishing and impersonation risk. The same disclosure covers the group's leasing arm, hit through a subcontractor. This is a separate incident from Hokkoku's 27 November KARTE-linked exposure of 291 user IDs.",
    "headline": "Hokkoku Bank discloses breach of branch-visit reservation system; data of 10,368 customers leaked, including account numbers",
    "id": "breaking-hokkoku-bank-20261203",
@@ -3279,8 +3293,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2026-12-03T20:00:00+08:00",
- "next_check_sgt": "2026-12-04T00:00:00+08:00",
- "updated_sgt": "2026-12-03T20:00:00+08:00",
+ "last_checked_sgt": "2026-12-04T00:00:00+08:00",
+ "next_check_sgt": "2026-12-04T04:00:00+08:00",
+ "updated_sgt": "2026-12-04T00:00:00+08:00",
  "version": 1
 }
