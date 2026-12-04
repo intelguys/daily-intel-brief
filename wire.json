@@ -1081,6 +1081,20 @@
  ],
  "entries": [
   {
+   "bfsi_impact": "Blue Logic is a non-BFSI software firm, but it builds online-payment systems, so a genuine breach could expose payment-processing data or client credentials for its customers — a possible BFSI client angle, as with SoCal Payroll. No data type or volume was stated and the claim is unverified: a listing alone does not establish an intrusion or data theft. Watch for a victim statement, a published data sample or corroborating reporting; if confirmed, promote to breaking.",
+   "headline": "m3rx lists Romanian software firm Blue Logic, which builds online-payment systems; claim unverified",
+   "id": "entry-blue-logic-m3rx-20261204",
+   "known": "Ransomware.live discovered on 4 December 2026 (02:37 UTC / 10:37 SGT) that the m3rx ransomware group had listed Blue Logic (bluelogic.ro), a Romanian software company with more than 24 years of experience specialising in custom ERP solutions, web and mobile applications, online payments and cloud services, on its leak site. No data type, data volume or ransom demand was stated, and no independently verified information confirms the nature or extent of the alleged incident. The company has not confirmed a breach. The listing notes 54 leaked credentials associated with the firm, including 12 classed as critical, and two exposed attack-surface URLs. m3rx is a newly emerging group, flagged as new by ransomware.live. (ransomware.live, 4 December 2026.)",
+   "severity": "watch",
+   "source_name": "ransomware.live, 4 December 2026 (leak-site listing, unconfirmed)",
+   "source_url": "https://ransomware.live/id/Ymx1ZWxvZ2ljLnJvQG0zcng=",
+   "status": "reported / unconfirmed",
+   "summary": "The m3rx ransomware group listed Blue Logic, a Romanian software firm that builds online-payment systems, on its leak site on 4 December 2026. No data type, data volume or ransom demand was stated, and there is no independent confirmation.",
+   "timestamp_sgt": "2026-12-04T10:37:00+08:00",
+   "type": "Unverified ransomware claim — software firm, online payments",
+   "unknown": "Whether an intrusion or data theft actually occurred; what data, if any, was taken; whether a ransom was demanded; the compromise date beyond the 4 December listing."
+  },
+  {
    "bfsi_impact": "SoCal Payroll Services is a payroll and HR outsourcing provider, so a genuine breach could expose employee payroll, tax and bank-detail data for its client employers — directly usable for fraud and impersonation. No data type or volume was stated and the claim is unverified: a listing alone does not establish an intrusion or data theft. Watch for a victim statement, a published data sample or corroborating reporting; if confirmed, promote to breaking.",
    "headline": "m3rx lists US payroll processor SoCal Payroll Services; claim unverified",
    "id": "entry-socal-payroll-m3rx-20261204",
@@ -1163,6 +1177,20 @@
    "timestamp_sgt": "2026-12-04T02:03:00+08:00",
    "type": "Unverified ransomware claim — BFSI outsourcer/BPO",
    "unknown": "Whether Takahashi actually breached Genpact, what data if any it holds, whether any BFSI client data is among it, and whether systems were encrypted; no compromise date beyond the 3 December listing was given."
+  },
+  {
+   "bfsi_impact": "A named financial-services firm (accounting, audit and tax advisory) on a ransomware leak site, but the claim is unverified: a listing alone does not establish an intrusion or data theft. If genuine, client financial and tax data could be exposed. Watch for a victim statement, a published data sample or corroborating reporting; if confirmed, promote to breaking.",
+   "headline": "Everest lists Colombian accounting and advisory firm Russell Bedford Colombia; claim unverified",
+   "id": "entry-russell-bedford-everest-20261203",
+   "known": "Ransomware.live discovered on 3 December 2026 (17:40 UTC / 01:40 SGT 4 December) that the Everest ransomware group had listed Russell Bedford Colombia on its leak site. Russell Bedford Colombia is a professional-services firm providing external audit, tax consulting, outsourcing and business advisory services, and forms part of Russell Bedford International, a global network of independent accounting and consulting firms. No data volume, ransom demand or technical evidence has been published, and no independently verified information confirms the nature or extent of the alleged incident. The firm has not confirmed a breach. SOCRadar RansomwareRadar, DeXpose and ThreatMon reported the same Everest listing. (ransomware.live, 3 December 2026; DeXpose.)",
+   "severity": "watch",
+   "source_name": "ransomware.live, 3 December 2026 (leak-site listing, unconfirmed)",
+   "source_url": "https://www.ransomware.live/id/UnVzc2VsbCBCZWRmb3JkIENvbG9tYmlhQGV2ZXJlc3Q",
+   "status": "reported / unconfirmed",
+   "summary": "The Everest ransomware group listed Russell Bedford Colombia, a Colombian accounting, audit and tax advisory firm, on its leak site on 3 December 2026. No data volume, ransom demand or technical evidence has been published, and there is no independent confirmation.",
+   "timestamp_sgt": "2026-12-04T01:40:00+08:00",
+   "type": "Unverified ransomware claim — accounting / advisory firm",
+   "unknown": "Whether an intrusion or data theft actually occurred; what data, if any, was taken; whether a ransom was demanded; the compromise date beyond the 3 December listing."
   },
   {
    "bfsi_impact": "A named US investment bank on a ransomware leak site, but the claim is unverified: a listing alone does not establish an intrusion or data theft. If genuine, municipal-securities underwriting and client data could be exposed. Watch for a victim statement, published data sample or corroborating report; if confirmed, promote to breaking.",
@@ -3405,8 +3433,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2026-12-04T12:00:00+08:00",
- "next_check_sgt": "2026-12-04T16:00:00+08:00",
- "updated_sgt": "2026-12-04T12:00:00+08:00",
+ "last_checked_sgt": "2026-12-04T16:00:00+08:00",
+ "next_check_sgt": "2026-12-04T20:00:00+08:00",
+ "updated_sgt": "2026-12-04T16:00:00+08:00",
  "version": 1
 }
