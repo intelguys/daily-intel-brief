@@ -1081,6 +1081,48 @@
  ],
  "entries": [
   {
+   "bfsi_impact": "SoCal Payroll Services is a payroll and HR outsourcing provider, so a genuine breach could expose employee payroll, tax and bank-detail data for its client employers — directly usable for fraud and impersonation. No data type or volume was stated and the claim is unverified: a listing alone does not establish an intrusion or data theft. Watch for a victim statement, a published data sample or corroborating reporting; if confirmed, promote to breaking.",
+   "headline": "m3rx lists US payroll processor SoCal Payroll Services; claim unverified",
+   "id": "entry-socal-payroll-m3rx-20261204",
+   "known": "Ransomware.live discovered on 4 December 2026 (02:34 UTC / 10:34 SGT) that the m3rx ransomware group had listed SoCal Payroll Services LLC, a Los Angeles payroll and human-resources outsourcing provider, on its leak site. The listing states no data type, data volume or ransom demand, and no independently verified information confirms the nature or extent of the alleged incident. The company has not confirmed a breach. m3rx is a newly emerging group, flagged as new by ransomware.live. (ransomware.live, 4 December 2026.)",
+   "severity": "watch",
+   "source_name": "ransomware.live, 4 December 2026 (leak-site listing, unconfirmed)",
+   "source_url": "https://ransomware.live/id/c29jYWxwYXkuY29tQG0zcng",
+   "status": "reported / unconfirmed",
+   "summary": "The m3rx ransomware group listed SoCal Payroll Services, a US payroll and HR outsourcing provider, on its leak site on 4 December 2026. No data type, data volume or ransom demand was stated, and there is no independent confirmation.",
+   "timestamp_sgt": "2026-12-04T10:34:00+08:00",
+   "type": "Unverified ransomware claim — payroll processor",
+   "unknown": "Whether an intrusion or data theft actually occurred; what data, if any, was taken; whether a ransom was demanded; the compromise date beyond the 4 December listing."
+  },
+  {
+   "bfsi_impact": "Yum! Brands / Taco Bell is a non-BFSI restaurant operator, but the listing claims 47,899 customer payment-card records among the alleged data — data directly usable for card fraud. Included as a watch entry for the payment-data angle only, as with Arhaus; treat as unverified until a primary source confirms it. Inception is a new group whose bulk claims against household names are unverified, so the claim itself should be treated with caution. Card issuers should watch for a company statement, a published sample or fraud reports tied to the claim.",
+   "headline": "Inception lists Yum! Brands / Taco Bell, claiming 47,899 payment-card records; claim unverified",
+   "id": "entry-yum-brands-inception-20261204",
+   "known": "RansomLook observed on 4 December 2026 (02:16 UTC / 10:16 SGT) that the Inception ransomware group had listed Yum! Brands, Inc. / Taco Bell Corporation on its leak site. The listing claims 3.22 TB and 1,679,691 files, including 1,419,788 unique Social Security numbers, 670,516 payroll rows and 99,992 customer order files with 47,899 payment-card records, with a publication deadline of 5 December 2026. No independently verified information confirms the nature or extent of the alleged incident, and the company has not confirmed a breach. Inception is a new group (24 posts since about 17 November) whose pattern is bulk claims of complete exfiltration against household names at very large volumes; the claim should be treated with caution. (RansomLook, 4 December 2026.)",
+   "severity": "watch",
+   "source_name": "RansomLook, 4 December 2026 (leak-site listing, unconfirmed)",
+   "source_url": "https://www.ransomlook.io/group/inception",
+   "status": "reported / unconfirmed",
+   "summary": "The Inception ransomware group listed Yum! Brands / Taco Bell on its leak site on 4 December 2026, claiming 3.22 TB of data including 47,899 customer payment-card records. Non-BFSI victim, included as a watch entry for the payment-data angle; the claim is unverified and the group is new with a pattern of bulk mega-corp claims.",
+   "timestamp_sgt": "2026-12-04T10:16:00+08:00",
+   "type": "Unverified ransomware claim — restaurant operator, customer payment data",
+   "unknown": "Whether an intrusion or data theft actually occurred; what data, if any, was taken; whether payment records were genuinely accessed; the compromise date beyond the 4 December listing."
+  },
+  {
+   "bfsi_impact": "Join Autopilot is an investing app that copies disclosed trades into users' brokerage accounts, run by an SEC-registered adviser, so a genuine breach could expose investor account and brokerage-linkage data. No data type or volume was stated and the claim is unverified: a listing alone does not establish an intrusion or data theft. Kotik is a brand-new group, so treat the claim with caution. Watch for a victim statement, a published data sample or corroborating reporting; if confirmed, promote to breaking.",
+   "headline": "Kotik lists investing app Join Autopilot; claim unverified",
+   "id": "entry-join-autopilot-kotik-20261204",
+   "known": "RansomLook observed on 4 December 2026 (01:47 UTC / 09:47 SGT) that the Kotik ransomware group had listed Join Autopilot (joinautopilot.com), a US investing app that copies the disclosed trades of politicians and money managers into users' brokerage accounts, on its leak site. Autopilot claims more than 200,000 investors and over US$1 billion in assets under management; advice is provided by SEC-registered Autopilot Advisers, LLC. No data type, data volume or ransom demand was stated on the listing, and no independently verified information confirms the nature or extent of the alleged incident. The company has not confirmed a breach. Kotik is a brand-new group with four posts all time, all published on 4 December. (RansomLook, 4 December 2026.)",
+   "severity": "watch",
+   "source_name": "RansomLook, 4 December 2026 (leak-site listing, unconfirmed)",
+   "source_url": "https://www.ransomlook.io/group/kotik",
+   "status": "reported / unconfirmed",
+   "summary": "The Kotik ransomware group listed Join Autopilot, a US investing app run by an SEC-registered adviser, on its leak site on 4 December 2026. No data type, data volume or ransom demand was stated, and there is no independent confirmation.",
+   "timestamp_sgt": "2026-12-04T09:47:00+08:00",
+   "type": "Unverified ransomware claim — investing app / fintech",
+   "unknown": "Whether an intrusion or data theft actually occurred; what data, if any, was taken; whether a ransom was demanded; the compromise date beyond the 4 December listing."
+  },
+  {
    "bfsi_impact": "Arhaus is a non-BFSI retailer, but the listing claims 25,789 customer payment records (card brand, last four digits, expiry and gateway token) — data directly usable for card fraud. Included as a watch entry for the payment-data angle only; treat as unverified until a primary source confirms it. Card issuers should watch for a company statement, a published sample or fraud reports tied to the claim.",
    "headline": "Emperador lists US retailer Arhaus, claiming 25,789 customer payment records; claim unverified",
    "id": "entry-arhaus-emperador-20261203",
@@ -3363,8 +3405,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2026-12-04T08:00:00+08:00",
- "next_check_sgt": "2026-12-04T12:00:00+08:00",
- "updated_sgt": "2026-12-04T08:00:00+08:00",
+ "last_checked_sgt": "2026-12-04T12:00:00+08:00",
+ "next_check_sgt": "2026-12-04T16:00:00+08:00",
+ "updated_sgt": "2026-12-04T12:00:00+08:00",
  "version": 1
 }
