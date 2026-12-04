@@ -1081,6 +1081,76 @@
  ],
  "entries": [
   {
+   "bfsi_impact": "Arhaus is a non-BFSI retailer, but the listing claims 25,789 customer payment records (card brand, last four digits, expiry and gateway token) — data directly usable for card fraud. Included as a watch entry for the payment-data angle only; treat as unverified until a primary source confirms it. Card issuers should watch for a company statement, a published sample or fraud reports tied to the claim.",
+   "headline": "Emperador lists US retailer Arhaus, claiming 25,789 customer payment records; claim unverified",
+   "id": "entry-arhaus-emperador-20261203",
+   "known": "Ransomware.live discovered on 3 December 2026 (22:22 UTC / 06:22 SGT 4 December) that the Emperador ransomware group had listed Arhaus, a US furniture retailer, on its leak site. The listing claims the group's data includes the full customer database of 1,393,267 records, including 25,789 customer payment details (card brand, last four digits, expiry date and payment-gateway token), and states a demand of US$250,000 in BTC/XMR. No independently verified information confirms the nature or extent of the alleged incident, and the company has not confirmed a breach. (ransomware.live, 3 December 2026.)",
+   "severity": "watch",
+   "source_name": "ransomware.live, 3 December 2026 (leak-site listing, unconfirmed)",
+   "source_url": "https://ransomware.live/id/QXJoYXVzQGVtcGVyYWRvcg",
+   "status": "reported / unconfirmed",
+   "summary": "The Emperador ransomware group listed US furniture retailer Arhaus on its leak site on 3 December 2026, claiming the full customer database (1,393,267 records) including 25,789 customer payment details (card brand, last four digits, expiry and gateway token), with a US$250,000 demand. Non-BFSI victim, included as a watch entry for the payment-data angle; the claim is unverified.",
+   "timestamp_sgt": "2026-12-04T06:22:00+08:00",
+   "type": "Unverified ransomware claim — retailer, customer payment data",
+   "unknown": "Whether an intrusion or data theft actually occurred; what data, if any, was taken; whether payment records were genuinely accessed; the compromise date beyond the 3 December listing."
+  },
+  {
+   "bfsi_impact": "Negofin SAECA is an Argentine financial services and lending company, so a genuine breach could expose client financial data. The listing states no data type or volume, and the claim is unverified: a listing alone does not establish an intrusion or data theft. Watch for a victim statement, published data sample or corroborating report; if confirmed, promote to breaking.",
+   "headline": "Qilin lists Argentine financial services firm Negofin SAECA; claim unverified",
+   "id": "entry-negofin-saeca-qilin-20261203",
+   "known": "Ransomware.live discovered on 3 December 2026 (22:12 UTC / 06:12 SGT 4 December) that the Qilin ransomware group had listed Negofin SAECA, an Argentine financial services and lending company, on its leak site. No data type, data volume, ransom demand or technical evidence has been published, and no independently verified information confirms the nature or extent of the alleged incident. The company has not confirmed a breach. (ransomware.live, 3 December 2026.)",
+   "severity": "watch",
+   "source_name": "ransomware.live, 3 December 2026 (leak-site listing, unconfirmed)",
+   "source_url": "https://ransomware.live/id/TmVnb2ZpbiBTQUVDQUBxaWxpbg",
+   "status": "reported / unconfirmed",
+   "summary": "The Qilin ransomware group listed Negofin SAECA, an Argentine financial services and lending company, on its leak site on 3 December 2026. No data type, data volume, ransom demand or technical evidence has been published, and there is no independent confirmation.",
+   "timestamp_sgt": "2026-12-04T06:12:00+08:00",
+   "type": "Unverified ransomware claim — financial services/lending",
+   "unknown": "Whether an intrusion or data theft actually occurred; what data, if any, was taken; whether a ransom was demanded; the compromise date beyond the 3 December listing."
+  },
+  {
+   "bfsi_impact": "Genpact is a major outsourcing provider to banks and insurers, so a genuine breach could expose BFSI client operations and employee identity data usable for fraud and impersonation. The claimed records are employee Social Security numbers, dates of birth and salary data — directly usable for identity theft and tax fraud. Treat as unverified until Genpact or a primary source confirms it; watch for a company statement, a published sample, or publication at the 19 December deadline.",
+   "headline": "Takahashi lists Genpact, a major BFSI outsourcer, claiming 50,578 SSNs; claim unverified",
+   "id": "entry-genpact-takahashi-20261203",
+   "known": "Ransomware.live discovered on 3 December 2026 (18:03 UTC / 02:03 SGT 4 December) that the Takahashi ransomware group had listed Genpact, a global professional-services and business-process outsourcing provider with about 55,000 employees, on its leak site. The listing claims the group holds 50,578 Social Security numbers, 50,402 dates of birth and 11,358 salary records, and gives a publication deadline of 19 December 2026. Takahashi is a newly emerging group and the claim is unverified; Genpact has not confirmed a breach. (ransomware.live, 3 December 2026; pulse.kalir.io.)",
+   "severity": "watch",
+   "source_name": "ransomware.live, 3 December 2026 (leak-site listing, unconfirmed)",
+   "source_url": "https://www.ransomware.live/id/R2VucGFjdEB0YWthaGFzaGk=",
+   "status": "reported / unconfirmed",
+   "summary": "The Takahashi ransomware group listed Genpact, a global professional-services and BPO provider, on its leak site on 3 December 2026, claiming 50,578 Social Security numbers, 50,402 dates of birth and 11,358 salary records, with publication threatened for 19 December 2026. The claim is unverified and Genpact has not confirmed a breach.",
+   "timestamp_sgt": "2026-12-04T02:03:00+08:00",
+   "type": "Unverified ransomware claim — BFSI outsourcer/BPO",
+   "unknown": "Whether Takahashi actually breached Genpact, what data if any it holds, whether any BFSI client data is among it, and whether systems were encrypted; no compromise date beyond the 3 December listing was given."
+  },
+  {
+   "bfsi_impact": "A named US investment bank on a ransomware leak site, but the claim is unverified: a listing alone does not establish an intrusion or data theft. If genuine, municipal-securities underwriting and client data could be exposed. Watch for a victim statement, published data sample or corroborating report; if confirmed, promote to breaking.",
+   "headline": "Everest lists US municipal-bond investment bank Roosevelt & Cross; claim unverified",
+   "id": "entry-roosevelt-cross-everest-20261203",
+   "known": "Ransomware.live discovered on 3 December 2026 (17:39 UTC / 01:39 SGT 4 December) that the Everest ransomware group had listed Roosevelt & Cross on its leak site. Roosevelt & Cross is an American investment bank specialising in municipal bonds, founded in 1946 and headquartered in New York City, acting as underwriter and dealer in municipal securities for state and local governments, municipalities and public agencies across the United States. No data volume, ransom demand or technical evidence has been published, and no independently verified information confirms the nature or extent of the alleged incident. ThreatMon reported the listing the same day, classing the victim as Finance. The firm has not confirmed a breach. (ransomware.live, 3 December 2026; ThreatMon via Undercode News.)",
+   "severity": "watch",
+   "source_name": "ransomware.live, 3 December 2026; ThreatMon via Undercode News",
+   "source_url": "https://www.ransomware.live/id/Um9vc2V2ZWx0ICYgQ3Jvc3NAZXZlcmVzdA",
+   "status": "reported / unconfirmed",
+   "summary": "The Everest ransomware group listed Roosevelt & Cross, a US municipal-bond investment bank, as a new victim on its leak site on 3 December 2026. No data volume, ransom demand or technical evidence has been published, and there is no independent confirmation.",
+   "timestamp_sgt": "2026-12-04T01:39:00+08:00",
+   "type": "Unverified ransomware claim — investment bank",
+   "unknown": "Whether an intrusion or data theft actually occurred; what data, if any, was taken; whether a ransom was demanded; the compromise date beyond the 3 December listing."
+  },
+  {
+   "bfsi_impact": "A digital-asset custodian holding crypto for exchanges, funds and payment firms is a financial-infrastructure victim: if genuine, client wallet and custody data could be exposed, with knock-on risk for the institutions that rely on it. Treat as unverified until the firm or a primary source confirms it; watch for a company statement or a published data sample.",
+   "headline": "Everest lists Singapore digital-asset custodian Cobo Group; claim unverified",
+   "id": "entry-cobo-group-everest-20261203",
+   "known": "Ransomware.live discovered on 3 December 2026 (17:39 UTC / 01:39 SGT 4 December) that the Everest ransomware group had listed Cobo Group on its leak site. Cobo Group is a Singapore-based digital-asset custodian and wallet-infrastructure provider, founded in 2017, serving more than 1,000 institutional clients including exchanges, funds and payment firms, and describing itself as Asia Pacific's largest digital-asset custodian. No data volume, ransom demand or technical evidence has been published, and no independently verified information confirms the nature or extent of the alleged incident. The firm has not confirmed a breach. (ransomware.live, 3 December 2026; cobo.com.)",
+   "severity": "watch",
+   "source_name": "ransomware.live, 3 December 2026 (leak-site listing, unconfirmed)",
+   "source_url": "https://www.ransomware.live/id/Q29ibyBHcm91cEBldmVyZXN0",
+   "status": "reported / unconfirmed",
+   "summary": "The Everest ransomware group listed Cobo Group, a Singapore digital-asset custodian serving more than 1,000 institutional clients, as a new victim on its leak site on 3 December 2026. No data volume, ransom demand or technical evidence has been published, and there is no independent confirmation.",
+   "timestamp_sgt": "2026-12-04T01:39:00+08:00",
+   "type": "Unverified ransomware claim — digital-asset custodian",
+   "unknown": "Whether an intrusion or data theft actually occurred; what data, if any, was taken; whether client crypto assets or keys are affected; whether a ransom was demanded; the compromise date beyond the 3 December listing."
+  },
+  {
    "bfsi_impact": "NVIDIA is a major supplier of AI infrastructure to banks and payment firms, and the claimed haul includes joint projects with Oracle, Meta and other customers plus NDA-protected software and technology roadmaps. If genuine, financial firms running NVIDIA-based AI or data-centre deployments should watch for downstream exposure of shared project material and for phishing or impersonation built on it. Until verified, treat this as an unconfirmed claim, not a confirmed breach.",
    "headline": "INC Ransom claims about 650 GB theft from NVIDIA, including AI chip roadmaps",
    "id": "entry-nvidia-inc-ransom-20261203",
@@ -3293,8 +3363,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2026-12-04T00:00:00+08:00",
- "next_check_sgt": "2026-12-04T04:00:00+08:00",
- "updated_sgt": "2026-12-04T00:00:00+08:00",
+ "last_checked_sgt": "2026-12-04T08:00:00+08:00",
+ "next_check_sgt": "2026-12-04T12:00:00+08:00",
+ "updated_sgt": "2026-12-04T08:00:00+08:00",
  "version": 1
 }
