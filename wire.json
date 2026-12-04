@@ -1095,6 +1095,76 @@
  ],
  "entries": [
   {
+   "bfsi_impact": "Logan Growth Advisors is a Dallas M&A advisory firm holding client contract data, quality-of-earnings work and deal/investor material for founder-owned lower-middle-market businesses. An unverified INC Ransom claim against a financial advisory firm; watch for a victim statement, a published data sample or corroborating reporting. If confirmed with client financial data, promote to breaking.",
+   "headline": "INC Ransom lists Dallas M&A advisory Logan Growth Advisors; claims 150+ GB of contract and client data, unverified",
+   "id": "entry-logan-growth-advisors-incransom-20261204",
+   "known": "Ransomware.live recorded at 14:43 UTC (22:43 SGT) on 4 December 2026 that INC Ransom had listed logangrowth.com (Logan Growth Advisors LLC, Dallas, Texas), an M&A advisory firm for founder-owned lower-middle-market businesses, on its leak site. The group claims '150+gb contract/client data'. Ransomware.live estimates the attack date as 3 November 2026, a 31-day attack-to-claim delay it flags as unusually long. No data sample was published and the volume is unverified. The firm has not confirmed a breach and no independent confirmation exists. (Ransomware.live / RansomLook, 4 December 2026.)",
+   "severity": "watch",
+   "source_name": "Ransomware.live / RansomLook, 4 December 2026 (leak-site listing, unconfirmed)",
+   "source_url": "https://www.ransomware.live/id/bG9nYW5ncm93dGguY29tQGluY3JhbnNvbQ",
+   "status": "reported / unconfirmed",
+   "summary": "INC Ransom listed Dallas M&A advisory firm Logan Growth Advisors on its leak site on 4 December 2026 at 22:43 SGT, claiming 150+ GB of contract and client data. No sample was published and the claim is unverified.",
+   "timestamp_sgt": "2026-12-04T22:43:00+08:00",
+   "type": "Unverified ransomware claim — financial advisory, USA",
+   "unknown": "Whether an intrusion or data theft actually occurred; whether the claimed 150+ GB is genuine; what data, if any, was taken, including any client financial data; whether a ransom was demanded; why the claim surfaced 31 days after the estimated attack date."
+  },
+  {
+   "bfsi_impact": "Everest says publication of 1.5 million files from a large US insurance company has begun — a sector event even with the victim unnamed, since insurer data is directly usable for fraud and impersonation. Watch for the victim to be identified, a data sample, or a victim statement; if the insurer is identified and the leak is confirmed, promote to breaking.",
+   "headline": "Everest begins publishing 1.5 million files said to be from a large US insurance company; victim unnamed, claim unverified",
+   "id": "entry-everest-us-insurer-unnamed-20261204",
+   "known": "RansomLook recorded at 14:15:50 UTC (22:15:50 SGT) on 4 December 2026 that Everest had listed 'Publication Has Begun: 1.5 Million Files From a Large US Insurance Company' on its leak site; ransomware.live first saw the listing at 12:35 UTC (20:35 SGT). The victim is not named in the listing, so no confirmation is possible from the listing alone, and no data sample or file inventory has been independently verified. Cyber Threat Intelligence records the listing as disclosed 4 December 2026 in the Financial Services sector, with Everest as the claiming group. Publication has begun, rather than merely being threatened. (RansomLook / ransomware.live / Cyber Threat Intelligence, 4 December 2026.)",
+   "severity": "watch",
+   "source_name": "RansomLook / Cyber Threat Intelligence, 4 December 2026 (leak-site listing, unconfirmed)",
+   "source_url": "https://cyberthreatintelligence.net/ransomware-victim/publication-has-begun-1-5-million-files-from-a-large-us-insu-everest-2026",
+   "status": "reported / unconfirmed",
+   "summary": "Everest began publishing what it says are 1.5 million files from a large US insurance company on 4 December 2026 at 22:15 SGT. The victim is unnamed, no sample has been verified, and the claim is unconfirmed.",
+   "timestamp_sgt": "2026-12-04T22:15:50+08:00",
+   "type": "Unverified ransomware claim — insurer, USA, victim unnamed",
+   "unknown": "Which insurer, if any, was attacked; whether an intrusion or data theft actually occurred; whether the claimed 1.5 million files are genuine; what data they contain; whether a ransom was demanded."
+  },
+  {
+   "bfsi_impact": "Zenfirst is a French treasury and invoicing SaaS that connects to clients' bank accounts and syncs bank-account and accounting data for more than 1,000 companies. An unverified Alduin claim against a fintech holding client banking data; watch for a victim statement, a published data sample or corroborating reporting. If confirmed with client banking data, promote to breaking.",
+   "headline": "Alduin lists French fintech Zenfirst, which syncs clients' bank accounts; claims about 4,400 records, unverified",
+   "id": "entry-zenfirst-alduin-20261204",
+   "known": "RansomLook recorded at 13:45:40 UTC (21:45:40 SGT) on 4 December 2026 that Alduin had listed Zenfirst, a French treasury and invoicing SaaS (Bordeaux, founded 2020; more than 1,000 companies) that connects to clients' bank accounts and builds cash-flow forecasts, on its leak site. The group claims about 4,400 records; the contents are not described and no data sample was published. The claim is unverified and Zenfirst has issued no public statement. (RansomLook, 4 December 2026.)",
+   "severity": "watch",
+   "source_name": "RansomLook, 4 December 2026 (leak-site listing, unconfirmed)",
+   "source_url": "https://www.ransomlook.io/recent",
+   "status": "reported / unconfirmed",
+   "summary": "Alduin listed French fintech Zenfirst, which syncs clients' bank accounts, on its leak site on 4 December 2026 at 21:45 SGT, claiming about 4,400 records. No sample was published and the claim is unverified.",
+   "timestamp_sgt": "2026-12-04T21:45:40+08:00",
+   "type": "Unverified ransomware claim — fintech, France",
+   "unknown": "Whether an intrusion or data theft actually occurred; whether the claimed 4,400 records are genuine; what data, if any, was taken, including any client banking data; whether a ransom was demanded; the compromise date beyond the 4 December listing."
+  },
+  {
+   "bfsi_impact": "ACF Assurances is a French insurance broker selling health, provident, retirement, savings and investment products; the claim concerns policyholder data. An unverified Alduin claim; watch for a victim statement, a published data sample or corroborating reporting. If confirmed, promote to breaking. The dating matters: this is a re-listing of a claim first made in early November, not evidence of a fresh intrusion.",
+   "headline": "Alduin re-lists French insurance broker ACF Assurances; claims about 23,000 policyholder records, unverified",
+   "id": "entry-acf-assurances-alduin-20261204",
+   "known": "RansomLook recorded at 13:35:48 UTC (21:35:48 SGT) on 4 December 2026 that Alduin had listed ACF Assurances, a French insurance broker (courtier en assurance, ORIAS-registered no. 14002155, Pierrefitte-sur-Seine) selling health, provident, retirement, savings and investment products, on its leak site, claiming about 23,000 records. Brandefense ATLAS records the same claim as a forum post offering policyholder data allegedly associated with ACF Assurances — a roughly 6,784 KB .jsonl file of about 23,000 records, with the sample hidden behind a reply-to-view wall — and last updated that record on 5 November 2026. The 4 December RansomLook post is therefore a re-listing of a claim first made in early November, not evidence of a new intrusion. No victim statement exists and the claim is unverified. (RansomLook / Brandefense ATLAS, 4 December 2026.)",
+   "severity": "watch",
+   "source_name": "RansomLook / Brandefense ATLAS, 4 December 2026 (leak-site listing, unconfirmed)",
+   "source_url": "https://atlas.brandefense.io/threat-actors-database/alduin",
+   "status": "reported / unconfirmed",
+   "summary": "Alduin re-listed French insurance broker ACF Assurances on its leak site on 4 December 2026 at 21:35 SGT, claiming about 23,000 policyholder records. The same claim was already being made in early November, so this is a re-listing, not a fresh breach; it remains unverified.",
+   "timestamp_sgt": "2026-12-04T21:35:48+08:00",
+   "type": "Unverified ransomware claim — insurance broker, France (re-listing)",
+   "unknown": "Whether an intrusion or data theft actually occurred; whether the claimed 23,000 records are genuine; what data, if any, was taken; whether a ransom was demanded; the original compromise date, beyond the early-November first claim."
+  },
+  {
+   "bfsi_impact": "AFIB is the French professional association of banking and insurance intermediaries (courtiers COBSP / MIOBSP). An unverified Alduin claim against a BFSI sector body; watch for a statement from AFIB, a published data sample or corroborating reporting. If confirmed, promote to breaking.",
+   "headline": "Alduin lists AFIB, the French association of banking and insurance intermediaries; claims about 3,800 records, unverified",
+   "id": "entry-afib-alduin-20261204",
+   "known": "RansomLook recorded at 13:34:10 UTC (21:34:10 SGT) on 4 December 2026 that Alduin had listed L'Association francaise des intermediaires en bancassurance (AFIB), the French professional association of banking and insurance intermediaries founded in 1997, on its leak site, claiming about 3,800 records. The contents are not described and no data sample was published. The claim is unverified and AFIB has issued no public statement. Note: the French prudential supervisor ACPR withdrew AFIB's approval as an association for insurance brokers effective 12 July 2025; it remains active as a professional association. (RansomLook, 4 December 2026.)",
+   "severity": "watch",
+   "source_name": "RansomLook, 4 December 2026 (leak-site listing, unconfirmed)",
+   "source_url": "https://www.ransomlook.io/recent",
+   "status": "reported / unconfirmed",
+   "summary": "Alduin listed AFIB, the French association of banking and insurance intermediaries, on its leak site on 4 December 2026 at 21:34 SGT, claiming about 3,800 records. No sample was published and the claim is unverified.",
+   "timestamp_sgt": "2026-12-04T21:34:10+08:00",
+   "type": "Unverified ransomware claim — BFSI sector body, France",
+   "unknown": "Whether an intrusion or data theft actually occurred; whether the claimed 3,800 records are genuine; what data, if any, was taken; whether a ransom was demanded; the compromise date beyond the 4 December listing."
+  },
+  {
    "bfsi_impact": "Banco de San Juan S.A. is a regional Argentine commercial bank and financial agent of San Juan province for tax collection, provincial treasury accounts and public-sector payroll. An unverified ransomware claim against a bank with public-sector payment responsibilities; watch for a victim statement, a published data sample or corroborating reporting. If confirmed, promote to breaking.",
    "headline": "Banco de San Juan (Argentina) listed on a ransomware leak site; claim unverified, group attribution disputed",
    "id": "entry-banco-de-san-juan-20261204",
@@ -3475,8 +3545,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2026-12-04T20:00:00+08:00",
- "next_check_sgt": "2026-12-05T00:00:00+08:00",
- "updated_sgt": "2026-12-04T20:00:00+08:00",
+ "last_checked_sgt": "2026-12-05T00:00:00+08:00",
+ "next_check_sgt": "2026-12-05T04:00:00+08:00",
+ "updated_sgt": "2026-12-05T00:00:00+08:00",
  "version": 1
 }
