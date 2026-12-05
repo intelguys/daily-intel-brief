@@ -1109,6 +1109,20 @@
  ],
  "entries": [
   {
+   "bfsi_impact": "Direct payment-rail and OTP risk: a live Chilean banking rail accepted fraudulent payouts, and SMS one-time passcodes for Chilean banks and pension funds were readable by the operator. BFSI firms relying on SMS OTP should treat SMS-based authentication as exposed where gateways are compromised. Watch for a bank or regulator statement and for the same tooling surfacing elsewhere in Latin America.",
+   "headline": "Operation Silent Payout: ~US$265,000 stolen through a live Chilean banking rail; three SMS gateways compromised for OTP interception",
+   "id": "entry-operation-silent-payout-20261203",
+   "known": "Hunt.io published research on 3 December 2026 (re-reported by SecurityAffairs on 4 December at 22:45 SGT) describing a coordinated operation against financial institutions and payment platforms in at least nine countries. A stolen Rails signing key and mTLS payment certificate were used to push CLP 249 million (about US$265,000) in 49 payouts through a live Chilean banking rail in under an hour; Hunt.io describes the theft as confirmed, with genuine transaction IDs. Three Chilean SMS gateways were compromised and consolidated into a single OTP-interception tool; the first gateway is a bulk-messaging platform used by Chilean banks, AFPs (pension funds) and retailers for transactional SMS including one-time passcodes. A Latin American payment processor was intruded, with Keycloak impersonation and a confirmed Log4Shell callback. Findings were shared with the relevant national CERTs before publication. No bank or payment-processor victim is named. This is a late catch: the report predates the 5 December wire checks but was not captured until this check. (Hunt.io, 3 December 2026; SecurityAffairs, 4 December 2026.)",
+   "severity": "watch",
+   "source_name": "Hunt.io, 3 December 2026 (researcher report, unconfirmed by a named victim)",
+   "source_url": "https://hunt.io/blog/operation-silent-payout-payment-fraud-latin-america",
+   "status": "reported / unconfirmed",
+   "summary": "Hunt.io research published 3 December 2026 describes 'Operation Silent Payout': about US$265,000 stolen via a live Chilean banking rail using a stolen Rails signing key and mTLS certificate, with three Chilean SMS gateways compromised for OTP interception. No victim is named and no bank or regulator has confirmed the theft; researcher report only.",
+   "timestamp_sgt": "2026-12-04T22:45:00+08:00",
+   "type": "Payment-rail fraud operation - Chile / Latin America",
+   "unknown": "Which banks, AFPs or payment processor were affected; whether the compromised Chilean SMS gateways have confirmed the intrusion; the exact publication hour of the Hunt.io report (not shown on its page); whether the operation is ongoing."
+  },
+  {
    "bfsi_impact": "Mariner Investment Group is a US global investment firm managing hedge funds, fixed income and alternative investments. An unverified Scarlettgroup claim against an asset manager; watch for a victim statement, a published data sample or corroborating reporting. If confirmed with client or fund data, promote to breaking.",
    "headline": "Scarlettgroup lists US asset manager Mariner Investment Group; claim unverified, no victim statement",
    "id": "entry-mariner-investment-group-scarlettgroup-20261205",
@@ -3657,8 +3671,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2026-12-05T08:00:00+08:00",
- "next_check_sgt": "2026-12-05T12:00:00+08:00",
- "updated_sgt": "2026-12-05T08:00:00+08:00",
+ "last_checked_sgt": "2026-12-05T12:00:00+08:00",
+ "next_check_sgt": "2026-12-05T16:00:00+08:00",
+ "updated_sgt": "2026-12-05T12:00:00+08:00",
  "version": 1
 }
