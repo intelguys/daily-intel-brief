@@ -1,6 +1,20 @@
 {
  "breaking": [
   {
+   "bfsi_impact": "HKICPA is Hong Kong's statutory accountancy body, so the theft of identity document numbers and contact details for about 110,000 finance professionals is directly usable for identity fraud, phishing and impersonation against members and the clients they serve. Watch for the AFRC-ordered report, any confirmation of a dark-web sale, and fraud reports tied to the stolen data.",
+   "headline": "Hong Kong Institute of Certified Public Accountants confirms breach; data of about 110,000 members and students stolen, including identity document numbers",
+   "id": "breaking-hkicpa-20261205",
+   "known": "The Hong Kong Institute of Certified Public Accountants (HKICPA) said on 5 December 2026 that it became aware of a cybersecurity incident on 4 December, and that preliminary investigation confirmed some of its systems were maliciously breached by hackers, with data of around 110,000 current and former members and student members accessed and obtained unlawfully. The data includes names, identity document numbers, correspondence addresses, telephone numbers and email addresses; the Privacy Commissioner says it also included gender, dates of birth and marital status. The institute activated its emergency response mechanism, strengthened firewall and network monitoring, reset relevant system and account passwords, and launched a comprehensive security assessment. It reported the incident to the Hong Kong Police and notified the Office of the Privacy Commissioner for Personal Data, which has opened a probe, and the Accounting and Financial Reporting Council, which has ordered a report within four weeks. Affected individuals are being notified by email in batches; the full scope is still under investigation. (HKICPA statement, 5 December 2026; The Standard, 5 December 2026.)",
+   "severity": "high",
+   "source_name": "HKICPA statement, 5 December 2026",
+   "source_url": "https://www.hkicpa.org.hk/en/News/News-Release/20261204_Data-Security-Incident",
+   "status": "confirmed",
+   "summary": "The Hong Kong Institute of Certified Public Accountants said on 5 December 2026 that hackers maliciously breached some of its systems after it became aware of the incident on 4 December, unlawfully obtaining personal data of around 110,000 current and former members and student members, including identity document numbers. It has reported the incident to the police, the Privacy Commissioner and the Accounting and Financial Reporting Council.",
+   "timestamp_sgt": "2026-12-05T02:37:20+08:00",
+   "type": "Accountancy body data breach — Hong Kong",
+   "unknown": "Which actor was responsible and how they gained access; whether the data is being offered for sale on the dark web, as one local report (i-cable) claims; whether any fraud has resulted from the stolen data; the full scope of the impact."
+  },
+  {
    "bfsi_impact": "SISP is Cabo Verde's interbank and payment-systems operator, so a compromise of its infrastructure touches cards across the country's banks; BAI Cabo Verde is a named affected bank and has already blocked the affected cards. Card data is directly usable for fraud and impersonation, though SISP says the data taken does not include what is needed to carry out a transaction and payment services were not affected. Watch for the regulator's findings, further bank statements, and any fraud reports tied to the affected cards.",
    "headline": "Cabo Verde interbank payments operator SISP confirms security incident affecting a restricted set of bank cards; payment services unaffected",
    "id": "breaking-sisp-cabo-verde-20261205",
@@ -1108,6 +1122,20 @@
   }
  ],
  "entries": [
+  {
+   "bfsi_impact": "Connor Group advises on IPOs, mergers and acquisitions and financial reporting, so genuine access could expose confidential transaction documents belonging to its clients. Watch for a victim statement, a published data sample or corroborating reporting. If confirmed with client data, promote to breaking.",
+   "headline": "Handsome Boy Hacking Club lists US IPO/M&A advisory firm Connor Group; claim unverified, disclosure countdown now passed with no publication reported",
+   "id": "entry-connor-group-hbhc-20261205",
+   "known": "The Handsome Boy Hacking Club (HBHC) listed Connor Group, a California-based professional services firm specialising in IPO advisory, mergers and acquisitions and financial consulting, on its dark-web leak site on 4 December 2026, with a disclosure countdown reportedly expiring around 5 December. Neither the nature nor the volume of the allegedly compromised information was disclosed, and Connor Group has not publicly confirmed a cybersecurity incident. HBHC previously claimed the FIFA incident; FIFA confirmed a cyberattack but did not publicly attribute it to HBHC. As of the 20:00 SGT check on 5 December, no data publication has been reported. (Undercode News, 5 December 2026.)",
+   "severity": "watch",
+   "source_name": "Undercode News, 5 December 2026 (leak-site listing, unconfirmed)",
+   "source_url": "https://undercodenews.com/handsome-boy-hacking-club-targets-connor-group-in-new-extortion-listing-raising-concerns-over-confidential-ipo-and-ma-client-data-video/",
+   "status": "reported / unconfirmed",
+   "summary": "The Handsome Boy Hacking Club listed Connor Group, a California-based IPO advisory, M&A and financial consulting firm, on its dark-web leak site on 4 December 2026, with a disclosure countdown reportedly expiring around 5 December. The claim is unverified, no data volume was disclosed and the firm has not confirmed an incident; no publication has been reported as of the 20:00 SGT check.",
+   "timestamp_sgt": "2026-12-04T12:00:00+08:00",
+   "type": "Unverified ransomware claim — financial advisory firm, USA",
+   "unknown": "Whether an intrusion or data theft actually occurred; what data, if any, was taken, including any confidential IPO or M&A client documents; whether a ransom was demanded; whether data will be published now that the countdown has passed."
+  },
   {
    "bfsi_impact": "If genuine, a major US property and casualty insurer's customer records — names, home addresses, property details and claim information, plus customer home photos — have now reportedly been published by a ransomware group. Insurers should watch for phishing built on the exposed personal data; banks and brokers that share customer data with Liberty Mutual should check their exposure. Until verified, treat this as an unconfirmed claim, not a confirmed breach.",
    "headline": "Redwire reports it has published data it claims was stolen from US insurer Liberty Mutual",
@@ -3671,8 +3699,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2026-12-05T16:00:00+08:00",
- "next_check_sgt": "2026-12-05T20:00:00+08:00",
- "updated_sgt": "2026-12-05T16:00:00+08:00",
+ "last_checked_sgt": "2026-12-05T20:00:00+08:00",
+ "next_check_sgt": "2026-12-06T00:00:00+08:00",
+ "updated_sgt": "2026-12-05T20:00:00+08:00",
  "version": 1
 }
