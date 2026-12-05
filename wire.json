@@ -1109,6 +1109,20 @@
  ],
  "entries": [
   {
+   "bfsi_impact": "If genuine, a major US property and casualty insurer's customer records — names, home addresses, property details and claim information, plus customer home photos — have now reportedly been published by a ransomware group. Insurers should watch for phishing built on the exposed personal data; banks and brokers that share customer data with Liberty Mutual should check their exposure. Until verified, treat this as an unconfirmed claim, not a confirmed breach.",
+   "headline": "Redwire reports it has published data it claims was stolen from US insurer Liberty Mutual",
+   "id": "entry-liberty-mutual-redwire-20261203",
+   "known": "The Redwire ransomware group listed Liberty Mutual on its leak site; the listing was discovered on 3 December at 04:45 UTC (12:45 SGT). The post claims the group holds 53 GB of data: about 165,000 insurance project records with customer names, home addresses, property details, conditions and claim information, and about 255,000 customer home photos (interiors, exteriors, roofs and property documentation). The group says it contacted the company privately and received no response, and gives a publication deadline of 2026-12-05 03:55 UTC. On 5 December, RansomLook's Redwire group page showed a new post dated 5 December, first observed 05:17 UTC (13:17 SGT), with the wording changed from 'We hold…' to 'Today, we are leaking the following data:' and revised figures — 47 GB compressed, 165,014 insurance project records and 257,063 customer home photos. The deadline had passed about 1.5 hours earlier, and RansomLook tracks the group's published.html page as Up. ransomware.live still displays the listing as 'Pending', but its victim page is a discovery-time snapshot with frozen countdown text, not a live re-read. Liberty Mutual has not confirmed a breach and no mainstream outlet has reported a publication. Liberty Mutual is a US insurer and one of the largest property and casualty insurers in the world, with about $50.5 billion in revenue.",
+   "severity": "watch",
+   "source_name": "RansomLook Redwire group page, 5 December 2026 (reported publication, unconfirmed); ransomware.live, 3 December 2026 (original listing)",
+   "source_url": "https://www.ransomlook.io/group/redwire",
+   "status": "reported / unconfirmed",
+   "summary": "Redwire listed US insurer Liberty Mutual on 3 December, claiming 53 GB of customer records and home photos with a 5 December publication deadline. On 5 December at 13:17 SGT, RansomLook showed a new post from the group stating the data is now being leaked, with revised figures of 47 GB compressed, 165,014 records and 257,063 photos. The claim is unconfirmed: Liberty Mutual has not commented, the leaked data has not been independently verified, and ransomware.live still shows the listing as Pending (a stale snapshot).",
+   "timestamp_sgt": "2026-12-03T12:45:00+08:00",
+   "type": "Unverified leak-site claim — ransomware",
+   "unknown": "No confirmation from Liberty Mutual and no independent verification that the data was exfiltrated, is genuine, or has actually been published — the publication rests on a single tracker (RansomLook), and ransomware.live still shows the listing as Pending. The compromise date and method are not stated — the listing date is not the compromise date. Whether any of the claimed records belong to customers of banks or brokers that share data with Liberty Mutual is not stated."
+  },
+  {
    "bfsi_impact": "Direct payment-rail and OTP risk: a live Chilean banking rail accepted fraudulent payouts, and SMS one-time passcodes for Chilean banks and pension funds were readable by the operator. BFSI firms relying on SMS OTP should treat SMS-based authentication as exposed where gateways are compromised. Watch for a bank or regulator statement and for the same tooling surfacing elsewhere in Latin America.",
    "headline": "Operation Silent Payout: ~US$265,000 stolen through a live Chilean banking rail; three SMS gateways compromised for OTP interception",
    "id": "entry-operation-silent-payout-20261203",
@@ -1471,20 +1485,6 @@
    "timestamp_sgt": "2026-12-03T14:28:00+08:00",
    "type": "Unverified leak-site claim — ransomware",
    "unknown": "No confirmation from NVIDIA and no independent verification that the data was exfiltrated or is genuine. The compromise date and method are not stated. Whether any of the claimed joint-project material involves financial-sector customers is not stated, and whether this relates to The Gentlemen's 18 November NVIDIA listing is unknown."
-  },
-  {
-   "bfsi_impact": "If genuine, a major US property and casualty insurer's customer records — names, home addresses, property details and claim information, plus customer home photos — are in a ransomware group's hands ahead of a 5 December publication deadline. Insurers should watch for the publication and for phishing built on the exposed personal data; banks and brokers that share customer data with Liberty Mutual should check their exposure. Until verified, treat this as an unconfirmed claim, not a confirmed breach.",
-   "headline": "Redwire claims 53 GB theft from US insurer Liberty Mutual",
-   "id": "entry-liberty-mutual-redwire-20261203",
-   "known": "The Redwire ransomware group listed Liberty Mutual on its leak site; the listing was discovered on 3 December at 04:45 UTC (12:45 SGT). The post claims the group holds 53 GB of data: about 165,000 insurance project records with customer names, home addresses, property details, conditions and claim information, and about 255,000 customer home photos (interiors, exteriors, roofs and property documentation). The group says it contacted the company privately and received no response, and gives a publication deadline of 2026-12-05 03:55 UTC. Liberty Mutual is a US insurer and one of the largest property and casualty insurers in the world, with about $50.5 billion in revenue.",
-   "severity": "watch",
-   "source_name": "ransomware.live, 3 December 2026 (leak-site listing, unconfirmed)",
-   "source_url": "https://www.ransomware.live/id/TGliZXJ0eSBNdXR1YWxAUmVkd2lyZQ",
-   "status": "reported / unconfirmed",
-   "summary": "The Redwire ransomware group claims it stole 53 GB from US insurer Liberty Mutual — about 165,000 insurance project records and about 255,000 customer home photos — with publication threatened for 5 December 2026. The claim rests on the group's own leak-site post only; Liberty Mutual has not confirmed it, and ransomware.live flags Redwire as an emerging group whose claims need independent verification.",
-   "timestamp_sgt": "2026-12-03T12:45:00+08:00",
-   "type": "Unverified leak-site claim — ransomware",
-   "unknown": "No confirmation from Liberty Mutual and no independent verification that the data was exfiltrated or is genuine. The compromise date and method are not stated — the listing date is not the compromise date. Whether any of the claimed records belong to customers of banks or brokers that share data with Liberty Mutual is not stated."
   },
   {
    "bfsi_impact": "A credit bureau named in an extortion claim that the company firmly disputes, following the same third-party marketing-data pattern as the earlier Visa/JPMorgan Chase/Mastercard claims: treat as unconfirmed unless the third-party source is identified; if any of the claimed identity-graph data proves genuine, it would enable large-scale impersonation and phishing against consumers.",
@@ -3671,8 +3671,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2026-12-05T12:00:00+08:00",
- "next_check_sgt": "2026-12-05T16:00:00+08:00",
- "updated_sgt": "2026-12-05T12:00:00+08:00",
+ "last_checked_sgt": "2026-12-05T16:00:00+08:00",
+ "next_check_sgt": "2026-12-05T20:00:00+08:00",
+ "updated_sgt": "2026-12-05T16:00:00+08:00",
  "version": 1
 }
