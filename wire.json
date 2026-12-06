@@ -1151,6 +1151,20 @@
  ],
  "entries": [
   {
+   "bfsi_impact": "Schmidt and Schmidt is an insurance broker, so a genuine compromise could expose client policy, claims and legal records. Watch for a victim statement, a published sample or corroborating reporting. If confirmed with client data, promote to breaking.",
+   "headline": "H4x0r Laab lists German insurance broker Schmidt and Schmidt on its leak site; claim unverified, no publication yet",
+   "id": "entry-schmidt-and-schmidt-h4x0r-laab-20261204",
+   "known": "Ransomware.live recorded at 18:32 UTC (02:32 SGT) on 5 December 2026 that H4x0r Laab had listed Schmidt und Schmidt AG (schmidt-and-schmidt.com), a Munich insurance brokerage and legal services firm, on its leak site. The group claims about 182,356 records (~172 MB) exfiltrated, including 49,082 customer records and 55 employee records with dates of birth, IBANs, a passport and tax IDs, per the leak-site data inventory. Leak-site status: \"Not yet exposed - company contacted\"; listed deadline 3 December 2026 18:33 CET, already passed when the listing appeared, with no publication recorded. Ransomware.live flags H4x0r Laab as an emerging group and the claim should be treated with caution until independently verified. No victim statement, data sample or independent corroboration exists. (Ransomware.live, 4 December 2026; Dark Eye / Breach House, 6 December 2026.)",
+   "severity": "watch",
+   "source_name": "Ransomware.live, 4 December 2026 (leak-site listing, unconfirmed)",
+   "source_url": "https://www.ransomware.live/id/U2NobWlkdCBhbmQgU2NobWlkdEBoNHgwciBMQWFC",
+   "status": "reported / unconfirmed",
+   "summary": "H4x0r Laab listed German insurance brokerage Schmidt und Schmidt AG on its leak site on 4 December 2026, first seen at 02:32 SGT on 5 December, claiming about 182,356 records (~172 MB). The claim is unverified, no data has been published and the firm has not confirmed an incident.",
+   "timestamp_sgt": "2026-12-05T02:32:00+08:00",
+   "type": "Unverified ransomware claim — insurance brokerage, Germany",
+   "unknown": "Whether an intrusion or data theft actually occurred; what data, if any, was taken, including any client insurance or legal records; whether a ransom was demanded; whether data will be published."
+  },
+  {
    "bfsi_impact": "ZYCA is an Australian chartered accountancy practice, so a genuine compromise could expose client financial, tax, payroll and corporate records. Watch for a victim statement, a published data sample or corroborating reporting. If confirmed with client data, promote to breaking.",
    "headline": "Qilin lists Australian chartered accountants ZYCA on its leak site; claim unverified, no data volume disclosed",
    "id": "entry-zyca-qilin-20261205",
@@ -3741,8 +3755,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2026-12-06T20:00:00+08:00",
- "next_check_sgt": "2026-12-07T00:00:00+08:00",
- "updated_sgt": "2026-12-06T20:00:00+08:00",
+ "last_checked_sgt": "2026-12-07T00:00:00+08:00",
+ "next_check_sgt": "2026-12-07T04:00:00+08:00",
+ "updated_sgt": "2026-12-07T00:00:00+08:00",
  "version": 1
 }
