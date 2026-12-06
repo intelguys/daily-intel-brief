@@ -1,6 +1,20 @@
 {
  "breaking": [
   {
+   "bfsi_impact": "Taiwan Life is a major Taiwanese life insurer, so unauthorised access to about 540,000 customer records including national ID numbers creates identity-fraud and impersonation risk for policyholders, and adds another named insurer to Taiwan's November-December wave of financial-sector incidents after Bank SinoPac and Shin Kong Life. Watch for the exact headcount once verification completes, any evidence of data misuse or sale, regulator follow-up, and whether the access route is disclosed.",
+   "headline": "Taiwan Life confirms unauthorised access to mobile insurance proposal system affecting about 540,000 customer records",
+   "id": "breaking-taiwan-life-20261206",
+   "known": "CTBC Financial Holding said on 6 December 2026, in a material announcement filed for its subsidiary Taiwan Life, that Taiwan Life's mobile insurance proposal system was subject to unauthorised queries on 4 December 2026. About 540,000 customer records were abnormally accessed; Taiwan Life confirmed that some customers' personal data was obtained without authorisation, including names, national ID numbers, addresses and phone numbers, which could be misused for impersonation contact or fraud. Taiwan Life has suspended the affected system, blocked the abnormal access, engaged an external forensic team, and notified the regulator as a major contingency event. It said there is so far no material impact on its finances or business, and it will strengthen identity verification for affected policyholders, check important policy transactions and monitor abnormal transactions. A dedicated service line is open daily 08:00-24:00. Disclosed in the afternoon of 6 December, after that morning's daily brief; missed by the 16:00 wire check; added as a catch-up in the 20:00 check. (CTBC Financial Holding material announcement for Taiwan Life, 6 December 2026, via CNA, 6 December 2026, 15:43 SGT, https://www.cna.com.tw/news/afe/202612060114.aspx, translated from Chinese; TVBS, 6 December 2026, https://news.tvbs.com.tw/money/4061556.)",
+   "severity": "high",
+   "source_name": "CTBC Financial Holding material announcement for Taiwan Life, 6 December 2026 (via CNA, translated from Chinese); TVBS, 6 December 2026",
+   "source_url": "https://www.cna.com.tw/news/afe/202612060114.aspx",
+   "status": "confirmed",
+   "summary": "CTBC Financial Holding said on 6 December 2026, in a material announcement for its subsidiary Taiwan Life, that Taiwan Life's mobile insurance proposal system was subject to unauthorised queries on 4 December. About 540,000 customer records were abnormally accessed, including names, national ID numbers, addresses and phone numbers. Taiwan Life has suspended the affected system, blocked the abnormal access, engaged external forensic specialists and notified the regulator. No material impact on finances or business so far.",
+   "timestamp_sgt": "2026-12-06T15:43:00+08:00",
+   "type": "Insurer data breach - Taiwan",
+   "unknown": "The exact number of affected customers (about 540,000 is a preliminary estimate, still being verified); how the unauthorised queries were carried out and by whom; whether any of the data has been misused, sold or published; the regulator's follow-up."
+  },
+  {
    "bfsi_impact": "Manulife is one of Hong Kong's largest life insurers, so unauthorised access to an application holding customer and agent data creates identity-fraud and impersonation risk for policyholders and agents, and adds another named insurer to Hong Kong's November-December wave of insurer breaches. The Privacy Commissioner now puts the possible scale at about 75,245 people (about 6,578 brokers and 68,667 customers) and has opened a compliance review. Watch for the data categories involved, any evidence of data taken or misused, and regulator follow-up.",
    "headline": "Manulife Hong Kong and Macau confirms unauthorised access to internal application holding customer and agent data",
    "id": "breaking-manulife-hk-macau-20261205",
@@ -3727,8 +3741,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2026-12-06T16:00:00+08:00",
- "next_check_sgt": "2026-12-06T20:00:00+08:00",
- "updated_sgt": "2026-12-06T16:00:00+08:00",
+ "last_checked_sgt": "2026-12-06T20:00:00+08:00",
+ "next_check_sgt": "2026-12-07T00:00:00+08:00",
+ "updated_sgt": "2026-12-06T20:00:00+08:00",
  "version": 1
 }
