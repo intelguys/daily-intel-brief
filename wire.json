@@ -1,6 +1,20 @@
 {
  "breaking": [
   {
+   "bfsi_impact": "Manulife is one of Hong Kong's largest life insurers, so unauthorised access to an application holding customer and agent data creates identity-fraud and impersonation risk for policyholders and agents, and adds another named insurer to Hong Kong's November-December wave of insurer breaches. Watch for the affected headcount, the data categories involved, any evidence of data taken or misused, and regulator follow-up.",
+   "headline": "Manulife Hong Kong and Macau confirms unauthorised access to internal application holding customer and agent data",
+   "id": "breaking-manulife-hk-macau-20261205",
+   "known": "Manulife Hong Kong and Macau said on 5 December 2026 that on 3 December it identified unauthorised access to an isolated, non-customer-facing application containing information on some customers and agents. No passwords were compromised. The company said it immediately contained the access and reported the incident to the relevant law enforcement, privacy and regulatory authorities in Hong Kong and Macau, and will continue to work with them. The application is not part of Manulife's core technology infrastructure and core services were not affected. Manulife is investigating and will notify affected individuals directly. The notice does not state how many people are affected, which data categories were involved, or whether any data was taken. (Manulife information-security notice, 5 December 2026, via unwire.hk, 5 December 2026; Sing Tao Headline, 5 December 2026, 23:55 SGT.) Enquiry hotlines in Hong Kong (2108 1119) and Macau (8398 0383) are open specially on Sunday 6 December, 9am-6pm. Disclosed 5 December; missed by the 20:00 and 00:00 wire checks and absent from the 5 December daily brief; added as a catch-up in the 04:00 check.",
+   "severity": "high",
+   "source_name": "Manulife information-security notice, 5 December 2026 (via unwire.hk)",
+   "source_url": "https://unwire.hk/2026/12/05/manulife-hong-kong-app-unauthorized-access/tech-secure/",
+   "status": "confirmed",
+   "summary": "Manulife Hong Kong and Macau said on 5 December 2026 that on 3 December it found unauthorised access to an isolated, non-customer-facing application holding information on some customers and agents. No passwords were compromised, core services were unaffected, and the incident has been reported to Hong Kong and Macau law enforcement, privacy and regulatory authorities.",
+   "timestamp_sgt": "2026-12-05T23:55:00+08:00",
+   "type": "Insurer data breach - Hong Kong and Macau",
+   "unknown": "How many customers and agents are affected and which data categories were involved; whether any data was taken or misused; which actor was responsible and how access was gained."
+  },
+  {
    "bfsi_impact": "HKICPA is Hong Kong's statutory accountancy body, so the theft of identity document numbers and contact details for about 110,000 finance professionals is directly usable for identity fraud, phishing and impersonation against members and the clients they serve. The data is now listed for sale on the dark web (full set US$300; institute admin credential a further US$300). Watch for the AFRC-ordered report, any confirmed sale or misuse, and fraud reports tied to the stolen data.",
    "headline": "Hong Kong Institute of Certified Public Accountants confirms breach; data of about 110,000 members and students stolen, including identity document numbers",
    "id": "breaking-hkicpa-20261205",
@@ -3713,8 +3727,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2026-12-06T00:00:00+08:00",
- "next_check_sgt": "2026-12-06T04:00:00+08:00",
- "updated_sgt": "2026-12-06T00:00:00+08:00",
+ "last_checked_sgt": "2026-12-06T04:00:00+08:00",
+ "next_check_sgt": "2026-12-06T08:00:00+08:00",
+ "updated_sgt": "2026-12-06T04:00:00+08:00",
  "version": 1
 }
