@@ -1,6 +1,34 @@
 {
  "breaking": [
   {
+   "bfsi_impact": "One of the largest US property and casualty insurers has confirmed a vendor incident, and the extortion group's direct emails to policyholders — citing real names, home addresses, property details and claim information — create phishing and impersonation risk built on genuine customer data. Insurers should watch for the vendor's identity, the confirmed scope and any verified publication; banks and brokers sharing customer data with Liberty Mutual should check their exposure.",
+   "headline": "Liberty Mutual confirms investigation into third-party vendor incident after Redwire emails customers claiming stolen data published",
+   "id": "breaking-liberty-mutual-redwire-20261207",
+   "known": "Liberty Mutual confirmed to BleepingComputer on 6 December 2026 that it is investigating a security incident involving a third-party vendor used for photo submission in its mobile app's homeowners claims experience; access to the vendor has been suspended in the app and the incident had no operational impact on Liberty Mutual's own systems. The confirmation follows emails the extortion group Redwire sent to customers on 4 December, claiming to have stolen and published 47 GB of data — 165,014 insurance project records and 257,063 home photos — and pointing recipients to Redwire's dark-web site; the emails demand no payment. Redwire listed Liberty Mutual on its leak site on 3 December. Liberty Mutual has not identified the vendor, confirmed how many customers were affected, or confirmed the extent of the allegedly stolen data.",
+   "severity": "high",
+   "source_name": "BleepingComputer, 6 December 2026",
+   "source_url": "https://www.bleepingcomputer.com/news/security/liberty-mutual-investigates-data-breach-after-hackers-email-customers/",
+   "status": "confirmed",
+   "summary": "Liberty Mutual confirmed it is investigating a security incident involving a third-party vendor for photo submission in its mobile app's homeowners claims experience, after the extortion group Redwire emailed customers on 4 December claiming to have stolen and published 47 GB of records and home photos. The company has not confirmed how many customers were affected or the extent of the data taken, and the claimed publication remains unverified.",
+   "timestamp_sgt": "2026-12-07T05:01:00+08:00",
+   "type": "Insurer third-party vendor incident — US",
+   "unknown": "Whether Redwire actually exfiltrated data, whether the claimed 47 GB has genuinely been published, how many customers are affected, which third-party vendor was involved, and how the vendor was compromised. The compromise date and method are not stated."
+  },
+  {
+   "bfsi_impact": "Interac is Canada's national interbank payment network, so an AI-assisted intrusion into its systems — even into back-office reporting tools only — is directly relevant to the FBI's 5 December advisory on AI-automated attacks. The limited, non-sensitive data and 24-hour containment cap the direct customer harm, but the incident shows AI-assisted methods reaching a national payment network's infrastructure. Watch for the investigation's findings on the access route and any misuse of the accessed data.",
+   "headline": "Canada's Interac discloses AI-assisted incident in back-office reporting tools; payment services not affected",
+   "id": "breaking-interac-20261205",
+   "known": "Interac Corp. disclosed on 5 December 2026 that on 23 November it detected a data security incident in which an unauthorised party using AI-assisted methods gained access to non-critical administrative reporting tools used by some financial institutions for routine back-office reporting. The incident was contained within 24 hours of detection, confirmed by an independent third-party cybersecurity firm. No customer-facing payment or verification services were affected — Interac Debit, Interac e-Transfer, Interac Verified, Konek, Interac Direct, bank systems and the Real-Time Rail were all unaffected. The information accessed was basic contact information (names and email addresses) of fewer than 3,600 financial-institution customers and fewer than 4,300 financial-institution employees, plus limited payment card numbers not linked to anyone's name or other personal details and without the extra information needed to make a purchase. Interac describes the information as non-sensitive and says no specific action is needed. A letter obtained by The Globe and Mail put the total below 8,000 people and described the information as personal or sensitive.",
+   "severity": "high",
+   "source_name": "Interac Corp. statement, 5 December 2026; CBC News, 6 December 2026",
+   "source_url": "https://www.interac.ca/en/content/news/interac-statement-on-data-security-incident-payment-and-verification-services-not-affected/",
+   "status": "confirmed",
+   "summary": "Interac disclosed that on 23 November an unauthorised party using AI-assisted methods accessed non-critical administrative reporting tools, reaching basic contact details of fewer than 3,600 financial-institution customers and 4,300 employees plus limited unlinked card numbers. The incident was contained within 24 hours and no payment or verification services were affected.",
+   "timestamp_sgt": "2026-12-07T03:26:00+08:00",
+   "type": "National payment network data security incident — Canada",
+   "unknown": "How the attackers gained access, which financial institutions' customers and employees were affected, and whether the accessed data has been misused. The actor behind the intrusion has not been identified."
+  },
+  {
    "bfsi_impact": "Principal serves about 83 million retirement, insurance and investment customers worldwide, so a multi-day outage of its website, customer portals, mobile app and call centres disrupts account access for a very large customer base. No data impact has been found so far, but watch for any later disclosure of data theft, a ransomware or extortion claim, and regulator follow-up.",
    "headline": "Principal Financial Group confirms security incident; all systems taken offline",
    "id": "breaking-principal-financial-group-20261207",
@@ -27,6 +55,20 @@
    "timestamp_sgt": "2026-12-06T23:29:00+08:00",
    "type": "Payment institution data breach - Singapore",
    "unknown": "Whether any customer information was accessed; which data categories are involved; the root cause and entry route; when card services will be restored."
+  },
+  {
+   "bfsi_impact": "CLARK is a German digital insurance broker with several hundred thousand customers; stolen IBANs combined with full identity and contract data enable direct-debit fraud and targeted phishing against policyholders. Watch for the affected-customer count, any misuse of the data, and the regulator's follow-up.",
+   "headline": "German insurtech CLARK confirms customer and bank data taken via service-provider vulnerability",
+   "id": "breaking-clark-20261205",
+   "known": "CLARK, a German digital insurance broker based in Frankfurt, informed customers of a cyber incident in early December 2026. Attackers exploited a vulnerability at a technical service provider operating the sach.clark.de portal, and customer and client data was exfiltrated. Data taken, as stated by CLARK: master data (name, address, customer number, date of birth, email), bank data (IBAN and premium amount), and contract and communication data (offers, emails with attachments, insurance applications, broker mandates). The affected systems were shut down and the provider has closed the vulnerability; the incident is being investigated with IT security specialists and the data protection authority has been informed. The number of affected customers has not been stated; affected customers are being emailed directly. Insurance cover is unaffected and CLARK app login credentials were not affected, according to the company.",
+   "severity": "high",
+   "source_name": "Borncity, 5 December 2026; android-digital.de, 5 December 2026 (both German; translated from German)",
+   "source_url": "https://borncity.com/blog/2026/12/05/cybervorfall-bei-versicherungsmakler-clark/",
+   "status": "confirmed",
+   "summary": "German insurance broker CLARK confirmed a cyber incident in early December 2026 in which attackers exploited a vulnerability at a technical service provider operating its sach.clark.de portal, taking customer master data, IBANs and premium amounts, and contract and communication data. The number of affected customers has not been stated.",
+   "timestamp_sgt": "2026-12-06T03:55:00+08:00",
+   "type": "Insurance broker data breach — Germany",
+   "unknown": "How many customers are affected, the exact date of the intrusion, and whether the stolen data has been misused or offered for sale. The service provider has not been named."
   },
   {
    "bfsi_impact": "Instarem is a cross-border payments provider operating in Singapore and other markets, so a full suspension of transfers and Amaze cards disrupts customers in several countries, and it lands in the same week as the Azalea and UOB Kay Hian breaches and the iChange incident. Watch for the root cause, restoration, and any MAS findings.",
@@ -1193,6 +1235,90 @@
  ],
  "entries": [
   {
+   "bfsi_impact": "A genuine breach would expose retirement and identity data for 430,000+ municipal workers, with fraud and identity-theft risk. Watch for a NYCERS or City of New York statement, a published sample or corroborating reporting. If confirmed, promote to breaking.",
+   "headline": "INC Ransom lists New York City Employees' Retirement System; 40 GB and member SSNs claimed, unverified",
+   "id": "entry-nycers-incransom-20261206",
+   "known": "INC Ransom listed nycers.org on its leak site on 6 December 2026, first seen 22:39 UTC. NYCERS is a public pension fund managing retirement savings and benefit payments for 430,000+ current and former New York City municipal employees. The group claims 40+ GB of data including members' full names, addresses, phone numbers and SSNs; estimated attack date 7 November 2026.",
+   "severity": "watch",
+   "source_name": "ransomware.live, 6 December 2026 (leak-site listing, unconfirmed)",
+   "source_url": "https://www.ransomware.live/id/bnljZXJzLm9yZ0BpbmNyYW5zb20",
+   "status": "reported / unconfirmed",
+   "summary": "INC Ransom listed the New York City Employees' Retirement System on its leak site on 6 December, claiming 40+ GB of data including members' names, addresses, phone numbers and SSNs. The claim is unverified and no victim statement has been published.",
+   "timestamp_sgt": "2026-12-07T06:39:00+08:00",
+   "type": "Unverified ransomware claim — public pension fund, US",
+   "unknown": "Whether an intrusion or data theft actually occurred; what data, if any, was taken; whether a ransom was demanded; whether data will be published. The NYC Comptroller's 30 November order on stronger cybersecurity for city financial systems followed separate incidents and does not confirm this claim."
+  },
+  {
+   "bfsi_impact": "A genuine compromise of Kotak could expose customer banking data. Watch for a victim statement, a published sample or corroborating reporting. If confirmed with customer data, promote to breaking. The thin email-count claim resembles infostealer-derived data rather than a full ransomware incident.",
+   "headline": "MedusaLocker lists Indian bank Kotak on its leak site; claim unverified, only 474 emails cited",
+   "id": "entry-kotak-medusalocker-20261206",
+   "known": "MedusaLocker listed kotak.com on its leak site on 6 December 2026, first seen 22:12 UTC. The group's statement says only 'Organization with 474 emails extracted. Domain: kotak.com' — no data volume, deadline or sample described. Kotak is one of India's largest private banks.",
+   "severity": "watch",
+   "source_name": "ransomware.live, 6 December 2026 (leak-site listing, unconfirmed)",
+   "source_url": "https://www.ransomware.live/id/S290YWtAbWVkdXNhbG9ja2Vy",
+   "status": "reported / unconfirmed",
+   "summary": "MedusaLocker listed Indian bank Kotak on its leak site on 6 December, citing only 474 extracted emails, with no data volume, deadline or sample. The claim is unverified and no victim statement has been published.",
+   "timestamp_sgt": "2026-12-07T06:12:00+08:00",
+   "type": "Unverified ransomware claim — bank, India",
+   "unknown": "Whether an intrusion or encryption occurred; what data, if any, was taken beyond the cited emails; whether a ransom was demanded; whether data will be published."
+  },
+  {
+   "bfsi_impact": "Business-account customers have been unable to reach their accounts since 4 December, and any confirmed account takeovers would be directly financial. Watch for a company confirmation, a restoration date, and any evidence of unauthorised account access.",
+   "headline": "Berlin fintech Kontist takes platform offline after incident; customer email reports unauthorised access, unverified",
+   "id": "entry-kontist-20261205",
+   "known": "Berlin fintech Kontist, which offers business accounts to freelancers and small businesses, took its platform offline on Saturday 5 December 2026 after an incident affecting some of its systems; app and online banking have been unavailable since, and transfer limits had first been cut sharply for technical reasons. Kontist says it is investigating an 'incident', took services offline as a precaution, and says there are currently no indications of fraudulent transfers; it has not used the word 'hack' or confirmed data theft. A customer email quoted second-hand (CoinZeitung could not inspect the email itself) says unauthorised third-party access was detected on 3 December, with possible exposure of name, date of birth, address, email, phone, tax number, hashed passwords, IBANs, balances, transaction history, device and 2FA-query data, and that attackers logged into customer accounts 'in a proportion of cases'. Funds sit with partner bank Solaris SE and are unaffected.",
+   "severity": "watch",
+   "source_name": "winfuture.de, 5 December 2026; CoinZeitung, 6 December 2026 (both German; translated from German)",
+   "source_url": "https://winfuture.de/news,163136.html",
+   "status": "reported / unconfirmed",
+   "summary": "Berlin fintech Kontist has been offline since 5 December after an incident affecting some systems; the company has not confirmed a cyberattack or data theft. A customer email quoted second-hand claims unauthorised access on 3 December with possible exposure of customer data including hashed passwords, IBANs and balances — unverified.",
+   "timestamp_sgt": "2026-12-05T21:17:00+08:00",
+   "type": "Fintech service outage and reported data access — Germany",
+   "unknown": "Whether a cyberattack occurred, whether customer data was accessed, and in how many cases attackers logged into accounts. The customer-email claims have not been independently verified, and no restoration timeline has been given."
+  },
+  {
+   "bfsi_impact": "Robo-advisor customer data including depot numbers and holdings is directly usable for impersonation and account-takeover attempts against investors. Watch for a company statement or confirmation.",
+   "headline": "Robo-advisor Whitebox reported hit by cyberattack; customer depot and holdings data said accessed, unverified",
+   "id": "entry-whitebox-20261204",
+   "known": "Finanz-Szene reported exclusively on 4 December 2026 that attackers accessed sensitive customer data at Whitebox, a Freiburg robo-advisor, including email addresses, depot (account) numbers, securities holdings and transaction data. No company statement has been seen and no headcount has been given. Whether the incident is connected to the Kontist incident is not established.",
+   "severity": "watch",
+   "source_name": "Finanz-Szene, 4 December 2026, via winfuture.de, 5 December 2026 (German; translated from German)",
+   "source_url": "https://winfuture.de/news,163136.html",
+   "status": "reported / unconfirmed",
+   "summary": "Trade press reported on 4 December that attackers accessed sensitive customer data at German robo-advisor Whitebox, including depot numbers, holdings and transaction data. The report rests on a single trade-press source and no company statement has been seen.",
+   "timestamp_sgt": "2026-12-04T12:00:00+08:00",
+   "type": "Reported cyberattack — robo-advisor, Germany",
+   "unknown": "Whether the attack is confirmed, how many customers are affected, how attackers gained access, and whether the data has been misused or offered for sale."
+  },
+  {
+   "bfsi_impact": "Verivox is used to compare and conclude insurance and credit contracts; stolen IBANs plus identity data enable direct-debit fraud and phishing. The five-week gap between the attack and disclosure means November debits and calls may already have drawn on this data — check statements back to 29 October.",
+   "headline": "Verivox confirms cyberattack; names, addresses and IBANs taken in October",
+   "id": "entry-verivox-20261204",
+   "known": "Verivox confirmed to heise online on 4 December 2026 that it was the target of a cyberattack from 29 to 31 October 2026 via a vulnerability in a website interface. Data taken: name, address, email, phone, and IBANs in some cases. Customer-account credentials were not affected. The number of affected customers has not been disclosed; the company describes the scope as limited. The regulator has been notified, a criminal complaint has been filed in Heidelberg, and affected customers are being emailed.",
+   "severity": "watch",
+   "source_name": "datenputzer.de, summarising Verivox's confirmation to heise online, 4 December 2026 (German; translated from German)",
+   "source_url": "https://datenputzer.de/blog/verivox-datenleck-iban-dezember-2026",
+   "status": "confirmed",
+   "summary": "Verivox confirmed on 4 December that attackers took names, addresses, emails, phone numbers and, in some cases, IBANs in an attack on 29–31 October via a website-interface vulnerability. The scope is described as limited and the number of affected customers has not been disclosed.",
+   "timestamp_sgt": "2026-12-04T12:00:00+08:00",
+   "type": "Comparison portal data breach — Germany",
+   "unknown": "How many customers are affected, which customer groups are affected (including insurance and credit customers), and whether the stolen data has been misused."
+  },
+  {
+   "bfsi_impact": "Applicant PII including SSNs left US banks' account-opening flows to ad platforms — a data-exposure and privacy failure with identity-theft potential even though it is not a breach. Banks should audit their own onboarding forms for third-party trackers reading form fields before submission.",
+   "headline": "Eight US banks sent hashed SSNs to X and Reddit from account forms before submission, researchers find",
+   "id": "entry-us-banks-ssn-hashes-20261203",
+   "known": "Researchers Sam Jadali and Subham Chatterjee of cybersecurity startup Melurna found that online account applications at eight US banks and credit unions sent hashed personal data to X or Reddit in real time as applicants typed, before the form was submitted. At one bank the browser sent hashes of first name, last name, email and Social Security number to analytics.twitter.com; at the other seven the data went to a Reddit host. Depending on the institution, the hashed data included email addresses, phone numbers, SSNs, driver's licence, passport and military ID numbers, and in some cases account and routing numbers for the opening deposit. Named: Northwest Bank (sent to Reddit; has paused the campaign — the only one of the eight to act) and CIT Bank, a First Citizens subsidiary (sent to X and to analytics firm Acoustic; TechCrunch independently verified a dummy-SSN hash reaching X). The other six institutions are unnamed. The researchers said hashing does not protect the data: a platform holding the same email can match hashes, and SSNs have a small enough range to be reversed. No evidence that X or Reddit matched the data to individuals.",
+   "severity": "watch",
+   "source_name": "TechCrunch, 3 December 2026 (research by Melurna)",
+   "source_url": "https://techcrunch.com/2026/12/03/us-banks-are-sharing-social-security-numbers-with-advertising-giants-reddit-and-x/",
+   "status": "confirmed",
+   "summary": "Eight US banks and credit unions sent hashed applicant data — including Social Security numbers — to X or Reddit via tracking pixels while account forms were still being filled in, before submission. Northwest Bank and CIT Bank are named; only Northwest Bank has removed the code.",
+   "timestamp_sgt": "2026-12-03T12:00:00+08:00",
+   "type": "Applicant data exposure via tracking pixels — US banks",
+   "unknown": "Which six other institutions were involved, how many applicants were affected, and whether X or Reddit linked the received data to individual user accounts."
+  },
+  {
    "bfsi_impact": "Velocity Trade is an FX/CFD trading firm, so a genuine compromise could expose client trading-account and identity records. Watch for a victim statement, a published sample or corroborating reporting. If confirmed with client data, promote to breaking.",
    "headline": "2027 Dataleaks lists Australian finance firm Velocity Trade on its leak site; claim unverified",
    "id": "entry-velocity-trade-2027-dataleaks-20261206",
@@ -1294,12 +1420,12 @@
    "bfsi_impact": "If genuine, a major US property and casualty insurer's customer records — names, home addresses, property details and claim information, plus customer home photos — have now reportedly been published by a ransomware group. Insurers should watch for phishing built on the exposed personal data; banks and brokers that share customer data with Liberty Mutual should check their exposure. Until verified, treat this as an unconfirmed claim, not a confirmed breach.",
    "headline": "Redwire reports it has published data it claims was stolen from US insurer Liberty Mutual",
    "id": "entry-liberty-mutual-redwire-20261203",
-   "known": "The Redwire ransomware group listed Liberty Mutual on its leak site; the listing was discovered on 3 December at 04:45 UTC (12:45 SGT). The post claims the group holds 53 GB of data: about 165,000 insurance project records with customer names, home addresses, property details, conditions and claim information, and about 255,000 customer home photos (interiors, exteriors, roofs and property documentation). The group says it contacted the company privately and received no response, and gives a publication deadline of 2026-12-05 03:55 UTC. On 5 December, RansomLook's Redwire group page showed a new post dated 5 December, first observed 05:17 UTC (13:17 SGT), with the wording changed from 'We hold…' to 'Today, we are leaking the following data:' and revised figures — 47 GB compressed, 165,014 insurance project records and 257,063 customer home photos. The deadline had passed about 1.5 hours earlier, and RansomLook tracks the group's published.html page as Up. ransomware.live still displays the listing as 'Pending', but its victim page is a discovery-time snapshot with frozen countdown text, not a live re-read. Liberty Mutual has not confirmed a breach and no mainstream outlet has reported a publication. Liberty Mutual is a US insurer and one of the largest property and casualty insurers in the world, with about $50.5 billion in revenue.",
+   "known": "The Redwire ransomware group listed Liberty Mutual on its leak site; the listing was discovered on 3 December at 04:45 UTC (12:45 SGT). The post claims the group holds 53 GB of data: about 165,000 insurance project records with customer names, home addresses, property details, conditions and claim information, and about 255,000 customer home photos (interiors, exteriors, roofs and property documentation). The group says it contacted the company privately and received no response, and gives a publication deadline of 2026-12-05 03:55 UTC. On 5 December, RansomLook's Redwire group page showed a new post dated 5 December, first observed 05:17 UTC (13:17 SGT), with the wording changed from 'We hold…' to 'Today, we are leaking the following data:' and revised figures — 47 GB compressed, 165,014 insurance project records and 257,063 customer home photos. The deadline had passed about 1.5 hours earlier, and RansomLook tracks the group's published.html page as Up. ransomware.live still displays the listing as 'Pending', but its victim page is a discovery-time snapshot with frozen countdown text, not a live re-read. Liberty Mutual has not confirmed a breach and no mainstream outlet has reported a publication. Liberty Mutual is a US insurer and one of the largest property and casualty insurers in the world, with about $50.5 billion in revenue. Update 7 December 2026: Liberty Mutual confirmed to BleepingComputer it is investigating a security incident involving a third-party vendor used for photo submission in its mobile app's homeowners claims experience; access to the vendor has been suspended in the app. The company has not confirmed how many customers were affected or the extent of the allegedly stolen data, and the claimed publication remains unverified. See breaking item breaking-liberty-mutual-redwire-20261207.",
    "severity": "watch",
    "source_name": "RansomLook Redwire group page, 5 December 2026 (reported publication, unconfirmed); ransomware.live, 3 December 2026 (original listing)",
    "source_url": "https://www.ransomlook.io/group/redwire",
-   "status": "reported / unconfirmed",
-   "summary": "Redwire listed US insurer Liberty Mutual on 3 December, claiming 53 GB of customer records and home photos with a 5 December publication deadline. On 5 December at 13:17 SGT, RansomLook showed a new post from the group stating the data is now being leaked, with revised figures of 47 GB compressed, 165,014 records and 257,063 photos. The claim is unconfirmed: Liberty Mutual has not commented, the leaked data has not been independently verified, and ransomware.live still shows the listing as Pending (a stale snapshot).",
+   "status": "confirmed — incident under investigation; publication unverified",
+   "summary": "Redwire listed US insurer Liberty Mutual on 3 December, claiming 53 GB of customer records and home photos with a 5 December publication deadline. On 5 December at 13:17 SGT, RansomLook showed a new post from the group stating the data is now being leaked, with revised figures of 47 GB compressed, 165,014 records and 257,063 photos. The claim is unconfirmed: Liberty Mutual has not commented, the leaked data has not been independently verified, and ransomware.live still shows the listing as Pending (a stale snapshot). Update 7 December: Liberty Mutual confirmed it is investigating a third-party vendor incident; the claimed publication remains unverified. See the breaking item.",
    "timestamp_sgt": "2026-12-03T12:45:00+08:00",
    "type": "Unverified leak-site claim — ransomware",
    "unknown": "No confirmation from Liberty Mutual and no independent verification that the data was exfiltrated, is genuine, or has actually been published — the publication rests on a single tracker (RansomLook), and ransomware.live still shows the listing as Pending. The compromise date and method are not stated — the listing date is not the compromise date. Whether any of the claimed records belong to customers of banks or brokers that share data with Liberty Mutual is not stated."
@@ -3853,8 +3979,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2026-12-07T04:00:00+08:00",
- "next_check_sgt": "2026-12-07T08:00:00+08:00",
- "updated_sgt": "2026-12-07T04:00:00+08:00",
+ "last_checked_sgt": "2026-12-07T08:00:00+08:00",
+ "next_check_sgt": "2026-12-07T12:00:00+08:00",
+ "updated_sgt": "2026-12-07T08:00:00+08:00",
  "version": 1
 }
