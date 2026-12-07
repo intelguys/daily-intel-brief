@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Monday BFSI Cyber Threat Intelligence Briefing — 7 December 2026</title>
+<style>
+:root{
+  --bg:#f4f2ec; --surface:#fffdf8; --surface2:#eceadf; --ink:#1c1e22; --muted:#5c6068;
+  --line:#d8d3c4; --accent:#8a3324; --accent2:#1f4e5f; --warn:#9a6a12; --ok:#2e6b4f;
+  --chip:#efe9db; --crit:#8a3324; --high:#b35c1e; --med:#9a6a12;
+  --shadow:0 1px 3px rgba(28,30,34,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14161a; --surface:#1d2025; --surface2:#262a31; --ink:#ece9e2; --muted:#a7abb3;
+    --line:#3a3e46; --accent:#e08a76; --accent2:#7fb8c9; --warn:#d9b45c; --ok:#7fc79e;
+    --chip:#2b2f36; --crit:#f0927f; --high:#eda26a; --med:#d9b45c;
+    --shadow:0 1px 3px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:16px;line-height:1.55;}
+.wrap{max-width:min(1180px,94vw);margin:0 auto;padding:0 18px 64px}
+h1,h2,h3{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;line-height:1.15;margin:0}
+h2{font-size:1.55rem;margin:0 0 6px}
+h3{font-size:1.12rem}
+a{color:var(--accent2);text-decoration:underline;text-underline-offset:2px}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+section{margin-top:44px}
+.sec-head{border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:18px}
+.sec-head p{margin:4px 0 0;color:var(--muted);max-width:72ch}
+
+/* Masthead */
+.mast{padding:34px 0 8px}
+.kicker{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.mast h1{font-size:2.35rem;margin:10px 0 8px;max-width:20ch}
+.mast .sub{color:var(--muted);max-width:68ch;font-size:1.02rem}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.meta{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:7px 12px;font-size:.83rem;box-shadow:var(--shadow)}
+.meta b{font-weight:700}
+
+/* Follow-up tracker */
+.tracker{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.track{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:14px;box-shadow:var(--shadow)}
+.track .t-label{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.track .t-status{font-family:Georgia,serif;font-size:1.15rem;margin:5px 0 4px}
+.track p{margin:0;font-size:.86rem;color:var(--muted)}
+.st-passed{color:var(--crit)} .st-due{color:var(--high)} .st-pending{color:var(--warn)} .st-done{color:var(--ok)}
+
+/* Executive summary */
+.exec{display:grid;gap:12px}
+.exec-card{display:flex;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;box-shadow:var(--shadow)}
+.exec-num{font-family:Georgia,serif;font-size:2rem;line-height:1;color:var(--accent);flex:0 0 auto}
+.exec-card p{margin:0}
+.exec-card b{font-weight:700}
+
+/* Badges */
+.badge{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  border-radius:999px;padding:3px 9px;background:var(--chip);color:var(--ink);vertical-align:middle}
+.badge.red{background:var(--crit);color:#fff}
+.badge.amber{background:var(--warn);color:#fff}
+.badge.teal{background:var(--accent2);color:#fff}
+.badge.grey{background:var(--chip);color:var(--muted)}
+@media (prefers-color-scheme: dark){.badge.red,.badge.amber,.badge.teal{color:#14161a}}
+
+/* Actor cards */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.filters button{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--surface);
+  color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.actor-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.actor{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;box-shadow:var(--shadow)}
+.actor .badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.actor h3{margin-bottom:4px}
+.actor .target{color:var(--accent2);font-weight:600;font-size:.92rem;margin:0 0 10px}
+.actor dl{margin:0;display:grid;gap:8px}
+.actor dt{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.actor dd{margin:2px 0 0;font-size:.93rem}
+.actor .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem;background:var(--surface2);border-radius:4px;padding:1px 5px}
+.none-card{border:1px dashed var(--line);border-radius:8px;padding:16px 18px;color:var(--muted);background:transparent;margin-top:14px}
+.none-card b{color:var(--ink)}
+
+/* Vuln table */
+.vuln-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.vuln-tools input{font:inherit;font-size:.9rem;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);min-width:220px;flex:1}
+.vuln-tools input:focus-visible{outline:3px solid var(--accent2);outline-offset:1px}
+table{width:100%;table-layout:fixed;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:var(--shadow)}
+th,td{text-align:left;padding:11px 12px;vertical-align:top;font-size:.9rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:var(--surface2);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase}
+tbody tr:last-child td{border-bottom:none}
+td.cve{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.84rem;font-weight:700;white-space:normal}
+.score{font-weight:700}
+.score.crit{color:var(--crit)} .score.high{color:var(--high)} .score.med{color:var(--med)}
+.status{font-size:.78rem;font-weight:700}
+.status.wild{color:var(--crit)} .status.none{color:var(--ok)} .status.verify{color:var(--warn)}
+.count-note{font-size:.85rem;color:var(--muted);margin-top:8px}
+
+.table-scroll{overflow-x:auto}
+/* Two-col panels */
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;box-shadow:var(--shadow)}
+.panel h3{margin-bottom:8px}
+.panel p,.panel li{font-size:.94rem}
+.panel ul{margin:6px 0 0;padding-left:20px}
+.panel li{margin-bottom:7px}
+
+/* IOC + actions */
+.ioc{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
+.ioc h3{margin-bottom:8px}
+.ioc ul{margin:6px 0 0;padding-left:20px}
+.ioc li{margin-bottom:8px;font-size:.94rem}
+.ioc .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.84rem;background:var(--surface2);border-radius:4px;padding:1px 5px}
+ol.actions{counter-reset:step;list-style:none;margin:0;padding:0;display:grid;gap:10px}
+ol.actions li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px 14px 52px;position:relative;box-shadow:var(--shadow);font-size:.95rem}
+ol.actions li::before{counter-increment:step;content:counter(step);position:absolute;left:14px;top:13px;
+  width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:.85rem;
+  display:flex;align-items:center;justify-content:center}
+@media (prefers-color-scheme: dark){ol.actions li::before{color:#14161a}}
+
+/* Unverified */
+.unverified{border:1px solid var(--warn);border-radius:8px;padding:18px;background:var(--surface)}
+.unverified ul{margin:8px 0 0;padding-left:20px}
+.unverified li{margin-bottom:8px;font-size:.94rem}
+
+/* Sources */
+.sources{font-size:.88rem}
+.sources li{margin-bottom:6px;overflow-wrap:anywhere}
+footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:.85rem}
+
+@media (max-width:820px){
+  .tracker{grid-template-columns:1fr 1fr}
+  .actor-grid,.panels{grid-template-columns:1fr}
+  .mast h1{font-size:1.9rem}
+  table,thead,tbody,tr,td{display:block}
+  thead{display:none}
+  tbody tr{border-bottom:2px solid var(--line);padding:8px 0}
+  td{border-bottom:none;padding:5px 12px}
+  td.cve{white-space:normal;font-size:.95rem}
+  td::before{content:attr(data-l);display:block;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:1px}
+}
+@media (max-width:460px){.tracker{grid-template-columns:1fr}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style></head>
+<body>
+<div class="wrap">
+<header class="mast"><div class="kicker">BFSI Cyber Threat Intelligence Briefing</div>
+<h1>Monday 7 December 2026</h1>
+<p class="sub">Window: approximately 4 December 09:00 SGT to 7 December 09:00 SGT (72 hours). New and overnight developments, deduplicated against the 6 December edition, with gaps stated plainly.</p>
+<div class="meta-row"><span class="meta"><b>Window</b> 72 hours to ~09:00 SGT</span><span class="meta"><b>KEV</b> No new additions 5&ndash;6 Dec; 1,814 entries</span><span class="meta"><b>Principal</b> ~83m customers; systems offline</span><span class="meta"><b>Taiwan Life</b> ~540,000 records accessed</span></div>
+<div class="tracker">
+<div class="track"><div class="t-label">Principal Financial Group</div><div class="t-status st-passed">Systems taken offline; no data impact found so far</div><p>Principal detected suspicious activity late on 2 December and took all systems offline; website, portals, app and call centres were disrupted for days. About 83 million customers. The investigation has found no impact to customer data or accounts so far; the attack type is undisclosed.</p></div>
+<div class="track"><div class="t-label">Taiwan Life</div><div class="t-status st-passed">~540,000 customer records accessed</div><p>CTBC Financial Holding said on 6 December that Taiwan Life&rsquo;s mobile insurance proposal system was subject to unauthorised queries on 4 December. Names, national ID numbers, addresses and phone numbers were accessed. The system is suspended, external forensics are engaged and the regulator has been notified.</p></div>
+<div class="track"><div class="t-label">Liberty Mutual / Redwire</div><div class="t-status st-passed">Vendor incident confirmed; publication unverified</div><p>Liberty Mutual confirmed it is investigating a third-party photo-submission vendor incident. Redwire emailed customers directly claiming 47 GB of records and home photos are published, but no second tracker or victim statement confirms publication.</p></div>
+<div class="track"><div class="t-label">Pipedream</div><div class="t-status st-passed">End users&rsquo; API keys stolen; service offline</div><p>An attacker stole static API keys belonging to end users and made calls to third-party services in their names. The integration platform has been offline since 4 December; Perplexity disabled hundreds of Pipedream-powered connectors. Rotate any static key entered via Pipedream at the issuing service.</p></div>
+</div>
+</header>
+
+<section aria-labelledby="exec-h">
+<div class="sec-head"><h2 id="exec-h">Executive summary</h2></div>
+<ol>
+<li><strong>Principal Financial Group took all its systems offline after detecting suspicious activity late on 2 December.</strong> The US retirement, insurance and investment provider — about 83 million customers — saw its website, online portals, mobile app and call centres disrupted for days. The company says it has mitigated the activity and its investigation has found no impact to customer data or accounts so far; it has not said what kind of attack it was. Taiwan Life confirmed unauthorised access to about 540,000 customer records (a 6 December catch-up), and Liberty Mutual confirmed it is investigating a third-party photo-submission vendor incident after Redwire emailed customers directly claiming 47 GB of their records and home photos are published — publication itself is still unverified.</li>
+<li><strong>Two supply-chain breaches landed over the weekend: Pipedream and Mixpanel.</strong> Pipedream, the integration platform owned by Workday, says an attacker stole end users&rsquo; static API keys and made calls to third-party services in their names; the service has been offline since 4 December and Perplexity disabled hundreds of Pipedream-powered connectors. Mixpanel disclosed a second breach in just over a year, via a vulnerability in third-party open-source software in its web application; which software, how many customers and what data were exposed are not disclosed.</li>
+<li><strong>No new CISA KEV entry appeared on 5 or 6 December — the catalogue stands at version 2026.12.04 with 1,814 entries.</strong> The 4 December additions fall due today, but a due date alone is not a development. Two new watchlist rows: vBulletin2Shell (9.8, public PoC, a catch-up missed by four editions) and OpenEMR (eight flaws exploited in the wild). No MITRE technique ID was published for any item in this edition — the third straight edition without one.</li>
+</ol>
+</section>
+
+<section aria-labelledby="actors-h">
+<div class="sec-head"><h2 id="actors-h">Threat actor activity</h2><p>Confirmed, reported and unconfirmed items are labelled as such. No MITRE mapping is shown where the source published none.</p></div>
+<div class="filters"><button type="button" data-filter="all">All</button><button type="button" data-filter="confirmed">Confirmed</button><button type="button" data-filter="reported">Reported / unconfirmed</button></div>
+<div class="actor-grid" id="actorGrid">
+<div class="actor" data-status="confirmed">
+<div class="badges"><span class="badge red">New to the brief</span><span class="badge green">Confirmed</span></div>
+<h3>Unknown attacker — Principal Financial Group: all systems taken offline after suspicious activity; no data impact found so far</h3>
+<p class="target">Principal Financial Group, US — retirement, insurance and investment provider; about 83 million customers worldwide</p>
+<dl>
+<dt>TTPs</dt><dd>No MITRE mapping published. No attack type, entry method or data theft disclosed; no ransomware claim.</dd>
+<dt>Impact</dt><dd><strong>New to the brief — confirmed (company statement via BleepingComputer, 6 Dec; article 7 Dec 02:36 SGT).</strong> Principal detected suspicious activity within its technology environment late on 2 December, launched an investigation and proactively took all systems offline as a protective measure. The outage affected the website, online customer portals, mobile app and call centres for several days, with customers unable to access their online accounts. Principal says it has mitigated the activity, is restoring systems, and its investigation &ldquo;has not found any impact to customer data or customer accounts&rdquo;. The company&rsquo;s own public notice does not use the word &ldquo;cyberattack&rdquo;. No attack type, entry route, data theft or attacker has been disclosed, and no ransomware group has claimed the incident. Watch for the attack type, any revision to the data-impact position, restoration completion, a ransomware claim and any regulatory filing. Expect impersonation of the firm while customers are locked out of their accounts. Source: <a href="https://www.bleepingcomputer.com/news/security/principal-financial-group-cyberattack-forces-systems-offline/" target="_blank" rel="noopener noreferrer">BleepingComputer</a>.</dd>
+</dl>
+</div>
+<div class="actor" data-status="confirmed">
+<div class="badges"><span class="badge red">New to the brief</span><span class="badge green">Confirmed</span></div>
+<h3>Unknown intruder — Taiwan Life: unauthorised access to mobile insurance proposal system; about 540,000 customer records accessed</h3>
+<p class="target">Taiwan Life (CTBC Financial Holding subsidiary), Taiwan — life insurer; mobile insurance proposal system</p>
+<dl>
+<dt>TTPs</dt><dd>No MITRE mapping published. No attacker or access route disclosed.</dd>
+<dt>Impact</dt><dd><strong>Catch-up — confirmed (CTBC Financial Holding material announcement, 6 Dec; CNA, 6 Dec 15:43 SGT).</strong> Disclosed after the 6 December edition&rsquo;s cut-off and missed by that day&rsquo;s 16:00 wire check; added to the wire in the 20:00 check. Taiwan Life&rsquo;s mobile insurance proposal system was subject to unauthorised queries on 4 December. About 540,000 customer records were abnormally accessed; the company confirmed that some customers&rsquo; personal data was obtained without authorisation, including names, national ID numbers, addresses and phone numbers. Taiwan Life has suspended the affected system, blocked the abnormal access, engaged an external forensic team and notified the regulator as a major contingency event. It says there is so far no material impact on its finances or business, and it will strengthen identity verification for affected policyholders, check important policy transactions and monitor abnormal transactions. A dedicated service line is open daily 08:00&ndash;24:00. The exact headcount is a preliminary estimate, still being verified. Expect impersonation and fraud using the data. Source: <a href="https://www.cna.com.tw/news/afe/202612060114.aspx" target="_blank" rel="noopener noreferrer">CNA (Chinese)</a>.</dd>
+</dl>
+</div>
+<div class="actor" data-status="confirmed">
+<div class="badges"><span class="badge red">New to the brief</span><span class="badge green">Confirmed</span></div>
+<h3>Redwire — Liberty Mutual: insurer confirms third-party vendor incident; Redwire emailed customers directly claiming 47 GB published</h3>
+<p class="target">Liberty Mutual, US — property and casualty insurer; third-party photo-submission vendor for homeowners claims in the mobile app</p>
+<dl>
+<dt>TTPs</dt><dd>No MITRE mapping published. No victim statement on data volume or publication.</dd>
+<dt>Impact</dt><dd><strong>Update — vendor incident confirmed; publication reported / unconfirmed.</strong> Liberty Mutual told BleepingComputer (article 7 Dec 05:01 SGT) it is investigating &ldquo;a situation affecting a third-party vendor used for photo submission in our mobile app&rsquo;s homeowners claims experience&rdquo;, limited to customers who submitted homeowners-claim photos through that service in the app; photos shared by text or email are not affected. The incident had no operational impact on Liberty Mutual&rsquo;s systems, and access to the vendor has been suspended. The vendor has not been named. Separately, Redwire emailed Liberty Mutual customers directly on Friday, claiming 165,000 insurance project records and 257,000 home photos (47 GB) are published on the dark web and directing recipients to its extortion site; the emails demand no payment. Publication itself is still unverified — ransomware.live still shows the listing as Pending and no second tracker, mainstream report or victim statement confirms it. The direct-email tactic matches Redwire&rsquo;s approach after LifeStance Health, and BleepingComputer reports similar emails about the University of Rochester Medical Center. Expect phishing and impersonation using names, home addresses, property details and claim information. Source: <a href="https://www.bleepingcomputer.com/news/security/liberty-mutual-investigates-data-breach-after-hackers-email-customers/" target="_blank" rel="noopener noreferrer">BleepingComputer</a>; <a href="https://www.ransomware.live/id/TGliZXJ0eSBNdXR1YWxAUmVkd2lyZQ" target="_blank" rel="noopener noreferrer">ransomware.live</a>.</dd>
+</dl>
+</div>
+<div class="actor" data-status="confirmed">
+<div class="badges"><span class="badge red">New to the brief</span><span class="badge green">Confirmed</span></div>
+<h3>Unknown intruder — Interac: AI-assisted intrusion into back-office reporting tools; payment services unaffected</h3>
+<p class="target">Interac Corp., Canada — national payments network; administrative reporting tools used by financial institutions</p>
+<dl>
+<dt>TTPs</dt><dd>No MITRE mapping published. Interac did not say which AI tool or method was used.</dd>
+<dt>Impact</dt><dd><strong>New to the brief — confirmed (Interac statement, 5 Dec).</strong> On 23 November Interac detected that an unauthorised party, &ldquo;using AI-assisted methods&rdquo;, gained access to non-critical administrative reporting tools used by some financial institutions for routine back-office reporting. The incident was contained within 24 hours, confirmed by an independent third-party cybersecurity firm. Information accessed relates to fewer than 3,600 financial-institution customers and fewer than 4,300 financial-institution employees: names and email addresses, plus limited payment card numbers not linked to any name and without the extra data needed to make a purchase. No customer-facing payment or verification service was affected — Interac Debit, e-Transfer, Verified, Konek, Interac Direct, bank systems and the Real-Time Rail all unaffected — and Interac says no specific action is needed from consumers. No attacker was named, and the company did not explain how AI assisted the intrusion — do not present this as a named AI-framework attack. Source: <a href="https://www.interac.ca/en/content/news/interac-statement-on-data-security-incident-payment-and-verification-services-not-affected/" target="_blank" rel="noopener noreferrer">Interac</a>.</dd>
+</dl>
+</div>
+<div class="actor" data-status="confirmed">
+<div class="badges"><span class="badge red">New to the brief</span><span class="badge green">Confirmed</span></div>
+<h3>Suspected credential stuffing — Shin Kong Life: e-policy portal breached; more than 500 policyholders affected; OTP step possibly defeated</h3>
+<p class="target">Shin Kong Life Insurance (Taishin Shin Kong Financial), Taiwan — life insurer; electronic policy download portal</p>
+<dl>
+<dt>TTPs</dt><dd>No MITRE mapping published. Credential stuffing is suspected; the OTP step may have been defeated — the regulator&rsquo;s preliminary assessment, not a confirmed bypass mechanism.</dd>
+<dt>Impact</dt><dd><strong>Catch-up — confirmed (Taiwan FSC Insurance Bureau, 3 Dec; parent material-information filing, 30 Nov 21:44 SGT).</strong> Missed by all earlier editions. The e-policy download portal was accessed without authorisation on 29 November; more than 500 policyholders were affected and more than 500 policies downloaded, with connections from overseas IP addresses. Some policyholders reported downloads before completing OTP verification, suggesting the SMS one-time-password step may have been defeated. The FSC&rsquo;s deputy director-general said the system&rsquo;s verification mechanism &ldquo;was precisely what failed&rdquo; and that officials suspect credential stuffing: attackers are thought to have first obtained some individuals&rsquo; national ID numbers, then repeatedly attempted logins, queries and downloads. The FSC has ordered a complete investigation report by 8 December. The insurer shut the portal, blocked the overseas IP paths, commissioned external forensics and is notifying affected policyholders individually; a hotline is open (0800-031-115). Policy files carry a separate password layer (last six digits of national ID plus date of birth); whether any files were actually opened is still under review. No material financial or operational impact reported. First such case in Taiwan&rsquo;s life insurance industry, per the FSC. Source: <a href="https://finance.biggo.com/news/ee2507d3-3c41-4b31-911c-27ef45dd663c" target="_blank" rel="noopener noreferrer">BigGo Finance (English summary of FSC confirmation)</a>.</dd>
+</dl>
+</div>
+<div class="actor" data-status="confirmed">
+<div class="badges"><span class="badge red">New to the brief</span><span class="badge green">Confirmed</span></div>
+<h3>Unknown intruder — uSMART Securities: personal data security incident; names, phone numbers and email addresses</h3>
+<p class="target">uSMART Securities, Hong Kong — fintech brokerage; some users&rsquo; personal data</p>
+<dl>
+<dt>TTPs</dt><dd>No MITRE mapping published. No attacker or entry method disclosed.</dd>
+<dt>Impact</dt><dd><strong>New to the brief — confirmed (customer email, reported 4 Dec).</strong> uSMART told customers a personal data security incident occurred on 3 December and some users&rsquo; personal data may have been affected. Preliminary confirmation shows the incident did not involve any banking or financial information or trading passwords, and did not affect customers&rsquo; account access. The data categories involved are names, phone numbers and email addresses; based on current assessment, users&rsquo; accounts and fund assets are unaffected. The company says it is working with the relevant authorities and has advised users not to click links in unverified emails or messages, not to enter phone numbers or verification codes on unverified websites, and not to disclose personal information by phone without verifying the other party. No affected count has been disclosed. Expect phishing using the contact data. Source: <a href="https://aifeed.cc/article/20261204/hong-kong-broker-usmart-hit-by-security-incident-some-users-phone-numbers-and" target="_blank" rel="noopener noreferrer">AIFeed (translated from Chinese)</a>.</dd>
+</dl>
+</div>
+<div class="actor" data-status="reported">
+<div class="badges"><span class="badge red">New to the brief</span><span class="badge amber">Reported / unconfirmed</span></div>
+<h3>New unverified leak-site claims — NYCERS, Kotak and Velocity Trade (all 6&ndash;7 Dec, all unverified)</h3>
+<p class="target">Various — New York City public pension fund; Indian private bank; Australian finance firm; all claims unverified</p>
+<dl>
+<dt>TTPs</dt><dd>No MITRE mapping published for any of these claims.</dd>
+<dt>Impact</dt><dd><strong>New to the brief — all reported / unconfirmed; no victim has confirmed an incident.</strong> Three new financial-sector claims appeared on 6&ndash;7 December. <strong>NYCERS (New York City Employees&rsquo; Retirement System)</strong> (INC Ransom, listed 6 Dec 22:39 UTC = 7 Dec 06:39 SGT): the group claims over 40 GB of data including full names, addresses, phone numbers and Social Security numbers of 430,000+ current and former municipal employees; its estimated attack date is about 7 November. NYCERS has not confirmed an incident. A genuine compromise would expose long-lived identity-theft material for transit, hospital, social-work and corrections staff. <strong>Kotak</strong> (MedusaLocker, listed 7 Dec 06:12 SGT): the post claims only &ldquo;474 emails extracted&rdquo; from kotak.com (Kotak Mahindra Bank); no data size, ransom demand or data types, and no screenshot of the original post was captured. <strong>Velocity Trade</strong> (2027 Dataleaks, listed 6 Dec): the Australian finance firm was listed by the emerging group with no data volume, sample or victim statement; tracker exposure signals cite infostealer infections affecting 6 employees and 59 users, which is telemetry, not proof of the breach route. Treat every claim above as a watch item until corroborated. Sources: <a href="https://www.ransomware.live/id/bnljZXJzLm9yZ0BpbmNyYW5zb20" target="_blank" rel="noopener noreferrer">ransomware.live (NYCERS)</a>; <a href="https://tracker.exposuredrift.com/victims/s6wtqni" target="_blank" rel="noopener noreferrer">ExposureDrift tracker (Kotak)</a>; <a href="https://qpulse.quasarcybertech.com/news/10011/2027-dataleaks-ransomware-group-claims-attack-on-velocity-trade" target="_blank" rel="noopener noreferrer">QPulse (Velocity Trade)</a>.</dd>
+</dl>
+</div>
+
+</div>
+<p><strong>Minor updates in-window:</strong></p>
+<ul>
+<li><strong>Manulife Hong Kong/Macau — Privacy Commissioner gives first headcount: about 75,245 people (UPDATE, confirmed, 6 Dec):</strong> Hong Kong&rsquo;s Privacy Commissioner said on 6 December it received the report on 4 December and has opened a compliance review. Its preliminary estimate is that the affected application — mainly used by doctors to submit forms and medical information — may involve the personal data of more than 68,600 customers and more than 6,500 agents/brokers, about 75,245 people in total. Manulife is still confirming the data categories involved. Whether data was taken is still unconfirmed. Source: <a href="https://news.rthk.hk/rthk/ch/component/k2/1880498-20261206.htm" target="_blank" rel="noopener noreferrer">RTHK (Chinese)</a>.</li>
+<li><strong>Korea Development Bank — inspection held 5 December; no findings published; regulator sweeping about 580 firms (UPDATE, confirmed):</strong> the Financial Services Commission, Financial Supervisory Service and Financial Security Institute carried out the on-site inspection at KDB on Saturday 5 December. No inspection findings, leak-scope figure or victim count had been published by the 09:00 SGT cut-off. New context from Korean reporting: the FSC says 40 incidents were reported by 37 financial firms between 30 September and 3 November, with about 473,000 records leaked, and it is running a full inspection of about 580 financial firms. The bank still has not confirmed that any data leaked. Source: <a href="https://www.newsis.com/view/NISX20261204_0003896725" target="_blank" rel="noopener noreferrer">Newsis (Korean)</a>.</li>
+</ul>
+</section>
+
+<section aria-labelledby="vuln-h">
+<div class="sec-head"><h2 id="vuln-h">Vulnerability watchlist</h2><p><b>KEV: no new addition on 5 or 6 December</b> — the catalogue still stands at version 2026.12.04 with 1,814 entries, verified against CISA&rsquo;s own feed on 7 December. The 4 December batch (Azure APIM CVE-2026-139934, PingIDM CVE-2026-80325 and CVE-2026-80326) falls due today, 7 December, and a due date alone is not a development, so no deadline watch is carried. <b>New in this edition:</b> vBulletin CVE-2026-137330 (public PoC; a catch-up missed by four editions) and OpenEMR CVE-2026-24849 and seven further CVEs (exploited in the wild). Two rows follow.</p></div>
+<div class="vuln-tools"><input id="vulnSearch" type="search" placeholder="Filter vulnerabilities — CVE, product, status…" aria-label="Filter vulnerabilities" /><span id="vulnCount">Showing all 2 watchlist rows.</span></div>
+<div class="table-scroll"><table id="vulnTable"><colgroup><col style="width:24%"><col style="width:8%"><col style="width:18%"><col style="width:14%"><col style="width:36%"></colgroup>
+<thead><tr><th>CVE ID</th><th>CVSS score</th><th>Affected product</th><th>Exploitation status (PoC / in the wild)</th><th>Relevance to finance</th></tr></thead>
+<tbody>
+<tr><td class="cve"><a href="https://thehackernews.com/2026/12/critical-vbulletin-flaw-gets-public.html" target="_blank" rel="noopener noreferrer">CVE-2026-137330</a></td><td class="score crit">9.8</td><td>Self-hosted vBulletin forum software before 6.2.2 / 6.2.3 / 6.2.4 Patch Level 1</td><td><span class="status">Public PoC; no exploitation reported</span><br><small>PoC published 1 Dec by Duarte Santos (<a href="https://duartecsantos.github.io/posts/vbulletin2shell/" target="_blank" rel="noopener noreferrer">researcher&rsquo;s write-up</a>); not in CISA KEV</small></td><td><strong>Low.</strong> Forum software, not financial tech; included because it is critical, has a public PoC, and was missed by four editions. A single unauthenticated POST to <code>/ajax/render/contententry_editor</code> reaches <code>unserialize()</code> with no class restriction; a gadget chain ends in <code>shell_exec</code>, and the web-server user can then read the forum configuration file and database. The same patch also fixes CVE-2026-137328 (7.5, unauthenticated disclosure of private messages) and CVE-2026-137329 (6.5, unauthenticated disclosure of saved searches). Fix: install Patch Level 1 for the branch in use; vBulletin Cloud is patched automatically. No official workaround; the researcher suggests an untested WAF rule.</td></tr>
+<tr><td class="cve"><a href="https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html" target="_blank" rel="noopener noreferrer">CVE-2026-24849 / CVE-2026-124469 / CVE-2026-124490 / CVE-2026-124450 / CVE-2026-32238 / CVE-2026-124446 / CVE-2026-124488 / CVE-2026-126443</a></td><td class="score crit">9.9</td><td>OpenEMR electronic medical records before 8.5.0</td><td><span class="status wild">Exploited in the wild</span><br><small>VulnCheck: &gt;1,000 attacks from 12 IPs since 9 Nov; no public PoC noted</small></td><td><strong>Low.</strong> Healthcare records software, not a financial tech stack; included because exploitation is confirmed. Eight flaws: arbitrary file read/write (worst 9.9), command injection (9.1), encounter-form bypass and authentication bypass. Attackers stole database credentials, deployed web shells and executed a multi-architecture implant with an SSH backdoor; one campaign went from credential theft to web-shell deployment in under four minutes. Fix: update to OpenEMR 8.5.0; check publicly accessible instances for web shells and unauthorised SSH keys.</td></tr>
+</tbody></table></div>
+<p><strong>Status updates on carried rows:</strong></p>
+<ul>
+<li>Microsoft Azure API Management CVE-2026-139934 (MS-ISAC Advisory 2026-144, 6 Dec: warns of active exploitation and urges prioritised remediation; Microsoft&rsquo;s platform fix does not revoke already-taken secrets — rotate APIM Named Values, subscription keys and Key Vault secrets. Due today, 7 Dec — a due date alone is not a development.)</li>
+<li>JetBrains TeamCity CVE-2026-136858 (no confirmed public PoC as of 5 Dec; unverified PoC-labelled scripts have appeared on GitHub since late 2 Dec — not linked, treat as unconfirmed; Canada&rsquo;s Cyber Centre updated its advisory on 4 Dec to state open-source reporting indicates exploitation in the wild. Fix: upgrade to 2026.1.7, 2026.2.3 or 2026.3, or install the security patch plugin; restrict /app/agents to legitimate build-agent IPs.)</li>
+</ul>
+<p>Total watchlist rows tracked: 124 (2 new in this edition — vBulletin CVE-2026-137330 and OpenEMR CVE-2026-24849 and seven further CVEs; 122 carried).</p>
+</section>
+
+<section aria-labelledby="supply-h">
+<div class="sec-head"><h2 id="supply-h">Supply chain and third-party risk</h2><p>New items are listed first. Entries not otherwise attributed are confirmed by the cited source unless marked reported or re-reported.</p></div>
+<ul>
+<li><strong>Pipedream — breach: attacker stole end users&rsquo; static API keys and made calls to third-party services in their names; service taken offline (confirmed, 4&ndash;5 Dec):</strong> Pipedream, the workflow/integration platform owned by Workday, says an attacker exploited a vulnerability on 2 December to reach its development environment and copy some code, then exploited a separate flaw in the Workspace Invitation system on 3 December to join a limited number of customer workspaces, extract static API keys belonging to end users, and make calls to third-party services on behalf of some end users. Pipedream fixed the invitation flaw on 3 December, removed known attacker access, stopped suspicious requests and rotated credentials. Further attempts to regain access on 4 December led Pipedream to take the whole service offline. Perplexity detected the abuse first — malicious activity from static keys stored on Pipedream on the night of 3&ndash;4 December — notified Pipedream and disabled Pipedream-powered connectors in Perplexity Computer (hundreds of connectors); a small number of Perplexity customers&rsquo; Slack API keys were accessed, and Perplexity says there is no indication OAuth tokens were affected. Pipedream says the activity appeared &ldquo;consistent with&rdquo; attacks using multi-agent frameworks — that is Pipedream&rsquo;s own characterisation; no tool was named and no technical detail was published to back it, so treat the agentic-attribution claim as uncorroborated. No counts of affected customers, end users or keys have been disclosed, and Slack is the only downstream service named so far. As of the evening of 6 December (UTC), Pipedream said it was on track to restore Pipedream Connect by 17:00 PST on Tuesday 8 December, with Workflows following within 24 hours. Rotate any static key entered via Pipedream or a Perplexity connector at the issuing service and check that service&rsquo;s logs for use since 3 December. Source: <a href="https://status.pipedream.com/incidents/b0z0nrj3gdk9" target="_blank" rel="noopener noreferrer">Pipedream status page</a>; <a href="https://www.systemdesign.academy/explained/pipedream-breach" target="_blank" rel="noopener noreferrer">System Design Academy</a>.</li>
+<li><strong>Mixpanel — new breach via a vulnerability in third-party open-source software (confirmed, 4 Dec; late catch):</strong> analytics platform Mixpanel disclosed a new incident after threat actors exploited a vulnerability in third-party, open-source software used by its web application, gaining unauthorised access. The incident began earlier in the week of 4 December and affected a subset of customers. Mixpanel patched the flaw, blocked the attackers&rsquo; access, signed out all users, rotated internal credentials, purged cached content, disabled project API-secret authentication on its export and query APIs (service accounts only from now on) and revoked access for third-party applications connected through OAuth. It has directly notified customers whose accounts were found affected and warns them to watch for phishing emails asking for credentials or payment. NOT disclosed: which software or CVE was exploited, how many customers were affected, or what data was exposed. Second breach in just over a year (November 2025, SMS phishing). Check whether your firm uses Mixpanel and confirm exposure; warn staff and customers about breach-themed phishing. Source: <a href="https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/" target="_blank" rel="noopener noreferrer">BleepingComputer</a>.</li>
+</ul>
+</section>
+
+<section aria-labelledby="fraud-h">
+<div class="sec-head"><h2 id="fraud-h">Fraud and emerging attack vectors</h2><p>New items are listed first. Entries not otherwise attributed are confirmed by the cited source unless marked reported or re-reported.</p></div>
+<ul>
+<li><strong>Central Bank of Ireland — APP fraud review: firms must do more (confirmed, 4 Dec):</strong> the Central Bank published its cross-sectoral thematic review of authorised push payment fraud. APP fraud — where a fraudster uses social engineering or impersonation to convince a customer to authorise a payment — now accounts for 45 per cent of total payment fraud by value (&euro;74.8m), up from 35 per cent in 2024. More than 10 per cent of the Irish population reported being a victim of fraud in 2025, up from 3.9 per cent in 2019. The review found firms have invested in fraud prevention but more is expected in how they investigate cases, trace lost funds, compensate where appropriate, oversee fraud risk and support customers in vulnerable circumstances. The Bank expects every firm to investigate each reported or suspected case promptly without waiting for a complaint, and to compensate customers where its own systems and controls contributed to the loss. Source: <a href="https://www.centralbank.ie/news/article/press-release-firms-must-do-more-to-protect-customers-as-payment-fraud-continues-to-rise-4-december-2026" target="_blank" rel="noopener noreferrer">Central Bank of Ireland</a>.</li>
+<li><strong>Hudson Rock — fake &ldquo;crypto investigator&rdquo; Telegram advance-fee scam (confirmed research, 4 Dec):</strong> accounts posing as crypto investigators publicised alleged multimillion-dollar wallet thefts and directed attention to a Telegram channel offering a 2.75x cryptocurrency payout. Hudson Rock examined the blockchain evidence behind the most dramatic claim — a real 2,465 BTC transfer (about US$133m) — and found the transaction pattern present in the sending address&rsquo;s activity nearly a year before the alleged theft, consistent with established wallet management, not a newly demonstrated private-key compromise. The &ldquo;theft&rdquo; claim is not substantiated; the offer asks participants to hand over their own cryptocurrency first, consistent with an advance-fee fraud model. No verified victim identified; no bank or exchange named. Source: <a href="https://securitynews.ch/news/fake-crypto-investigators-are-using-real-multimillion-dollar-bitcoin-transfers-to-lure-people-into-a-telegram-scam" target="_blank" rel="noopener noreferrer">SecurityNews.ch (Hudson Rock / Infostealers.com research)</a>.</li>
+</ul>
+<p><strong>Phishing watches:</strong></p>
+<ul>
+<li>Principal Financial Group (customers locked out of accounts for days; expect impersonation of the firm offering &ldquo;restoration&rdquo; help — verify any contact through official channels)</li>
+<li>Taiwan Life (impersonation using names, national ID numbers, addresses and phone numbers for about 540,000 policyholders)</li>
+<li>Shin Kong Life (impersonation using policyholder data; the insurer is calling affected policyholders — verify any call on the official hotline 0800-031-115)</li>
+<li>Liberty Mutual (Redwire is emailing customers directly with extortion links; warn customers not to follow links in those emails and to verify contact through official channels)</li>
+<li>uSMART Securities (phishing using names, phone numbers and email addresses)</li>
+<li>HKICPA (carried — impersonation using the stolen member data; the set is listed for sale)</li>
+<li>Manulife Hong Kong/Macau (carried — phishing using the unauthorised-access story; Manulife never asks for passwords, one-time passwords or full bank or credit-card details by phone, SMS, email or instant message; Anti-Scam Helpline 18222)</li>
+</ul>
+</section>
+
+<section aria-labelledby="ttp-h">
+<div class="sec-head"><h2 id="ttp-h">TTP tracker</h2><p>Techniques are shown only where a source published them. <strong>No MITRE technique ID was published for any item in this edition</strong> — the third straight edition without one — so the behaviours below are recorded without IDs, not invented.</p></div>
+<div class="table-scroll"><table><colgroup><col style="width:13%"><col style="width:20%"><col style="width:22%"><col style="width:33%"><col style="width:12%"></colgroup>
+<thead><tr><th>MITRE technique ID</th><th>Technique / behaviour</th><th>Seen in this edition</th><th>BFSI relevance / detection note</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>&mdash;</td><td>Full-estate shutdown after suspicious activity</td><td>Principal Financial Group (detected 2 Dec, confirmed 6 Dec) — website, portals, app and call centres offline for days; no data impact found so far; attack type undisclosed</td><td>A full-estate shutdown at a firm serving about 83 million customers is a service-continuity and impersonation risk. Watch for the attack type and any data-impact revision.</td><td>Confirmed</td></tr>
+<tr><td>&mdash;</td><td>Unauthorised access to a mobile insurance proposal system; about 540,000 records</td><td>Taiwan Life (unauthorised queries 4 Dec, disclosed 6 Dec) — names, national ID numbers, addresses and phone numbers; system suspended, forensics engaged</td><td>National ID numbers plus contact data are long-lived identity-fraud material. Watch for a verified headcount and any misuse or sale.</td><td>Confirmed</td></tr>
+<tr><td>&mdash;</td><td>Credential stuffing suspected; OTP step possibly defeated</td><td>Shin Kong Life (29 Nov, FSC confirmation 3 Dec) — more than 500 policyholders, more than 500 policies downloaded from overseas IPs; FSC report due 8 Dec</td><td>An OTP step that can be bypassed at a regulated insurer is a control failure other firms should test for. Watch for the confirmed bypass mechanism.</td><td>Confirmed</td></tr>
+<tr><td>&mdash;</td><td>AI-assisted intrusion into back-office reporting tools</td><td>Interac (detected 23 Nov, disclosed 5 Dec) — fewer than 3,600 customers and fewer than 4,300 FI employees affected; no payment service affected; AI tool and method undisclosed</td><td>The &ldquo;AI-assisted&rdquo; label is the company&rsquo;s own wording, not a named framework. Watch for any technical detail on how AI assisted the intrusion.</td><td>Confirmed</td></tr>
+<tr><td>&mdash;</td><td>Static API key theft via an integration platform; calls made in end users&rsquo; names</td><td>Pipedream (2&ndash;4 Dec) — end users&rsquo; static API keys stolen and used to call third-party services; service offline since 4 Dec; Slack the only downstream service named</td><td>Long-lived static keys held by a third-party platform are a machine-identity risk. Rotate keys at the issuing service and check issuer logs since 3 Dec.</td><td>Confirmed</td></tr>
+<tr><td>&mdash;</td><td>Unauthenticated remote code execution with a public PoC</td><td>vBulletin2Shell, CVE-2026-137330 (PoC 1 Dec) — single unauthenticated POST reaches <code>unserialize()</code> and ends in <code>shell_exec</code>; no exploitation reported</td><td>Forum software, not financial tech — but a public PoC for a 9.8 means any self-hosted vBulletin instance is an easy target. Patch to Patch Level 1.</td><td>Confirmed</td></tr>
+<tr><td>&mdash;</td><td>Confirmed exploitation of healthcare records software</td><td>OpenEMR (5 Dec) — eight flaws, worst 9.9; &gt;1,000 attacks from 12 IPs since 9 Nov; web shells and SSH backdoor deployed</td><td>Healthcare software, not a financial tech stack — but confirmed exploitation with a fast credential-theft-to-webshell chain is the pattern to hunt for. Patch to 8.5.0.</td><td>Confirmed</td></tr>
+<tr><td>&mdash;</td><td>Unverified leak-site claims; no TTPs published</td><td>NYCERS, Kotak, Velocity Trade (6&ndash;7 Dec) — claims only; no samples, no victim statements</td><td>Treat as watch items until corroborated; do not present a claim as a breach.</td><td>Reported in secondary summary</td></tr>
+</tbody></table></div>
+<p><strong>Recurring-TTP watch:</strong></p>
+<ul>
+<li><strong>Principal Financial Group (6 Dec):</strong> watch for the attack type, any data-impact revision, restoration completion, a ransomware claim and any regulatory filing.</li>
+<li><strong>Taiwan Life (6 Dec):</strong> watch for a verified headcount, evidence of misuse or sale, regulator follow-up and the access route.</li>
+<li><strong>Liberty Mutual (7 Dec):</strong> watch for confirmation or denial of publication and a public statement; whether the healthcare co-listings follow the same direct-email pattern.</li>
+<li><strong>Pipedream (5 Dec):</strong> watch for restoration (Connect target 8 Dec), affected counts and the downstream services called.</li>
+<li><strong>Shin Kong Life (3 Dec):</strong> FSC report due 8 Dec; watch for a confirmed OTP-bypass mechanism.</li>
+<li><strong>Manulife (6 Dec):</strong> watch for the data categories involved and whether data was taken.</li>
+<li><strong>Korea Development Bank (5 Dec):</strong> inspection held with no findings published; watch for findings and a confirmed leak scope.</li>
+<li><strong>HKICPA (5 Dec):</strong> AFRC report ordered within four weeks; watch for a confirmed sale or misuse of the data and for fraud reports tied to it.</li>
+<li><strong>TeamCity CVE-2026-136858:</strong> watch for a verified public PoC and a KEV addition.</li>
+<li><strong>NFS2ROOT (CVE-2026-99362):</strong> public exploit appeared 28 Nov; no exploitation in the wild reported. Watch for exploitation claims and a KEV addition.</li>
+<li><strong>Acronis KEV (CVE-2026-87887):</strong> exploited in limited, targeted attacks; no victim count or attacker named. Watch for victim and attribution detail.</li>
+<li><strong>Cacti 1.2.32 (4 Dec):</strong> still not shipped; maintenance patches merged 28 Nov must be applied by hand. Watch for the release.</li>
+<li><strong>Gannett / Mattel (n0n, 25 Nov batch):</strong> &ldquo;LEAKED&rdquo; flip reported but conflicted; watch for file verification or victim statements.</li>
+<li><strong>eToro database-sale claim:</strong> third such claim in 2026; the exact post hour could not be verified, and eToro denied the two earlier claims. Watch for a verifiable timestamp or a company statement.</li>
+</ul>
+</section>
+
+<section aria-labelledby="ai-h">
+<div class="sec-head"><h2 id="ai-h">AI in the current threat landscape</h2><p>Vendor forecasts are labelled as forecasts. A conventional impersonation campaign is not re-labelled as an AI campaign without evidence.</p></div>
+<h3>AI as a target</h3>
+<ul>
+<li><strong>Pipedream — static API keys stolen from an integration platform used by AI agent products (confirmed, 4&ndash;5 Dec):</strong> Pipedream Connect stores the credentials end users enter so an app or AI agent can act inside their other accounts. An attacker stole end users&rsquo; static API keys and used them to call third-party services in those users&rsquo; names. Perplexity detected the abuse first and disabled hundreds of Pipedream-powered connectors; a small number of Perplexity customers&rsquo; Slack API keys were accessed. Rotate any static key entered via Pipedream at the issuing service and check that service&rsquo;s logs for use since 3 December. Source: <a href="https://status.pipedream.com/incidents/b0z0nrj3gdk9" target="_blank" rel="noopener noreferrer">Pipedream status page</a>.</li>
+<li><strong>MOXFIVE case study — LLM-assisted intrusion at an AI company, likely aiming at LLMjacking (published 2 Dec; late catch, never covered):</strong> an attacker ran an LLM-assisted intrusion against an unnamed AI company over about two weeks, across cloud, code repositories, CI/CD pipelines, data warehouse and developer tooling, deploying no malware. MOXFIVE assesses with high confidence an LLM was used to speed up the intrusion (failed code rewritten in about 30 seconds, retries within seconds of each block, SQL errors self-corrected over 106 queries). At least 16 distinct identity-takeover and credential-harvesting methods were documented. The attacker published 770 credential rows to a public repository it controlled, harvested 42 AI provider keys, operated at least nine developer accounts via stolen personal access tokens (one admin-scoped), minted a live cloud token from a build workflow in 12 minutes, and tapped production data via 38 subscriptions on production messaging topics in 70 minutes. MOXFIVE assesses the likely goal was LLMjacking — reselling illicit access to enterprise AI on grey markets. The clean-up lesson: rotating a secret does not revoke tokens already issued from it; several replacement keys were taken within about a day, and one within an hour. This is a vendor case study of one unnamed victim, not a named BFSI incident. Source: <a href="https://www.moxfive.com/blog/inside-an-ai-assisted-cyber-attack-how-an-attacker-used-an-llm-to-breach-an-ai-company" target="_blank" rel="noopener noreferrer">MOXFIVE</a>.</li>
+</ul>
+<h3>AI as a weapon or accelerator</h3>
+<ul>
+<li><strong>Interac — AI-assisted intrusion into back-office reporting tools (confirmed, 5 Dec):</strong> Interac says an unauthorised party &ldquo;using AI-assisted methods&rdquo; gained access to non-critical administrative reporting tools. The company did not say which AI tool or method was used, or how it assisted the intrusion — do not present this as a named AI-framework attack. Source: <a href="https://www.interac.ca/en/content/news/interac-statement-on-data-security-incident-payment-and-verification-services-not-affected/" target="_blank" rel="noopener noreferrer">Interac</a>.</li>
+<li><strong>Pipedream&rsquo;s &ldquo;consistent with&rdquo; multi-agent-framework characterisation is uncorroborated (5 Dec):</strong> Pipedream says its breach appeared &ldquo;consistent with a broader pattern of attacks using the latest multi-agent frameworks to obtain initial access and quickly move laterally&rdquo;. No tool was named and no technical detail was published to back the claim. Treat it as the company&rsquo;s characterisation, not as evidence of a named framework&rsquo;s use. Source: <a href="https://status.pipedream.com/incidents/b0z0nrj3gdk9" target="_blank" rel="noopener noreferrer">Pipedream status page</a>.</li>
+</ul>
+<h3>AI as a risk and control problem</h3>
+<ul>
+<li><strong>Pipedream — governance of static keys held by third-party integration platforms (confirmed, 4&ndash;5 Dec):</strong> long-lived static API keys held by an integration platform were stolen and abused to act in end users&rsquo; names. The fix happens at the issuing service: rotate the key there, revoke the old one, and check issuer logs for use since 3 December. Firms should inventory which static keys their vendors and AI-agent products hold on their behalf. Source: <a href="https://status.pipedream.com/incidents/b0z0nrj3gdk9" target="_blank" rel="noopener noreferrer">Pipedream status page</a>.</li>
+<li><strong>MOXFIVE — token revocation, not just secret rotation (case study, 2 Dec):</strong> rotating a secret does not revoke tokens already issued from it. Defences are a full identity inventory, knowing what each identity can mint, revoking issued tokens (not just rotating secrets), and verifying rotation where credentials are issued. Source: <a href="https://www.moxfive.com/blog/inside-an-ai-assisted-cyber-attack-how-an-attacker-used-an-llm-to-breach-an-ai-company" target="_blank" rel="noopener noreferrer">MOXFIVE</a>.</li>
+<li><strong>Interac — accelerating AI-defence initiatives (confirmed, 5 Dec):</strong> Interac says it is accelerating existing security initiatives to keep pace with AI-assisted attacks, alongside adding safeguards and strengthening monitoring. Source: <a href="https://www.interac.ca/en/content/news/interac-statement-on-data-security-incident-payment-and-verification-services-not-affected/" target="_blank" rel="noopener noreferrer">Interac</a>.</li>
+</ul>
+<p><strong>No new AI-scaled phishing, vishing or deepfake campaign against a named bank or financial firm was found in this window.</strong></p>
+</section>
+
+<section aria-labelledby="ioc-h">
+<div class="sec-head"><h2 id="ioc-h">Indicators &amp; defensive actions</h2><p>Notable IOCs and behavioural indicators, with prioritised mitigation steps for SOC and vulnerability-management teams.</p></div>
+<div class="panel">
+<h3>Prioritised actions — top 5 for this edition</h3>
+<ul>
+<li><strong>Rotate any static API keys entered via Pipedream or Perplexity connectors — and check issuer logs since 3 December:</strong> end users&rsquo; static keys were stolen and used to call third-party services in their names; Perplexity disabled hundreds of connectors and says a small number of its customers&rsquo; Slack API keys were accessed. No OAuth tokens affected, per Perplexity. Rotate at the issuing service; silence from Pipedream is not confirmation of safety.</li>
+<li><strong>Patch vBulletin to Patch Level 1 and OpenEMR to 8.5.0:</strong> vBulletin2Shell (9.8) has a public PoC — a single unauthenticated POST gives shell access; OpenEMR flaws are exploited in the wild with web shells and an SSH backdoor. Check OpenEMR instances for web shells and unauthorised SSH keys, and restrict internet access until patched.</li>
+<li><strong>Finish the 4 December KEV trio by today — and rotate secrets, not just patch:</strong> Azure APIM CVE-2026-139934 (9.8) — MS-ISAC warned on 6 December of active exploitation; Microsoft&rsquo;s platform fix does not revoke already-taken secrets, so rotate APIM Named Values, subscription keys and Key Vault secrets. PingIDM CVE-2026-80325 (9.9) and CVE-2026-80326 (8.8) — upgrade to 8.1.2, 8.0.3 or 7.5.4 <em>and</em> apply the SECADV202607 configuration change; upgrading alone does not close CVE-2026-80325.</li>
+<li><strong>Warn customers about impersonation using the weekend&rsquo;s incidents:</strong> Principal (outage — customers locked out), Taiwan Life (about 540,000 records with national ID numbers), Shin Kong Life (more than 500 policyholders), uSMART (names, phones, emails) and Liberty Mutual (Redwire emailing customers directly). Verify any contact through official channels; do not follow links in the Redwire emails.</li>
+<li><strong>Patch TeamCity and Veeam:</strong> TeamCity to 2026.1.7, 2026.2.3 or 2026.3 (Canada&rsquo;s Cyber Centre now says exploited in the wild; unverified PoC-labelled scripts are circulating on GitHub — do not run them) and Veeam Service Provider Console to 9.3.0.35057 (exploited in the wild); restrict TeamCity /app/agents to legitimate build-agent IPs and Veeam ConnectionHub TCP/9999 to agent networks.</li>
+</ul>
+<h3>Principal Financial Group — all systems offline; no data impact found so far (confirmed, 6 Dec)</h3>
+<ul>
+<li>No IOCs, attack type, entry route or data theft has been disclosed; no ransomware claim. Principal says it detected suspicious activity late on 2 December, mitigated it, and is restoring systems. Watch for the attack type, any revision to the data-impact position and any regulatory filing. Warn customers to verify any contact through official channels while accounts are inaccessible. Source: <a href="https://www.bleepingcomputer.com/news/security/principal-financial-group-cyberattack-forces-systems-offline/" target="_blank" rel="noopener noreferrer">BleepingComputer</a>.</li>
+</ul>
+<h3>Taiwan Life — unauthorised access to about 540,000 customer records (confirmed, 6 Dec)</h3>
+<ul>
+<li>Data accessed: names, national ID numbers, addresses and phone numbers. The exact headcount is a preliminary estimate, still being verified. The affected system is suspended and external forensics are engaged. A dedicated service line is open daily 08:00&ndash;24:00. Warn policyholders about impersonation and fraud using the data; the company will strengthen identity verification for affected policyholders and monitor abnormal transactions. Source: <a href="https://www.cna.com.tw/news/afe/202612060114.aspx" target="_blank" rel="noopener noreferrer">CNA (Chinese)</a>.</li>
+</ul>
+<h3>Liberty Mutual / Redwire — vendor incident confirmed; publication unverified (6&ndash;7 Dec)</h3>
+<ul>
+<li>Redwire emailed customers directly claiming 165,000 insurance project records and 257,000 home photos (47 GB) are published, and directing recipients to its extortion site; the emails demand no payment. Publication is still unverified — ransomware.live still shows the listing as Pending. Treat the emails as the extortion attempt, not proof of publication. Warn customers not to follow links in the Redwire emails and to verify any contact through official channels. Source: <a href="https://www.bleepingcomputer.com/news/security/liberty-mutual-investigates-data-breach-after-hackers-email-customers/" target="_blank" rel="noopener noreferrer">BleepingComputer</a>.</li>
+</ul>
+<h3>Pipedream — static API keys stolen; service offline (confirmed, 4&ndash;5 Dec)</h3>
+<ul>
+<li>No IOCs published. Attacker exploited a vulnerability on 2 December to reach the development environment, then a Workspace Invitation flaw on 3 December to join a limited number of workspaces and extract static API keys. Rotate any static key entered via Pipedream or a Perplexity connector at the issuing service and check that service&rsquo;s logs for use since 3 December. No counts of affected customers, end users or keys disclosed; Slack is the only downstream service named. Pipedream aims to restore Connect by 17:00 PST on 8 December, with Workflows following within 24 hours. Source: <a href="https://status.pipedream.com/incidents/b0z0nrj3gdk9" target="_blank" rel="noopener noreferrer">Pipedream status page</a>.</li>
+</ul>
+<h3>Mixpanel — breach via third-party open-source software (confirmed, 4 Dec)</h3>
+<ul>
+<li>Which software or CVE was exploited, how many customers were affected and what data was exposed are all undisclosed. Check whether your firm uses Mixpanel and confirm exposure; warn staff and customers about breach-themed phishing using the Mixpanel name. Note the control change: project API-secret authentication on Mixpanel export and query APIs is disabled — service accounts only from now on. Source: <a href="https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/" target="_blank" rel="noopener noreferrer">BleepingComputer</a>.</li>
+</ul>
+<h3>vBulletin2Shell — CVE-2026-137330, 9.8, public PoC (researcher, 1 Dec; THN, 3 Dec)</h3>
+<ul>
+<li>PHP object injection (CWE-502) in the BBCode attachment-settings path; a single unauthenticated POST to <code>/ajax/render/contententry_editor</code> reaches <code>unserialize()</code> and ends in <code>shell_exec</code>. Fix: Patch Level 1 for 6.2.2, 6.2.3 or 6.2.4; vBulletin Cloud is patched automatically. No official workaround; the researcher suggests a temporary WAF rule blocking POST to the endpoint, which has not been independently tested. PoC (verified genuine — researcher&rsquo;s own write-up): <a href="https://duartecsantos.github.io/posts/vbulletin2shell/" target="_blank" rel="noopener noreferrer">duartecsantos.github.io/posts/vbulletin2shell/</a>. Source: <a href="https://thehackernews.com/2026/12/critical-vbulletin-flaw-gets-public.html" target="_blank" rel="noopener noreferrer">The Hacker News</a>.</li>
+</ul>
+<h3>OpenEMR — eight flaws exploited in the wild (VulnCheck via THN, 5 Dec)</h3>
+<ul>
+<li>CVE-2026-24849 (9.9, arbitrary file read), CVE-2026-124469 (9.4), CVE-2026-124490 (9.4), CVE-2026-124450 (9.3), CVE-2026-32238 (9.1, command injection), CVE-2026-124446 (8.7), CVE-2026-124488 (8.6), CVE-2026-126443 (6.5). More than 1,000 attacks from 12 IPs against VulnCheck honeypots since 9 November; attackers stole database credentials, deployed web shells and executed a multi-architecture implant with an SSH backdoor. Fix: OpenEMR 8.5.0; check publicly accessible instances for web shells and unauthorised SSH keys. Source: <a href="https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html" target="_blank" rel="noopener noreferrer">The Hacker News</a>.</li>
+</ul>
+<h3>Interac — AI-assisted intrusion into back-office reporting tools (confirmed, 5 Dec)</h3>
+<ul>
+<li>No IOCs published; no AI tool or method named. Fewer than 3,600 financial-institution customers and fewer than 4,300 financial-institution employees affected (names and email addresses, plus limited unlinked card numbers without the extra data needed to make a purchase). No customer-facing payment or verification service affected; Interac says no specific action is needed from consumers. Source: <a href="https://www.interac.ca/en/content/news/interac-statement-on-data-security-incident-payment-and-verification-services-not-affected/" target="_blank" rel="noopener noreferrer">Interac</a>.</li>
+</ul>
+<h3>Shin Kong Life — e-policy portal breach; FSC report due 8 Dec (confirmed, 3 Dec)</h3>
+<ul>
+<li>More than 500 policyholders affected; connections from overseas IP addresses, now blocked; portal shut. The FSC suspects credential stuffing and has ordered a complete investigation report by 8 December. Hotline: 0800-031-115. Policy files carry a separate password layer (last six digits of national ID plus date of birth); whether any files were actually opened is still under review. Source: <a href="https://finance.biggo.com/news/ee2507d3-3c41-4b31-911c-27ef45dd663c" target="_blank" rel="noopener noreferrer">BigGo Finance (English summary of FSC confirmation)</a>.</li>
+</ul>
+<h3>uSMART Securities — personal data security incident (confirmed, 4 Dec)</h3>
+<ul>
+<li>Data involved: names, phone numbers and email addresses. No banking or financial information or trading passwords involved; accounts and fund assets unaffected, per the company. No affected count disclosed. Warn customers about phishing using the contact data. Source: <a href="https://aifeed.cc/article/20261204/hong-kong-broker-usmart-hit-by-security-incident-some-users-phone-numbers-and" target="_blank" rel="noopener noreferrer">AIFeed (translated from Chinese)</a>.</li>
+</ul>
+<h3>CISA KEV — no new additions on 5 or 6 December (catalogue v2026.12.04, 1,814 entries)</h3>
+<ul>
+<li>Live check against CISA&rsquo;s own feed on 7 December: <strong>catalogVersion 2026.12.04, 1,814 entries</strong>. No additions on 5, 6 or 7 December. The 4 December additions — Azure APIM CVE-2026-139934, PingIDM CVE-2026-80325 and CVE-2026-80326 — fall due today, 7 December; a due date alone is not a development. Source: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA</a>.</li>
+</ul>
+<h3>Unverified claims — NYCERS, Kotak, Velocity Trade (all 6&ndash;7 Dec, all UNVERIFIED)</h3>
+<ul>
+<li>NYCERS: INC Ransom claims over 40 GB including SSNs of 430,000+ NYC municipal employees; no victim confirmation. Kotak: MedusaLocker claims only &ldquo;474 emails extracted&rdquo;; no data size or sample. Velocity Trade: 2027 Dataleaks listing with no data volume, sample or victim statement. Treat all three as watch items, not confirmed breaches. Sources: <a href="https://www.ransomware.live/id/bnljZXJzLm9yZ0BpbmNyYW5zb20" target="_blank" rel="noopener noreferrer">ransomware.live (NYCERS)</a>; <a href="https://tracker.exposuredrift.com/victims/s6wtqni" target="_blank" rel="noopener noreferrer">ExposureDrift tracker (Kotak)</a>; <a href="https://qpulse.quasarcybertech.com/news/10011/2027-dataleaks-ransomware-group-claims-attack-on-velocity-trade" target="_blank" rel="noopener noreferrer">QPulse (Velocity Trade)</a>.</li>
+</ul>
+</div>
+</section>
+
+<section aria-labelledby="unv-h">
+<div class="sec-head"><h2 id="unv-h">Could not verify</h2><p>Claims, figures and gaps that remain open after checking — stated plainly rather than smoothed over.</p></div>
+<div class="panel">
+<ul>
+<li><strong>Principal Financial Group — attack type, entry route and whether data was stolen (NEW, 6 Dec):</strong> Principal confirms suspicious activity and a full-estate shutdown, but has not said what kind of attack it was, how systems were compromised, or whether any data was stolen. No ransomware claim exists.</li>
+<li><strong>Taiwan Life — exact headcount, access route and whether data was misused or sold (NEW, 6 Dec):</strong> about 540,000 records is a preliminary estimate, still being verified; how the unauthorised queries were carried out and by whom, and whether any of the data has been misused, sold or published, are all unconfirmed.</li>
+<li><strong>Liberty Mutual — whether Redwire actually published the 47 GB (carried, 3 Dec):</strong> Redwire is now emailing customers directly claiming publication, but ransomware.live still shows Pending and there is no second tracker, mainstream report or victim statement confirming publication.</li>
+<li><strong>NYCERS, Kotak and Velocity Trade — whether the claims are genuine (NEW, 6&ndash;7 Dec):</strong> no samples, no victim statements and no independent corroboration exist for any of the three claims.</li>
+<li><strong>Pipedream — counts and downstream services (NEW, 5 Dec):</strong> no counts of affected customers, end users or keys have been disclosed, and Slack is the only downstream service named; which services were called and what the calls did are not public.</li>
+<li><strong>Mixpanel — which software or CVE, how many customers, what data (NEW, 4 Dec):</strong> Mixpanel has not disclosed which third-party open-source software was exploited, how many customers were affected, or what data was exposed.</li>
+<li><strong>Korea Development Bank — whether any data actually leaked (carried, 4 Dec):</strong> the bank says pension-enrolment personal and credit data <em>may</em> have leaked; whether any data was actually leaked, how much, the actor, the entry vector and the number of affected customers are all unconfirmed. The on-site inspection was held on 5 December, but no findings have been published.</li>
+<li><strong>Manulife Hong Kong/Macau — whether data was taken, data categories and entry vector (carried, 5 Dec):</strong> the Privacy Commissioner now estimates about 75,245 people may be affected, but Manulife is still confirming the data categories and has not said whether data was taken or how the access happened.</li>
+<li><strong>HKICPA — whether the data has been sold or misused (carried, 5 Dec):</strong> the set is listed for sale on the dark web, but no sale, misuse or fraud tied to the data has been confirmed. The Accounting and Financial Reporting Council ordered a report within four weeks.</li>
+<li><strong>eToro database-sale claim (carried):</strong> the third such claim in 2026; the exact post hour could not be verified, and eToro denied the two earlier claims. Watch for a verifiable timestamp or a company statement.</li>
+</ul>
+</div>
+</section>
+
+<section aria-labelledby="src-h" id="sources"><div class="sec-head"><h2 id="src-h">Sources</h2></div>
+<ol>
+<li><a href="https://www.bleepingcomputer.com/news/security/principal-financial-group-cyberattack-forces-systems-offline/" target="_blank" rel="noopener noreferrer">BleepingComputer — Principal Financial Group cyberattack forces systems offline (6 Dec)</a></li>
+<li><a href="https://www.cna.com.tw/news/afe/202612060114.aspx" target="_blank" rel="noopener noreferrer">CNA — Taiwan Life unauthorised access, about 540,000 records (6 Dec, Chinese)</a></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/liberty-mutual-investigates-data-breach-after-hackers-email-customers/" target="_blank" rel="noopener noreferrer">BleepingComputer — Liberty Mutual investigates data breach after hackers email customers (6 Dec)</a></li>
+<li><a href="https://www.interac.ca/en/content/news/interac-statement-on-data-security-incident-payment-and-verification-services-not-affected/" target="_blank" rel="noopener noreferrer">Interac — Statement on data security incident: payment and verification services not affected (5 Dec)</a></li>
+<li><a href="https://finance.biggo.com/news/ee2507d3-3c41-4b31-911c-27ef45dd663c" target="_blank" rel="noopener noreferrer">BigGo Finance — Shin Kong Life e-policy system breached; FSC orders report by 8 Dec (3 Dec)</a></li>
+<li><a href="https://aifeed.cc/article/20261204/hong-kong-broker-usmart-hit-by-security-incident-some-users-phone-numbers-and" target="_blank" rel="noopener noreferrer">AIFeed — Hong Kong broker uSMART hit by security incident (4 Dec, translated from Chinese)</a></li>
+<li><a href="https://status.pipedream.com/incidents/b0z0nrj3gdk9" target="_blank" rel="noopener noreferrer">Pipedream — Status page incident: outage and API key compromise (4&ndash;5 Dec)</a></li>
+<li><a href="https://www.systemdesign.academy/explained/pipedream-breach" target="_blank" rel="noopener noreferrer">System Design Academy — Pipedream breach explained: which API keys to rotate (5 Dec)</a></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/" target="_blank" rel="noopener noreferrer">BleepingComputer — Mixpanel discloses new security breach impacting customers (5 Dec)</a></li>
+<li><a href="https://www.moxfive.com/blog/inside-an-ai-assisted-cyber-attack-how-an-attacker-used-an-llm-to-breach-an-ai-company" target="_blank" rel="noopener noreferrer">MOXFIVE — Inside an AI-assisted cyber attack: how an attacker used an LLM to breach an AI company (2 Dec)</a></li>
+<li><a href="https://thehackernews.com/2026/12/critical-vbulletin-flaw-gets-public.html" target="_blank" rel="noopener noreferrer">The Hacker News — Critical vBulletin flaw gets public exploit (3 Dec)</a></li>
+<li><a href="https://duartecsantos.github.io/posts/vbulletin2shell/" target="_blank" rel="noopener noreferrer">Duarte Santos — vBulletin2Shell write-up and PoC (1 Dec)</a></li>
+<li><a href="https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html" target="_blank" rel="noopener noreferrer">The Hacker News — Hackers exploit Veeam and OpenEMR flaws in the wild (5 Dec)</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA — Known Exploited Vulnerabilities catalogue (verified 7 Dec; version 2026.12.04, 1,814 entries)</a></li>
+<li><a href="https://www.centralbank.ie/news/article/press-release-firms-must-do-more-to-protect-customers-as-payment-fraud-continues-to-rise-4-december-2026" target="_blank" rel="noopener noreferrer">Central Bank of Ireland — Firms must do more to protect customers as payment fraud continues to rise (4 Dec)</a></li>
+<li><a href="https://securitynews.ch/news/fake-crypto-investigators-are-using-real-multimillion-dollar-bitcoin-transfers-to-lure-people-into-a-telegram-scam" target="_blank" rel="noopener noreferrer">SecurityNews.ch — Fake crypto investigators use real Bitcoin transfers to lure people into a Telegram scam (Hudson Rock research, 4 Dec)</a></li>
+<li><a href="https://www.ransomware.live/id/bnljZXJzLm9yZ0BpbmNyYW5zb20" target="_blank" rel="noopener noreferrer">ransomware.live — INC Ransom lists NYCERS (6 Dec)</a></li>
+<li><a href="https://tracker.exposuredrift.com/victims/s6wtqni" target="_blank" rel="noopener noreferrer">ExposureDrift tracker — MedusaLocker lists Kotak (7 Dec)</a></li>
+<li><a href="https://qpulse.quasarcybertech.com/news/10011/2027-dataleaks-ransomware-group-claims-attack-on-velocity-trade" target="_blank" rel="noopener noreferrer">QPulse — 2027 Dataleaks claims attack on Velocity Trade (6 Dec)</a></li>
+<li><a href="https://news.rthk.hk/rthk/ch/component/k2/1880498-20261206.htm" target="_blank" rel="noopener noreferrer">RTHK — Manulife incident may affect about 75,245 people, Privacy Commissioner says (6 Dec, Chinese)</a></li>
+<li><a href="https://www.newsis.com/view/NISX20261204_0003896725" target="_blank" rel="noopener noreferrer">Newsis — Korea Development Bank inspection; FSC sweeping about 580 firms (4&ndash;5 Dec, Korean)</a></li>
+<li><a href="https://www.ransomware.live/id/TGliZXJ0eSBNdXR1YWxAUmVkd2lyZQ" target="_blank" rel="noopener noreferrer">ransomware.live — Redwire lists Liberty Mutual (still Pending)</a></li>
+</ol>
+</section>
+
+<footer><p>BFSI Cyber Threat Intelligence Briefing — Monday 7 December 2026. Window approximately 4 December 09:00 SGT to 7 December 09:00 SGT (72 hours). Sources are linked inline; items carried from earlier editions cite the 30 November and 1, 2, 3, 4, 5 and 6 December editions. No MITRE technique ID was published for any item in this edition — the third straight edition without one. Prepared for internal use by a financial-sector security team.</p></footer>
+
+</div>
+
+<style>.bfsi-back-btn{position:fixed;left:18px;bottom:18px;z-index:9999;display:inline-block;padding:10px 16px;border-radius:999px;background:#1c1e22;color:#fff !important;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.25)} .bfsi-back-btn:hover,.bfsi-back-btn:focus{opacity:.9}</style>
+<a class="bfsi-back-btn" href="index.html" aria-label="Back to main page">← Back to main page</a><script>
+(function(){
+  var actorBtns=document.querySelectorAll('.filters [data-filter]');
+  var cards=document.querySelectorAll('#actorGrid .actor');
+  actorBtns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      actorBtns.forEach(function(b){b.setAttribute('aria-pressed','false');});
+      btn.setAttribute('aria-pressed','true');
+      var f=btn.getAttribute('data-filter');
+      cards.forEach(function(card){
+        card.style.display=(f==='all'||card.getAttribute('data-status')===f)?'':'none';
+      });
+    });
+  });
+  if(actorBtns.length){actorBtns[0].setAttribute('aria-pressed','true');}
+  var search=document.getElementById('vulnSearch');
+  var rows=document.querySelectorAll('#vulnTable tbody tr');
+  var count=document.getElementById('vulnCount');
+  function applyVuln(){
+    var q=(search.value||'').trim().toLowerCase();
+    var shown=0;
+    rows.forEach(function(row){
+      var vis=!q||row.textContent.toLowerCase().indexOf(q)!==-1;
+      row.style.display=vis?'':'none';
+      if(vis)shown++;
+    });
+    if(count){count.textContent=shown===rows.length?'Showing all '+rows.length+' watchlist rows.':'Showing '+shown+' of '+rows.length+' watchlist rows.';}
+  }
+  if(search){search.addEventListener('input',applyVuln);applyVuln();}
+})();
+</script>
+</body>
+</html>
