@@ -1,6 +1,48 @@
 {
  "breaking": [
   {
+   "bfsi_impact": "Principal serves about 83 million retirement, insurance and investment customers worldwide, so a multi-day outage of its website, customer portals, mobile app and call centres disrupts account access for a very large customer base. No data impact has been found so far, but watch for any later disclosure of data theft, a ransomware or extortion claim, and regulator follow-up.",
+   "headline": "Principal Financial Group confirms security incident; all systems taken offline",
+   "id": "breaking-principal-financial-group-20261207",
+   "known": "Principal Financial Group, a US retirement, insurance and investment firm serving about 83 million customers worldwide, confirmed on Sunday 6 December 2026 that it detected suspicious activity within its technology environment late on 2 December and immediately took all systems offline as a protective measure. Its website, online customer portals, mobile app and call centres were disrupted for several days. The company says it has mitigated the suspicious activity, is continuing to monitor, and its investigation has not found any impact to customer data or customer accounts. It has not disclosed the type of attack, how its systems were compromised, or whether data was stolen. The company had previously shown only a maintenance notice on its website without saying the outage was a security incident. Published 13:36 EST on 6 December 2026 (02:36 SGT on 7 December), inside the 04:00 wire-check window; the 00:00 check ran before publication. (BleepingComputer, 6 December 2026, https://www.bleepingcomputer.com/news/security/principal-financial-group-cyberattack-forces-systems-offline/.)",
+   "severity": "high",
+   "source_name": "BleepingComputer, 6 December 2026",
+   "source_url": "https://www.bleepingcomputer.com/news/security/principal-financial-group-cyberattack-forces-systems-offline/",
+   "status": "confirmed",
+   "summary": "Principal Financial Group, a US retirement, insurance and investment firm serving about 83 million customers, confirmed on 6 December 2026 that it detected suspicious activity late on 2 December and took all its systems offline as a protective measure. Website, customer portals, mobile app and call centres were disrupted for several days. The firm says the activity is contained and its investigation has so far found no impact to customer data or accounts; the attack type, entry route and whether data was stolen are undisclosed.",
+   "timestamp_sgt": "2026-12-07T02:36:00+08:00",
+   "type": "Retirement and insurance provider security incident - US",
+   "unknown": "Whether any data was taken or misused; the type of attack and how access was gained; which actor was responsible; the full restoration timeline."
+  },
+  {
+   "bfsi_impact": "iChange is an MAS-licensed major payment institution, so confirmed unauthorised access to its database environments plus an ongoing card outage hits a regulated payments provider in the middle of Singapore's heightened-alert period after Azalea and UOB Kay Hian. Watch for confirmation of customer data access, card restoration, and any MAS action.",
+   "headline": "Singapore payment institution iChange hit by cyber breach; card services still down",
+   "id": "breaking-ichange-20261206",
+   "known": "Singapore-based digital wallet and currency exchange platform iChange, a Monetary Authority of Singapore-licensed major payment institution, was alerted by its infrastructure service provider on 4 December 2026 to unauthorised access activity on servers supporting its businesses. It temporarily shut down payment card usage, remittances and wallet access the same day, isolated and secured affected systems, tightened access controls and changed the database master password. Its parent company Intraco said in a Singapore Exchange filing on 6 December that unauthorised access to certain database environments has been identified, and iChange is working with an appointed forensic specialist and its infrastructure vendor to establish whether any customer information was accessed. iChange does not hold customers' full card numbers, security codes or PINs in its databases, and customer monies are held in safeguarded designated accounts with a licensed bank. As at 6 December the app, wallet access and remittance services have been restored, but card services remain unavailable. iChange has informed MAS and is providing ongoing updates. Published 23:29 SGT on 6 December 2026, 31 minutes before the 00:00 wire check; missed by that check; added as a catch-up in the 04:00 check. (The Business Times, 6 December 2026, https://www.businesstimes.com.sg/companies-markets/multi-currency-mobile-wallet-ichange-hit-cyber-breach-card-services-remain-down; Intraco SGX filing, 6 December 2026.)",
+   "severity": "high",
+   "source_name": "The Business Times, 6 December 2026; Intraco SGX filing, 6 December 2026",
+   "source_url": "https://www.businesstimes.com.sg/companies-markets/multi-currency-mobile-wallet-ichange-hit-cyber-breach-card-services-remain-down",
+   "status": "confirmed",
+   "summary": "MAS-licensed major payment institution iChange was alerted by its infrastructure provider on 4 December to unauthorised access on servers supporting its businesses and shut down payment cards, remittances and wallet access the same day. Unauthorised access to certain database environments is confirmed; whether customer information was accessed is not yet established. App, wallet and remittance services were restored by 6 December; card services remain unavailable. Customer monies are held in safeguarded accounts with a licensed bank. MAS has been informed.",
+   "timestamp_sgt": "2026-12-06T23:29:00+08:00",
+   "type": "Payment institution data breach - Singapore",
+   "unknown": "Whether any customer information was accessed; which data categories are involved; the root cause and entry route; when card services will be restored."
+  },
+  {
+   "bfsi_impact": "Instarem is a cross-border payments provider operating in Singapore and other markets, so a full suspension of transfers and Amaze cards disrupts customers in several countries, and it lands in the same week as the Azalea and UOB Kay Hian breaches and the iChange incident. Watch for the root cause, restoration, and any MAS findings.",
+   "headline": "Singapore cross-border payments platform Instarem suspends all services after detecting 'irregular activity'",
+   "id": "breaking-instarem-20261205",
+   "known": "Cross-border payments company Instarem, operated by Nium, temporarily suspended its services on 5 December 2026 after detecting irregular activity within its systems, leaving users unable to access their accounts, make transfers or use their Amaze travel cards. Chief operating officer Spencer Hanlon said the company immediately activated incident response protocols and suspended services as a precaution to safeguard customer funds, adding that customer funds had not been compromised. The company is investigating and working to establish a timeline for safe restoration. MAS said on 6 December that it is following up closely with Nium about the unavailability of Instarem's services and will require the company to conduct a thorough root-cause assessment and implement the necessary remedial measures. No restoration timeline has been given. Published 20:11 SGT on 5 December 2026; missed by the 20:00 and 00:00 wire checks; added as a catch-up in the 04:00 check. (CNA, 5 December 2026, updated 6 December 2026, https://www.channelnewsasia.com/singapore/instarem-amaze-card-suspend-services-irregular-activity-cybersecurity-6606746.)",
+   "severity": "high",
+   "source_name": "CNA, 5 December 2026 (updated 6 December 2026)",
+   "source_url": "https://www.channelnewsasia.com/singapore/instarem-amaze-card-suspend-services-irregular-activity-cybersecurity-6606746",
+   "status": "confirmed",
+   "summary": "Instarem, the cross-border payments platform operated by Nium, suspended all platform services on 5 December after detecting irregular activity in its systems, leaving users unable to access accounts, make transfers or use Amaze travel cards. The company says customer funds have not been compromised and it is investigating; MAS said on 6 December it is following up with Nium and will require a thorough root-cause assessment and remedial measures. No restoration timeline has been given.",
+   "timestamp_sgt": "2026-12-05T20:11:00+08:00",
+   "type": "Payments provider service suspension - Singapore",
+   "unknown": "The nature of the irregular activity; whether it was an attack or a breach; whether any data was accessed; the restoration timeline."
+  },
+  {
    "bfsi_impact": "Taiwan Life is a major Taiwanese life insurer, so unauthorised access to about 540,000 customer records including national ID numbers creates identity-fraud and impersonation risk for policyholders, and adds another named insurer to Taiwan's November-December wave of financial-sector incidents after Bank SinoPac and Shin Kong Life. Watch for the exact headcount once verification completes, any evidence of data misuse or sale, regulator follow-up, and whether the access route is disclosed.",
    "headline": "Taiwan Life confirms unauthorised access to mobile insurance proposal system affecting about 540,000 customer records",
    "id": "breaking-taiwan-life-20261206",
@@ -1150,6 +1192,62 @@
   }
  ],
  "entries": [
+  {
+   "bfsi_impact": "Velocity Trade is an FX/CFD trading firm, so a genuine compromise could expose client trading-account and identity records. Watch for a victim statement, a published sample or corroborating reporting. If confirmed with client data, promote to breaking.",
+   "headline": "2027 Dataleaks lists Australian finance firm Velocity Trade on its leak site; claim unverified",
+   "id": "entry-velocity-trade-2027-dataleaks-20261206",
+   "known": "Ransomware.live recorded at 14:58 UTC (22:58 SGT) on 6 December 2026 that 2027 Dataleaks had listed Velocity Trade (velocitytrade.com), a mid-sized Australian finance firm, on its leak site, with status Published and an estimated attack date of 6 December. Ransomware.live flags 2027 Dataleaks as an emerging group and the claim should be treated with caution until independently verified. Listed at 22:58 SGT on 6 December, just before the 00:00 wire check; missed by that check; added as a catch-up in the 04:00 check. No victim statement, data sample or independent corroboration exists. (Ransomware.live, 6 December 2026, https://ransomware.live/id/VmVsb2NpdHkgVHJhZGVAMjAyNyBEYXRhbGVha3M.)",
+   "severity": "watch",
+   "source_name": "Ransomware.live, 6 December 2026 (leak-site listing, unconfirmed)",
+   "source_url": "https://ransomware.live/id/VmVsb2NpdHkgVHJhZGVAMjAyNyBEYXRhbGVha3M",
+   "status": "reported / unconfirmed",
+   "summary": "2027 Dataleaks listed Velocity Trade, a mid-sized Australian FX/CFD trading firm, on its leak site on 6 December 2026, first seen at 22:58 SGT, with the group's status marked Published and an estimated attack date of 6 December. The claim is unverified and the firm has not confirmed an incident.",
+   "timestamp_sgt": "2026-12-06T22:58:00+08:00",
+   "type": "Unverified ransomware claim — finance firm, Australia",
+   "unknown": "Whether an intrusion or data theft actually occurred; what data, if any, was taken; whether a ransom was demanded; whether the published data is genuine."
+  },
+  {
+   "bfsi_impact": "Ackroyd Legal is a law firm, not a bank, but the claimed files include client bank transaction details and an investor workbook with sort codes and account numbers, so a genuine compromise could expose client financial data. Watch for a victim statement, a published sample or corroborating reporting.",
+   "headline": "2027 Dataleaks lists UK law firm Ackroyd Legal; claim includes KYC records with bank details and an investor workbook, unverified",
+   "id": "entry-ackroyd-legal-2027-dataleaks-20261206",
+   "known": "Ransomware.live detected on 6 December 2026 that 2027 Dataleaks had listed Ackroyd Legal LLP on its leak site, first seen at about 14:58 UTC (22:58 SGT). The group claims to have exfiltrated over 7,000 files, including a 12-staff credential register, 21 service credentials, 13 Thirdfort reports covering 12 clients, Manchester KYC report records with passport-chip and facial checks, birth dates and bank transaction details, a matter-balance export of 22,000 rows dated 10 June 2025, and an investor workbook with 762 distinct sort and account pairs. Ransomware.live flags 2027 Dataleaks as an emerging group and the claim should be treated with caution until independently verified. No victim statement, data sample or independent corroboration exists. (Ransomware.live via QPulse, 6 December 2026, https://qpulse.quasarcybertech.com/news/10010/2027-dataleaks-ransomware-group-claims-breach-of-ackroyd-legal-llp.)",
+   "severity": "watch",
+   "source_name": "Ransomware.live via QPulse, 6 December 2026 (leak-site listing, unconfirmed)",
+   "source_url": "https://qpulse.quasarcybertech.com/news/10010/2027-dataleaks-ransomware-group-claims-breach-of-ackroyd-legal-llp",
+   "status": "reported / unconfirmed",
+   "summary": "2027 Dataleaks listed UK law firm Ackroyd Legal LLP on its leak site on 6 December 2026, first seen at about 22:58 SGT, claiming over 7,000 files. The claimed data includes KYC reports with passport checks, birth dates and bank transaction details, plus an investor workbook with 762 sort and account pairs. The claim is unverified and the firm has not confirmed an incident.",
+   "timestamp_sgt": "2026-12-06T22:58:00+08:00",
+   "type": "Unverified ransomware claim — law firm with BFSI client angle, UK",
+   "unknown": "Whether an intrusion or data theft actually occurred; whether the claimed KYC, bank and investor data is genuine; whether a ransom was demanded."
+  },
+  {
+   "bfsi_impact": "Berry Smith is a law firm, not a bank, but the claimed files include Lender Exchange credentials and client bank records, so a genuine compromise could expose lender-system access and client financial data. Watch for a victim statement, a published sample or corroborating reporting.",
+   "headline": "2027 Dataleaks lists UK law firm Berry Smith; claim includes Lender Exchange credentials and bank records, unverified",
+   "id": "entry-berry-smith-2027-dataleaks-20261206",
+   "known": "Ransomware.live recorded at 14:57 UTC (22:57 SGT) on 6 December 2026 that 2027 Dataleaks had listed Berry Smith on its leak site, with status Published. The group says the files contain labelled username and password pairs for plc and Lender Exchange, a 2019 support-portal welcome with a named account and initial password, a September 2026 personnel form combining an employee's National Insurance number, bank and family-emergency details, twelve payslips covering two people at a client company, and bank and completion records showing £540,000 in movements and a £540,000 purchase calculation. Ransomware.live flags 2027 Dataleaks as an emerging group and the claim should be treated with caution until independently verified. No victim statement, data sample or independent corroboration exists. (Ransomware.live, 6 December 2026, https://www.ransomware.live/id/QmVycnkgU21pdGhAMjAyNyBEYXRhbGVha3M.)",
+   "severity": "watch",
+   "source_name": "Ransomware.live, 6 December 2026 (leak-site listing, unconfirmed)",
+   "source_url": "https://www.ransomware.live/id/QmVycnkgU21pdGhAMjAyNyBEYXRhbGVha3M",
+   "status": "reported / unconfirmed",
+   "summary": "2027 Dataleaks listed UK law firm Berry Smith on its leak site on 6 December 2026, first seen at 22:57 SGT, with status Published. The group claims files including labelled username and password pairs for plc and Lender Exchange, plus bank and completion records showing £540,000 in movements. The claim is unverified and the firm has not confirmed an incident.",
+   "timestamp_sgt": "2026-12-06T22:57:00+08:00",
+   "type": "Unverified ransomware claim — law firm with BFSI client angle, UK",
+   "unknown": "Whether an intrusion or data theft actually occurred; whether the claimed lender credentials or bank records are genuine; whether a ransom was demanded."
+  },
+  {
+   "bfsi_impact": "A multi-market digital-banking outage at a major international bank disrupts customer access across Asia and Africa and comes during a period of heightened MAS scrutiny of the sector. The bank frames it as a precautionary control deployment, not an incident, so it stays a watch entry unless an attack or breach is confirmed. Watch for full restoration, the root cause MAS is seeking, and any later disclosure.",
+   "headline": "Standard Chartered suspends digital banking across several Asian and African markets to add security controls; no attack confirmed",
+   "id": "entry-standard-chartered-digital-banking-suspension-20261206",
+   "known": "Standard Chartered temporarily suspended internet and mobile banking in a number of markets from 5 December 2026 as a precaution while it implements additional cybersecurity controls, posting maintenance notices on its websites in Hong Kong, India, Pakistan, Singapore, Kenya, Nigeria and Botswana without giving a cause or a restoration time. Singapore's mobile app was restored around midday on 6 December, but online banking remained down after more than 24 hours. The Monetary Authority of Singapore said the bank informed it on 5 December of the temporary suspension, which followed a decision taken by the Standard Chartered Group to implement additional cybersecurity controls across a number of markets, and that it is following up closely on the disruption and the root causes. The bank has not said the suspension was caused by an attack, and no breach or data theft has been disclosed. Tracked as a follow-up since 5 December but not previously entered on the wire; added as a watch entry in the 04:00 check. (The Straits Times / Reuters, 6 December 2026, https://www.straitstimes.com/world/europe/standard-chartered-suffers-widespread-digital-banking-outage; MAS statement via Bloomberg, 6 December 2026.)",
+   "severity": "watch",
+   "source_name": "The Straits Times / Reuters, 6 December 2026; MAS statement via Bloomberg, 6 December 2026",
+   "source_url": "https://www.straitstimes.com/world/europe/standard-chartered-suffers-widespread-digital-banking-outage",
+   "status": "confirmed",
+   "summary": "Standard Chartered temporarily suspended internet and mobile banking in a number of markets — including Hong Kong, India, Pakistan, Singapore, Kenya, Nigeria and Botswana — from 5 December as a precaution while it implements additional cybersecurity controls. Singapore's mobile app was restored around midday on 6 December; online banking remained down after more than 24 hours. MAS said the bank informed it on 5 December and it is following up on the disruption and root causes. The bank has not said the suspension was caused by an attack and no breach or data theft has been disclosed.",
+   "timestamp_sgt": "2026-12-05T14:10:00+08:00",
+   "type": "Bank digital-banking suspension - Asia and Africa",
+   "unknown": "The technical trigger for the new controls; whether any incident prompted them; the full restoration timeline for online banking in each market."
+  },
   {
    "bfsi_impact": "Schmidt and Schmidt is an insurance broker, so a genuine compromise could expose client policy, claims and legal records. Watch for a victim statement, a published sample or corroborating reporting. If confirmed with client data, promote to breaking.",
    "headline": "H4x0r Laab lists German insurance broker Schmidt and Schmidt on its leak site; claim unverified, no publication yet",
@@ -3755,8 +3853,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2026-12-07T00:00:00+08:00",
- "next_check_sgt": "2026-12-07T04:00:00+08:00",
- "updated_sgt": "2026-12-07T00:00:00+08:00",
+ "last_checked_sgt": "2026-12-07T04:00:00+08:00",
+ "next_check_sgt": "2026-12-07T08:00:00+08:00",
+ "updated_sgt": "2026-12-07T04:00:00+08:00",
  "version": 1
 }
