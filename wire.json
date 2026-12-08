@@ -1,6 +1,34 @@
 {
   "breaking": [
     {
+      "bfsi_impact": "Digital and mobile banking at a Pakistani provincial government-owned bank (260+ branches) is suspended after a cyber attack; ATMs and cash deposit machines remain available. Watch for the restoration timeline, any State Bank of Pakistan statement, and whether customer data or funds were affected.",
+      "headline": "Bank of Khyber suspends digital banking after cyber attack",
+      "id": "breaking-bank-of-khyber-20261208",
+      "known": "The Bank of Khyber (BOK), a provincial government-owned bank in Pakistan with more than 260 branches, suspended its digital banking services on Monday 8 December after a cyber attack on its systems. The bank said its security systems detected malicious activity and immediate steps were taken to contain it, and that technical teams are working with the relevant authorities to restore all services safely. An earlier bank social-media post had described the outage only as urgent system maintenance. ATM and cash deposit machine services remain available for routine transactions. (Dawn, 8 December 2026, https://www.dawn.com/news/2049731 .)",
+      "severity": "high",
+      "source_name": "Dawn, 8 December 2026",
+      "source_url": "https://www.dawn.com/news/2049731",
+      "status": "confirmed",
+      "summary": "The Bank of Khyber suspended digital banking services after a cyber attack; the bank says malicious activity was detected and contained, with restoration under way alongside the authorities. ATMs remain available.",
+      "timestamp_sgt": "2026-12-08T09:11:00+08:00",
+      "type": "Bank cyber attack — Pakistan",
+      "unknown": "The attack vector and actor; whether any customer data was accessed or funds were moved; when digital banking will be restored; whether the State Bank of Pakistan will issue a statement."
+    },
+    {
+      "bfsi_impact": "A US government payment system used to move money worldwide to foreign vendors and for everyday costs of Americans working overseas was breached and shut down; it remained offline while patches were applied. Watch for the State Department's own statement, the scope of any data exposure, and whether payments to vendors or staff are delayed.",
+      "headline": "US State Department payment tool SHIFTS shut down after breach",
+      "id": "breaking-shifts-state-department-20261207",
+      "known": "A US State Department payment tool that sends money worldwide was breached about two weeks ago, NBC News reported on 7 December, citing two people familiar with the incident. The department was forced to shut down the Secure HTTP Internet File Transfer System (SHIFTS) after the breach, and the system remained down on 7 December while patches were made to correct vulnerabilities. The system is used to make basic payments to foreign vendors for schools, rents and other everyday living costs for Americans working overseas. The breach was first reported by NBC on 7 December and carried by Reuters at 18:09 ET (8 December 07:09 SGT); it was missed by the 08:00 SGT wire check and is added here as a late catch. It is also covered in the 8 December daily briefing. No classified data was reported to be involved. (Reuters, 7 December 2026, https://www.reuters.com/legal/litigation/us-state-department-payment-tool-shifts-shuts-down-after-hack-nbc-news-reports-2026-12-07/ .)",
+      "severity": "high",
+      "source_name": "Reuters, 7 December 2026 (reporting NBC News)",
+      "source_url": "https://www.reuters.com/legal/litigation/us-state-department-payment-tool-shifts-shuts-down-after-hack-nbc-news-reports-2026-12-07/",
+      "status": "reported / unconfirmed",
+      "summary": "The US State Department's SHIFTS payment tool was breached about two weeks ago and shut down; it remained offline on 7 December while vulnerabilities were patched. Reported by NBC News, carried by Reuters; no official State Department confirmation in the reporting so far.",
+      "timestamp_sgt": "2026-12-08T07:09:00+08:00",
+      "type": "Government payment-system breach — United States",
+      "unknown": "The entry vector (suspected phishing, unconfirmed); the actor; whether any data was accessed or exfiltrated; when SHIFTS will be restored; whether payments to vendors or overseas staff were delayed; any official State Department statement."
+    },
+    {
       "bfsi_impact": "A listed Nepali commercial bank's core banking system was taken offline after an internal-system compromise enabled interbank theft routed through unwitting mule accounts; only about NPR 4.5 million of about NPR 27 million has been recovered so far. Watch for the forensic outcome, any Nepal Rastra Bank action, and whether customer data was also taken.",
       "headline": "Himalayan Bank halts core banking system after unauthorised access enables NPR 27 million interbank theft",
       "id": "breaking-himalayan-bank-20261207",
@@ -4175,8 +4203,8 @@
       "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
     }
   ],
-  "last_checked_sgt": "2026-12-08T08:00:00+08:00",
-  "next_check_sgt": "2026-12-08T12:00:00+08:00",
-  "updated_sgt": "2026-12-08T08:00:00+08:00",
+  "last_checked_sgt": "2026-12-08T12:00:00+08:00",
+  "next_check_sgt": "2026-12-08T16:00:00+08:00",
+  "updated_sgt": "2026-12-08T12:00:00+08:00",
   "version": 1
 }
