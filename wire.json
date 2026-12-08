@@ -1,18 +1,32 @@
 {
   "breaking": [
     {
-      "bfsi_impact": "South Korea's central securities depository — the core settlement and custody infrastructure for the capital market — has been hit by an external hacking attack, extending the Korean financial hacking wave from banks and securities firms to market infrastructure. Watch for KSD's official statement, confirmation of any data leak, and any market or settlement disruption.",
-      "headline": "Korea Securities Depository confirms hacking attack; reports conflict on whether customer and staff data leaked",
-      "id": "breaking-ksd-20261208",
-      "known": "The Korea Securities Depository (KSD), South Korea's central securities depository handling issuance, distribution and settlement of stocks and bonds, shareholder rights, overseas-stock settlement and fund trading, detected an abnormal external intrusion on 8 December 2026 and moved to block it and respond. KSD is investigating whether data was leaked and the extent of any damage. Reporting conflicts on the leak: Financial News reported at 14:07 SGT, quoting a KSD official, that customer and staff information was leaked (count unknown); Newsis reported at 15:28 SGT, quoting a KSD official, that no staff information leak had been confirmed so far. KSD said it will issue an official position once the investigation is complete. The attack follows the Korea Exchange disclosure-system compromise on 27 November and the Korea Financial Investment Association incident the same day. (Newsis, 8 December 2026, https://www.newsis.com/view/NISX20261208_0003900709 ; Financial News, 8 December 2026, https://n.news.naver.com/mnews/article/014/0005616013?sid=101 . Both translated from Korean.)",
+      "bfsi_impact": "A major South Korean card issuer — part of Hyundai Motor Group — has leaked merchant-owner personal data including encrypted bank account numbers, the latest in the Korean financial hacking wave after NHN Payco disclosed its breach the same day. Watch for Financial Supervisory Service findings, any misuse of the leaked data, and whether the encrypted account numbers are at risk.",
+      "headline": "Hyundai Card confirms data breach affecting about 800,000 merchant owners",
+      "id": "breaking-hyundai-card-20261208",
+      "known": "Hyundai Card Co., the South Korean credit card company part of Hyundai Motor Group, said on Tuesday 8 December 2026 that the personal information of about 800,000 merchant owners (unique owners, excluding duplicates) was breached in a suspected hacking attack. The company detected signs of the breach at noon on Sunday 6 December after unusually high volumes of queries on its publicly accessible 'Merchant Rewards Rate Lookup' page, and found signs of a leak while reviewing access logs. Data suspected leaked: merchant owners' names, mobile and home phone numbers, home addresses, email addresses and encrypted bank account numbers, plus merchant names, addresses, phone numbers and reward-point rates. No resident registration numbers or card payment details were accessed or leaked, and no secondary harm to affected merchants had been confirmed so far. Hyundai Card said it blocked suspicious IP addresses, strengthened security monitoring, reported the breach to the relevant authorities including the Financial Supervisory Service on 8 December, and will notify affected merchant owners individually and compensate any financial losses caused by the leak. (Yonhap News Agency, 8 December 2026, https://en.yna.co.kr/view/AEN20261208010700315 ; Reuters, 8 December 2026, https://www.reuters.com/legal/litigation/south-koreas-hyundai-card-suffers-data-breach-following-cyberattack-reports-2026-12-08/ ; Korea Herald, 8 December 2026, https://www.koreaherald.com/article/10963099 .)",
       "severity": "high",
-      "source_name": "Newsis, 8 December 2026 (translated from Korean); Financial News, 8 December 2026 (translated from Korean)",
-      "source_url": "https://www.newsis.com/view/NISX20261208_0003900709",
-      "status": "confirmed — attack; data leak disputed",
-      "summary": "Korea Securities Depository confirmed an external hacking attack detected on 8 December and is investigating the extent. Whether customer or staff data leaked is disputed: Financial News quotes a KSD official saying data leaked, while Newsis quotes a KSD official saying no staff leak is confirmed so far.",
+      "source_name": "Yonhap News Agency, 8 December 2026; Reuters, 8 December 2026; Korea Herald, 8 December 2026",
+      "source_url": "https://www.reuters.com/legal/litigation/south-koreas-hyundai-card-suffers-data-breach-following-cyberattack-reports-2026-12-08/",
+      "status": "confirmed",
+      "summary": "Hyundai Card confirmed on 8 December that a suspected hacking attack exposed personal information of about 800,000 merchant owners, including names, phone numbers, home addresses, email addresses and encrypted bank account numbers. No resident registration numbers or card payment details were leaked, the company said.",
+      "timestamp_sgt": "2026-12-08T17:42:00+08:00",
+      "type": "Card issuer data breach — South Korea",
+      "unknown": "The attack vector and actor; the exact number of records affected; whether the encrypted bank account numbers can be decrypted or misused; whether any leaked data has been misused; the Financial Supervisory Service's findings."
+    },
+    {
+      "bfsi_impact": "South Korea's central securities depository — the core settlement and custody infrastructure for the capital market — has been hit by an external hacking attack, and KSD now confirms shareholder address data leaked, extending the Korean financial hacking wave from banks and securities firms to market infrastructure. Watch for KSD's full official statement, the confirmed extent of the leak, and any market or settlement disruption.",
+      "headline": "Korea Securities Depository confirms hacking attack; shareholder address data leaked, extent under investigation",
+      "id": "breaking-ksd-20261208",
+      "known": "The Korea Securities Depository (KSD), South Korea's central securities depository handling issuance, distribution and settlement of stocks and bonds, shareholder rights, overseas-stock settlement and fund trading, detected an abnormal external intrusion on 8 December 2026 and moved to block it and respond. In a press release on 8 December, KSD said it detected signs of an external cyberattack on its securities transfer agent website at 11:17 a.m., blocked three IP addresses suspected of involvement, and blocked all access to the website at 12:07 p.m. to prevent further damage. The leaked information consisted of address information for some individual shareholders; the exact extent and who was affected are still being determined. Investor deposits are held at a separate institution, so the breach is not expected to result in losses of assets. Earlier reporting conflicted on the leak: Financial News reported at 14:07 SGT, quoting a KSD official, that customer and staff information was leaked (count unknown); Newsis reported at 15:28 SGT, quoting a KSD official, that no staff information leak had been confirmed so far. Chosun Biz's report states employee information was leaked, but the press-release detail it quotes covers shareholder addresses, so whether staff data leaked remains unclear. The attack follows the Korea Exchange disclosure-system compromise on 27 November and the Korea Financial Investment Association incident the same day. (Chosun Biz, 8 December 2026, https://biz.chosun.com/en/en-finance/2026/12/08/X6K2P45PPBGDFGIHTHZUZT46DQ/ , AI-translated from Korean; Newsis, 8 December 2026, https://www.newsis.com/view/NISX20261208_0003900709 ; Financial News, 8 December 2026, https://n.news.naver.com/mnews/article/014/0005616013?sid=101 . Latter two translated from Korean.)",
+      "severity": "high",
+      "source_name": "Chosun Biz, 8 December 2026 (AI-translated from Korean); Newsis, 8 December 2026 (translated from Korean); Financial News, 8 December 2026 (translated from Korean)",
+      "source_url": "https://biz.chosun.com/en/en-finance/2026/12/08/X6K2P45PPBGDFGIHTHZUZT46DQ/",
+      "status": "confirmed — attack; shareholder address data leaked; extent under investigation",
+      "summary": "Korea Securities Depository confirmed an external hacking attack detected on 8 December and said in a press release that address information of some individual shareholders leaked. The exact extent is still being determined; whether staff data leaked remains unclear.",
       "timestamp_sgt": "2026-12-08T15:28:00+08:00",
       "type": "Market-infrastructure hacking attack — South Korea",
-      "unknown": "Whether any customer or staff data was actually leaked and, if so, how much; the attack vector and actor; whether settlement or custody operations were affected; when KSD will issue its official statement."
+      "unknown": "Whether any staff data was actually leaked; the exact number of shareholders affected; the attack vector and actor; whether settlement or custody operations were affected; when KSD will issue its full official position."
     },
     {
       "bfsi_impact": "A DNB-licensed Dutch payment institution behind about 80% of Dutch gift cards has been largely shut down by a cyberattack since 3 December, with personal data stolen; digital wallets processing about €20 million a month are also down. Watch for the DNB and Dutch Payments Association response, restoration timing, and any impact on banks and merchants in the peak gift-card season.",
@@ -1332,6 +1346,20 @@
     }
   ],
   "entries": [
+    {
+      "bfsi_impact": "Non-BFSI victim, but the claimed haul includes payment-system data — NestPay records and payment processor Adyen transaction details with partial card information in samples — so watch for confirmation and any payment-processor impact.",
+      "headline": "Emperador claims 51 GB theft from Nestlé, including payment data; claim unverified",
+      "id": "entry-nestle-emperador-20261208",
+      "known": "The Emperador ransomware group posted Nestlé on its leak site on 6 December 2026, claiming about 51 GB of data across roughly 360,000 files, including 987,909 records described as employee files, 138,421 ID photos and 24.4 million payment-related log messages, and demanded an $80 million ransom in Bitcoin or Monero with a 20-day countdown to about 26 December. Analysis of sample files by cyberattaque.org identified 500 distinct Microsoft accounts and found entries referencing NestPay and payment processor Adyen containing transaction details and partial card information. Nestlé said it is investigating indications of a possible cybersecurity incident and has identified no disruption to operations so far. The claim is unverified: nothing published so far confirms data was stolen. Separately, ransomware.live indexed a 'Nestle - Partial' listing by the TheCabal group, discovered 06:56 SGT on 8 December; no detail has been published on what was taken in that claim. (Cyber Security News, 8 December 2026, https://cybersecuritynews.com/nestle-faces-80-million-ransom-demand/ ; IANS, 8 December 2026, https://ianslive.in/nestle-probes-alleged-data-breach-after-80-million-ransom-demand--20261208095956 .)",
+      "severity": "watch",
+      "source_name": "Cyber Security News, 8 December 2026; IANS, 8 December 2026",
+      "source_url": "https://cybersecuritynews.com/nestle-faces-80-million-ransom-demand/",
+      "status": "reported / unconfirmed",
+      "summary": "Emperador claims it stole about 51 GB from Nestlé, including payment-related data referencing NestPay and Adyen, and demands $80 million. Nestlé is investigating; the claim is unverified.",
+      "timestamp_sgt": "2026-12-08T10:37:00+08:00",
+      "type": "Ransomware leak-site claim — non-BFSI victim, payment angle",
+      "unknown": "Whether any data was actually stolen and what it contains; whether Adyen or NestPay systems were affected; whether the payment-related log messages include usable card data. What the separate TheCabal 'Nestle - Partial' listing refers to."
+    },
     {
       "bfsi_impact": "If genuine, a sale of 2.2 million scanned checks plus full source code and bank-to-Federal-Reserve transmission software for a US banking software vendor would expose mass financial data and give attackers a roadmap into payment-processing integrations used by US banks. Fraud and banking-fraud teams should watch for check-fraud using the images and for any vendor confirmation.",
       "headline": "Forum seller claims 2.2 million scanned checks and full VSoft source code for sale; claim unverified",
@@ -4259,8 +4287,8 @@
       "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
     }
   ],
-  "last_checked_sgt": "2026-12-08T16:00:00+08:00",
-  "next_check_sgt": "2026-12-08T20:00:00+08:00",
-  "updated_sgt": "2026-12-08T16:00:00+08:00",
+  "last_checked_sgt": "2026-12-08T20:00:00+08:00",
+  "next_check_sgt": "2026-12-09T00:00:00+08:00",
+  "updated_sgt": "2026-12-08T20:00:00+08:00",
   "version": 1
 }
