@@ -1263,6 +1263,34 @@
   ],
   "entries": [
     {
+      "bfsi_impact": "If genuine, policyholder data from a major US life insurer would be exposed — usable for fraud and impersonation against customers. Watch for a victim statement, a data sample, or confirmation that the claim relates to a new intrusion rather than recycled data from the July 2025 breach.",
+      "headline": "The Gentlemen lists Allianz Life Insurance Company of North America; claim unverified",
+      "id": "entry-allianz-life-thegentlemen-20261208",
+      "known": "The Gentlemen extortion group listed Allianz Life Insurance Company of North America, a major US life insurer, on its leak site; RansomLook first observed the post on 7 December at 21:01 UTC (8 December 05:01 SGT). No data volume, samples or details have been published, and Allianz Life has not commented. This is a new, separate claim from the July 2025 Salesforce/ShinyHunters breach of the same company, in which data of about 1.4 million customers was taken; the two incidents should not be conflated. No victim statement or independent verification exists. (RansomLook recent posts, 7 December 2026, https://www.ransomlook.io/recent?window=7 .)",
+      "severity": "watch",
+      "source_name": "RansomLook, 7 December 2026 (leak-site listing, unconfirmed)",
+      "source_url": "https://www.ransomlook.io/recent?window=7",
+      "status": "reported / unconfirmed",
+      "summary": "The Gentlemen claims US life insurer Allianz Life Insurance Company of North America on its leak site. The claim rests on the group's leak-site post only and is carried as reported / unconfirmed; it is separate from the July 2025 Salesforce breach of the same company.",
+      "timestamp_sgt": "2026-12-08T05:01:00+08:00",
+      "type": "Unverified leak-site claim — life insurance",
+      "unknown": "Whether The Gentlemen actually exfiltrated data, the volume and contents of any stolen data, whether the claim reuses data from the July 2025 breach, and how the firm was compromised."
+    },
+    {
+      "bfsi_impact": "If genuine, archived client and employee data from a Swiss private bank would be exposed — usable for highly convincing phishing and impersonation against high-net-worth clients. It is the second Swiss private bank INC Ransom listed on 7 December, after SelviCie. Watch for a victim statement, a data sample, or evidence linking INC Ransom to the 1 December incident.",
+      "headline": "INC Ransom lists Swiss private bank Maerki Baumann; claim unverified, follows confirmed 1 December data incident",
+      "id": "entry-maerki-baumann-incransom-20261208",
+      "known": "The INC Ransom extortion group listed Maerki Baumann & Co. AG, an independent family-owned Swiss private bank founded in 1932 and headquartered in Zurich, on its leak site; ransomware.live discovered the listing on 7 December at 20:11 UTC (8 December 04:11 SGT). No data volume or ransom figure has been published. The bank manages over CHF 12.8 billion in assets and offers private banking, custodian services for external asset managers, and crypto custody and trading through its ARCHIP brand. The estimated attack date is 7 December. The underlying incident is confirmed: the bank disclosed on 1 December that cybercriminals obtained archived bank data through an attack on an external IT service provider; client accounts and logins were not accessed, central IT was not compromised, and FINMA and the police were informed. What is not confirmed is INC Ransom's role — no data samples, volume or technical evidence links the group to the 1 December incident. INC Ransom also listed Swiss private banking boutique SelviCie on 7 December, claiming about 50 GB. (ransomware.live, 7 December 2026, https://www.ransomware.live/id/TWFlcmtpIEJhdW1hbm4gJiBDby4gQUdAaW5jcmFuc29t ; Undercode News, 7 December 2026, https://undercodenews.com/inc-ransom-claims-swiss-private-bank-maerki-baumann-following-confirmed-third-party-data-breach-video/ .)",
+      "severity": "watch",
+      "source_name": "ransomware.live, 7 December 2026 (leak-site listing, unconfirmed); Undercode News, 7 December 2026",
+      "source_url": "https://www.ransomware.live/id/TWFlcmtpIEJhdW1hbm4gJiBDby4gQUdAaW5jcmFuc29t",
+      "status": "reported / unconfirmed",
+      "summary": "INC Ransom claims Swiss private bank Maerki Baumann, with no data volume published. The bank confirmed on 1 December that archived data was obtained via an external IT provider, but INC Ransom's involvement is unverified. It is the second Swiss private bank the group listed on 7 December, after SelviCie.",
+      "timestamp_sgt": "2026-12-08T04:11:00+08:00",
+      "type": "Unverified leak-site claim — private banking",
+      "unknown": "Whether INC Ransom actually exfiltrated data or conducted the original intrusion, what the claimed data contains, and whether the listing relates to the 1 December incident at all."
+    },
+    {
       "bfsi_impact": "Vault and Terraform are widely used across BFSI, and HashiCorp counts Deutsche Bank and JPMorgan Chase among its customers. A compromised signing key could let an attacker distribute malicious software through official channels, so banks and insurers using HashiCorp tools should pin current versions, suspend automatic upgrades and watch for HashiCorp's credential-rotation confirmation.",
       "headline": "HashiCorp GitHub breach exposes release-signing keys for Vault and Terraform; no malicious release found yet",
       "id": "entry-hashicorp-github-signing-keys-20261208",
@@ -4147,8 +4175,8 @@
       "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
     }
   ],
-  "last_checked_sgt": "2026-12-08T04:00:00+08:00",
-  "next_check_sgt": "2026-12-08T08:00:00+08:00",
-  "updated_sgt": "2026-12-08T04:00:00+08:00",
+  "last_checked_sgt": "2026-12-08T08:00:00+08:00",
+  "next_check_sgt": "2026-12-08T12:00:00+08:00",
+  "updated_sgt": "2026-12-08T08:00:00+08:00",
   "version": 1
 }
