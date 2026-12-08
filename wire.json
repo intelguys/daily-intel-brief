@@ -74,7 +74,7 @@
       "bfsi_impact": "A major South Korean card issuer — part of Hyundai Motor Group — has leaked merchant-owner personal data including encrypted bank account numbers, the latest in the Korean financial hacking wave after NHN Payco disclosed its breach the same day. Watch for Financial Supervisory Service findings, any misuse of the leaked data, and whether the encrypted account numbers are at risk.",
       "headline": "Hyundai Card confirms data breach affecting about 800,000 merchant owners",
       "id": "breaking-hyundai-card-20261208",
-      "known": "Hyundai Card Co., the South Korean credit card company part of Hyundai Motor Group, said on Tuesday 8 December 2026 that the personal information of about 800,000 merchant owners (unique owners, excluding duplicates) was breached in a suspected hacking attack. The company detected signs of the breach at noon on Sunday 6 December after unusually high volumes of queries on its publicly accessible 'Merchant Rewards Rate Lookup' page, and found signs of a leak while reviewing access logs. Data suspected leaked: merchant owners' names, mobile and home phone numbers, home addresses, email addresses and encrypted bank account numbers, plus merchant names, addresses, phone numbers and reward-point rates. No resident registration numbers or card payment details were accessed or leaked, and no secondary harm to affected merchants had been confirmed so far. Hyundai Card said it blocked suspicious IP addresses, strengthened security monitoring, reported the breach to the relevant authorities including the Financial Supervisory Service on 8 December, and will notify affected merchant owners individually and compensate any financial losses caused by the leak. (Yonhap News Agency, 8 December 2026, https://en.yna.co.kr/view/AEN20261208010700315 ; Reuters, 8 December 2026, https://www.reuters.com/legal/litigation/south-koreas-hyundai-card-suffers-data-breach-following-cyberattack-reports-2026-12-08/ ; Korea Herald, 8 December 2026, https://www.koreaherald.com/article/10963099 .)",
+      "known": "Hyundai Card Co., the South Korean credit card company part of Hyundai Motor Group, said on Tuesday 8 December 2026 that the personal information of about 800,000 merchant owners (unique owners, excluding duplicates) was breached in a suspected hacking attack. The company detected signs of the breach at noon on Sunday 6 December after unusually high volumes of queries on its publicly accessible 'Merchant Rewards Rate Lookup' page, and found signs of a leak while reviewing access logs. Data suspected leaked: merchant owners' names, mobile and home phone numbers, home addresses, email addresses and encrypted bank account numbers, plus merchant names, addresses, phone numbers and reward-point rates. No resident registration numbers or card payment details were accessed or leaked, and no secondary harm to affected merchants had been confirmed so far. Hyundai Card said it blocked suspicious IP addresses, strengthened security monitoring, reported the breach to the relevant authorities including the Financial Supervisory Service on 8 December, and will notify affected merchant owners individually and compensate any financial losses caused by the leak. (Yonhap News Agency, 8 December 2026, https://en.yna.co.kr/view/AEN20261208010700315 ; Reuters, 8 December 2026, https://www.reuters.com/legal/litigation/south-koreas-hyundai-card-suffers-data-breach-following-cyberattack-reports-2026-12-08/ ; Korea Herald, 8 December 2026, https://www.koreaherald.com/article/10963099 .) Korean police have opened an investigation: the Gyeonggi Northern Provincial Police Agency is handling the Hyundai Card case. (NewsPim, 8 December 2026, https://global.newspim.com/news/view/20261208001201 .)",
       "severity": "high",
       "source_name": "Yonhap News Agency, 8 December 2026; Reuters, 8 December 2026; Korea Herald, 8 December 2026",
       "source_url": "https://www.reuters.com/legal/litigation/south-koreas-hyundai-card-suffers-data-breach-following-cyberattack-reports-2026-12-08/",
@@ -116,7 +116,7 @@
       "bfsi_impact": "A major Korean digital wallet and payment platform has leaked personal data of about 5.7 million users and 360,000 merchants, including bank account numbers and, for some users, resident registration numbers and ID photos. Banks and payment firms should watch for fraud using the exposed account data and for a regulator statement from the Financial Supervisory Service.",
       "headline": "NHN PAYCO discloses cyberattack leaking data of about 5.7 million users and 360,000 merchants, including bank account numbers",
       "id": "breaking-nhn-payco-20261208",
-      "known": "South Korean digital payment service NHN PAYCO said on 8 December 2026 that a cyberattack leaked personal information of about 5.7 million users and 360,000 affiliated merchants. The breach, caused by malware installed from an unauthorised user, was detected on Sunday 7 December. Exposed data includes user names, addresses, phone numbers, account numbers and nationalities; for some users, resident registration numbers and ID photos were also compromised. The company said key information was leaked in encrypted form and the encryption keys were not compromised. It blocked the compromised server, removed the malware and patched vulnerabilities, and reported the incident to the financial authorities and the Personal Information Protection Commission. (Yonhap, 8 December 2026, https://en.yna.co.kr/view/AEN20261208005352320 ; also reported by Reuters and Korea JoongAng Daily.)",
+      "known": "South Korean digital payment service NHN PAYCO said on 8 December 2026 that a cyberattack leaked personal information of about 5.7 million users and 360,000 affiliated merchants. The breach, caused by malware installed from an unauthorised user, was detected on Sunday 7 December. Exposed data includes user names, addresses, phone numbers, account numbers and nationalities; for some users, resident registration numbers and ID photos were also compromised. The company said key information was leaked in encrypted form and the encryption keys were not compromised. It blocked the compromised server, removed the malware and patched vulnerabilities, and reported the incident to the financial authorities and the Personal Information Protection Commission. (Yonhap, 8 December 2026, https://en.yna.co.kr/view/AEN20261208005352320 ; also reported by Reuters and Korea JoongAng Daily.) Korean police have opened an investigation: the Seoul Metropolitan Police Agency's cyber investigation unit is handling the NHN Payco case. (NewsPim, 8 December 2026, https://global.newspim.com/news/view/20261208001201 .)",
       "severity": "high",
       "source_name": "Yonhap News Agency, 8 December 2026",
       "source_url": "https://en.yna.co.kr/view/AEN20261208005352320",
@@ -1457,6 +1457,34 @@
       "timestamp_sgt": "2026-12-09T01:18:00+08:00",
       "type": "Denied leak claim — US bank",
       "unknown": "Who posted the original claim and what, if anything, the offered dataset contains; whether any sample emerges."
+    },
+    {
+      "bfsi_impact": "If genuine, data from an insurance-sector firm would be exposed — usable for fraud and impersonation against customers. Watch for a victim statement, a data sample, or confirmation of the firm's identity and business.",
+      "headline": "Brain Cipher lists Alvandi Group, identified as insurance-sector; claim unverified",
+      "id": "entry-alvandi-group-braincipher-20261208",
+      "known": "Brain Cipher listed Alvandi Group (alvandigroup.com) on its leak site; Ransomware.live first observed the post on 8 December at 15:51 UTC (23:51 SGT). ThreatMon identified the victim as belonging to the insurance sector; no data volume, samples or details have been published, and no victim statement or independent verification exists. The listing is a claim only. (Ransomware.live, 8 December 2026, https://www.ransomware.live/id/YWx2YW5kaWdyb3VwLmNvbUBCcmFpbkNpcGhlcg ; ThreatMon via Undercode News, 8 December 2026, https://undercodenews.com/brain-cipher-claims-alvandi-group-as-new-insurance-sector-victim-in-december-8-listing-video/ .)",
+      "severity": "watch",
+      "source_name": "Ransomware.live, 8 December 2026 (leak-site listing, unconfirmed); ThreatMon via Undercode News, 8 December 2026",
+      "source_url": "https://www.ransomware.live/id/YWx2YW5kaWdyb3VwLmNvbUBCcmFpbkNpcGhlcg",
+      "status": "reported / unconfirmed",
+      "summary": "Brain Cipher claims Alvandi Group on its leak site, identified by ThreatMon as insurance-sector. The claim rests on the group's leak-site post only and is carried as reported / unconfirmed; no data volume or victim statement exists.",
+      "timestamp_sgt": "2026-12-08T23:51:00+08:00",
+      "type": "Unverified leak-site claim — insurance",
+      "unknown": "Whether Brain Cipher actually exfiltrated data, the volume and contents of any stolen data, what Alvandi Group's business is beyond ThreatMon's insurance-sector classification, and how the firm was compromised."
+    },
+    {
+      "bfsi_impact": "If genuine, data from an SEC-registered investment adviser to pension plans and institutional investors would be exposed — a possible route to fraud against plan members and clients. Watch for a firm statement, a data sample, or confirmation the claim is not recycled data.",
+      "headline": "Brain Cipher lists US investment adviser Alan Biller and Associates; claim unverified",
+      "id": "entry-alan-biller-braincipher-20261208",
+      "known": "Brain Cipher listed Alan Biller and Associates (alanbiller.com) on its leak site; Ransomware.live first observed the post on 8 December at 14:51 UTC (22:51 SGT). The firm is a US SEC-registered investment adviser and outsourced chief investment officer based in Menlo Park, California, advising institutional investors including pension plans, with about $182 billion under advisement. No data volume, samples or details have been published, and the firm has not commented. The listing is a claim only. (Ransomware.live, 8 December 2026, https://www.ransomware.live/id/YWxhbmJpbGxlci5jb21AQnJhaW5DaXBoZXI .)",
+      "severity": "watch",
+      "source_name": "Ransomware.live, 8 December 2026 (leak-site listing, unconfirmed)",
+      "source_url": "https://www.ransomware.live/id/YWxhbmJpbGxlci5jb21AQnJhaW5DaXBoZXI",
+      "status": "reported / unconfirmed",
+      "summary": "Brain Cipher claims US investment adviser Alan Biller and Associates on its leak site. The claim rests on the group's leak-site post only and is carried as reported / unconfirmed; the firm advises pension plans and institutional investors.",
+      "timestamp_sgt": "2026-12-08T22:51:00+08:00",
+      "type": "Unverified leak-site claim — investment advisory",
+      "unknown": "Whether Brain Cipher actually exfiltrated data, the volume and contents of any stolen data, whether client or pension-plan data is involved, and how the firm was compromised."
     },
     {
       "bfsi_impact": "Non-BFSI victim, but the claimed haul includes payment-system data — NestPay records and payment processor Adyen transaction details with partial card information in samples — so watch for confirmation and any payment-processor impact.",
@@ -4401,6 +4429,6 @@
   ],
   "last_checked_sgt": "2026-12-09T04:00:00+08:00",
   "next_check_sgt": "2026-12-09T08:00:00+08:00",
-  "updated_sgt": "2026-12-09T04:00:00+08:00",
+  "updated_sgt": "2026-12-09T07:47:00+08:00",
   "version": 1
 }
