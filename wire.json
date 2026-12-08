@@ -1,18 +1,60 @@
 {
   "breaking": [
     {
+      "bfsi_impact": "South Korea's central securities depository — the core settlement and custody infrastructure for the capital market — has been hit by an external hacking attack, extending the Korean financial hacking wave from banks and securities firms to market infrastructure. Watch for KSD's official statement, confirmation of any data leak, and any market or settlement disruption.",
+      "headline": "Korea Securities Depository confirms hacking attack; reports conflict on whether customer and staff data leaked",
+      "id": "breaking-ksd-20261208",
+      "known": "The Korea Securities Depository (KSD), South Korea's central securities depository handling issuance, distribution and settlement of stocks and bonds, shareholder rights, overseas-stock settlement and fund trading, detected an abnormal external intrusion on 8 December 2026 and moved to block it and respond. KSD is investigating whether data was leaked and the extent of any damage. Reporting conflicts on the leak: Financial News reported at 14:07 SGT, quoting a KSD official, that customer and staff information was leaked (count unknown); Newsis reported at 15:28 SGT, quoting a KSD official, that no staff information leak had been confirmed so far. KSD said it will issue an official position once the investigation is complete. The attack follows the Korea Exchange disclosure-system compromise on 27 November and the Korea Financial Investment Association incident the same day. (Newsis, 8 December 2026, https://www.newsis.com/view/NISX20261208_0003900709 ; Financial News, 8 December 2026, https://n.news.naver.com/mnews/article/014/0005616013?sid=101 . Both translated from Korean.)",
+      "severity": "high",
+      "source_name": "Newsis, 8 December 2026 (translated from Korean); Financial News, 8 December 2026 (translated from Korean)",
+      "source_url": "https://www.newsis.com/view/NISX20261208_0003900709",
+      "status": "confirmed — attack; data leak disputed",
+      "summary": "Korea Securities Depository confirmed an external hacking attack detected on 8 December and is investigating the extent. Whether customer or staff data leaked is disputed: Financial News quotes a KSD official saying data leaked, while Newsis quotes a KSD official saying no staff leak is confirmed so far.",
+      "timestamp_sgt": "2026-12-08T15:28:00+08:00",
+      "type": "Market-infrastructure hacking attack — South Korea",
+      "unknown": "Whether any customer or staff data was actually leaked and, if so, how much; the attack vector and actor; whether settlement or custody operations were affected; when KSD will issue its official statement."
+    },
+    {
+      "bfsi_impact": "A DNB-licensed Dutch payment institution behind about 80% of Dutch gift cards has been largely shut down by a cyberattack since 3 December, with personal data stolen; digital wallets processing about €20 million a month are also down. Watch for the DNB and Dutch Payments Association response, restoration timing, and any impact on banks and merchants in the peak gift-card season.",
+      "headline": "Dutch payment institution Intersolve shut down by cyberattack since 3 December; personal data stolen, about 80% of gift cards affected",
+      "id": "breaking-intersolve-20261208",
+      "known": "A cyberattack has largely shut down Intersolve Payments, a Dutch payment institution licensed by De Nederlandsche Bank, since Wednesday 3 December 2026. Intersolve processes about 80% of Dutch gift cards, so cards from VVV, Bol and Rituals among others cannot currently be bought or redeemed; tens of thousands of municipal poverty passes are also temporarily unusable, and digital wallets from Verpact and Lendahand processing about €20 million a month are down. According to Intersolve, customer funds are not at risk, but personal data was stolen; the company reported the leak to the Dutch Data Protection Authority and the police. December is the busiest month for the gift-card sector, with about €1.9 billion a year. First reported in this wire window (12:58 SGT, 8 December); the incident itself began 3 December. (Headliner Financieel, 8 December 2026, https://financieel.headliner.nl/item/hack-bij-betaalinstelling-intersolve-zet-ook-banken-op-scherp-banken-8589 . Translated from Dutch.)",
+      "severity": "high",
+      "source_name": "Headliner (Financieel), 8 December 2026 (translated from Dutch)",
+      "source_url": "https://financieel.headliner.nl/item/hack-bij-betaalinstelling-intersolve-zet-ook-banken-op-scherp-banken-8589",
+      "status": "confirmed",
+      "summary": "Dutch payment institution Intersolve has been largely shut down by a cyberattack since 3 December; about 80% of Dutch gift cards are affected and personal data was stolen, with the leak reported to the Dutch DPA and police. Customer funds are said not to be at risk.",
+      "timestamp_sgt": "2026-12-08T12:58:00+08:00",
+      "type": "Payment-institution cyberattack — Netherlands",
+      "unknown": "The attack vector and actor; how much personal data was stolen and of whom; when services will be restored; any DNB statement or enforcement; whether any ransom was demanded."
+    },
+    {
+      "bfsi_impact": "A major Korean digital wallet and payment platform has leaked personal data of about 5.7 million users and 360,000 merchants, including bank account numbers and, for some users, resident registration numbers and ID photos. Banks and payment firms should watch for fraud using the exposed account data and for a regulator statement from the Financial Supervisory Service.",
+      "headline": "NHN PAYCO discloses cyberattack leaking data of about 5.7 million users and 360,000 merchants, including bank account numbers",
+      "id": "breaking-nhn-payco-20261208",
+      "known": "South Korean digital payment service NHN PAYCO said on 8 December 2026 that a cyberattack leaked personal information of about 5.7 million users and 360,000 affiliated merchants. The breach, caused by malware installed from an unauthorised user, was detected on Sunday 7 December. Exposed data includes user names, addresses, phone numbers, account numbers and nationalities; for some users, resident registration numbers and ID photos were also compromised. The company said key information was leaked in encrypted form and the encryption keys were not compromised. It blocked the compromised server, removed the malware and patched vulnerabilities, and reported the incident to the financial authorities and the Personal Information Protection Commission. (Yonhap, 8 December 2026, https://en.yna.co.kr/view/AEN20261208005352320 ; also reported by Reuters and Korea JoongAng Daily.)",
+      "severity": "high",
+      "source_name": "Yonhap News Agency, 8 December 2026",
+      "source_url": "https://en.yna.co.kr/view/AEN20261208005352320",
+      "status": "confirmed",
+      "summary": "NHN PAYCO confirmed a cyberattack leaked personal data of about 5.7 million users and 360,000 merchants, including bank account numbers and, for some users, resident registration numbers and ID photos. The company says key data was encrypted and the keys were not compromised; the incident was reported to Korea's financial authorities.",
+      "timestamp_sgt": "2026-12-08T12:56:00+08:00",
+      "type": "Payment-platform data breach — South Korea",
+      "unknown": "The exact scope of the data accessed and whether any funds were moved; whether the malware entry is linked to the NHN Cloud hypervisor breach disclosed on 6 December (reported in Korean press, not confirmed); the actor; when the Financial Supervisory Service will issue a statement."
+    },
+    {
       "bfsi_impact": "Digital and mobile banking at a Pakistani provincial government-owned bank (260+ branches) is suspended after a cyber attack; ATMs and cash deposit machines remain available. Watch for the restoration timeline, any State Bank of Pakistan statement, and whether customer data or funds were affected.",
       "headline": "Bank of Khyber suspends digital banking after cyber attack",
       "id": "breaking-bank-of-khyber-20261208",
-      "known": "The Bank of Khyber (BOK), a provincial government-owned bank in Pakistan with more than 260 branches, suspended its digital banking services on Monday 8 December after a cyber attack on its systems. The bank said its security systems detected malicious activity and immediate steps were taken to contain it, and that technical teams are working with the relevant authorities to restore all services safely. An earlier bank social-media post had described the outage only as urgent system maintenance. ATM and cash deposit machine services remain available for routine transactions. (Dawn, 8 December 2026, https://www.dawn.com/news/2049731 .)",
+      "known": "The Bank of Khyber (BOK), a provincial government-owned bank in Pakistan with more than 260 branches, suspended its digital banking services on Monday 8 December after a cyber attack on its systems. The bank said its security systems detected malicious activity and immediate steps were taken to contain it, and that technical teams are working with the relevant authorities to restore all services safely. An earlier bank social-media post had described the outage only as urgent system maintenance. ATM and cash deposit machine services remain available for routine transactions. (Dawn, 8 December 2026, https://www.dawn.com/news/2049731 .) Pakistan Observer reported at 14:36 SGT, citing unnamed sources, that about Rs300 million (30 crore) was allegedly siphoned from various customers' accounts into accounts at Faysal Bank; the outlet notes the allegation has not been independently verified and no evidence of any involvement by Faysal Bank or its staff has been made public. (Pakistan Observer, 8 December 2026, https://pakobserver.net/bank-of-khyber-customers-lose-rs300-million-in-suspected-cyberattack-as-digital-services-suspended/ .)",
       "severity": "high",
-      "source_name": "Dawn, 8 December 2026",
+      "source_name": "Dawn, 8 December 2026; Pakistan Observer, 8 December 2026",
       "source_url": "https://www.dawn.com/news/2049731",
       "status": "confirmed",
       "summary": "The Bank of Khyber suspended digital banking services after a cyber attack; the bank says malicious activity was detected and contained, with restoration under way alongside the authorities. ATMs remain available.",
       "timestamp_sgt": "2026-12-08T09:11:00+08:00",
       "type": "Bank cyber attack — Pakistan",
-      "unknown": "The attack vector and actor; whether any customer data was accessed or funds were moved; when digital banking will be restored; whether the State Bank of Pakistan will issue a statement."
+      "unknown": "The attack vector and actor; whether any customer data was accessed; whether funds were moved — the reported Rs300 million loss is unconfirmed, based on unnamed sources; when digital banking will be restored; whether the State Bank of Pakistan will issue a statement."
     },
     {
       "bfsi_impact": "A US government payment system used to move money worldwide to foreign vendors and for everyday costs of Americans working overseas was breached and shut down; it remained offline while patches were applied. Watch for the State Department's own statement, the scope of any data exposure, and whether payments to vendors or staff are delayed.",
@@ -1290,6 +1332,20 @@
     }
   ],
   "entries": [
+    {
+      "bfsi_impact": "If genuine, a sale of 2.2 million scanned checks plus full source code and bank-to-Federal-Reserve transmission software for a US banking software vendor would expose mass financial data and give attackers a roadmap into payment-processing integrations used by US banks. Fraud and banking-fraud teams should watch for check-fraud using the images and for any vendor confirmation.",
+      "headline": "Forum seller claims 2.2 million scanned checks and full VSoft source code for sale; claim unverified",
+      "id": "entry-vsoft-darknetarmy-20261208",
+      "known": "A DarkNetArmy forum seller claims to hold over 2.2 million photographs of scanned checks, source code for all VSoft products, and software used for internal bank-to-Federal-Reserve transmission, plus exposed SOAP endpoint functions. VSoft Corporation (vsoft-us.com) is a US banking software vendor. The claim was detected on 8 December 2026 at 05:21 UTC (13:21 SGT) by Kalir Pulse. No vendor confirmation and no data sample have been published. (Kalir Pulse, 8 December 2026, https://pulse.kalir.io/en/brief/venta-de-codigo-fuente-y-2-90ebf948 .)",
+      "severity": "watch",
+      "source_name": "Kalir Pulse, 8 December 2026",
+      "source_url": "https://pulse.kalir.io/en/brief/venta-de-codigo-fuente-y-2-90ebf948",
+      "status": "reported / unconfirmed",
+      "summary": "A forum seller claims to be selling 2.2 million scanned checks and the full source code of US banking software vendor VSoft, including bank-to-Federal-Reserve transmission software. The claim is unverified and VSoft has not confirmed a breach.",
+      "timestamp_sgt": "2026-12-08T13:21:00+08:00",
+      "type": "Unverified forum sale claim — US banking software vendor",
+      "unknown": "Whether VSoft was actually breached, what data if any the seller holds, whether any sample or proof has been offered, and the asking price."
+    },
     {
       "bfsi_impact": "If genuine, policyholder data from a major US life insurer would be exposed — usable for fraud and impersonation against customers. Watch for a victim statement, a data sample, or confirmation that the claim relates to a new intrusion rather than recycled data from the July 2025 breach.",
       "headline": "The Gentlemen lists Allianz Life Insurance Company of North America; claim unverified",
@@ -4203,8 +4259,8 @@
       "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
     }
   ],
-  "last_checked_sgt": "2026-12-08T12:00:00+08:00",
-  "next_check_sgt": "2026-12-08T16:00:00+08:00",
-  "updated_sgt": "2026-12-08T12:00:00+08:00",
+  "last_checked_sgt": "2026-12-08T16:00:00+08:00",
+  "next_check_sgt": "2026-12-08T20:00:00+08:00",
+  "updated_sgt": "2026-12-08T16:00:00+08:00",
   "version": 1
 }
