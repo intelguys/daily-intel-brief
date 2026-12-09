@@ -1459,6 +1459,20 @@
  ],
  "entries": [
   {
+   "bfsi_impact": "A DDoS outage at one of Australia’s big four banks took internet and mobile banking down for hours; no data compromise was reported. A reminder that availability attacks on retail banking remain a live disruption risk even without a breach.",
+   "headline": "National Australia Bank confirms DDoS took internet and mobile banking down for hours; services restored, no data compromise reported",
+   "id": "entry-nab-ddos-20261209",
+   "known": "National Australia Bank confirmed on 9 December 2026 that a distributed denial-of-service attack took its internet banking and mobile app services down for hours, deliberately overwhelming online services with traffic so customers could not access them. The disruption was first reported in the afternoon (Reuters, 16:18 SGT) and the DDoS attribution was confirmed later the same day; the bank said it was progressively restoring services and reporting put full restoration in the evening. No evidence of account or data compromise was reported. Commonwealth Bank reported a separate, earlier NetBank access issue that was resolved, and Westpac New Zealand reported a non-cyber duplicate payments glitch that it reversed. Late catch: the incident fell in the 20:00 check’s window but was not recorded by that check; added here as a confirmed, resolved watch entry. (Reuters, 9 December 2026, https://www.reuters.com/world/asia-pacific/australian-online-banking-services-disrupted-westpac-nz-fixes-payments-issue-2026-12-09/ ; CNA, 9 December 2026, https://www.channelnewsasia.com/asia/australia-bank-cyberattack-supermarkets-woolworths-6656521 .)",
+   "severity": "watch",
+   "source_name": "Reuters, 9 December 2026; CNA, 9 December 2026",
+   "source_url": "https://www.channelnewsasia.com/asia/australia-bank-cyberattack-supermarkets-woolworths-6656521",
+   "status": "confirmed / resolved",
+   "summary": "National Australia Bank confirmed a DDoS attack took its internet and mobile banking down for hours on 9 December; services were restored and no data compromise was reported.",
+   "timestamp_sgt": "2026-12-09T16:18:00+08:00",
+   "type": "DDoS outage — Australian major bank",
+   "unknown": "The exact duration of the outage and time of full restoration; whether any claim of responsibility was made; whether the attack is linked to the wider run of Australian incidents the same week."
+  },
+  {
    "bfsi_impact": "No confirmed impact; a defacement claim alone does not indicate customer data or banking-system compromise. Watch for SBI comment or independent confirmation.",
    "headline": "Hacktivist group SSG Commandos claims defacement of State Bank of India website; claim unverified, no data theft alleged",
    "id": "entry-sbi-defacement-claim-20261207",
@@ -4525,8 +4539,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2026-12-09T20:00:00+08:00",
- "next_check_sgt": "2026-12-10T00:00:00+08:00",
+ "last_checked_sgt": "2026-12-10T00:00:00+08:00",
+ "next_check_sgt": "2026-12-10T04:00:00+08:00",
  "updated_sgt": "2026-12-09T12:05:00+08:00",
  "version": 1
 }
