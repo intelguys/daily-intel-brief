@@ -503,6 +503,31 @@ section > p { margin-bottom: 14px; }
   footer, footer p {
     max-width: 100%;
   }
+
+  /* ---- Mobile refinements — back pill, table scroll cue, PoC table wrapping (9 Dec 2026) ----
+     (1) Back pill: the inline style sets padding 10px 16px and 14px type, so !important
+     is needed to override it. Smaller pill, same fixed bottom-left spot, same opaque
+     background (#edf4f2) so scrolling text cannot bleed through. The pill is the only
+     a[href="index.html"] on the page. Page bottom clearance: the fixed pill occupies
+     roughly the bottom 50px of the viewport, so the column gets 120px of bottom
+     padding and the last sources lines always clear it.
+     (2) Table scroll cue, small screens only (where the 560px-minimum tables overflow):
+     a soft fade on the right edge of each scrolling table container, so readers can
+     tell there is more to the side. Horizontal scrolling itself is unchanged.
+     (3) PoC tracker table: the Contents column gets a 16rem floor on small screens so
+     its text wraps to about four lines instead of seven, keeping rows short. */
+  a[href="index.html"] {
+    padding: 6px 10px !important;
+    font-size: 12px !important;
+  }
+  .wrap { padding-bottom: 120px; }
+  @media (max-width: 600px) {
+    .scroll {
+      -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 30px), transparent 100%);
+      mask-image: linear-gradient(to right, #000 calc(100% - 30px), transparent 100%);
+    }
+    #poc-status table td:nth-child(3) { min-width: 16rem; }
+  }
 </style>
 </head>
 <body>
