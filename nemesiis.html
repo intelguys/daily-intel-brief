@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NemesIIS: CVE-2026-142748 — IIS and ASP.NET RCE</title>
+<meta name="description" content="Deep-research tracker for NemesIIS (CVE-2026-142748): a pre-authentication remote code execution flaw in IIS and classic ASP.NET on .NET Framework, disclosed and patched 8 December 2026.">
+<style>
+
+  /* Layout: single analytical column, status board up top, wide tables in their own scroll containers. */
+  :root {
+    --bg: #f5f4f1;
+    --surface: #ffffff;
+    --surface-2: #ecebe7;
+    --fg: #17191c;
+    --muted: #5b6169;
+    --rule: #d9d6cf;
+    --accent: #1c4f70;
+    --crit: #a3231f;
+    --warn: #855700;
+    --ok: #22633f;
+    --info: #1f5673;
+    --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --measure: 70ch;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121417;
+      --surface: #191c21;
+      --surface-2: #21252b;
+      --fg: #e7e5df;
+      --muted: #9aa0a8;
+      --rule: #2c3138;
+      --accent: #7fb0d4;
+      --crit: #e0736b;
+      --warn: #d8a74a;
+      --ok: #63c092;
+      --info: #83b8d6;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #121417;
+    --surface: #191c21;
+    --surface-2: #21252b;
+    --fg: #e7e5df;
+    --muted: #9aa0a8;
+    --rule: #2c3138;
+    --accent: #7fb0d4;
+    --crit: #e0736b;
+    --warn: #d8a74a;
+    --ok: #63c092;
+    --info: #83b8d6;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  img { max-width: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding-block: 32px 72px; }
+
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* ---- masthead ---- */
+  .masthead { border-top: 3px solid var(--fg); padding-top: 18px; }
+  .meta-row {
+    display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center;
+    font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .04em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 22px;
+  }
+  h1 {
+    font-size: clamp(1.7rem, 3.6vw, 2.35rem);
+    line-height: 1.08; letter-spacing: -.022em; font-weight: 600;
+    margin: 0 0 12px; text-wrap: balance;
+  }
+  .nw { white-space: nowrap; }
+  .subtitle { font-size: clamp(1rem, 2.2vw, 1.2rem); color: var(--muted); max-width: var(--measure); margin: 0 0 26px; }
+
+  /* ---- chips ---- */
+  .chip {
+    display: inline-flex; align-items: center; gap: .35em;
+    font-family: var(--font-mono); font-size: 10.5px; font-weight: 500;
+    letter-spacing: .07em; text-transform: uppercase;
+    padding: 2px 7px; border: 1px solid currentColor; border-radius: 3px;
+    white-space: nowrap; line-height: 1.5;
+  }
+  .chip-crit { color: var(--crit); }
+  .chip-warn { color: var(--warn); }
+  .chip-ok { color: var(--ok); }
+  .chip-info { color: var(--info); }
+  .chip-mute { color: var(--muted); }
+
+  /* ---- sections ---- */
+  section { margin-top: 46px; }
+  .eyebrow {
+    font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+    letter-spacing: .12em; text-transform: uppercase; color: var(--accent);
+    margin: 0 0 6px;
+  }
+  h2 {
+    font-size: clamp(1.32rem, 3vw, 1.66rem); line-height: 1.2;
+    letter-spacing: -.015em; font-weight: 600; margin: 0 0 14px;
+    text-wrap: balance;
+  }
+  h3 {
+    font-size: 1.02rem; font-weight: 600; margin: 26px 0 8px;
+    letter-spacing: -.005em;
+  }
+  p { margin: 0 0 14px; max-width: var(--measure); }
+  ul, ol { margin: 0 0 14px; padding-left: 1.25em; max-width: var(--measure); }
+  li { margin-bottom: 7px; }
+  li::marker { color: var(--muted); }
+  strong { font-weight: 600; }
+  code {
+    font-family: var(--font-mono); font-size: .86em;
+    background: var(--surface-2); padding: .1em .34em; border-radius: 3px;
+    overflow-wrap: anywhere;
+  }
+
+  /* ---- BLUF ---- */
+  .bluf {
+    background: var(--surface); border: 1px solid var(--rule);
+    border-left: 3px solid var(--crit); border-radius: 3px;
+    padding: 20px 22px; margin-top: 8px;
+  }
+  .bluf h2 { font-size: 1.05rem; margin-bottom: 12px; }
+  .bluf ol { margin-bottom: 0; }
+  .bluf li { max-width: 78ch; }
+
+  /* ---- status board ---- */
+  .board {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1px; background: var(--rule); border: 1px solid var(--rule);
+    border-radius: 3px; overflow: hidden; margin: 6px 0 12px;
+  }
+  @media (max-width: 800px) { .board { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .board { grid-template-columns: 1fr; } }
+  .tile { background: var(--surface); padding: 16px 16px 14px; }
+  .tile .k {
+    font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 6px;
+  }
+  .tile .v {
+    font-size: 1.5rem; font-weight: 600; line-height: 1.15;
+    font-variant-numeric: tabular-nums; letter-spacing: -.02em;
+  }
+  .tile .n { font-size: 12px; color: var(--muted); margin-top: 5px; line-height: 1.45; }
+
+  /* ---- tables ---- */
+  .scroll { overflow-x: auto; margin: 4px 0 18px; border: 1px solid var(--rule); border-radius: 3px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 13.5px; }
+  th {
+    text-align: left; font-family: var(--font-mono); font-size: 10.5px;
+    letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+    font-weight: 600; padding: 10px 12px; border-bottom: 1px solid var(--rule);
+    background: var(--surface-2); white-space: nowrap;
+  }
+  td { padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  td.num, th.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.tight { white-space: nowrap; }
+  .subtle { color: var(--muted); }
+  .note { color: var(--muted); font-size: 13px; }
+
+  /* ---- timeline ---- */
+  .timeline { list-style: none; padding: 0; margin: 6px 0 16px; max-width: 860px; }
+  .timeline li {
+    display: grid; grid-template-columns: 154px 1fr; gap: 16px;
+    padding: 10px 0; border-top: 1px solid var(--rule); margin: 0;
+  }
+  .timeline li:last-child { border-bottom: 1px solid var(--rule); }
+  .timeline .t {
+    font-family: var(--font-mono); font-size: 11px; color: var(--muted);
+    font-variant-numeric: tabular-nums; padding-top: 3px; white-space: nowrap;
+  }
+  .timeline .e { max-width: 66ch; }
+  .timeline .e .note { color: var(--muted); font-size: 13px; }
+
+  /* ---- callouts ---- */
+  .callout {
+    background: var(--surface); border: 1px solid var(--rule);
+    border-left: 3px solid var(--warn); border-radius: 3px;
+    padding: 16px 18px; margin: 18px 0; max-width: 860px;
+  }
+  .callout.crit { border-left-color: var(--crit); }
+  .callout.info { border-left-color: var(--info); }
+  .callout.ok { border-left-color: var(--ok); }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout .label {
+    font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 6px;
+  }
+
+  /* ---- figure ---- */
+  figure { margin: 22px 0 24px; }
+  figure svg { width: 100%; height: auto; display: block; }
+  figcaption { font-size: 13px; color: var(--muted); margin-top: 10px; max-width: 78ch; }
+
+  .box { fill: var(--surface); stroke: var(--rule); stroke-width: 1.2; }
+  .box-head { fill: var(--surface-2); stroke: var(--rule); stroke-width: 1.2; }
+  .box-a { stroke: var(--crit); }
+  .box-b { stroke: var(--ok); }
+  .flow { stroke: var(--muted); stroke-width: 1.3; fill: none; color: var(--muted); }
+  .lbl { font-family: var(--font-mono); font-size: 11.5px; fill: var(--fg); }
+  .lbl-sm { font-family: var(--font-mono); font-size: 10.5px; fill: var(--muted); }
+  .lbl-head { font-family: var(--font-sans); font-size: 12px; font-weight: 600; fill: var(--fg); }
+
+  /* ---- code ---- */
+  .code {
+    position: relative; background: var(--surface-2); border: 1px solid var(--rule);
+    border-radius: 3px; margin: 10px 0 18px; overflow: hidden;
+  }
+  .code pre {
+    margin: 0; padding: 14px 16px; overflow-x: auto;
+    font-family: var(--font-mono); font-size: 12.5px; line-height: 1.65;
+    color: var(--fg); tab-size: 2;
+  }
+  .code button {
+    position: absolute; top: 7px; right: 7px;
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: .07em;
+    text-transform: uppercase; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--rule); border-radius: 3px;
+    padding: 3px 7px; cursor: pointer;
+  }
+  .code button:hover { color: var(--fg); border-color: var(--muted); }
+  .code figcaption, .code-cap {
+    font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--muted); padding: 8px 16px 0;
+  }
+
+  /* ---- sources ---- */
+  .sources { list-style: none; padding: 0; margin: 8px 0 0; max-width: 900px; }
+  .sources li {
+    border-top: 1px solid var(--rule); padding: 9px 0; margin: 0;
+    display: grid; grid-template-columns: 1fr; gap: 2px;
+  }
+  .sources .src-title { font-weight: 500; }
+  .sources .src-meta { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+  .sources a { overflow-wrap: anywhere; }
+
+  footer {
+    margin-top: 54px; border-top: 1px solid var(--rule); padding-top: 16px;
+    font-size: 12.5px; color: var(--muted); max-width: 900px;
+  }
+
+  @media (max-width: 560px) {
+    .timeline li { grid-template-columns: 1fr; gap: 3px; }
+    .tile .v { font-size: 1.3rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+  /* ---- section lede ---- */
+  .lede {
+    font-size: 16.5px; line-height: 1.55; color: var(--fg);
+    max-width: var(--measure); margin-bottom: 18px;
+  }
+
+  /* ---- table of contents ---- */
+  .toc {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(178px, 1fr));
+    gap: 4px 30px; padding: 18px 20px; margin: 4px 0 8px;
+    background: var(--surface); border: 1px solid var(--rule); border-radius: 3px;
+    max-width: calc(var(--col) + 36px);
+  }
+  .toc-col { display: flex; flex-direction: column; gap: 5px; padding: 6px 0; }
+  .toc-h {
+    font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
+    letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+    margin: 0 0 3px;
+  }
+  .toc a {
+    color: var(--fg); text-decoration: none; font-size: 13.5px;
+    line-height: 1.35; width: fit-content;
+    border-bottom: 1px solid transparent; transition: border-color .12s, color .12s;
+  }
+  .toc a:hover, .toc a:focus-visible { color: var(--accent); border-bottom-color: var(--accent); }
+  .paths { font-size: 13px; color: var(--muted); margin: 10px 0 0; max-width: var(--measure); }
+  .paths a { color: var(--accent); text-decoration: none; }
+  .paths a:hover { text-decoration: underline; }
+
+
+
+  /* ============================================================
+     Layout — one left-aligned content column.
+
+     Rule: every block shares the same left edge. Prose is
+     measure-limited (~74ch); tables, code, callouts and the board
+     use the full column width. Nothing is centred, because a
+     centred column of varying widths produces the ragged left edge
+     this replaced.
+     ============================================================ */
+
+  :root {
+    --col: 980px;    /* content column — wide blocks run to this */
+    --prose: 74ch;   /* reading measure — prose stops here */
+  }
+
+  .wrap { max-width: calc(var(--col) + 48px); }
+
+  /* ---- masthead ---- */
+  .masthead { text-align: left; padding-top: 22px; margin-bottom: 4px; }
+  .meta-row { justify-content: flex-start; gap: 6px 16px; margin-bottom: 20px; }
+  h1 { margin: 0 0 14px; max-width: 100%; }
+  .subtitle {
+    margin: 0 0 30px; max-width: var(--prose);
+    text-align: left; color: var(--muted); font-size: 1.05rem; line-height: 1.6;
+  }
+
+  /* ---- section headings: shared left edge, generous rhythm ---- */
+  section > .eyebrow,
+  section > h2,
+  section > h3 { text-align: left; margin-inline: 0; max-width: var(--prose); }
+  section > h2 { margin: 46px 0 8px; }
+  section > h3 { margin: 34px 0 6px; }
+  section > h2::after {
+    content: ""; display: block; width: 36px; height: 2px;
+    margin: 14px 0 0; background: var(--accent); opacity: .45;
+  }
+
+  /* ---- prose ---- */
+  section > p,
+  section > ul,
+  section > ol { max-width: var(--prose); margin-inline: 0; text-align: left; }
+  section > p { line-height: 1.72; }
+
+  /* ---- lede ---- */
+  .lede { max-width: var(--prose); }
+
+  /* ---- bottom line: a card on the same left edge ---- */
+  .bluf {
+    text-align: left; max-width: 100%; margin: 26px 0 34px;
+    padding: 22px 26px 20px;
+  }
+  .bluf h2 { margin: 0 0 10px; }
+  .bluf ol { max-width: 100%; margin-inline: 0; padding-left: 1.4em; }
+  .bluf li { max-width: 86ch; text-align: left; }
+
+  /* ---- contents ---- */
+  .toc { max-width: 100%; margin: 12px 0 8px; }
+  .paths { max-width: var(--prose); }
+
+  /* ---- status board ---- */
+  .board { max-width: 100%; }
+  .tile { text-align: left; }
+
+  /* ---- callouts: full column width, same left edge ---- */
+  .callout { margin: 20px 0; max-width: 100%; }
+  .callout p,
+  .callout ul,
+  .callout ol { max-width: none; margin-inline: 0; text-align: left; }
+
+  /* ---- code ---- */
+  .code { max-width: 100%; margin: 14px 0 20px; }
+  .code pre { text-align: left; }
+
+  /* ---- tables ---- */
+  .scroll { max-width: 100%; margin: 10px 0 22px; }
+  th, td { text-align: left; vertical-align: top; }
+  thead th {
+    font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--muted); white-space: nowrap;
+    border-bottom: 1px solid var(--rule); padding-bottom: 8px;
+  }
+  tbody tr:nth-child(even) { background: var(--surface-2); }
+  tbody td { border-bottom: 1px solid var(--rule); }
+  tbody tr:last-child td { border-bottom: 0; }
+
+  /* ---- timeline / sources / figures: left edge ---- */
+  .timeline, .sources, figure, figcaption {
+    max-width: 100%; margin-inline: 0; text-align: left;
+  }
+  .timeline .e, .sources li, .sources .src-meta { text-align: left; }
+  figure svg { max-width: 100%; margin: 0; }
+
+  /* ---- footer ---- */
+  footer { text-align: left; margin-inline: 0; }
+  footer p { margin-inline: 0; max-width: var(--prose); }
+
+  /* long URLs inside prose must not stretch the line */
+  section > p a, .callout p a, .bluf li a { overflow-wrap: anywhere; }
+
+  @media (max-width: 760px) {
+    :root { --col: 100%; --prose: 100%; }
+    .wrap { max-width: 100%; padding-inline: 16px; box-sizing: border-box; }
+    h1 { font-size: 1.9rem; line-height: 1.14; max-width: none; }
+    .subtitle { font-size: .98rem; }
+    .bluf { padding: 18px 16px; }
+    section > h2 { margin-top: 36px; }
+    section > h3 { margin-top: 28px; }
+  }
+
+  /* advisory tables: keep the identifier column from shredding */
+  table.adv td:first-child { min-width: 11.5rem; }
+  table.adv td:first-child code { white-space: nowrap; }
+  table.adv td:first-child .subtle {
+    font-size: 11px; overflow-wrap: anywhere; line-height: 1.45;
+  }
+
+  @media print {
+    .code pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    section { break-inside: avoid-page; }
+    .toc { display: none; }
+  }
+
+
+/* Visual refresh, 4 Nov 2026 — presentation only. No content, table or figure was changed.
+   All colours come from the page's own --bg/--surface/--rule/--accent/--crit/--warn/--ok variables,
+   so the light and dark themes keep working exactly as before. */
+.reading-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 10001; background: transparent; }
+.reading-progress span { display: block; height: 100%; width: 0; background: var(--accent); }
+/* Contents: collapsed by default and static, not sticky — the list grew and the sticky panel ate the screen on desktop. */
+.toc { position: static; box-shadow: none; }
+.toc a { text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.toc-details { margin: 12px 0 8px; }
+.toc-details > summary { cursor: pointer; list-style: none; display: flex; align-items: baseline; gap: 10px; padding: 2px 0; }
+.toc-details > summary::-webkit-details-marker { display: none; }
+.toc-details .toc-summary-label { font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.toc-details > summary:hover .toc-summary-label { color: var(--accent); }
+.toc-details .upd-toggle { margin: 0; }
+.toc-details:not([open]) .upd-hide { display: none; }
+.toc-details[open] .upd-show { display: none; }
+/* Section rhythm: a clear divider between sections, and anchor jumps clear the sticky TOC. */
+section { scroll-margin-top: 150px; }
+section + section { border-top: 1px solid var(--rule); padding-top: 28px; }
+section > p { margin-bottom: 14px; }
+.to-contents { margin-top: 24px; font-size: 13px; }
+.to-contents a { color: var(--muted); text-decoration: none; }
+.to-contents a:hover { text-decoration: underline; color: var(--accent); }
+/* Status board: tiles become cards with air between them, instead of a 1px grid. */
+.board { gap: 12px; background: transparent; border: none; }
+.tile { border: 1px solid var(--rule); border-radius: 8px; }
+.tile .v { font-size: 1.6rem; }
+/* Tables: sticky headers inside their scroll containers, zebra rows, roomier cells. */
+.scroll table th { position: sticky; top: 0; background: var(--surface-2); z-index: 1; }
+.scroll table th, .scroll table td { padding: 10px 12px; }
+.scroll tbody tr:nth-child(even) td { background: var(--surface-2); }
+/* Callouts: a stronger accent edge and a soft shadow, severity colours unchanged. */
+.callout { border-left-width: 5px; border-radius: 6px; box-shadow: 0 2px 14px rgba(0,0,0,.06); }
+/* Timeline: a vertical accent rail, and the date in accent colour. */
+.timeline li { border-left: 3px solid var(--accent); padding-left: 16px; }
+.timeline .t { color: var(--accent); font-weight: 600; }
+/* Collapsible reference sections: open by default, summary is the collapse control. */
+.ref-details summary { cursor: pointer; color: var(--muted); font-size: 13px; margin: 12px 0; }
+.ref-details summary:hover { color: var(--accent); }
+/* Masthead: tighter headline tracking, nothing else changed. */
+.masthead h1 { letter-spacing: -0.02em; }
+
+  /* ---- collapsible dated updates (consolidation, 18 Nov 2026) ---- */
+  .upd-details summary { cursor: pointer; margin: 0 0 6px; }
+  .upd-details summary .eyebrow { display: block; margin-bottom: 4px; }
+  .upd-title {
+    display: block; font-size: clamp(1.32rem, 3vw, 1.66rem); line-height: 1.2;
+    letter-spacing: -.015em; font-weight: 600; text-wrap: balance;
+    max-width: var(--prose);
+  }
+  .upd-details summary:hover .upd-title { color: var(--accent); }
+  .upd-toggle {
+    display: inline-block; font-family: var(--font-mono); font-size: 10.5px;
+    letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+    border: 1px solid var(--rule); border-radius: 3px; padding: 2px 7px;
+    margin: 10px 0 4px;
+  }
+  .upd-details summary:hover .upd-toggle { color: var(--accent); border-color: var(--accent); }
+  .upd-details:not([open]) .upd-hide { display: none; }
+  .upd-details[open] .upd-show { display: none; }
+
+</style>
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"><span id="reading-progress-fill"></span></div>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="meta-row">
+      <span class="chip chip-crit">Critical &middot; no confirmed exploitation</span>
+      <span class="chip chip-mute">TLP:CLEAR</span>
+      <span>Compiled 9 Dec 2026 &middot; disclosed and patched 8 Dec &middot; reported to Microsoft 2 Dec &middot; not in CISA KEV (catalogue v2026.12.07, 1,815 entries) &middot; NVD record published 8 Dec 18:23 UTC</span>
+    </div>
+    <h1>NemesIIS: <span class="nw">CVE-2026-142748</span></h1>
+
+    <p class="subtitle">Intelligence brief for SOC and vulnerability-management teams. A pre-authentication remote code execution flaw in IIS running classic ASP.NET on .NET Framework, disclosed and patched on 8 December 2026 &mdash; one unauthenticated HTTP request against a default install, demonstrated by its discoverers on Exchange, SharePoint, WSUS, RD Web and Citrix StoreFront. No exploitation in the wild has been reported. This page tracks the vulnerability, the patch rollout, and what is and is not yet public.</p>
+  </header>
+
+  <div class="bluf" id="bluf">
+    <h2>Bottom line</h2>
+    <ol>
+      <li><strong>The bug is real, and the trigger is one request.</strong> A chain of logic flaws &mdash; not memory corruption &mdash; lets an unauthenticated attacker send a single crafted HTTP request to an IIS server running classic ASP.NET and have their code compiled and executed by the server. Searchlight Cyber confirmed it on a fresh Windows install with IIS and ASP.NET enabled and the default website unchanged: no custom application is needed, and no login, no special configuration and no prior access are required.</li>
+      <li><strong>RCE is demonstrated by the discoverers, not yet seen in the wild.</strong> Searchlight&rsquo;s demonstration video appears to show code execution on Exchange/OWA (as SYSTEM), RD Web Access, WSUS, an apparent Citrix StoreFront portal and the default IIS site &mdash; in controlled environments, not in real attacks. Microsoft records Exploited: No, and no sensor operator has reported exploitation attempts. Microsoft&rsquo;s assessment is &ldquo;Exploitation More Likely&rdquo;.</li>
+      <li><strong>Patching is available, with one gap.</strong> Microsoft&rsquo;s December .NET Framework security updates (13 KBs) shipped on 8 December and cover Windows Server 2016, 2019, 2022 and 2025. Windows Server 2012 and 2012 R2 have no update in Microsoft&rsquo;s list, though Searchlight counts them as vulnerable. A restart is required after the update.</li>
+      <li><strong>The hard part is inventory, not the patch.</strong> The flaw is in the platform &mdash; IIS and the .NET Framework &mdash; not in any application, so it reaches everything hosted on it: Exchange, SharePoint, WSUS, RD Web, Citrix StoreFront and in-house .NET web applications. IIS instances that nobody thinks of as web servers, because they exist to serve one product, are still IIS instances.</li>
+    </ol>
+  </div>
+
+  <details class="toc-details" id="toc">
+<summary><span class="toc-summary-label">Contents</span><span class="upd-toggle"><span class="upd-show">Show contents</span><span class="upd-hide">Hide contents</span></span></summary>
+<nav class="toc" aria-label="Contents">
+    <div class="toc-col">
+      <p class="toc-h">Act now</p>
+      <a href="#action-plan">Action plan</a>
+      <a href="#detection">Detection and hunting</a>
+      <a href="#affected-versions">Affected versions and patches</a>
+      <a href="#mitigations">Mitigations</a>
+    </div>
+    <div class="toc-col">
+      <p class="toc-h">What happened</p>
+      <a href="#at-a-glance">At a glance</a><a href="#status-board">Status board</a>
+      <a href="#timeline">Timeline of reporting</a>
+      <a href="#exploitation-status">Exploitation status</a>
+    </div>
+    <div class="toc-col">
+      <p class="toc-h">Understand</p>
+      <a href="#situation">What the bug is</a>
+      <a href="#demonstrated-apps">Demonstrated applications</a>
+      <a href="#poc-status">PoC status</a>
+      <a href="#bfsi">Why banks should care</a>
+    </div>
+    <div class="toc-col">
+      <p class="toc-h">Context and sources</p>
+      <a href="#exposure">Exposure</a>
+      <a href="#confidence">Confidence</a>
+      <a href="#watches">Watches</a>
+      <a href="#lessons-learnt">Lessons learnt</a>
+      <a href="#sources">Sources</a>
+    </div>
+  </nav>
+</details>
+
+  <section id="status-board">
+    <p class="eyebrow">Status board</p>
+    <h2>Where this stands, 9 December</h2>
+    <div class="board">
+      <div class="tile">
+        <div class="k">Vendor advisory</div>
+        <div class="v">Shipped</div>
+        <div class="n">Microsoft December Patch Tuesday, 8 Dec &middot; .NET Framework security updates published the same day; restart required</div>
+      </div>
+      <div class="tile">
+        <div class="k">Fixed versions</div>
+        <div class="v">13 KBs</div>
+        <div class="n">.NET Framework 3.5 and 4.6.2&ndash;4.8.1 updates for Windows Server 2016, 2019, 2022 and 2025, plus Windows 10 and 11 &middot; Server 2012 and 2012 R2 have no update</div>
+      </div>
+      <div class="tile">
+        <div class="k">CVE record</div>
+        <div class="v">Published 8 Dec</div>
+        <div class="n">NVD published 8 Dec 18:23 UTC; status &ldquo;Awaiting Analysis&rdquo;; CVSS 3.1 9.8 (AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H); CWE-94</div>
+      </div>
+      <div class="tile">
+        <div class="k">In CISA KEV</div>
+        <div class="v">No</div>
+        <div class="n">Catalogue <code>v2026.12.07</code>, <strong>1,815</strong> entries</div>
+      </div>
+      <div class="tile">
+        <div class="k">Exploited in the wild</div>
+        <div class="v">None confirmed</div>
+        <div class="n">Microsoft records Exploited: No &middot; no reports as of the morning of 9 Dec (SGT); Microsoft&rsquo;s assessment is &ldquo;Exploitation More Likely&rdquo;</div>
+      </div>
+      <div class="tile">
+        <div class="k">Public exploit</div>
+        <div class="v">None verified</div>
+        <div class="n">Two GitHub repositories named after the CVE appeared 8 Dec 21:05 UTC &mdash; one empty, one unverified; neither is linked here &middot; Searchlight is withholding its full technical write-up</div>
+      </div>
+      <div class="tile">
+        <div class="k">Affected range</div>
+        <div class="v">IIS + classic ASP.NET</div>
+        <div class="n">.NET Framework 3.5, 4.6.2&ndash;4.8.1 on Windows Server 2012&ndash;2025 (per Searchlight) &middot; .NET 5+ and ASP.NET Core not affected</div>
+      </div>
+      <div class="tile">
+        <div class="k">Demonstrated impact</div>
+        <div class="v">Exchange OWA as SYSTEM</div>
+        <div class="n">Searchlight&rsquo;s demo video appears to show code execution on Exchange/OWA, RD Web Access, WSUS, Citrix StoreFront and the default IIS site &mdash; a controlled demonstration, not in-the-wild exploitation</div>
+      </div>
+      <div class="tile">
+        <div class="k">&nbsp;</div>
+        <div class="v" style="font-size:15px;">Detection is behavioural</div>
+        <div class="n">No network IOCs have been published &mdash; hunt the request pattern in IIS logs (line separators and typographic quotes in the URL path), not IP addresses</div>
+      </div>
+    </div>
+    <p class="subtle" style="font-size:13px; margin-top:4px;">Confidence labels used below: <span class="chip chip-ok">High</span> vendor or government primary, or independently reproduced &middot; <span class="chip chip-warn">Medium</span> single-researcher claim corroborated in part &middot; <span class="chip chip-crit">Low</span> uncorroborated claim, or conflicting reports.</p>
+        <p class="to-contents"><a href="#toc">↑ Back to contents</a></p>
+    </section>
+
+  <section id="at-a-glance">
+    <p class="eyebrow">At a glance</p>
+    <h2>NemesIIS in brief</h2>
+    <p class="lede">A logic flaw in the .NET Framework itself, disclosed and patched on 8 December 2026. This section is a summary only &mdash; every figure here is stated in full, with its caveats, in the sections below.</p>
+    <ul>
+      <li><strong>The flaw.</strong> CVE-2026-142748, improper control of generation of code (CWE-94) in .NET Framework. A chain of logic flaws, not memory corruption: crafted characters in a request URL path break out of compiler directives in the source ASP.NET generates when it compiles a page, and the injected code is then compiled and run. One HTTP request, no authentication, no user interaction, on a default install.</li>
+      <li><strong>Scores: one score, no disagreement.</strong> Microsoft and NVD agree on CVSS 3.1 9.8 (AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H). Microsoft&rsquo;s exploitability assessment is &ldquo;Exploitation More Likely&rdquo;, with Exploited: No and Publicly Disclosed: No.</li>
+      <li><strong>Who is affected.</strong> IIS with classic ASP.NET (<code>System.Web</code>) on .NET Framework 3.5, 4.6.2&ndash;4.8.1; Windows Server 2012&ndash;2025 per Searchlight. .NET 5+ and ASP.NET Core are not affected. Exchange Server and SharePoint Server share the vulnerable code &mdash; OpenAI says that on the Exchange server it tested, an attacker could run code without signing in, while on SharePoint the same chain needed an account with permission to add or edit site content.</li>
+      <li><strong>Exploitation, as of the morning of 9 December.</strong> Demonstrated by the discoverers in controlled environments only. No confirmed exploitation in the wild, no verified public proof of concept, and the flaw is not in CISA KEV.</li>
+      <li><strong>The AI angle.</strong> Adam Kues of Searchlight Cyber found the flaw during about a month reviewing Microsoft IIS, assisted by OpenAI&rsquo;s Daybreak models; OpenAI also used Codex to map the affected products and to design and test temporary protections. Searchlight and OpenAI reported it to Microsoft jointly on 2 December, OpenAI also notified CISA, and Microsoft patched it on 8 December &mdash; six days from report to fix.</li>
+      <li><strong>Patch Tuesday context.</strong> December 2026 Patch Tuesday carried about 1,329 CVEs; NemesIIS was one of its most notable items, alongside new 9.8 flaws in Kerberos, Exchange and SharePoint and the still-unpatched exploited Exchange zero-day CVE-2026-145693.</li>
+    </ul>
+        <p class="to-contents"><a href="#toc">↑ Back to contents</a></p>
+    </section>
+
+  <section id="timeline">
+    <p class="eyebrow">Timeline</p>
+    <h2>Timeline of reporting</h2>
+    <p class="lede">Newest first. Times are UTC unless stated; UTC is eight hours behind Singapore time.</p>
+    <ul class="timeline">
+      <li><span class="t">9 Dec, morning SGT</span><span class="e"><strong>No confirmed exploitation; no verified PoC; not in KEV.</strong> As of the morning of 9 December (Singapore time), no exploitation in the wild has been confirmed, no public proof of concept has been verified, and CVE-2026-142748 is not in CISA&rsquo;s KEV catalogue (v2026.12.07, 1,815 entries). This page is compiled.</span></li>
+      <li><span class="t">8 Dec, 21:05 UTC</span><span class="e"><strong>First two GitHub repositories named after the CVE appear.</strong> One is empty and the other is unverified. Neither is linked here.</span></li>
+      <li><span class="t">8 Dec, 18:40 UTC</span><span class="e"><strong>Searchlight Cyber announces NemesIIS and holds back its technical write-up.</strong> OpenAI publishes &ldquo;Scaling a coordinated response to critical vulnerabilities&rdquo; (18:00 UTC), describing how Codex and its Daybreak models were used to map the affected products and to design and test temporary protections, and announcing expanded Daybreak access for trusted defenders.</span></li>
+      <li><span class="t">8 Dec, 18:23 UTC</span><span class="e"><strong>NVD publishes the CVE record.</strong> Status &ldquo;Awaiting Analysis&rdquo;, with Microsoft&rsquo;s CVSS 3.1 score of 9.8 and CWE-94.</span></li>
+      <li><span class="t">8 Dec, 16:00 UTC</span><span class="e"><strong>Microsoft publishes CVE-2026-142748 and the .NET Framework updates in December Patch Tuesday.</strong> About 1,329 CVEs in the month&rsquo;s release. Microsoft&rsquo;s exploit status reads Publicly Disclosed: No; Exploited: No; Exploitation More Likely.</span></li>
+      <li><span class="t">2 Dec</span><span class="e"><strong>Reported to Microsoft.</strong> Searchlight Cyber and OpenAI jointly report the flaw to Microsoft; OpenAI also notifies CISA. Early WAF rules are shared with Cloudflare and Akamai as a first line of defence while the patch is built.</span></li>
+    </ul>
+        <p class="to-contents"><a href="#toc">↑ Back to contents</a></p>
+    </section>
+
+  <section id="situation">
+    <p class="eyebrow">The vulnerability</p>
+    <h2>What the bug is</h2>
+    <p>ASP.NET compiles requested pages on demand. When IIS receives a request, it hands the URL path to ASP.NET as a virtual path, and ASP.NET writes that path into the source code it generates &mdash; as a string. Microsoft describes the failure without naming the directive: &ldquo;When an affected ASP.NET application processes a request whose URL path contains specially crafted characters, such as encoded quotation marks or line separators, those characters can break out of compiler directives in the generated source code.&rdquo; The injected characters close the literal and end the directive, so what follows the path is compiled as code &mdash; and then executed inside the IIS worker process, with the web application&rsquo;s rights.</p>
+    <p>The chain, as Searchlight describes it, is entirely logic-based: it does not depend on a specific application, a non-default configuration or prior access to the server, and it does not rely on memory corruption. Secondary analysis describes three behaviours chained together in default configurations &mdash; legacy path handling in IIS, cookieless session URL rewriting in ASP.NET, and the VB.NET compilation injection itself &mdash; but the full technical write-up is withheld, so the exact request structure is not public. What is public is the shape of it: a request path carrying encoded quotation marks and line separators (U+2028, U+2029, U+0085) that survives IIS normalisation and reaches the compilation pipeline.</p>
+    <p>The flaw is not new code. It sits in the ASP.NET runtime compilation pipeline, which third-party applications and web frameworks also use &mdash; so the risk is not limited to Microsoft&rsquo;s own products. That is also why the fix is a platform update rather than an application patch: every IIS-hosted application on the affected .NET Framework versions shares the same vulnerable code.</p>
+        <p class="to-contents"><a href="#toc">↑ Back to contents</a></p>
+    </section>
+
+  <section id="exploitation-status">
+    <p class="eyebrow">Exploitation status</p>
+    <h2>Demonstrated by the discoverers, not seen in the wild</h2>
+    <p>The central question of this case is not whether the flaw is real &mdash; Microsoft patched it the same day it was disclosed &mdash; but whether anyone is using it. The table below keeps each party&rsquo;s claim separate from what anyone else confirmed.</p>
+    <div class="scroll">
+      <table class="adv">
+        <thead><tr><th>Party</th><th>Claim / finding</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Searchlight Cyber / OpenAI</td><td>Pre-authentication RCE demonstrated in controlled environments: Exchange/OWA (apparent, as SYSTEM), RD Web Access, WSUS, an apparent Citrix StoreFront portal and the default IIS site; on SharePoint the same chain needed an account with permission to add or edit site content</td><td><span class="chip chip-warn">Medium</span> &mdash; the discoverers&rsquo; own testing; demonstration video, not independently confirmed</td></tr>
+          <tr><td>Microsoft</td><td>Exploited: No; Publicly Disclosed: No; Exploitation More Likely</td><td><span class="chip chip-ok">High</span> &mdash; vendor CVE record</td></tr>
+          <tr><td>Previdian</td><td>No exploitation attempts targeting the vulnerability observed in its honeypot network yet; the demonstration video is evidence of apparent successful exploitation in controlled environments, not of real-world compromise</td><td><span class="chip chip-ok">High</span> &mdash; sensor telemetry, as of 8 Dec</td></tr>
+          <tr><td>HoneyLabs</td><td>No request with a line separator or a typographic quote in its path reached its honeypots in the 14 days to 8 Dec 18:40 UTC</td><td><span class="chip chip-ok">High</span> &mdash; sensor telemetry, as stated</td></tr>
+          <tr><td>CISA KEV</td><td>Not listed (catalogue v2026.12.07, 1,815 entries)</td><td><span class="chip chip-ok">High</span></td></tr>
+          <tr><td>NVD</td><td>Record published 8 Dec 18:23 UTC; status &ldquo;Awaiting Analysis&rdquo;</td><td><span class="chip chip-ok">High</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Two readings of the same disclosure coexist. The discoverers and Microsoft agree the flaw is trivially triggerable on a default install &mdash; which is why Microsoft rates exploitation as more likely than for most Patch Tuesday flaws. No party has yet reported exploitation in the wild, and the only public exploit material is the discoverers&rsquo; own demonstration. What no party disputes: the vulnerable code is reachable before authentication on any IIS server running classic ASP.NET on the affected .NET Framework versions, and the only complete fix is the December update.</p>
+        <p class="to-contents"><a href="#toc">↑ Back to contents</a></p>
+    </section>
+
+  <section id="affected-versions">
+    <p class="eyebrow">Scope</p>
+    <h2>Affected versions and patches</h2>
+    <p>Three conditions must all hold: IIS with the ASP.NET 4.x feature enabled, classic ASP.NET (<code>System.Web</code>) on .NET Framework 3.5 or 4.6.2&ndash;4.8.1, and a server without the December 2026 .NET Framework update. No special configuration is needed &mdash; the vulnerable path is the default one, so affected systems are vulnerable out of the box, including the default IIS website with no custom application at all.</p>
+    <div class="scroll">
+      <table class="adv">
+        <thead><tr><th>Windows Server</th><th>.NET Framework</th><th>Update (8 Dec 2026)</th></tr></thead>
+        <tbody>
+          <tr><td>2025</td><td>4.8.1</td><td><code>KB5137282</code></td></tr>
+          <tr><td>2022</td><td>4.8.1</td><td><code>KB5137284</code></td></tr>
+          <tr><td>2022</td><td>4.8</td><td><code>KB5137287</code></td></tr>
+          <tr><td>2019</td><td>4.8</td><td><code>KB5137289</code></td></tr>
+          <tr><td>2019</td><td>4.7.2</td><td><code>KB5137290</code></td></tr>
+          <tr><td>2016</td><td>4.8</td><td><code>KB5137295</code></td></tr>
+          <tr><td>2016</td><td>4.6.2&ndash;4.7.2</td><td><code>KB5134786</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Additional KBs in the same release cover Windows 10 and 11 (KB5137285, KB5137286, KB5137288, KB5137297, KB5137299, KB5138063). Check the installed update with <code>Get-HotFix -Id &lt;KB&gt;</code> and confirm the ASP.NET 4.x feature with <code>Get-WindowsFeature Web-Asp-Net45</code>. A restart is required after installing the update.</p>
+    <div class="callout crit">
+      <span class="label">Gap &mdash; Windows Server 2012 and 2012 R2</span>
+      <p>Searchlight lists Windows Server 2012 through 2025 as vulnerable, but Microsoft&rsquo;s update list covers only Windows Server 2016, 2019, 2022 and 2025 (plus Windows 10 and 11 versions). <strong>There is no update for Windows Server 2012 or 2012 R2 in Microsoft&rsquo;s December release, and no fix or guidance for those versions has been published.</strong> Treat any 2012 IIS host running classic ASP.NET as exposed until Microsoft says otherwise.</p>
+    </div>
+    <p><strong>Not affected.</strong> .NET 5 and later, and ASP.NET Core, are not affected. The flaw is in the .NET Framework&rsquo;s classic ASP.NET compilation pipeline, which the modern runtimes do not share.</p>
+        <p class="to-contents"><a href="#toc">↑ Back to contents</a></p>
+    </section>
+
+  <section id="mitigations">
+    <p class="eyebrow">Mitigations</p>
+    <h2>What blunts it before the patch lands</h2>
+    <p><strong>Patching is the fix.</strong> Install the December .NET Framework security update for each .NET Framework version on the server and restart. No vendor workaround has been published; what exists instead is interim blocking at the edge, shared early by Searchlight and OpenAI with the WAF providers while Microsoft built the patch:</p>
+    <ul>
+      <li><strong>Microsoft Azure WAF.</strong> Custom rules for Azure Front Door and Azure Application Gateway, published in Microsoft&rsquo;s CVE-2026-142748 Azure WAF guide.</li>
+      <li><strong>Cloudflare and Akamai.</strong> Both providers&rsquo; existing free and managed rulesets include a &ldquo;Code Injection &mdash; Anomalous URL Path&rdquo; rule for CVE-2026-142748, with Block as the default action.</li>
+    </ul>
+    <p>These are a first line of defence, not a substitute for patching: they block the request pattern the researchers shared, and a WAF can only inspect the places it sees. OpenAI also used Codex to design and test temporary protections in its lab while Microsoft developed the patch; those protections have not been published as a standalone workaround.</p>
+        <p class="to-contents"><a href="#toc">↑ Back to contents</a></p>
+    </section>
+
+  <section id="demonstrated-apps">
+    <p class="eyebrow">Demonstrated impact</p>
+    <h2>Applications the discoverers demonstrated it on</h2>
+    <p>These are Searchlight&rsquo;s results from its own demonstration video, as analysed by independent write-ups. They are a controlled-environment demonstration, not evidence of real-world compromise. Timestamps are approximate, and &ldquo;apparent&rdquo; marks the cases the analysis flags as such.</p>
+    <div class="scroll">
+      <table class="adv">
+        <thead><tr><th>Application</th><th>Observed execution identity</th></tr></thead>
+        <tbody>
+          <tr><td>Microsoft Exchange / Outlook Web Access (OWA)</td><td><code>NT AUTHORITY\SYSTEM</code> (apparent)</td></tr>
+          <tr><td>Remote Desktop Web Access</td><td><code>IIS APPPOOL\RDWebAccess</code></td></tr>
+          <tr><td>Windows Server Update Services (WSUS)</td><td><code>NT AUTHORITY\NETWORK SERVICE</code></td></tr>
+          <tr><td>Apparent Citrix StoreFront portal</td><td><code>IIS APPPOOL\DefaultAppPool</code></td></tr>
+          <tr><td>Default IIS website with ASP.NET Framework</td><td><code>IIS APPPOOL\DefaultAppPool</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Of particular concern is the Exchange demonstration, which appears to show code execution with SYSTEM privileges &mdash; and OpenAI&rsquo;s own testing confirms unauthenticated RCE on the Exchange server it tested. The SharePoint case is different: there the same chain needed an account with permission to add or edit site content. One flaw, different preconditions per product &mdash; which for an administrator becomes a question of ordering: which server gets the patch first.</p>
+        <p class="to-contents"><a href="#toc">↑ Back to contents</a></p>
+    </section>
+
+  <section id="poc-status">
+    <p class="eyebrow">Exploit availability</p>
+    <h2>What exploit code exists, and what is withheld</h2>
+    <p><strong>No verified public proof of concept exists.</strong> The first two GitHub repositories named after the CVE appeared on 8 December at 21:05 UTC. One is empty and the other is unverified; neither is linked here, and neither has been read as a working exploit. Searchlight is withholding its full technical write-up &mdash; explicitly because of the widespread use of IIS and the easy-to-exploit nature of the flaw &mdash; and says it will share further technical details, affected versions, test results, detection guidance and recommended mitigations in a separate blog, with no date given.</p>
+    <p>What is public is the discoverers&rsquo; demonstration video, embedded in Searchlight&rsquo;s post, showing the exploit in action across the five environments in the table above. That is a preview, not a reproduction kit: the request structure, the exact trigger and the detection guidance are all in the withheld write-up. Fake proof-of-concept repositories delivering malware are a known pattern after high-profile disclosures, so read any script before running it &mdash; and treat any repository claiming to be the NemesIIS exploit as unverified until its author, date and contents check out.</p>
+        <p class="to-contents"><a href="#toc">↑ Back to contents</a></p>
+    </section>
+
+  <section id="detection">
+    <p class="eyebrow">Detection and hunting</p>
+    <h2>Hunt the request, not an indicator</h2>
+    <p><strong>No network indicators have been published.</strong> There are no IPs, domains, file hashes or malware families tied to NemesIIS exploitation, because no exploitation in the wild has been reported. Do not import indicators from unrelated IIS or .NET incidents. What exists to hunt on is the request pattern:</p>
+    <ul>
+      <li><strong>The characters.</strong> IIS writes the <code>cs-uri-stem</code> field decoded and in UTF-8, so a request for <code>%E2%80%A8</code> appears in the log as the U+2028 character itself. Hunt for the line separators U+2028, U+2029 and U+0085 and the typographic and full-width quotes, decoded or still percent-encoded, since proxy and WAF logs record the raw request.</li>
+      <li><strong>The sequence.</strong> A hit with a quotation mark, a comma, a number, a closing parenthesis and a line separator, in that order, matches the sequence Microsoft&rsquo;s WAF rule blocks. A lone curly quote can be an ordinary file name &mdash; the sequence is the signal, not any single character.</li>
+      <li><strong>The error signature.</strong> On a default IIS 10 install, paths with a quote and a line separator before <code>.aspx</code> answered 500 where other missing pages answered 404. A spike of 500s on IIS paths that should 404 is a hunt marker for probing.</li>
+      <li><strong>Ready-made queries.</strong> HoneyLabs published log hunts for PowerShell, Splunk and Microsoft Sentinel, with a regex covering the separators and quotes in both decoded and encoded forms &mdash; linked from the Sources list below.</li>
+      <li><strong>Exposure inventory.</strong> The check that matters most is the simplest: which of your servers run IIS with the ASP.NET 4.x feature (<code>Get-WindowsFeature Web-Asp-Net45</code>) and lack the December .NET Framework update (<code>Get-HotFix -Id &lt;KB&gt;</code>). Include Exchange, SharePoint, WSUS and RD Web hosts, and any server whose only web role is serving one product.</li>
+    </ul>
+        <p class="to-contents"><a href="#toc">↑ Back to contents</a></p>
+    </section>
+
+  <section id="action-plan">
+    <p class="eyebrow">Action plan</p>
+    <h2>What to do now</h2>
+    <ol>
+      <li><strong>Inventory IIS, not just the applications.</strong> List every server running IIS with the ASP.NET 4.x feature, including Exchange, SharePoint, WSUS, RD Web and Citrix StoreFront hosts and any server whose web role exists only to serve one product. Check the installed .NET Framework update per server with <code>Get-HotFix -Id &lt;KB&gt;</code>, not just what the patching tool reports.</li>
+      <li><strong>Patch the platform; patching the application does not fix it.</strong> Install the December .NET Framework security update for each .NET Framework version on the server and restart. Prioritise internet-facing IIS first, then Exchange (unauthenticated RCE as tested) and SharePoint (which needs content-edit rights, so it orders second). The update covers .NET Framework 3.5 and 4.6.2&ndash;4.8.1; .NET 5+ and ASP.NET Core need no action.</li>
+      <li><strong>Where patching must wait, enable the WAF rules.</strong> Microsoft&rsquo;s Azure WAF rules for Front Door and Application Gateway, and the Cloudflare and Akamai &ldquo;Code Injection &mdash; Anomalous URL Path&rdquo; rules with Block as the default action. Treat them as delay, not defence &mdash; they block the shared request pattern, and a WAF can only inspect the traffic it sees.</li>
+      <li><strong>Hunt the logs.</strong> Run the IIS log hunt in the detection section above, looking for the quote-and-line-separator sequence and for 500s on paths that should 404. Any hit is probing until proven otherwise &mdash; but it is probing worth knowing about, because Microsoft rates exploitation as more likely.</li>
+      <li><strong>Plan for Server 2012 now.</strong> There is no Microsoft update for Windows Server 2012 or 2012 R2. Isolate internet-facing 2012 IIS hosts behind the WAF rules, restrict who can reach them, and plan migration &mdash; do not wait for a fix that has not been announced.</li>
+    </ol>
+        <p class="to-contents"><a href="#toc">↑ Back to contents</a></p>
+    </section>
+
+  <section id="bfsi">
+    <p class="eyebrow">BFSI relevance</p>
+    <h2>Why banks should care</h2>
+    <p><strong>No bank has been named as a victim, and no financial-sector alert has been issued.</strong> That is the whole of the victim record so far, and it should stay that way unless a named institution discloses. The relevance is structural, not incident-driven &mdash; and it is large.</p>
+    <p>IIS is the front door for much of a bank&rsquo;s Microsoft estate. Exchange carries staff mail and its Outlook on the web login page is internet-facing; SharePoint holds internal documents and collaboration; WSUS, RD Web and in-house .NET web applications all sit on the same platform. The Exchange finding is the sharpest edge: OpenAI&rsquo;s testing says an attacker could run code on the Exchange server without signing in, and the demonstration appears to show SYSTEM privileges. SharePoint is a step behind it, needing content-edit rights &mdash; which is a real difference, and the reason to patch Exchange first.</p>
+    <p>The practical exposure for a bank is the same inventory trap as every platform flaw: IIS instances that exist only to serve one product &mdash; an OWA front end, a SharePoint farm, a WSUS server, a vendor appliance with a web console &mdash; may not appear in web-server inventories at all, and their patching runs on the product&rsquo;s cycle, not the bank&rsquo;s. Patch the IIS you run, chase the IIS your vendors run, and treat the WAF rules as the bridge where a patch cannot land yet &mdash; above all on Windows Server 2012, where no patch exists at all.</p>
+    <p class="subtle">Covered in the daily brief of 9 December 2026 (<a href="12092026.html">12092026.html</a>) as a Patch Tuesday item; this page is the deep-research record for it.</p>
+        <p class="to-contents"><a href="#toc">↑ Back to contents</a></p>
+    </section>
+
+  <section id="exposure">
+    <p class="eyebrow">Exposure</p>
+    <h2>How much IIS is actually out there</h2>
+    <p><strong>Unknown, and that is the honest answer.</strong> No vendor or sensor operator has published a count of internet-facing hosts running a vulnerable .NET Framework on IIS, and none is quoted here. What is known:</p>
+    <ul>
+      <li>IIS is the default web server on Windows Server, and classic ASP.NET on .NET Framework is the stack behind Exchange, SharePoint, WSUS, RD Web and Citrix StoreFront &mdash; all products with large installed bases in financial services.</li>
+      <li>The vulnerable code has shipped in every .NET Framework release from 3.5 through 4.8.1, and the vulnerable path is the default one: no configuration is needed to be exposed.</li>
+      <li>The flaw needs no custom application. A server running only the default IIS website is exposed, which means the exposed population includes servers nobody thinks of as web servers.</li>
+      <li>Searchlight counts Windows Server 2012 through 2025 as vulnerable; Microsoft&rsquo;s update covers 2016 onward, leaving 2012 and 2012 R2 without a fix.</li>
+    </ul>
+    <p>Exposure is therefore best measured per estate &mdash; how many of your servers run IIS with classic ASP.NET, including the ones inside vendor products &mdash; rather than from any global count. If a global count appears, it belongs here with its methodology, not as a bare number.</p>
+        <p class="to-contents"><a href="#toc">↑ Back to contents</a></p>
+    </section>
+
+  <section id="confidence">
+    <p class="eyebrow">Confidence calibration</p>
+    <h2>What is settled, and what is not</h2>
+    <p>The standing rule for this project is to state what is missing rather than round up. On day one, the flaw, the affected range and the fix are settled; the reach of exploitation and the 2012 question are not.</p>
+    <div class="scroll">
+      <table class="adv">
+        <thead><tr><th>Claim</th><th>Confidence</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>The flaw exists; pre-authentication RCE via a single request on a default IIS install</td><td><span class="chip chip-ok">High</span></td><td>Searchlight&rsquo;s post and OpenAI&rsquo;s post; Microsoft&rsquo;s CVE record; CVSS 3.1 9.8 with vector published</td></tr>
+          <tr><td>Affected range: .NET Framework 3.5, 4.6.2&ndash;4.8.1; .NET 5+ and ASP.NET Core clean</td><td><span class="chip chip-ok">High</span></td><td>Microsoft&rsquo;s December CVRF document (21 product entries); NVD record</td></tr>
+          <tr><td>Windows Server 2012&ndash;2025 per Searchlight; no Microsoft update for 2012 / 2012 R2</td><td><span class="chip chip-warn">Medium</span></td><td>Researcher claim for the range; the absence from Microsoft&rsquo;s CVRF remediation list is verifiable, but whether 2012 is truly exploitable rests on Searchlight&rsquo;s claim alone</td></tr>
+          <tr><td>Exchange: unauthenticated RCE; SharePoint: needs content-edit rights</td><td><span class="chip chip-warn">Medium</span></td><td>OpenAI&rsquo;s account of its own testing; single source</td></tr>
+          <tr><td>Demo video shows code execution as SYSTEM on Exchange OWA</td><td><span class="chip chip-warn">Medium</span></td><td>Demonstration in controlled environments; &ldquo;apparent&rdquo; per independent analysis; not independently confirmed</td></tr>
+          <tr><td>No exploitation in the wild as of the morning of 9 Dec; not in CISA KEV</td><td><span class="chip chip-ok">High</span></td><td>Microsoft: Exploited: No; Previdian and HoneyLabs honeypots; catalogue v2026.12.07, 1,815 entries</td></tr>
+          <tr><td>No verified public proof of concept</td><td><span class="chip chip-ok">High</span></td><td>Two repositories appeared 8 Dec 21:05 UTC &mdash; one empty, one unverified; Searchlight withholding its write-up</td></tr>
+          <tr><td>Microsoft rates exploitation &ldquo;More Likely&rdquo;</td><td><span class="chip chip-ok">High</span></td><td>Microsoft&rsquo;s CVE record, exploit status field</td></tr>
+        </tbody>
+      </table>
+    </div>
+        <p class="to-contents"><a href="#toc">↑ Back to contents</a></p>
+    </section>
+
+  <section id="watches">
+    <p class="eyebrow">Open questions</p>
+    <h2>Watches</h2>
+    <ul>
+      <li><strong>Whether exploitation begins.</strong> Microsoft rates it &ldquo;More Likely&rdquo;; no confirmed exploitation as of the morning of 9 December. Sensor operators&rsquo; first probing reports belong here when they appear.</li>
+      <li><strong>Whether a verified public proof of concept appears.</strong> Two repositories surfaced on 8 December evening &mdash; one empty, one unverified. A verified PoC changes the patching urgency; an unverified one does not.</li>
+      <li><strong>Whether CVE-2026-142748 is added to CISA KEV.</strong> Not listed as of catalogue v2026.12.07 (1,815 entries).</li>
+      <li><strong>Whether Microsoft publishes a fix or guidance for Windows Server 2012 / 2012 R2.</strong> No update exists in the December release; the gap is the largest open item on this page.</li>
+      <li><strong>When Searchlight publishes its full technical write-up.</strong> Promised to include technical details, affected versions, test results, detection guidance and recommended mitigations; no date given.</li>
+      <li><strong>Whether Exchange and SharePoint get vendor-specific advisories.</strong> Beyond the .NET Framework update, no product-specific fixed-version confirmation has been published.</li>
+      <li><strong>Whether the demo-video applications get vendor-specific guidance.</strong> OWA, RD Web, WSUS and Citrix StoreFront were all in the demonstration; none has published its own advisory yet.</li>
+      <li><strong>Whether Microsoft&rsquo;s Azure WAF rules, or the Cloudflare and Akamai rules, are tested against a real exploit.</strong> They block the shared request pattern; their coverage against variants is unproven.</li>
+    </ul>
+        <p class="to-contents"><a href="#toc">↑ Back to contents</a></p>
+    </section>
+
+  <section id="lessons-learnt">
+    <p class="eyebrow">Lessons learnt</p>
+    <h2>What this case shows so far</h2>
+    <p class="lede">One day in, the record already returns a short list. Each lesson below is drawn from the record above; where the record is still open, it stays open here.</p>
+    <h3>The platform is the blast radius, not the application</h3>
+    <p>Nothing in Exchange or SharePoint was at fault. The flaw sits in the .NET Framework every IIS-hosted application shares, which is why a single bug credibly threatens unrelated products at once &mdash; and why patching the application cannot fix it. Inventory and patch the platform; the application list is a triage aid, not the fix.</p>
+    <h3>AI has compressed discovery to days</h3>
+    <p>About a month of review with Daybreak models found the flaw; report to patch took six days. The patch window is no longer measured against human exploit development, and the same compression will apply to attackers. The only defence that scales with that speed is an inventory that already knows which servers run IIS.</p>
+    <h3>Withheld detail buys time only if patching uses it</h3>
+    <p>Searchlight is holding its write-up back until users have had a chance to upgrade, and the WAF rules are the bridge in the meantime. That window is measured in days: repositories named after the CVE appeared within hours of disclosure, and Microsoft already rates exploitation as more likely. The value of the delay is spent on patching, not on reassurance.</p>
+        <p class="to-contents"><a href="#toc">↑ Back to contents</a></p>
+    </section>
+
+  <section id="sources">
+    <p class="eyebrow">Source register</p>
+    <h2>Everything this brief rests on</h2>
+    <details open class="ref-details"><summary>Source register &mdash; click to collapse</summary>
+    <ul class="sources">
+      <li><span class="src-title"><a href="https://www.slcyber.io/research/nemesiis" target="_blank" rel="noopener noreferrer">Searchlight Cyber &mdash; NemesIIS: Pre-Authentication Remote Code Execution in Microsoft IIS and ASP.NET Framework</a></span><span class="src-meta"><strong>Primary &middot; the disclosure itself &middot; 8 Dec &middot; Adam Kues; single HTTP request; default install confirmed; Server 2012&ndash;2025; reported to Microsoft 2 Dec; write-up withheld; demo video</strong></span></li>
+      <li><span class="src-title"><a href="https://openai.com/index/vulnerability-response-with-ai" target="_blank" rel="noopener noreferrer">OpenAI &mdash; Scaling a coordinated response to critical vulnerabilities</a></span><span class="src-meta">Primary &middot; 8 Dec &middot; Codex and Daybreak; Exchange unauthenticated RCE vs SharePoint needs content-edit rights; jointly reported to Microsoft, CISA notified; temporary protections designed and tested; Daybreak access expanded</span></li>
+      <li><span class="src-title"><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748" target="_blank" rel="noopener noreferrer">Microsoft Security Update Guide &mdash; CVE-2026-142748</a></span><span class="src-meta">Primary &middot; 8 Dec &middot; CVSS 3.1 9.8; CWE-94; Exploited: No; Publicly Disclosed: No; Exploitation More Likely; December .NET Framework updates</span></li>
+      <li><span class="src-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748" target="_blank" rel="noopener noreferrer">NVD &mdash; CVE-2026-142748</a></span><span class="src-meta">Government &middot; published 8 Dec 18:23 UTC &middot; status &ldquo;Awaiting Analysis&rdquo;; CVSS 3.1 9.8 (AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H); CWE-94</span></li>
+      <li><span class="src-title"><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA &mdash; Known Exploited Vulnerabilities Catalog</a></span><span class="src-meta">Government &middot; catalogue v2026.12.07, 1,815 entries &middot; CVE-2026-142748 not listed</span></li>
+      <li><span class="src-title"><a href="https://honeylabs.net/blog/nemesiis-cve-2026-142748-iis-aspnet" target="_blank" rel="noopener noreferrer">HoneyLabs &mdash; NemesIIS (CVE-2026-142748) runs code on IIS from one request</a></span><span class="src-meta">Independent &middot; 8 Dec &middot; KB table; log hunts (PowerShell, Splunk, Sentinel); timeline including the 21:05 UTC GitHub repositories; no honeypot hits in 14 days</span></li>
+      <li><span class="src-title"><a href="https://www.thestack.technology/patch-tuesday-default-pre-auth-rce-in-any-app-running-net/" target="_blank" rel="noopener noreferrer">The Stack &mdash; &ldquo;NemesIIS&rdquo; gives pre-auth RCE in any app running .NET</a></span><span class="src-meta">Press &middot; 8 Dec &middot; Kues quotes; Cloudflare and Akamai rules; Microsoft rates exploitation as more likely</span></li>
+      <li><span class="src-title"><a href="https://blog.previdian.com/nemesiis-cve-2026-142748-what-we-know-so-far/" target="_blank" rel="noopener noreferrer">Previdian &mdash; NemesIIS (CVE-2026-142748): What We Know So Far</a></span><span class="src-meta">Vendor &middot; 8 Dec &middot; demo-video analysis (five environments, execution identities); no exploitation observed in its honeypot network yet</span></li>
+      <li><span class="src-title"><a href="https://threatlandscape.io/blog/nemesiis-cve-2026-142748-pre-auth-rce-iis-aspnet" target="_blank" rel="noopener noreferrer">ThreatLandscape &mdash; NemesIIS CVE-2026-142748: Pre-Auth RCE in IIS ASP.NET</a></span><span class="src-meta">Independent &middot; 8 Dec &middot; three-behaviour chain description; detection patterns; no public PoC at disclosure</span></li>
+      <li><span class="src-title"><a href="https://securityonline.info/nemesiis-cve-2026-142748-iis-aspnet-rce/" target="_blank" rel="noopener noreferrer">SecurityOnline &mdash; NemesIIS (CVE-2026-142748): IIS ASP.NET RCE Explained</a></span><span class="src-meta">Press &middot; 8 Dec &middot; CVSS, scope, remediation; no confirmed exploitation yet</span></li>
+      <li><span class="src-title"><a href="https://i10x.ai/news/nemesiis-cve-2026-142748-iis-asp-net-framework-rce-ai-found-patch" target="_blank" rel="noopener noreferrer">i10X &mdash; NemesIIS CVE-2026-142748: IIS and .NET Framework RCE Patch</a></span><span class="src-meta">Press &middot; 8 Dec &middot; Server 2012 gap; CISA notified; SANS count of 1,329 Patch Tuesday CVEs</span></li>
+      <li><span class="src-title"><a href="https://labs.beazley.security/advisories/BSL-A1259" target="_blank" rel="noopener noreferrer">Beazley Labs &mdash; Critical Remote Code Execution Vulnerability in Microsoft .NET Framework (CVE-2026-142748)</a></span><span class="src-meta">Vendor &middot; 8 Dec &middot; no public proof of concept known at time of writing; exploitation not reported</span></li>
+      <li><span class="src-title"><a href="https://dev.to/dohyeontech/one-request-was-compiled-as-code-nemesiis-turns-a-url-path-into-aspnet-source-2mgc" target="_blank" rel="noopener noreferrer">DEV Community &mdash; One Request Was Compiled as Code: NemesIIS Turns a URL Path Into ASP.NET Source</a></span><span class="src-meta">Independent analysis &middot; 8 Dec &middot; mechanism walkthrough; KEV checked against catalogue 2026.12.07; no vendor workaround published</span></li>
+      <li><span class="src-title"><a href="https://www.rapid7.com/blog/post/em-patch-tuesday-december-2026/" target="_blank" rel="noopener noreferrer">Rapid7 &mdash; Patch Tuesday, December 2026</a></span><span class="src-meta">Vendor &middot; 8 Dec &middot; December Patch Tuesday coverage (about 1,329 CVEs)</span></li>
+      <li><span class="src-title"><a href="12092026.html">Daily BFSI Cyber Threat Intelligence Briefing &mdash; 9 December 2026</a></span><span class="src-meta">This project &middot; 9 Dec &middot; NemesIIS as a Patch Tuesday item; the daily-brief record of the same disclosure</span></li>
+    </ul>
+    </details>
+        <p class="to-contents"><a href="#toc">↑ Back to contents</a></p>
+    </section>
+
+</div>
+
+<a href="index.html" style="position:fixed;left:18px;bottom:18px;z-index:9999;display:inline-block;padding:10px 16px;border-radius:999px;background:#edf4f2;color:#07111b;text-decoration:none;font-size:14px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.35)">← Back to main page</a>
+
+<script>
+(function () {
+  var fill = document.getElementById('reading-progress-fill');
+  if (!fill) return;
+  function update() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    fill.style.width = (max > 0 ? (h.scrollTop / max * 100) : 0) + '%';
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+<script>
+(function () {
+  var toc = document.getElementById('toc');
+  if (!toc || toc.tagName !== 'DETAILS') return;
+  document.querySelectorAll('a[href="#toc"]').forEach(function (a) {
+    a.addEventListener('click', function () { toc.open = true; });
+  });
+})();
+</script>
+</body>
+</html>
