@@ -528,6 +528,59 @@ section > p { margin-bottom: 14px; }
     }
     #poc-status table td:nth-child(3) { min-width: 16rem; }
   }
+
+  /* ---- Mobile stacked tables — rows become labelled cards (9 Dec 2026) ----
+     On phones the five tables scrolled sideways with hidden columns and tall rows
+     whose blank space came from the off-screen columns setting the height. Below
+     760px each row becomes a labelled card: the header row is visually hidden
+     (kept in the accessibility tree), every cell shows its column header as a
+     small monospace label above its value (data-l attributes, added to every td),
+     and the scroll wrapper stops scrolling. Desktop layout is untouched. This
+     block also neutralises the earlier small-screen rules that would fight the
+     stacked layout: the right-edge scroll fade, the PoC Contents-column floor,
+     the .adv first-column floor, and the zebra striping inside cards. */
+  @media (max-width: 760px) {
+    .scroll {
+      overflow: visible;
+      -webkit-mask-image: none;
+      mask-image: none;
+      border: 0;
+      background: transparent;
+    }
+    .scroll table { min-width: 0; width: 100%; }
+    .scroll table, .scroll thead, .scroll tbody, .scroll tr, .scroll td { display: block; }
+    .scroll thead {
+      position: absolute;
+      width: 1px; height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .scroll tbody tr {
+      margin-bottom: 12px;
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+      background: var(--surface);
+      padding: 4px 0;
+    }
+    .scroll tbody tr:nth-child(even) td { background: transparent; }
+    .scroll table td { padding: 8px 14px; border-bottom: 0; }
+    .scroll table.adv td:first-child { min-width: 0; }
+    .scroll td:first-child code { white-space: normal; overflow-wrap: anywhere; }
+    .scroll td::before {
+      content: attr(data-l);
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    #poc-status table td:nth-child(3) { min-width: 0; }
+  }
 </style>
 </head>
 <body>
@@ -692,12 +745,12 @@ section > p { margin-bottom: 14px; }
       <table class="adv">
         <thead><tr><th>Party</th><th>Claim / finding</th><th>Status</th></tr></thead>
         <tbody>
-          <tr><td>Searchlight Cyber / OpenAI</td><td>Pre-authentication RCE demonstrated in controlled environments: Exchange/OWA (apparent, as SYSTEM), RD Web Access, WSUS, an apparent Citrix StoreFront portal and the default IIS site; on SharePoint the same chain needed an account with permission to add or edit site content</td><td><span class="chip chip-warn">Medium</span> &mdash; the discoverers&rsquo; own testing; demonstration video, not independently confirmed</td></tr>
-          <tr><td>Microsoft</td><td>Exploited: No; Publicly Disclosed: No; Exploitation More Likely</td><td><span class="chip chip-ok">High</span> &mdash; vendor CVE record</td></tr>
-          <tr><td>Previdian</td><td>No exploitation attempts targeting the vulnerability observed in its honeypot network yet; the demonstration video is evidence of apparent successful exploitation in controlled environments, not of real-world compromise</td><td><span class="chip chip-ok">High</span> &mdash; sensor telemetry, as of 8 Dec</td></tr>
-          <tr><td>HoneyLabs</td><td>No request with a line separator or a typographic quote in its path reached its honeypots in the 14 days to 8 Dec 18:40 UTC</td><td><span class="chip chip-ok">High</span> &mdash; sensor telemetry, as stated</td></tr>
-          <tr><td>CISA KEV</td><td>Not listed (catalogue v2026.12.07, 1,815 entries)</td><td><span class="chip chip-ok">High</span></td></tr>
-          <tr><td>NVD</td><td>Record published 8 Dec 18:23 UTC; status &ldquo;Awaiting Analysis&rdquo;</td><td><span class="chip chip-ok">High</span></td></tr>
+          <tr><td data-l="Party">Searchlight Cyber / OpenAI</td><td data-l="Claim / finding">Pre-authentication RCE demonstrated in controlled environments: Exchange/OWA (apparent, as SYSTEM), RD Web Access, WSUS, an apparent Citrix StoreFront portal and the default IIS site; on SharePoint the same chain needed an account with permission to add or edit site content</td><td data-l="Status"><span class="chip chip-warn">Medium</span> &mdash; the discoverers&rsquo; own testing; demonstration video, not independently confirmed</td></tr>
+          <tr><td data-l="Party">Microsoft</td><td data-l="Claim / finding">Exploited: No; Publicly Disclosed: No; Exploitation More Likely</td><td data-l="Status"><span class="chip chip-ok">High</span> &mdash; vendor CVE record</td></tr>
+          <tr><td data-l="Party">Previdian</td><td data-l="Claim / finding">No exploitation attempts targeting the vulnerability observed in its honeypot network yet; the demonstration video is evidence of apparent successful exploitation in controlled environments, not of real-world compromise</td><td data-l="Status"><span class="chip chip-ok">High</span> &mdash; sensor telemetry, as of 8 Dec</td></tr>
+          <tr><td data-l="Party">HoneyLabs</td><td data-l="Claim / finding">No request with a line separator or a typographic quote in its path reached its honeypots in the 14 days to 8 Dec 18:40 UTC</td><td data-l="Status"><span class="chip chip-ok">High</span> &mdash; sensor telemetry, as stated</td></tr>
+          <tr><td data-l="Party">CISA KEV</td><td data-l="Claim / finding">Not listed (catalogue v2026.12.07, 1,815 entries)</td><td data-l="Status"><span class="chip chip-ok">High</span></td></tr>
+          <tr><td data-l="Party">NVD</td><td data-l="Claim / finding">Record published 8 Dec 18:23 UTC; status &ldquo;Awaiting Analysis&rdquo;</td><td data-l="Status"><span class="chip chip-ok">High</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -713,13 +766,13 @@ section > p { margin-bottom: 14px; }
       <table class="adv">
         <thead><tr><th>Windows Server</th><th>.NET Framework</th><th>Update (8 Dec 2026)</th></tr></thead>
         <tbody>
-          <tr><td>2025</td><td>4.8.1</td><td><code>KB5137282</code></td></tr>
-          <tr><td>2022</td><td>4.8.1</td><td><code>KB5137284</code></td></tr>
-          <tr><td>2022</td><td>4.8</td><td><code>KB5137287</code></td></tr>
-          <tr><td>2019</td><td>4.8</td><td><code>KB5137289</code></td></tr>
-          <tr><td>2019</td><td>4.7.2</td><td><code>KB5137290</code></td></tr>
-          <tr><td>2016</td><td>4.8</td><td><code>KB5137295</code></td></tr>
-          <tr><td>2016</td><td>4.6.2&ndash;4.7.2</td><td><code>KB5134786</code></td></tr>
+          <tr><td data-l="Windows Server">2025</td><td data-l=".NET Framework">4.8.1</td><td data-l="Update (8 Dec 2026)"><code>KB5137282</code></td></tr>
+          <tr><td data-l="Windows Server">2022</td><td data-l=".NET Framework">4.8.1</td><td data-l="Update (8 Dec 2026)"><code>KB5137284</code></td></tr>
+          <tr><td data-l="Windows Server">2022</td><td data-l=".NET Framework">4.8</td><td data-l="Update (8 Dec 2026)"><code>KB5137287</code></td></tr>
+          <tr><td data-l="Windows Server">2019</td><td data-l=".NET Framework">4.8</td><td data-l="Update (8 Dec 2026)"><code>KB5137289</code></td></tr>
+          <tr><td data-l="Windows Server">2019</td><td data-l=".NET Framework">4.7.2</td><td data-l="Update (8 Dec 2026)"><code>KB5137290</code></td></tr>
+          <tr><td data-l="Windows Server">2016</td><td data-l=".NET Framework">4.8</td><td data-l="Update (8 Dec 2026)"><code>KB5137295</code></td></tr>
+          <tr><td data-l="Windows Server">2016</td><td data-l=".NET Framework">4.6.2&ndash;4.7.2</td><td data-l="Update (8 Dec 2026)"><code>KB5134786</code></td></tr>
         </tbody>
       </table>
     </div>
@@ -753,11 +806,11 @@ section > p { margin-bottom: 14px; }
       <table class="adv">
         <thead><tr><th>Application</th><th>Observed execution identity</th></tr></thead>
         <tbody>
-          <tr><td>Microsoft Exchange / Outlook Web Access (OWA)</td><td><code>NT AUTHORITY\SYSTEM</code> (apparent)</td></tr>
-          <tr><td>Remote Desktop Web Access</td><td><code>IIS APPPOOL\RDWebAccess</code></td></tr>
-          <tr><td>Windows Server Update Services (WSUS)</td><td><code>NT AUTHORITY\NETWORK SERVICE</code></td></tr>
-          <tr><td>Apparent Citrix StoreFront portal</td><td><code>IIS APPPOOL\DefaultAppPool</code></td></tr>
-          <tr><td>Default IIS website with ASP.NET Framework</td><td><code>IIS APPPOOL\DefaultAppPool</code></td></tr>
+          <tr><td data-l="Application">Microsoft Exchange / Outlook Web Access (OWA)</td><td data-l="Observed execution identity"><code>NT AUTHORITY\SYSTEM</code> (apparent)</td></tr>
+          <tr><td data-l="Application">Remote Desktop Web Access</td><td data-l="Observed execution identity"><code>IIS APPPOOL\RDWebAccess</code></td></tr>
+          <tr><td data-l="Application">Windows Server Update Services (WSUS)</td><td data-l="Observed execution identity"><code>NT AUTHORITY\NETWORK SERVICE</code></td></tr>
+          <tr><td data-l="Application">Apparent Citrix StoreFront portal</td><td data-l="Observed execution identity"><code>IIS APPPOOL\DefaultAppPool</code></td></tr>
+          <tr><td data-l="Application">Default IIS website with ASP.NET Framework</td><td data-l="Observed execution identity"><code>IIS APPPOOL\DefaultAppPool</code></td></tr>
         </tbody>
       </table>
     </div>
@@ -773,9 +826,9 @@ section > p { margin-bottom: 14px; }
       <table class="adv">
         <thead><tr><th>Repository</th><th>First seen (UTC)</th><th>Contents</th><th>Status</th></tr></thead>
         <tbody>
-          <tr><td>0x0asif/CVE-2026-142748</td><td>8 Dec, 21:09</td><td>Single 21-byte <code>exploit.py</code> containing only <code>print("Hello World")</code></td><td>Not linked &mdash; placeholder, not a working exploit</td></tr>
-          <tr><td>offseq/nemesiis-check</td><td>8 Dec, 21:54</td><td>Exposure and detection toolkit: host patch check, exposure probe, IIS log hunt, Sentinel and Splunk queries; no exploit code</td><td>Defensive tool &mdash; linked in Detection</td></tr>
-          <tr><td>Scorp10N/iis-fortigate-ips-signatures</td><td>8 Dec, 22:36</td><td>FortiGate custom IPS signatures and deployment guide for CVE-2026-142748</td><td>Defensive signatures &mdash; linked in Mitigations</td></tr>
+          <tr><td data-l="Repository">0x0asif/CVE-2026-142748</td><td data-l="First seen (UTC)">8 Dec, 21:09</td><td data-l="Contents">Single 21-byte <code>exploit.py</code> containing only <code>print("Hello World")</code></td><td data-l="Status">Not linked &mdash; placeholder, not a working exploit</td></tr>
+          <tr><td data-l="Repository">offseq/nemesiis-check</td><td data-l="First seen (UTC)">8 Dec, 21:54</td><td data-l="Contents">Exposure and detection toolkit: host patch check, exposure probe, IIS log hunt, Sentinel and Splunk queries; no exploit code</td><td data-l="Status">Defensive tool &mdash; linked in Detection</td></tr>
+          <tr><td data-l="Repository">Scorp10N/iis-fortigate-ips-signatures</td><td data-l="First seen (UTC)">8 Dec, 22:36</td><td data-l="Contents">FortiGate custom IPS signatures and deployment guide for CVE-2026-142748</td><td data-l="Status">Defensive signatures &mdash; linked in Mitigations</td></tr>
         </tbody>
       </table>
     </div>
@@ -844,14 +897,14 @@ section > p { margin-bottom: 14px; }
       <table class="adv">
         <thead><tr><th>Claim</th><th>Confidence</th><th>Why</th></tr></thead>
         <tbody>
-          <tr><td>The flaw exists; pre-authentication RCE via a single request on a default IIS install</td><td><span class="chip chip-ok">High</span></td><td>Searchlight&rsquo;s post and OpenAI&rsquo;s post; Microsoft&rsquo;s CVE record; CVSS 3.1 9.8 with vector published</td></tr>
-          <tr><td>Affected range: .NET Framework 3.5, 4.6.2&ndash;4.8.1; .NET 5+ and ASP.NET Core clean</td><td><span class="chip chip-ok">High</span></td><td>Microsoft&rsquo;s December CVRF document (21 product entries); NVD record</td></tr>
-          <tr><td>Windows Server 2012&ndash;2025 per Searchlight; no Microsoft update for 2012 / 2012 R2</td><td><span class="chip chip-warn">Medium</span></td><td>Researcher claim for the range; the absence from Microsoft&rsquo;s CVRF remediation list is verifiable, but whether 2012 is truly exploitable rests on Searchlight&rsquo;s claim alone</td></tr>
-          <tr><td>Exchange: unauthenticated RCE; SharePoint: needs content-edit rights</td><td><span class="chip chip-warn">Medium</span></td><td>OpenAI&rsquo;s account of its own testing; single source</td></tr>
-          <tr><td>Demo video shows code execution as SYSTEM on Exchange OWA</td><td><span class="chip chip-warn">Medium</span></td><td>Demonstration in controlled environments; &ldquo;apparent&rdquo; per independent analysis; not independently confirmed</td></tr>
-          <tr><td>No exploitation in the wild as of the morning of 9 Dec; not in CISA KEV</td><td><span class="chip chip-ok">High</span></td><td>Microsoft: Exploited: No; Previdian and HoneyLabs honeypots; catalogue v2026.12.07, 1,815 entries</td></tr>
-          <tr><td>No verified public proof of concept</td><td><span class="chip chip-ok">High</span></td><td>Three repositories seen by the morning of 9 Dec: a 21-byte placeholder (0x0asif, 8 Dec 21:09 UTC) and two defensive tools (offseq detection toolkit; Scorp10N FortiGate signatures); Searchlight withholding its write-up</td></tr>
-          <tr><td>Microsoft rates exploitation &ldquo;More Likely&rdquo;</td><td><span class="chip chip-ok">High</span></td><td>Microsoft&rsquo;s CVE record, exploit status field</td></tr>
+          <tr><td data-l="Claim">The flaw exists; pre-authentication RCE via a single request on a default IIS install</td><td data-l="Confidence"><span class="chip chip-ok">High</span></td><td data-l="Why">Searchlight&rsquo;s post and OpenAI&rsquo;s post; Microsoft&rsquo;s CVE record; CVSS 3.1 9.8 with vector published</td></tr>
+          <tr><td data-l="Claim">Affected range: .NET Framework 3.5, 4.6.2&ndash;4.8.1; .NET 5+ and ASP.NET Core clean</td><td data-l="Confidence"><span class="chip chip-ok">High</span></td><td data-l="Why">Microsoft&rsquo;s December CVRF document (21 product entries); NVD record</td></tr>
+          <tr><td data-l="Claim">Windows Server 2012&ndash;2025 per Searchlight; no Microsoft update for 2012 / 2012 R2</td><td data-l="Confidence"><span class="chip chip-warn">Medium</span></td><td data-l="Why">Researcher claim for the range; the absence from Microsoft&rsquo;s CVRF remediation list is verifiable, but whether 2012 is truly exploitable rests on Searchlight&rsquo;s claim alone</td></tr>
+          <tr><td data-l="Claim">Exchange: unauthenticated RCE; SharePoint: needs content-edit rights</td><td data-l="Confidence"><span class="chip chip-warn">Medium</span></td><td data-l="Why">OpenAI&rsquo;s account of its own testing; single source</td></tr>
+          <tr><td data-l="Claim">Demo video shows code execution as SYSTEM on Exchange OWA</td><td data-l="Confidence"><span class="chip chip-warn">Medium</span></td><td data-l="Why">Demonstration in controlled environments; &ldquo;apparent&rdquo; per independent analysis; not independently confirmed</td></tr>
+          <tr><td data-l="Claim">No exploitation in the wild as of the morning of 9 Dec; not in CISA KEV</td><td data-l="Confidence"><span class="chip chip-ok">High</span></td><td data-l="Why">Microsoft: Exploited: No; Previdian and HoneyLabs honeypots; catalogue v2026.12.07, 1,815 entries</td></tr>
+          <tr><td data-l="Claim">No verified public proof of concept</td><td data-l="Confidence"><span class="chip chip-ok">High</span></td><td data-l="Why">Three repositories seen by the morning of 9 Dec: a 21-byte placeholder (0x0asif, 8 Dec 21:09 UTC) and two defensive tools (offseq detection toolkit; Scorp10N FortiGate signatures); Searchlight withholding its write-up</td></tr>
+          <tr><td data-l="Claim">Microsoft rates exploitation &ldquo;More Likely&rdquo;</td><td data-l="Confidence"><span class="chip chip-ok">High</span></td><td data-l="Why">Microsoft&rsquo;s CVE record, exploit status field</td></tr>
         </tbody>
       </table>
     </div>
