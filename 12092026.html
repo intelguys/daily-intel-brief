@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Wednesday BFSI Cyber Threat Intelligence Briefing — 9 December 2026</title>
+<style>
+:root{
+  --bg:#f4f2ec; --surface:#fffdf8; --surface2:#eceadf; --ink:#1c1e22; --muted:#5c6068;
+  --line:#d8d3c4; --accent:#8a3324; --accent2:#1f4e5f; --warn:#9a6a12; --ok:#2e6b4f;
+  --chip:#efe9db; --crit:#8a3324; --high:#b35c1e; --med:#9a6a12;
+  --shadow:0 1px 3px rgba(28,30,34,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14161a; --surface:#1d2025; --surface2:#262a31; --ink:#ece9e2; --muted:#a7abb3;
+    --line:#3a3e46; --accent:#e08a76; --accent2:#7fb8c9; --warn:#d9b45c; --ok:#7fc79e;
+    --chip:#2b2f36; --crit:#f0927f; --high:#eda26a; --med:#d9b45c;
+    --shadow:0 1px 3px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:16px;line-height:1.55;}
+.wrap{max-width:min(1180px,94vw);margin:0 auto;padding:0 18px 64px}
+h1,h2,h3{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;line-height:1.15;margin:0}
+h2{font-size:1.55rem;margin:0 0 6px}
+h3{font-size:1.12rem}
+a{color:var(--accent2);text-decoration:underline;text-underline-offset:2px}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+section{margin-top:44px}
+.sec-head{border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:18px}
+.sec-head p{margin:4px 0 0;color:var(--muted);max-width:72ch}
+
+/* Masthead */
+.mast{padding:34px 0 8px}
+.kicker{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.mast h1{font-size:2.35rem;margin:10px 0 8px;max-width:20ch}
+.mast .sub{color:var(--muted);max-width:68ch;font-size:1.02rem}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.meta{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:7px 12px;font-size:.83rem;box-shadow:var(--shadow)}
+.meta b{font-weight:700}
+
+/* Follow-up tracker */
+.tracker{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.track{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:14px;box-shadow:var(--shadow)}
+.track .t-label{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.track .t-status{font-family:Georgia,serif;font-size:1.15rem;margin:5px 0 4px}
+.track p{margin:0;font-size:.86rem;color:var(--muted)}
+.st-passed{color:var(--crit)} .st-due{color:var(--high)} .st-pending{color:var(--warn)} .st-done{color:var(--ok)}
+
+/* Executive summary */
+.exec{display:grid;gap:12px}
+.exec-card{display:flex;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;box-shadow:var(--shadow)}
+.exec-num{font-family:Georgia,serif;font-size:2rem;line-height:1;color:var(--accent);flex:0 0 auto}
+.exec-card p{margin:0}
+.exec-card b{font-weight:700}
+
+/* Badges */
+.badge{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  border-radius:999px;padding:3px 9px;background:var(--chip);color:var(--ink);vertical-align:middle}
+.badge.red{background:var(--crit);color:#fff}
+.badge.amber{background:var(--warn);color:#fff}
+.badge.teal{background:var(--accent2);color:#fff}
+.badge.grey{background:var(--chip);color:var(--muted)}
+@media (prefers-color-scheme: dark){.badge.red,.badge.amber,.badge.teal{color:#14161a}}
+
+/* Actor cards */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.filters button{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--surface);
+  color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.actor-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.actor{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;box-shadow:var(--shadow)}
+.actor .badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.actor h3{margin-bottom:4px}
+.actor .target{color:var(--accent2);font-weight:600;font-size:.92rem;margin:0 0 10px}
+.actor dl{margin:0;display:grid;gap:8px}
+.actor dt{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.actor dd{margin:2px 0 0;font-size:.93rem}
+.actor .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem;background:var(--surface2);border-radius:4px;padding:1px 5px}
+.none-card{border:1px dashed var(--line);border-radius:8px;padding:16px 18px;color:var(--muted);background:transparent;margin-top:14px}
+.none-card b{color:var(--ink)}
+
+/* Vuln table */
+.vuln-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.vuln-tools input{font:inherit;font-size:.9rem;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);min-width:220px;flex:1}
+.vuln-tools input:focus-visible{outline:3px solid var(--accent2);outline-offset:1px}
+table{width:100%;table-layout:fixed;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:var(--shadow)}
+th,td{text-align:left;padding:11px 12px;vertical-align:top;font-size:.9rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:var(--surface2);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase}
+tbody tr:last-child td{border-bottom:none}
+td.cve{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.84rem;font-weight:700;white-space:normal}
+.score{font-weight:700}
+.score.crit{color:var(--crit)} .score.high{color:var(--high)} .score.med{color:var(--med)}
+.status{font-size:.78rem;font-weight:700}
+.status.wild{color:var(--crit)} .status.none{color:var(--ok)} .status.verify{color:var(--warn)}
+.count-note{font-size:.85rem;color:var(--muted);margin-top:8px}
+
+.table-scroll{overflow-x:auto}
+/* Two-col panels */
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;box-shadow:var(--shadow)}
+.panel h3{margin-bottom:8px}
+.panel p,.panel li{font-size:.94rem}
+.panel ul{margin:6px 0 0;padding-left:20px}
+.panel li{margin-bottom:7px}
+
+/* IOC + actions */
+.ioc{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
+.ioc h3{margin-bottom:8px}
+.ioc ul{margin:6px 0 0;padding-left:20px}
+.ioc li{margin-bottom:8px;font-size:.94rem}
+.ioc .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.84rem;background:var(--surface2);border-radius:4px;padding:1px 5px}
+ol.actions{counter-reset:step;list-style:none;margin:0;padding:0;display:grid;gap:10px}
+ol.actions li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px 14px 52px;position:relative;box-shadow:var(--shadow);font-size:.95rem}
+ol.actions li::before{counter-increment:step;content:counter(step);position:absolute;left:14px;top:13px;
+  width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:.85rem;
+  display:flex;align-items:center;justify-content:center}
+@media (prefers-color-scheme: dark){ol.actions li::before{color:#14161a}}
+
+/* Unverified */
+.unverified{border:1px solid var(--warn);border-radius:8px;padding:18px;background:var(--surface)}
+.unverified ul{margin:8px 0 0;padding-left:20px}
+.unverified li{margin-bottom:8px;font-size:.94rem}
+
+/* Sources */
+.sources{font-size:.88rem}
+.sources li{margin-bottom:6px;overflow-wrap:anywhere}
+footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:.85rem}
+
+@media (max-width:820px){
+  .tracker{grid-template-columns:1fr 1fr}
+  .actor-grid,.panels{grid-template-columns:1fr}
+  .mast h1{font-size:1.9rem}
+  table,thead,tbody,tr,td{display:block}
+  thead{display:none}
+  tbody tr{border-bottom:2px solid var(--line);padding:8px 0}
+  td{border-bottom:none;padding:5px 12px}
+  td.cve{white-space:normal;font-size:.95rem}
+  td::before{content:attr(data-l);display:block;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:1px}
+}
+@media (max-width:460px){.tracker{grid-template-columns:1fr}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style></head>
+<body>
+<div class="wrap">
+<header class="mast"><div class="kicker">BFSI Cyber Threat Intelligence Briefing</div>
+<h1>Wednesday 9 December 2026</h1>
+<p class="sub">Window: approximately 8 December 09:00 SGT to 9 December 09:00 SGT (24 hours). New and overnight developments, deduplicated against the 8 December edition, with gaps stated plainly.</p>
+<div class="meta-row"><span class="meta"><b>Window</b> 24 hours to ~09:00 SGT</span><span class="meta"><b>KEV</b> No new addition 8 Dec; 1,815 entries</span><span class="meta"><b>Korea wave</b> NHN PAYCO ~6.06m people</span><span class="meta"><b>Patch Tuesday</b> 1,329 CVEs; Exchange zero-day still unpatched</span></div>
+<div class="tracker">
+<div class="track"><div class="t-label">Korea payments wave</div><div class="t-status st-passed">NHN PAYCO ~6.06m people; Hyundai Card ~800k merchants; KSD hacked</div><p>NHN PAYCO disclosed on 8 December that about 5.7 million individual members and 360,000 merchant members had data leaked after an attack that began on 29 November; account numbers leaked encrypted, but dates of birth and linkage data leaked unencrypted. Hyundai Card reported signs of a leak for about 800,000 merchant owners, and the Korea Securities Depository was hacked on 8 December. The financial regulator has begun on-site inspections.</p></div>
+<div class="track"><div class="t-label">Microsoft Patch Tuesday</div><div class="t-status st-passed">1,329 CVEs; exploited Exchange zero-day still has no patch</div><p>December Patch Tuesday published about 1,329 Microsoft CVEs, including new 9.8 flaws in Kerberos, Exchange, SharePoint and .NET. The exploited Exchange zero-day CVE-2026-145693 is still unpatched — the December Exchange update fixes 13 other flaws, not this one — and its KEV due date is 10 December. Apply the emergency mitigation and verify it.</p></div>
+<div class="track"><div class="t-label">IBC Bank</div><div class="t-status st-passed">SEC 8-K confirms social-engineering cloud breach; SSNs taken</div><p>International Bancshares disclosed in an SEC filing on 8 December that social engineering let an attacker into an offsite cloud account on 25&ndash;26 November and exfiltrate customer names, bank account numbers, addresses, Social Security numbers and government-issued ID numbers, then demand payment not to publish the data. No customer funds are at risk and core systems were unaffected.</p></div>
+<div class="track"><div class="t-label">JPMorgan claim denied</div><div class="t-status st-passed">2.7-billion-record dark-web sale claim; bank found no evidence</div><p>An X account relayed an underground-forum listing claiming a JPMorgan database of more than 2.7 billion records. JPMorgan said on X on 9 December at 01:08 SGT that it is investigating and has found no evidence the claim is true. Shares fell as much as about 3% intraday. No sample or evidence has been published.</p></div>
+</div>
+</header>
+
+<section aria-labelledby="exec-h">
+<div class="sec-head"><h2 id="exec-h">Executive summary</h2></div>
+<ol>
+<li><strong>Korea&rsquo;s breach wave widened sharply and Taiwan&rsquo;s grew too.</strong> NHN PAYCO disclosed on 8 December that about 5.7 million individual members and 360,000 merchant members had data leaked — account numbers leaked encrypted, but dates of birth and identity-linkage data leaked unencrypted. Hyundai Card reported signs of a leak for about 800,000 merchant owners, and the Korea Securities Depository was hacked on 8 December, with the scale still unconfirmed. In Taiwan, the regulator put the online-banking theft wave at 13 banks and Taiwan Life at 545,329 records queried through a web backdoor, with a full report due by 15 December. The Korean regulator has begun on-site inspections at Samsung Securities, whose affected count is now 13,895, and Jeju Bank.</li>
+<li><strong>Microsoft&rsquo;s December Patch Tuesday published about 1,329 CVEs, but the exploited Exchange zero-day CVE-2026-145693 still has no patch.</strong> The December Exchange update fixes 13 other flaws, not this one, and the KEV due date is 10 December — apply and verify the emergency mitigation now. New 9.8 flaws include Kerberos RCE CVE-2026-132566, Exchange RCE CVE-2026-118158, SharePoint RCE CVE-2026-130196 and .NET RCE CVE-2026-142748, and the iis2bleed flaw CVE-2026-145705 has a weaponised research proof of concept. LiteLLM CVE-2026-145672 (10.0) lets an unauthenticated attacker read an LLM proxy&rsquo;s master and vendor API keys.</li>
+<li><strong>International Bancshares confirmed in an SEC filing that social engineering let an attacker into an offsite cloud account on 25&ndash;26 November and exfiltrate customer names, account numbers, Social Security numbers and government-issued IDs, with an extortion demand.</strong> JPMorgan denied a claimed 2.7-billion-record dark-web sale, saying it found no evidence. HashiCorp&rsquo;s investigation into its Signore signing key is complete with no evidence of compromise, but the overall investigation is not complete and new releases stay restricted. Fortra revoked every Cobalt Strike licence key after what it called an &ldquo;AI-driven cybersecurity event&rdquo;, without explaining how AI was involved. No MITRE technique ID was published for any item in this edition — the fifth straight edition without one.</li>
+</ol>
+</section>
+
+<section aria-labelledby="actors-h">
+<div class="sec-head"><h2 id="actors-h">Threat actor activity</h2><p>Confirmed, reported and unconfirmed items are labelled as such. No MITRE mapping is shown where the source published none.</p></div>
+<div class="filters"><button type="button" data-filter="all">All</button><button type="button" data-filter="confirmed">Confirmed</button><button type="button" data-filter="reported">Reported / unconfirmed</button></div>
+<div class="actor-grid" id="actorGrid">
+<div class="actor" data-status="confirmed">
+<div class="badges"><span class="badge red">New to the brief</span><span class="badge green">Confirmed</span></div>
+<h3>Unknown attacker — NHN PAYCO: about 6.06 million people&rsquo;s data leaked; account numbers encrypted, dates of birth not</h3>
+<p class="target">NHN PAYCO (South Korea) — payment platform; about 5.7 million individual members and about 360,000 merchant members</p>
+<dl>
+<dt>TTPs</dt><dd>No MITRE mapping published. Attack began 29 November at about 05:25 on NHN Cloud infrastructure, exploiting a software vulnerability to take administrator rights and install malware; data exfiltrated 5 December 14:00&ndash;18:00, detected 6 December at about 16:00.</dd>
+<dt>Impact</dt><dd><strong>New to the brief — confirmed (company disclosure via Yonhap, 8 Dec 13:50 KST).</strong> NHN PAYCO said on 8 December that a security incident on 5 December leaked personal data of about 5.7 million individual members and about 360,000 merchant members — about 6.06 million people in total. Names, addresses, phone numbers and account numbers leaked in encrypted form, and the company says the encryption keys were not leaked; dates of birth, sex, nationality and identity-linkage (CI) information leaked unencrypted; some members&rsquo; resident registration numbers and ID-copy images also leaked. Login IDs and passwords, payment passwords and card information were not leaked, according to the company. The Financial Supervisory Service has begun an on-site inspection running to 14 December, and Seoul cyber police opened a probe on 8 December at 20:21 KST. Watch for the inspection findings, the police probe, whether the encrypted data is judged at risk, and any merchant impact. Expect impersonation using the leaked data. Source: <a href="https://www.yna.co.kr/view/AKR20261208106300017" target="_blank" rel="noopener noreferrer">Yonhap (Korean)</a>; <a href="https://en.sedaily.com/business/2026/12/08/payco-leaks-606-million-records-hyundai-card-hit-for-800000" target="_blank" rel="noopener noreferrer">Seoul Economic Daily (English)</a>.</dd>
+</dl>
+</div>
+<div class="actor" data-status="confirmed">
+<div class="badges"><span class="badge red">New to the brief</span><span class="badge green">Confirmed</span></div>
+<h3>Unknown attacker — Hyundai Card and Korea Securities Depository: signs of a leak for about 800,000 merchant owners; KSD hacked on 8 December</h3>
+<p class="target">Hyundai Card (South Korea) — card company, merchant owners; Korea Securities Depository — central securities depository, transfer-agent website</p>
+<dl>
+<dt>TTPs</dt><dd>No MITRE mapping published. Hyundai Card: mass queries on a no-login &ldquo;merchant rewards-rate lookup&rdquo; page, first spotted 6 December at about 12:00. KSD: external hacking signs detected 8 December at 11:17 KST; three suspect IP addresses blocked; site shut entirely at 12:07.</dd>
+<dt>Impact</dt><dd><strong>New to the brief — confirmed incidents, scope as &ldquo;signs of leak&rdquo; (company and regulator via Yonhap, 8 Dec).</strong> Hyundai Card said on 8 December there are signs of a leak affecting about 800,000 deduplicated merchant owners, via mass queries on its no-login merchant rewards-rate lookup page. Data suspected to be involved: merchant name, address and phone, rewards rate, owner name, mobile and home phone, home address, email and encrypted account number. Resident registration numbers and card payment information were not accessed or leaked, according to the company, and no secondary damage has been confirmed. The Financial Supervisory Service and the Personal Information Protection Commission were notified, and Gyeonggi Northern police were assigned. The Korea Securities Depository said on 8 December that its securities-agency (transfer-agent) website, used for dividend and heir-transaction lookups, showed signs of external hacking; it said some individual shareholders&rsquo; address information shows signs of a leak, with the exact scale and targets still being confirmed. Some Korean press reports claim customer and employee information leaked; that is broader than the official line and is not adopted here. The FSC and PIPC were notified, and other KSD sites faced intrusion attempts that were defended. Watch for confirmation of the exfiltration scope at both firms, the inspection findings, and the KSD scale. Expect impersonation using the leaked data. Sources: <a href="https://www.yna.co.kr/view/AKR20261208178900002" target="_blank" rel="noopener noreferrer">Yonhap — Hyundai Card (Korean)</a>; <a href="https://www.yna.co.kr/view/AKR20261208158100008" target="_blank" rel="noopener noreferrer">Yonhap — Korea Securities Depository (Korean)</a>.</dd>
+</dl>
+</div>
+<div class="actor" data-status="confirmed">
+<div class="badges"><span class="badge red">New to the brief</span><span class="badge green">Confirmed</span></div>
+<h3>Unknown attacker — Taiwan Life: 545,329 policy proposal records queried through a web backdoor</h3>
+<p class="target">Taiwan Life Insurance (Taiwan) — life insurer, mobile underwriting proposal system; parent CTBC Financial Holding</p>
+<dl>
+<dt>TTPs</dt><dd>No MITRE mapping published. Preliminary assessment: the attacker exploited a vulnerability in the proposal-generation function, planted a web backdoor on the website&rsquo;s host server, then used login credentials to connect to the database and query customer data.</dd>
+<dt>Impact</dt><dd><strong>New to the brief — confirmed (FSC Insurance Bureau press conference, 8 Dec).</strong> Taiwan Life&rsquo;s mobile underwriting proposal system was accessed without authorisation on 4 December; an estimated 545,329 policy proposal records were subjected to abnormal queries, potentially exposing names, national ID numbers, dates of birth, phone numbers and addresses. The figure is a regulator estimate of records queried, not a confirmed count of affected people, and the backdoor path is a preliminary assessment pending forensics. CTBC Financial Holding filed a material-information announcement on 6 December; the system was suspended and an external forensics team engaged. The FSC ordered a complete investigation report by 15 December. The same press conference disclosed that Taiwan Life&rsquo;s online member section was hit by credential stuffing in October — 133 accounts attacked, 29 logins successful, no transactions — and Farglory Life reported a similar case in November, with 2,644 accounts subjected to login attempts, all of which failed. Watch for the 15 December report, a confirmed headcount, the backdoor detail and any penalty. Expect impersonation using the data. Source: <a href="https://finance.biggo.com/news/40741c0d-ec4d-4952-bfce-6dff88f57e09" target="_blank" rel="noopener noreferrer">BigGo Finance (English summary of the FSC press conference, 8 Dec)</a>.</dd>
+</dl>
+</div>
+<div class="actor" data-status="confirmed">
+<div class="badges"><span class="badge red">New to the brief</span><span class="badge green">Confirmed</span></div>
+<h3>Unknown actor — International Bancshares / IBC Bank: social engineering into an offsite cloud account; customer names, account numbers, SSNs and IDs taken</h3>
+<p class="target">International Bancshares Corporation (US) — holding company for Texas-based International Bank of Commerce (IBC Bank)</p>
+<dl>
+<dt>TTPs</dt><dd>No MITRE mapping published. Social engineering: attackers impersonating company personnel to an employee, leading to unauthorised access to an offsite cloud account with no active external use.</dd>
+<dt>Impact</dt><dd><strong>New to the brief — confirmed (SEC Form 8-K Item 1.05, filed 8 Dec 16:39 ET, i.e. 9 Dec 05:39 SGT).</strong> International Bancshares disclosed that a threat actor used social engineering to access an offsite cloud account on 25&ndash;26 November and exfiltrate customer names, bank account numbers, addresses, Social Security numbers and government-issued ID numbers, then demanded payment not to publish the data. The company discovered the incident on 26 November via the extortion message and determined materiality on 2 December. No customer funds were accessed or are at risk, core systems and operations were unaffected, the actor is believed to no longer have access, and law enforcement was notified. The number of customers affected was not disclosed. Shares fell 5.6% in late trading. Watch for the affected-customer count, any SEC follow-up, and whether the data is published. Expect impersonation using the stolen data. Source: <a href="https://www.sec.gov/Archives/edgar/data/315709/000110465926135614/0001104659-26-135614-index.htm" target="_blank" rel="noopener noreferrer">SEC EDGAR — Form 8-K (primary)</a>.</dd>
+</dl>
+</div>
+<div class="actor" data-status="reported">
+<div class="badges"><span class="badge red">New to the brief</span><span class="badge amber">Reported / unconfirmed</span></div>
+<h3>Unknown claimant — JPMorgan Chase: alleged 2.7-billion-record dark-web sale; bank says it found no evidence</h3>
+<p class="target">JPMorgan Chase (US) — largest US bank; alleged customer data at scale</p>
+<dl>
+<dt>TTPs</dt><dd>No MITRE mapping published. No sample, entry route or actor evidence has been published.</dd>
+<dt>Impact</dt><dd><strong>New to the brief — reported / unconfirmed claim; bank denial confirmed (Reuters, 8 Dec 17:18 UTC).</strong> An X account (&ldquo;Dark Web Intelligence&rdquo;) relayed an underground-forum listing claiming a JPMorgan database of more than 2.7 billion records across 24 datasets, about 1.8 TB raw (about 410 GB compressed), saleable by category and region, citing a data dictionary, schema files, row-count reports and a hash manifest. The listing as relayed claims about 38 million customer profiles, including about 31 million KYC records, about 1.3 billion transaction rows, about 913 million internal audit-log rows, deposit and card records (bank identification number, last four digits, expiry), online-banking records, loans and mortgages, business-client records and an employee directory, covering the US, Canada, the UK and the EU in 2025&ndash;2026. JPMorgan said on X at about 9 December 01:08 SGT: &ldquo;We are aware of claims today on X of a data leak of our company information on the dark web. We are actively investigating and have found no evidence this is true.&rdquo; No proof of authenticity has been offered and there is no service disruption. Shares fell as much as about 3% intraday before paring losses. This is separate from the 19 November third-party-vendor incident involving marketing data — no connection has been established. Watch for an SEC 8-K if JPMorgan later deems anything material, and for any sample or evidence. Expect impersonation using the claim. Source: <a href="https://www.reuters.com/business/finance/jpmorgan-investigating-alleged-data-breach-finds-no-evidence-leak-2026-12-08/" target="_blank" rel="noopener noreferrer">Reuters</a>.</dd>
+</dl>
+</div>
+<div class="actor" data-status="confirmed">
+<div class="badges"><span class="badge red">New to the brief</span><span class="badge green">Confirmed</span></div>
+<h3>INC Ransom — NYCERS: member data stolen in attack on an unnamed third-party vendor</h3>
+<p class="target">New York City Employees&rsquo; Retirement System (NYCERS, US) — largest US municipal public-employee retirement system, about 430,000 active members and retirees</p>
+<dl>
+<dt>TTPs</dt><dd>No MITRE mapping published. Ransomware attack on an unnamed third-party vendor; NYCERS&rsquo; own systems were not breached.</dd>
+<dt>Impact</dt><dd><strong>New to the brief — confirmed incident (NYCERS member notice, 7 Dec; The Record, 8 Dec); INC Ransom&rsquo;s data-volume and contents claims unverified.</strong> NYCERS confirmed that member data was stolen during a ransomware attack on an unnamed third-party vendor; its own systems were not breached, according to NYC Comptroller Mark Levine, a NYCERS trustee. NYCERS is working with the vendor and law enforcement and has warned members against phishing for passwords, PINs and one-time-passcodes. The vendor&rsquo;s name, the data types taken and the number of people affected have not been disclosed. INC Ransom&rsquo;s leak-site listing, first seen 6 December, claims more than 40 GB including names, addresses, phone numbers and Social Security numbers, with 19 sample images and AWS S3 credentials claimed — all attacker claims, unverified. This is the second large pension incident in about a month; the Alabama state retirement fund took systems offline last week. Watch for the vendor&rsquo;s name, the affected count, the data types and any evidence from INC Ransom. Expect impersonation using the data. Sources: <a href="https://www.nycers.org/member-resources/updates-alerts/important-security-update-for-nycers-members" target="_blank" rel="noopener noreferrer">NYCERS member notice (7 Dec)</a>; <a href="https://therecord.media/nyc-pension-fund-says-vendor-incident-exposed-data" target="_blank" rel="noopener noreferrer">The Record (8 Dec)</a>.</dd>
+</dl>
+</div>
+<div class="actor" data-status="reported">
+<div class="badges"><span class="badge red">New to the brief</span><span class="badge amber">Reported / unconfirmed</span></div>
+<h3>Brain Cipher — 8 December leak-site batch names six finance and insurance-adjacent organisations</h3>
+<p class="target">Creekmur Wealth Advisors, Builders Capital, Alan Biller and Associates, Alvandi Group, Workers&rsquo; Compensation Board of Nova Scotia, Ceto — US, UK and Canada (sector and country labels conflict across trackers)</p>
+<dl>
+<dt>TTPs</dt><dd>No MITRE mapping published for any claim. No samples, data volumes or deadlines published for any of them, except a single-source 26.8 GB figure for Alvandi Group.</dd>
+<dt>Impact</dt><dd><strong>New to the brief — all reported / unconfirmed leak-site claims; no victim has confirmed an incident.</strong> Brain Cipher published a batch of listings on 8 December, minutes apart, consistent with bulk publication rather than separate intrusions: Creekmur Wealth Advisors (US wealth management, RansomLook 8 Dec 19:16 UTC) and Builders Capital (US construction and private lender, same batch); Alan Biller and Associates (investment consulting; ransomware.live discovered 8 Dec 14:51 UTC; country conflicted — UK per ransomware.live, US per FalconFeeds); Alvandi Group (ransomware.live discovered 8 Dec 15:51 UTC; FalconFeeds reports 26.8 GB compromised, a single source to treat cautiously; sector and country conflicted — ThreatMon calls it insurance-sector, FalconFeeds calls it a US legal-services firm, ransomware.live classifies it as Iran / &ldquo;Other&rdquo;); Workers&rsquo; Compensation Board of Nova Scotia (Canadian provincial workplace-injury insurance agency; RansomLook 8 Dec 20:15 UTC); and Ceto (sector conflicted — finance per ThreatMon, technology in Mexico per other trackers). Treat all six as watch items until corroborated; do not present any as a confirmed breach, and do not present Alvandi Group or Ceto as settled finance victims. Sources: <a href="https://www.ransomlook.io/recent?window=30" target="_blank" rel="noopener noreferrer">RansomLook</a>; <a href="https://cyberthreatintelligence.net/ransomware-victim/creekmurwealth-com-braincipher-2026" target="_blank" rel="noopener noreferrer">Cyber Threat Intelligence — Creekmur Wealth</a>; <a href="https://cyberthreatintelligence.net/ransomware-victim/builderscapital-com-braincipher-2026" target="_blank" rel="noopener noreferrer">Cyber Threat Intelligence — Builders Capital</a>.</dd>
+</dl>
+</div>
+<div class="actor" data-status="reported">
+<div class="badges"><span class="badge red">New to the brief</span><span class="badge amber">Reported / unconfirmed</span></div>
+<h3>The Gentlemen — Allianz Life listed; company-profile entry only, no data volume (late catch)</h3>
+<p class="target">Allianz Life Insurance Company of North America (US) — major life insurer and annuity provider, about US$202 billion admitted assets</p>
+<dl>
+<dt>TTPs</dt><dd>No MITRE mapping published. No sample, data volume or file list in the entry.</dd>
+<dt>Impact</dt><dd><strong>New to the brief — reported / unconfirmed claim; a late catch.</strong> The Gentlemen listed Allianz Life on 7 December at 20:01 UTC (8 December 04:01 SGT), before this edition&rsquo;s window opened, and coverage surfaced in-window; the listing was missed by the 8 December edition. The entry is a company profile only — no data volume, file list or sample — and the group reportedly intends to publish data within 9&ndash;10 days. Allianz Life has not commented. Context: hackers took records on about 1.5 million people from Allianz Life&rsquo;s CRM in 2025; it is unconfirmed whether this listing is a new intrusion, a supplier, or recycled 2025 data — do not conflate the two. Watch for a company statement, any sample or volume, and the promised publication. Expect impersonation using the claim. Sources: <a href="https://bsky.app/profile/falconfeedsio.bsky.social/post/3n44wxieeps2e" target="_blank" rel="noopener noreferrer">FalconFeeds (Bluesky, 8 Dec)</a>; <a href="https://www.breachsense.com/breaches/allianz-life-data-breach/" target="_blank" rel="noopener noreferrer">BreachSense</a>.</dd>
+</dl>
+</div>
+
+</div>
+<p><strong>Minor updates in-window:</strong></p>
+<ul>
+<li><strong>Shin Kong Life — FSC report was due 8 Dec; no findings published (UPDATE, confirmed, 8 Dec):</strong> the FSC-ordered full investigation report was due on 8 December, but no publication of its findings and no FSC penalty decision surfaced in the window. The 8 December FSC Insurance Bureau press conference restated the known facts — about 500 policyholders affected, the e-policy download section hit via overseas IP addresses, the one-time-password and verification mechanism initially suspected cracked, and the actual scope of data accessed still needing clarification. Shin Kong Life has engaged a cybersecurity vendor and is cooperating; penalties will be decided after the report is assessed. Do not confuse this with Taiwan Life&rsquo;s 15 December deadline. Source: <a href="https://finance.biggo.com/news/40741c0d-ec4d-4952-bfce-6dff88f57e09" target="_blank" rel="noopener noreferrer">BigGo Finance (8 Dec)</a>.</li>
+<li><strong>Standard Chartered — Hong Kong internet banking restored after about 45 hours (UPDATE, confirmed, 8 Dec):</strong> Standard Chartered Bank (Hong Kong) told Caixin on 8 December that its digital banking services had resumed as the group added safeguards worldwide; the disruption lasted about 45 hours across five markets. Mobile banking was restored on 6 December in 12 markets, and web banking was restored on 7 December in China and Singapore, then in India, Pakistan, the UAE, Bahrain and Kenya. Still no confirmed breach or data loss. Unnamed sources cited by Bloomberg said attempted attacks raised management concern about firewall capability; whether attackers breached the perimeter is still unclear. MAS is following up with Standard Chartered Singapore. Source: <a href="https://www.caixinglobal.com/2026-12-08/standard-chartered-hit-by-cyberattack-across-five-markets-102513294.html" target="_blank" rel="noopener noreferrer">Caixin (8 Dec)</a>; <a href="https://www.theedgesingapore.com/news/banking-finance/stanchart-works-restore-online-banking-after-cyberattack" target="_blank" rel="noopener noreferrer">The Edge Singapore (8 Dec)</a>.</li>
+<li><strong>Munich Re — staged restart under way; Bavarian cybercrime investigators involved (UPDATE, confirmed, 8 Dec):</strong> ERGO and DKV websites were still returning maintenance pages on 8 December and the MEAG site was not loading; ERGO online sales are restricted but other channels are operating. Bavaria&rsquo;s Central Office for Cybercrime (Zentralstelle Cybercrime Bamberg) and the State Criminal Police (LKA) are investigating. The staged restart began on 7 December and full restoration may take considerable time; whether data was taken is still under investigation, and no attack type, entry point or actor has been disclosed. Source: <a href="https://www.insurancejournal.com/news/international/2026/12/08/894855.htm" target="_blank" rel="noopener noreferrer">Insurance Journal (8 Dec)</a>; <a href="https://www.munichre.com/en/company/media-relations/statements/2026/statement-2026-12-07.html" target="_blank" rel="noopener noreferrer">Munich Re statement (7 Dec)</a>.</li>
+<li><strong>US State Department SHIFTS — still offline; &ldquo;no loss of sensitive information&rdquo; claim is vague and unconfirmed (UPDATE, 8 Dec):</strong> the system remains offline while fixes continue, with a workaround keeping payments moving and the exploited vulnerability patched. Payments Journal reported the incident was &ldquo;addressed without any loss of sensitive information, according to reports&rdquo; — vague attribution, treat as reported / unconfirmed — and said some payments were made in cash. Attribution, data scope and restoration date are still unconfirmed. Source: <a href="https://www.nextgov.com/cybersecurity/2026/12/state-dept-probes-hack-unclassified-diplomat-payment-system/417630/" target="_blank" rel="noopener noreferrer">Nextgov (8 Dec)</a>.</li>
+<li><strong>Intersolve — still largely shut down on 8 Dec (UPDATE, confirmed, 8 Dec):</strong> the DNB-licensed payments institution, handling about 80% of Dutch gift-card transactions, remains largely offline since 2 December; gift cards, tens of thousands of municipal poverty passes and wallets are unusable. Personal data was confirmed taken; balances are said to be safe and data not manipulated; the number affected is undisclosed. Services are to stay offline at least through 8 December while a new isolated environment is built and forensics validated. Source: <a href="https://financieel.headliner.nl/item/hack-bij-betaalinstelling-intersolve-zet-ook-banken-op-scherp-banken-8589" target="_blank" rel="noopener noreferrer">Headliner (Dutch, 8 Dec)</a>.</li>
+<li><strong>Whitebox — company letter confirms 30 November attack (NEW, confirmed, surfaced 8 Dec):</strong> the German robo-advisor confirmed in a letter to customers that attackers accessed email addresses and hashed passwords, depot numbers, holdings and transaction data on 30 November. The attackers demanded a ransom, which Whitebox refused; customer access was blocked as a precaution, and the depots themselves were not reached, so money and securities could not be moved. No affected count was published. The letter&rsquo;s own date is not stated in the summary, so treat this as newly surfaced in-window rather than newly issued. Customers were warned to expect targeted fraud using depot and holdings knowledge. Source: <a href="https://netsight.network/outages/whitebox" target="_blank" rel="noopener noreferrer">NetSight (checked 8 Dec 20:04 CET)</a>.</li>
+<li><strong>Kontist — GDPR notice confirms unauthorised access (NEW, confirmed, surfaced in-window):</strong> Kontist confirmed in a GDPR Article 34 customer notification that attackers accessed parts of its IT environment — customer data including email addresses, hashed passwords, account balances and user IDs, and depending on the account also names, dates of birth, addresses, phone numbers, tax IDs, IBANs, account details, balances and transaction histories. The incident was detected on 3 December and the platform taken offline on 4 December; attackers used compromised information to access some customer accounts, but attempts at unauthorised transfers did not succeed and no financial losses have been identified so far. Banking partner Solaris says the incident is isolated to Kontist. The notification&rsquo;s exact publication date could not be pinned to the window — treat the confirmation as new against the 8 December brief&rsquo;s &ldquo;watch for a company confirmation&rdquo;, but possibly just pre-window. No restoration date has surfaced. Source: <a href="https://www.cyberdelegate.com/kontist-outage-app-online-banking-offline/" target="_blank" rel="noopener noreferrer">CyberDelegate</a>.</li>
+<li><strong>First Western Trust Bank — breach notice: names and financial account numbers (NEW, confirmed, 7 Dec letter):</strong> the bank told affected people it &ldquo;identified and addressed an incident&rdquo; involving their name and financial account number(s). No cause, discovery date, duration, actor or total count was disclosed, and no statement was made on whether its own systems or a vendor were involved. The Massachusetts filing records 19 residents of that state — a state-only figure, not a total — and flags financial account numbers only, with no Social Security numbers, medical, driver&rsquo;s licence or card numbers. No credit monitoring was mentioned in the letter. Source: <a href="https://classactionu.org/current-data-breaches/first-western-trust-bank/" target="_blank" rel="noopener noreferrer">Class Action U (summary of the bank&rsquo;s notice and Massachusetts filing, 8 Dec)</a>.</li>
+<li><strong>Samsung Securities and Jeju Bank — FSS on-site inspections under way; Samsung count now 13,895 (UPDATE, confirmed, 8 Dec):</strong> the regulator&rsquo;s financial-sector hacking response task force began on-site inspections on 7 December at Samsung Securities and Jeju Bank, and on 8 December at NHN PAYCO. Samsung Securities&rsquo; affected count grew to 13,895 customers and employees (8,241, then 3,927 on 27 November, then 1,727 on 4 December), with names, account numbers, resident registration numbers, passports, card numbers, balances, account passwords (encrypted, per the company) and trading-system IDs involved. Jeju Bank suffered two suspected AI-agent attacks about two weeks apart in November, with about 30 corporate customers and partner staff leaked; the &ldquo;AI agent&rdquo; attribution is a regulator and press assessment, not a confirmed technique. The regulator is also inspecting two e-finance firms including remittance fintech Moin. Context: 37 firms and 40 incidents were reported between 30 September and 3 November, covering about 473,000 records. Source: <a href="https://m.nocutnews.co.kr/news/6618491" target="_blank" rel="noopener noreferrer">NoCut News (Korean, 8 Dec)</a>.</li>
+</ul>
+</section>
+
+<section aria-labelledby="vuln-h">
+<div class="sec-head"><h2 id="vuln-h">Vulnerability watchlist</h2>
+<p><b>KEV: no new addition on 8 December</b> — the catalogue stands at version 2026.12.08 with 1,815 entries, verified against CISA&rsquo;s own feed on 9 December; the newest addition remains Exchange CVE-2026-145693 (7 Dec, due 10 Dec). <b>New in this edition:</b> December Patch Tuesday brings Kerberos CVE-2026-132566, Exchange CVE-2026-118158 / CVE-2026-132572 / CVE-2026-132569 / CVE-2026-132575, SharePoint CVE-2026-130196 / CVE-2026-136562, .NET CVE-2026-142748, iis2bleed CVE-2026-145705 and Entra Connect Syncjacking CVE-2026-20961, plus LiteLLM CVE-2026-145672 (10.0, AI-as-target), Fortinet CVE-2026-126260 / CVE-2026-126261 / CVE-2026-126262 (CVE records published 8 Dec for 10 Nov advisories) and Siemens Mendix CVE-2026-124981. Nine rows follow.</p></div>
+<div class="vuln-tools"><input id="vulnSearch" type="search" placeholder="Filter vulnerabilities — CVE, product, status…" aria-label="Filter vulnerabilities" /><span id="vulnCount">Showing all 9 watchlist rows.</span></div>
+<div class="table-scroll"><table id="vulnTable"><colgroup><col style="width:24%"><col style="width:8%"><col style="width:18%"><col style="width:14%"><col style="width:36%"></colgroup>
+<thead><tr><th>CVE ID</th><th>CVSS score</th><th>Affected product</th><th>Exploitation status (PoC / in the wild)</th><th>Relevance to finance</th></tr></thead>
+<tbody>
+<tr><td class="cve"><a href="https://www.rapid7.com/blog/post/em-patch-tuesday-december-2026/" target="_blank" rel="noopener noreferrer">CVE-2026-132566</a></td><td class="score crit">9.8</td><td>Windows Kerberos (domain controllers and Windows hosts)</td><td><span class="status none">No exploitation reported; no public PoC</span><br><small>Microsoft: &ldquo;Exploitation Less Likely&rdquo;</small></td><td><strong>High.</strong> Unauthenticated remote code execution in Kerberos — network-reachable, no login and no user interaction. A domain controller compromise is a full-identity compromise for a bank. Fix: December Patch Tuesday update; patch domain controllers first, then the rest of the estate.</td></tr>
+<tr><td class="cve"><a href="https://www.rapid7.com/blog/post/em-patch-tuesday-december-2026/" target="_blank" rel="noopener noreferrer">CVE-2026-118158 / CVE-2026-132572 / CVE-2026-132569 / CVE-2026-132575</a></td><td class="score crit">9.8</td><td>Microsoft Exchange Server Subscription Edition (on-premises)</td><td><span class="status none">No exploitation reported; no public PoC</span><br><small>Fixed in the December Exchange update KB5133455</small></td><td><strong>High.</strong> Four remote code execution flaws in Exchange Server SE, all CVSS 9.8. CVE-2026-118158 is the most dangerous: it triggers when Exchange indexes a crafted attachment, with no user interaction and no click needed. Fix: apply KB5133455 (build 15.02.2562.058). Note that KB5133455 does <strong>not</strong> fix the exploited zero-day CVE-2026-145693 — that flaw still has no patch and its KEV due date is 10 December; the emergency mitigation remains the only protection for it.</td></tr>
+<tr><td class="cve"><a href="https://www.rapid7.com/blog/post/em-patch-tuesday-december-2026/" target="_blank" rel="noopener noreferrer">CVE-2026-130196 / CVE-2026-136562</a></td><td class="score crit">9.8</td><td>Microsoft SharePoint Server Subscription Edition (on-premises)</td><td><span class="status none">No exploitation reported; no public PoC</span><br><small>Fixed in KB5002953; SharePoint Online CVE-2026-136561 is fixed Microsoft-side</small></td><td><strong>Medium-high.</strong> Unauthenticated remote code execution in SharePoint Server SE — SharePoint has been a repeated exploitation target in finance, and an unauthenticated RCE in an intranet document platform is a direct route to internal data. Fix: apply KB5002953.</td></tr>
+<tr><td class="cve"><a href="https://www.rapid7.com/blog/post/em-patch-tuesday-december-2026/" target="_blank" rel="noopener noreferrer">CVE-2026-142748</a></td><td class="score crit">9.8</td><td>.NET Framework</td><td><span class="status none">No exploitation reported; no public PoC</span><br><small>Microsoft: &ldquo;Exploitation More Likely&rdquo;; Azure WAF mitigations released the same day</small></td><td><strong>High.</strong> Remote code execution in .NET Framework, which underpins a large share of banking web applications on IIS. Microsoft rates exploitation as more likely than for most Patch Tuesday flaws. Fix: apply the December .NET Framework update; Azure WAF mitigations are available for hosted workloads.</td></tr>
+<tr><td class="cve"><a href="https://iis2bleed.com/" target="_blank" rel="noopener noreferrer">CVE-2026-145705</a></td><td class="score crit">7.5</td><td>http.sys / IIS (HTTP/2 and HTTP/3)</td><td><span class="status poc">Weaponised research PoC published 8 Dec</span><br><small>Microsoft rates it 7.5 (information disclosure); researchers rate the chain 9.8</small></td><td><strong>High.</strong> &ldquo;iis2bleed&rdquo;: an information-disclosure flaw in http.sys that researchers (Equixly and HWG Sababa) weaponised into a full chain — leaking web.config and the machineKey, then forging ViewState to reach remote code execution on ASP.NET applications; a response of 2 KB or less can also crash (blue-screen) the host. IIS and ASP.NET run many banking portals. Fix: apply the December update (for example KB5134635 on Server 2025); until then, disable HTTP/2 and HTTP/3 as a workaround. No GitHub PoC repository has been verified — do not link one.</td></tr>
+<tr><td class="cve"><a href="https://www.rapid7.com/blog/post/em-patch-tuesday-december-2026/" target="_blank" rel="noopener noreferrer">CVE-2026-20961</a></td><td class="score crit">7.2</td><td>Microsoft Entra Connect Sync</td><td><span class="status none">No exploitation detected; no public PoC</span><br><small>Publicly disclosed before the fix was published</small></td><td><strong>High.</strong> &ldquo;Syncjacking&rdquo;: an attacker with existing on-premises Active Directory permissions below Global Administrator can delete the local account linked to a cloud admin account, then apply that cloud admin&rsquo;s sourceAnchor attribute to another local account under their control, and Entra Connect will link the cloud admin account to it — giving administrator privileges in the Entra cloud tenant, with no user interaction. Patching alone is not the whole fix: follow Microsoft&rsquo;s detection guidance and check for sourceAnchor manipulation in the sync logs.</td></tr>
+<tr><td class="cve"><a href="https://www.tenable.com/cve/CVE-2026-145672" target="_blank" rel="noopener noreferrer">CVE-2026-145672</a></td><td class="score crit">10.0</td><td>BerriAI LiteLLM (Enterprise-licensed proxies)</td><td><span class="status none">No known exploitation; no public PoC</span><br><small>NVD record updated 8 Dec; fix in 1.103.10 / 1.104.8 / 1.105.6 / 1.106.5+</small></td><td><strong>High.</strong> Unauthenticated file read on Enterprise LiteLLM proxies: callback parameters such as <code>gcs_path_service_account</code> in requests to LLM routes control a local file path the proxy reads and sends to an attacker-chosen URL. Reading <code>/proc/self/environ</code> yields the <code>LITELLM_MASTER_KEY</code> and vendor API keys, giving full admin access to the proxy; under some configurations an admin can then execute arbitrary Python as root. An exposed LLM gateway is a direct API-key and spend-theft path. Fix: upgrade, rotate the master key and all vendor API keys, and do not expose the proxy to the internet. Reported by Dylan Ong (Karmasec) and independently by Cyrill Bannwart (Compass Security).</td></tr>
+<tr><td class="cve"><a href="https://censys.com/advisory/cve-2026-126260/" target="_blank" rel="noopener noreferrer">CVE-2026-126260 / CVE-2026-126261 / CVE-2026-126262</a></td><td class="score crit">9.0&ndash;9.3</td><td>Fortinet FortiAnalyzer and FortiManager (8.0.0, 7.6.0&ndash;7.6.7, 7.4.0&ndash;7.4.11)</td><td><span class="status none">No exploitation reported; no public PoC</span><br><small>Catch-up: CVE records published 8 Dec; Fortinet advisories are 10 Nov 2026 — not a fresh disclosure</small></td><td><strong>High.</strong> Three pre-authentication flaws in the security-management plane for Fortinet estates widely used in finance: CVE-2026-126260 server-side request forgery via crafted OFTP packets (Fortinet 9.0, NVD 9.8), CVE-2026-126261 FGFM authentication bypass before the registration password is verified (9.0; an unauthenticated attacker reaching the FGFM port may execute code or commands) and CVE-2026-126262 SQL injection via crafted OFTP packets (Fortinet 9.3, NVD 9.8; unauthenticated RCE on the appliance). A fourth flaw, CVE-2026-126170 (JSON-RPC API unauthenticated RCE), was published the same day and affects 8.0.0&ndash;8.0.2 and 7.6.0&ndash;7.6.7, so the 8.0 fixed builds for the other three are not a complete fix. Censys observes about 3,100 internet-reachable hosts, about half with TCP 514 or 541 open. Fix: upgrade to 7.6.8 or 7.4.12; no workaround is listed by Fortinet.</td></tr>
+<tr><td class="cve"><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-08" target="_blank" rel="noopener noreferrer">CVE-2026-124981</a></td><td class="score crit">8.7</td><td>Siemens Mendix OIDC Provider (Mendix 9, 10, 11)</td><td><span class="status none">No exploitation reported; no public PoC</span><br><small>CISA ICS advisory ICSA-26-342-08, 8 Dec; republication of Siemens SSA-545865 (27 Nov)</small></td><td><strong>Medium.</strong> JSON Web Tokens at the OIDC token-introspection endpoint are matched only by their <code>jti</code> identifier, with no signature validation, so an unauthenticated attacker holding a token&rsquo;s <code>jti</code> can hijack a session. Mendix is a low-code platform used for internal banking applications. Fix: OIDC Provider V6.0.0 (Mendix 10/11) or V4.3.0 (Mendix 9).</td></tr>
+</tbody></table></div>
+<p><strong>Status updates on carried rows:</strong></p>
+<ul>
+<li>Exchange CVE-2026-145693 (9.3, KEV 7 Dec, due 10 Dec) — <strong>still unpatched</strong>: the December Exchange update KB5133455 fixes 13 other Exchange CVEs but explicitly does not fix CVE-2026-145693, and Microsoft has committed to a future update with no date given. The emergency mitigation has been re-enabled; servers still carrying the CVE-2026-42897 mitigation are already covered. The mitigation is incomplete — Internet Explorer and Edge in IE mode ignore the Content Security Policy restrictions — and it can break OWA calendar printing, inline images and published calendars (HTTP 500). Exchange 2016 and 2019 will receive no fix. Still actively exploited; no new actor or victim attribution in-window.</li>
+<li>TeamViewer CVE-2026-125690 (10.0, fixed 7 Dec) — no change: no exploitation reported and no public PoC as of 8 December. watchTowr reproduced the flaw and confirmed the impact is real, noting &ldquo;some preconditions exist for targeted exploitation&rdquo;. Fixed build 15.84.7; the server-side guard restricts new connections to previously-connected partners only. Not in KEV.</li>
+<li>Cacti 1.2.32 — <strong>still not released</strong>: verified directly on the GitHub releases page on 9 December at 09:01 SGT, where 1.2.31 is still the latest. The fix for the authenticated SQL injection to admin to RCE flaw (GHSA-5x85-g4vc-gq53, CVSS 8.8, &ldquo;4HTTP2SHELL&rdquo;) remains announced but untagged; apply maintenance commit 8910e2a on 1.2.31 or disable the guest account. Exploitation attempts have been observed since 27 November; not in KEV.</li>
+</ul>
+<p>Total watchlist rows tracked: 137 (9 new in this edition — Kerberos CVE-2026-132566, Exchange CVE-2026-118158 / CVE-2026-132572 / CVE-2026-132569 / CVE-2026-132575, SharePoint CVE-2026-130196 / CVE-2026-136562, .NET CVE-2026-142748, iis2bleed CVE-2026-145705, Entra Connect CVE-2026-20961, LiteLLM CVE-2026-145672, Fortinet CVE-2026-126260 / CVE-2026-126261 / CVE-2026-126262 and Mendix CVE-2026-124981; 128 carried).</p>
+</section>
+
+<section aria-labelledby="supply-h">
+<div class="sec-head"><h2 id="supply-h">Supply chain and third-party risk</h2>
+<p>New items are listed first. Entries not otherwise attributed are confirmed by the cited source unless marked reported or re-reported.</p></div>
+<ul>
+<li><strong>HashiCorp — Signore signing-key investigation complete with no evidence of compromise; overall investigation still open (UPDATE, confirmed by vendor, 8 Dec):</strong> HashiCorp updated bulletin HCSEC-2026-64 on 8 December. The investigation into exposure of the Signore signing key is complete and found no evidence the key was compromised or exfiltrated; a review of recorded release-signing activity from 4 to 8 December found no unauthorised successful release-signing; the review of repository commits, merges and workflow logs is complete with no evidence published releases were compromised; and Vault Enterprise and Community release binaries were integrity-verified with no issues found. But the bulletin is explicit that completion of those specific assessments does <strong>not</strong> constitute completion of the overall investigation: the assessment of other potentially affected credentials, software releases and distribution processes continues, prioritising Terraform providers and Vault credential engines, and credential rotation is not confirmed complete. New releases remain restricted and the precautionary guidance still stands — review logs against the published indicators, pin Terraform dependencies with lock files, use official distribution channels, and temporarily avoid automated upgrades. The tension to note, not reconcile: researcher reporting (Aikido, SafeDep) said signing credentials were exposed in downloadable workflow artifacts; HashiCorp now says the Signore key specifically shows no evidence of compromise or exfiltration. Source: <a href="https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-8-2026/78844" target="_blank" rel="noopener noreferrer">HashiCorp HCSEC-2026-64 (updated 8 Dec)</a>.</li>
+<li><strong>Fortra — every Cobalt Strike licence key revoked after an &ldquo;AI-driven cybersecurity event&rdquo;; how AI was involved is unexplained (confirmed by vendor, 7&ndash;8 Dec):</strong> Fortra took the Cobalt Strike download server offline on 30 November at 15:38 UTC and temporarily disabled externally-facing services for Cobalt Strike, Brand Protection, Suspicious Email Analysis and Cloud Email Protection after detecting unusual activity. In an update published on Monday 7 December, the company said it had revoked all current Cobalt Strike licence keys and is releasing version 4.13.1, functionally the same as 4.13 but rejecting any 4.13 licence and accepting only new 4.13.1 licences; new licence files are being reissued to all customers, with a goal of reaching everyone by the end of the week. Teams in the middle of a penetration test can keep using 4.13 until their existing licence expires. Fortra says it believes neither customer information nor the download packages were affected, has brought in an external incident-response firm, and has not said how attackers used AI, how they gained access, or whether source code, signing keys or other intellectual property were compromised. The download server is now back online. Cobalt Strike is the adversary-simulation platform red teams rely on, including in finance; a licence revocation at this scale is almost unheard of. Watch for completion of the reissuance, what &ldquo;AI-driven&rdquo; meant, and whether any code or keys were affected. Source: <a href="https://www.cobaltstrike.com/blog/cobalt-strike-4131-and-license-reissuance" target="_blank" rel="noopener noreferrer">Cobalt Strike blog (published 7 Dec, updated 8 Dec)</a>; <a href="https://www.theregister.com/security/2026/12/08/fortra-pulls-cobalt-strike-licenses-after-suspected-ai-powered-intrusion/5315353" target="_blank" rel="noopener noreferrer">The Register (8 Dec)</a>.</li>
+<li><strong>NYCERS — member data stolen in a ransomware attack on an unnamed third-party vendor (confirmed, 7&ndash;8 Dec):</strong> see the actor section. The vendor&rsquo;s name, the data types taken and the number affected have not been disclosed; INC Ransom&rsquo;s claim of more than 40 GB is unverified. Source: <a href="https://www.nycers.org/member-resources/updates-alerts/important-security-update-for-nycers-members" target="_blank" rel="noopener noreferrer">NYCERS member notice (7 Dec)</a>; <a href="https://therecord.media/nyc-pension-fund-says-vendor-incident-exposed-data" target="_blank" rel="noopener noreferrer">The Record (8 Dec)</a>.</li>
+</ul>
+</section>
+
+<section aria-labelledby="fraud-h">
+<div class="sec-head"><h2 id="fraud-h">Fraud and emerging attack vectors</h2>
+<p>New items are listed first. Entries not otherwise attributed are confirmed by the cited source unless marked reported or re-reported.</p></div>
+<ul>
+<li><strong>Taiwan — online-banking theft wave now covers 13 banks (confirmed, FSC, 8 Dec):</strong> the wave of unauthorised transfers from mobile devices implanted with malicious programs has grown from 9 to 13 banks, adding Taichung Bank, Cathay United, Sunny Bank and EnTie Bank — 22 customers, 114 transactions, about NT$2.676 million lost. Bank SinoPac&rsquo;s separate external-hacker case, in which its new online-banking system was intruded and customer deposits transferred out, is not in that count: 418 customers, 427 transactions, NT$41.762 million. Combined, the two strands are 440 customers, 541 transactions and NT$44.438 million. Since October, 61 major financial-sector incident reports have been filed — banks 14, life insurers 4, securities and futures firms 43. The regulator says one-time-password verification will be phased out by the end of the first quarter of 2027, with biometrics considered as a replacement. One figure to avoid: some outlets headline NT$276.6 million for the 13-bank strand, which conflicts with the regulator&rsquo;s NT$2.676 million and is treated here as a likely typo. Source: <a href="https://news.ebc.net.tw/news/business/584582" target="_blank" rel="noopener noreferrer">EBC (Chinese, 8 Dec)</a>; <a href="https://finance.biggo.com/news/40741c0d-ec4d-4952-bfce-6dff88f57e09" target="_blank" rel="noopener noreferrer">BigGo Finance (8 Dec)</a>.</li>
+<li><strong>Texas Workforce Commission — benefits portal offline amid user reports of account takeovers (reported / unconfirmed, 8 Dec):</strong> the commission has kept its unemployment-benefits portal and other systems (EBS, UBS, UTS, UTR, WorkInTexas) offline since last week, citing &ldquo;emergency maintenance&rdquo;. Hours before the outage, users on Reddit reported accounts taken over overnight: login details changed, multi-factor authentication re-registered to a new authenticator, and — according to one poster — email, bank account and PIN updated. The commission has not explained the cause and did not respond to BleepingComputer, which contacted it on 5 December and again before publication. Whether the outage is tied to the takeovers is not established. Precedent: the commission acknowledged 233 account-takeover cases in August 2020. Source: <a href="https://www.bleepingcomputer.com/news/security/texas-workforce-commission-down-for-days-amid-account-hijack-reports/" target="_blank" rel="noopener noreferrer">BleepingComputer (8 Dec)</a>.</li>
+<li><strong>LawfulRAT — new macOS infostealer and remote-access tool steals card details and crypto-wallet phrases (confirmed research, 8 Dec):</strong> Jamf Threat Labs disclosed LawfulRAT, a Rust-based macOS infostealer and remote-access tool that hides remote access behind a virtual display. It steals browser credentials, cookies, payment card details, authentication tokens, SSH, AWS and Git credentials, and Ledger and Trezor wallet recovery phrases, and also phishes macOS passwords. No victim count and no named BFSI victim. Source: <a href="https://www.bleepingcomputer.com/news/security/new-macos-malware-hides-remote-access-behind-virtual-display/" target="_blank" rel="noopener noreferrer">BleepingComputer (8 Dec)</a>.</li>
+<li><strong>NCSC UK — SIM swap fraud guidance: use passkeys or an authentication app, not SMS codes (confirmed, 8 Dec):</strong> the National Cyber Security Centre published guidance explaining SIM swap fraud — criminals transfer a victim&rsquo;s number to a SIM or eSIM they control, then intercept SMS and call one-time codes, password resets and banking checks. Warning signs include unrequested SIM-change notices, sudden loss of signal or &ldquo;SOS Only&rdquo;, missing calls and texts, password-reset messages the user did not trigger, and unexpected sign-outs. The advice is to use passkeys where available or an authentication app instead of phone-based codes, and to prioritise banking, financial and email accounts. If affected, contact the mobile provider immediately, secure email first, change passwords, check unfamiliar devices, contact the bank and report the fraud. Source: <a href="https://www.ncsc.gov.uk/blogs/sim-swap-fraud-how-criminals-use-phone-numbers-to-access-your-online-accounts" target="_blank" rel="noopener noreferrer">NCSC UK (8 Dec)</a>.</li>
+</ul>
+<p><strong>Phishing watches:</strong></p>
+<ul>
+<li>NHN PAYCO (impersonation using names, addresses, phone numbers and account numbers for about 6.06 million people — verify any contact through official channels)</li>
+<li>Hyundai Card (impersonation using merchant and owner details for about 800,000 merchant owners)</li>
+<li>Korea Securities Depository (impersonation using shareholders&rsquo; address information)</li>
+<li>Taiwan Life (impersonation using names, national ID numbers, dates of birth, phone numbers and addresses for 545,329 records)</li>
+<li>IBC Bank (social-engineering impersonation of company personnel — the exact method used in the breach; verify any contact through official channels)</li>
+<li>JPMorgan Chase (impersonation using the 2.7-billion-record claim; the bank says it found no evidence the claim is true)</li>
+<li>NYCERS (phishing for passwords, PINs and one-time-passcodes — the fund has warned members directly)</li>
+<li>Brain Cipher victims (impersonation using the leak-site claims for Creekmur Wealth, Builders Capital, Alan Biller, Alvandi Group, Workers&rsquo; Compensation Board of Nova Scotia and Ceto)</li>
+<li>Allianz Life (impersonation using the Gentlemen listing; the 2025 CRM data is a separate incident — do not conflate the two)</li>
+<li>First Western Trust Bank (impersonation using names and financial account numbers)</li>
+<li>Whitebox (targeted fraud using depot numbers, holdings and transaction data — the company warned customers to expect it)</li>
+<li>Kontist (impersonation using emails, names, IBANs, balances and transaction histories; attackers already used compromised information to access some accounts)</li>
+<li>Fortra / Cobalt Strike (fake licence-file lures while new 4.13.1 licence files are being reissued — verify any licence email through official channels)</li>
+<li>Texas Workforce Commission (account-takeover lures while the benefits portal is offline — the commission has confirmed nothing about a breach)</li>
+<li>Munich Re (impersonation of Munich Re, ERGO and MEAG while internet-facing systems are down and restarting — verify any contact through official channels)</li>
+<li>US State Department SHIFTS (payment-workaround lures aimed at vendors and staff while the system is down)</li>
+<li>Korea Development Bank (vishing and smishing using the leaked data — the bank has warned customers; verify any call on official channels)</li>
+<li>Hokkoku Bank (impersonation using names, addresses, phone numbers and account numbers for 12,935 people)</li>
+<li>Helsana (the phishing campaign that led to the account access is ongoing — customers were told to reset passwords; verify any message through the official portal)</li>
+<li>Maerki Baumann / Selvi &amp; Cie (impersonation using the leak claims and, for Maerki Baumann, the confirmed stolen client data)</li>
+<li>HashiCorp (fake release and download-link risk — verify releases through official channels only)</li>
+<li>Principal Financial Group (carried — customers locked out of accounts; expect impersonation offering &ldquo;restoration&rdquo; help)</li>
+<li>Shin Kong Life (carried — impersonation using policyholder data; the insurer is calling affected policyholders — verify any call on the official hotline 0800-031-115)</li>
+<li>Liberty Mutual (carried — Redwire is emailing customers directly with extortion links; do not follow links in those emails)</li>
+<li>iChange (carried — impersonation using the breach story while card services are down)</li>
+<li>Instarem (carried — impersonation using the service suspension; customers cannot access accounts or use Amaze cards)</li>
+<li>CLARK (carried — direct-debit fraud and phishing using IBANs, premium amounts and contract data)</li>
+<li>Verivox (carried — phishing and direct-debit fraud using names, addresses and IBANs; check statements back to 29 October)</li>
+<li>HKICPA (carried — impersonation using the stolen member data; the set is listed for sale)</li>
+<li>Manulife Hong Kong/Macau (carried — phishing using the unauthorised-access story; Manulife never asks for passwords, one-time passwords or full bank or credit-card details by phone, SMS, email or instant message; Anti-Scam Helpline 18222)</li>
+<li>uSMART Securities (carried — phishing using names, phone numbers and email addresses)</li>
+</ul>
+</section>
+
+<section aria-labelledby="ttp-h">
+<div class="sec-head"><h2 id="ttp-h">TTP tracker</h2>
+<p>Techniques are shown only where a source published them. <strong>No MITRE technique ID was published for any item in this edition</strong> — the fifth straight edition without one — so the behaviours below are recorded without IDs, not invented.</p></div>
+<div class="table-scroll"><table><colgroup><col style="width:13%"><col style="width:20%"><col style="width:22%"><col style="width:33%"><col style="width:12%"></colgroup>
+<thead><tr><th>MITRE technique ID</th><th>Technique / behaviour</th><th>Seen in this edition</th><th>BFSI relevance / detection note</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>&mdash;</td><td>Social-engineering breach of a cloud account; customer identity data exfiltrated</td><td>International Bancshares / IBC Bank (access 25&ndash;26 Nov, disclosed 8 Dec via SEC 8-K) — attackers impersonating company personnel reached an offsite cloud account; names, account numbers, addresses, Social Security numbers and government IDs taken; extortion demand followed</td><td>Impersonation of staff is the entry route, not a technical exploit. Test social-engineering defences, verify out-of-band any request for access, and watch for the data being published.</td><td>Confirmed</td></tr>
+<tr><td>&mdash;</td><td>Payment-platform data leak at scale; encrypted and unencrypted fields split</td><td>NHN PAYCO (attack 29 Nov, disclosed 8 Dec) — about 6.06 million people; account numbers leaked encrypted, dates of birth and identity-linkage data unencrypted; some resident registration numbers and ID images leaked</td><td>The encrypted/unencrypted split matters: encrypted fields are safer only while keys stay secret. Watch the regulator&rsquo;s inspection findings and the police probe.</td><td>Confirmed</td></tr>
+<tr><td>&mdash;</td><td>Web backdoor planted in a proposal system; abnormal database queries</td><td>Taiwan Life (intrusion 4 Dec, confirmed 8 Dec) — an estimated 545,329 policy proposal records queried; backdoor path is a preliminary assessment pending forensics</td><td>Web-facing proposal and underwriting systems are a direct route to policyholder data. Watch the 15 December report for the confirmed headcount and the backdoor detail.</td><td>Confirmed</td></tr>
+<tr><td>&mdash;</td><td>Unverified leak-site claims; sector and country labels conflicted</td><td>Brain Cipher (8 Dec) — six finance and insurance-adjacent names, no samples or volumes; Alvandi Group and Ceto carry conflicting sector labels across trackers</td><td>Treat as watch items until corroborated; do not present a claim as a breach, and do not present a conflicted label as settled.</td><td>Reported in secondary summary</td></tr>
+<tr><td>&mdash;</td><td>Unverified leak-site claim; new intrusion vs recycled data unresolved</td><td>Allianz Life (Gentlemen listing 7 Dec, coverage in-window) — company-profile entry only; unconfirmed whether new, a supplier, or recycled 2025 CRM data</td><td>Watch for a company statement, any sample, and the promised publication within 9&ndash;10 days.</td><td>Reported in secondary summary</td></tr>
+<tr><td>&mdash;</td><td>Unverified dark-web sale claim; bank denial confirmed</td><td>JPMorgan Chase (8 Dec) — claimed 2.7-billion-record database; bank says it found no evidence; no sample or evidence published</td><td>A claim with no evidence is not a breach. Watch for an SEC 8-K if the bank later deems anything material, and for any sample.</td><td>Reported in secondary summary</td></tr>
+<tr><td>&mdash;</td><td>Third-party vendor ransomware; pension member data stolen</td><td>NYCERS (notice 7 Dec, reported 8 Dec) — member data stolen in an attack on an unnamed vendor; NYCERS&rsquo; own systems not breached; INC Ransom&rsquo;s &gt;40 GB claim unverified</td><td>Pension and retirement data is long-lived identity material. Watch for the vendor&rsquo;s name, the affected count and the data types.</td><td>Confirmed</td></tr>
+<tr><td>&mdash;</td><td>Critical flaws in identity, mail and collaboration stacks; one exploited flaw still unpatched</td><td>Microsoft December Patch Tuesday (8 Dec) — Kerberos CVE-2026-132566, Exchange CVE-2026-118158 and others, SharePoint CVE-2026-130196, .NET CVE-2026-142748, iis2bleed CVE-2026-145705 (weaponised research PoC), Entra Connect CVE-2026-20961; Exchange CVE-2026-145693 still unpatched, KEV due 10 Dec</td><td>Patch domain controllers first, then Exchange and SharePoint; verify the Exchange emergency mitigation before the 10 December due date.</td><td>Confirmed</td></tr>
+<tr><td>&mdash;</td><td>Unauthenticated file read on an LLM proxy; master and vendor API keys exposed</td><td>LiteLLM CVE-2026-145672 (10.0; NVD updated 8 Dec) — callback parameters control a file path the proxy reads; <code>/proc/self/environ</code> yields the master key and vendor keys</td><td>An exposed LLM gateway is an API-key and spend-theft path. Upgrade, rotate keys, do not expose the proxy to the internet.</td><td>Confirmed</td></tr>
+<tr><td>&mdash;</td><td>Pre-authentication flaws in a security-management plane</td><td>Fortinet FortiAnalyzer/FortiManager CVE-2026-126260 / CVE-2026-126261 / CVE-2026-126262 (CVE records published 8 Dec; advisories 10 Nov) — SSRF, FGFM auth bypass, SQL injection RCE; no exploitation or PoC reported</td><td>The management plane for a Fortinet estate is a high-value target. Upgrade to 7.6.8 or 7.4.12; note the 8.0 builds do not cover CVE-2026-126170.</td><td>Confirmed</td></tr>
+<tr><td>&mdash;</td><td>Licence-key revocation after an &ldquo;AI-driven&rdquo; event; mechanism unexplained</td><td>Fortra / Cobalt Strike (7&ndash;8 Dec) — all current licence keys revoked; 4.13.1 released; customer information and download packages believed unaffected; investigation ongoing</td><td>Do not treat the &ldquo;AI-driven&rdquo; label as a confirmed AI attack — Fortra has not explained how AI was involved. Watch the reissuance and any disclosure of what was affected.</td><td>Confirmed</td></tr>
+<tr><td>&mdash;</td><td>Account takeover via changed bank details; portal offline</td><td>Texas Workforce Commission (8 Dec) — users report accounts taken over overnight with bank account and PIN changed; the commission has confirmed nothing about a breach</td><td>Benefits-payment diversion through changed bank details is a classic account-takeover pattern. Watch for the cause and restoration.</td><td>Reported in secondary summary</td></tr>
+<tr><td>&mdash;</td><td>macOS infostealer and remote-access tool; card and wallet data targeted</td><td>LawfulRAT (Jamf, 8 Dec) — steals browser credentials, cookies, payment card details, auth tokens and Ledger/Trezor recovery phrases</td><td>No named BFSI victim, but the tooling targets exactly the credentials and card data banks protect. Watch for victim reports and the distribution method.</td><td>Confirmed</td></tr>
+<tr><td>&mdash;</td><td>SIM swap fraud guidance; SMS codes to be replaced</td><td>NCSC UK (8 Dec) — passkeys or an authentication app instead of phone-based codes; banking, financial and email accounts prioritised</td><td>Direct fraud vector against banking customers and staff account recovery. Consider the guidance in authentication policy.</td><td>Confirmed</td></tr>
+</tbody></table></div>
+<p><strong>Recurring-TTP watch:</strong></p>
+<ul>
+<li><strong>NHN PAYCO (8 Dec):</strong> watch for the FSS inspection findings (to 14 Dec), the police probe, whether the encrypted data is judged at risk, and any merchant impact.</li>
+<li><strong>Hyundai Card (8 Dec):</strong> watch for confirmation of the exfiltration scope and the FSS and PIPC findings.</li>
+<li><strong>Korea Securities Depository (8 Dec):</strong> watch for a confirmed scale and the data categories involved.</li>
+<li><strong>Samsung Securities (8 Dec):</strong> watch for the FSS inspection findings and a final affected count (now 13,895).</li>
+<li><strong>Jeju Bank (8 Dec):</strong> watch for the FSS inspection findings and any evidence for the suspected AI-agent attribution.</li>
+<li><strong>Taiwan Life (8 Dec):</strong> report due 15 Dec; watch for a confirmed headcount, the backdoor detail and any penalty.</li>
+<li><strong>Taiwan online-banking theft wave (8 Dec):</strong> now 13 banks; watch for further banks or customers and detail on the OTP phase-out.</li>
+<li><strong>International Bancshares / IBC Bank (8 Dec):</strong> watch for the affected-customer count, any SEC follow-up and whether the data is published.</li>
+<li><strong>JPMorgan (8 Dec):</strong> watch for an SEC 8-K if anything is later deemed material, and for any sample or evidence for the claim.</li>
+<li><strong>NYCERS (8 Dec):</strong> watch for the vendor&rsquo;s name, the affected count, the data types and any evidence from INC Ransom.</li>
+<li><strong>Brain Cipher victims (8 Dec):</strong> watch for victim statements, samples or publication for any of the six names.</li>
+<li><strong>Allianz Life (7 Dec):</strong> watch for a company statement, any sample or volume, and the promised publication within 9&ndash;10 days.</li>
+<li><strong>First Western Trust Bank (7 Dec):</strong> watch for the total count, the cause and whether a vendor was involved.</li>
+<li><strong>Patch Tuesday new criticals (8 Dec):</strong> watch for exploitation of Kerberos CVE-2026-132566, Exchange CVE-2026-118158, SharePoint CVE-2026-130196, .NET CVE-2026-142748, iis2bleed CVE-2026-145705 and Intune CVE-2026-145700.</li>
+<li><strong>LiteLLM CVE-2026-145672 (8 Dec):</strong> watch for exploitation claims.</li>
+<li><strong>Fortinet CVE-2026-126260 / CVE-2026-126261 / CVE-2026-126262 (8 Dec):</strong> watch for exploitation claims.</li>
+<li><strong>Fortra / Cobalt Strike (7&ndash;8 Dec):</strong> watch for completion of the licence reissuance (goal: end of the week), an explanation of what &ldquo;AI-driven&rdquo; meant, and whether source code or signing keys were affected.</li>
+<li><strong>Mendix CVE-2026-124981 (8 Dec):</strong> watch for exploitation claims.</li>
+<li><strong>Texas Workforce Commission (8 Dec):</strong> watch for the cause of the outage, whether the takeovers are confirmed, and restoration.</li>
+<li><strong>LawfulRAT (8 Dec):</strong> watch for victim reports and the distribution method.</li>
+<li><strong>Standard Chartered (8 Dec):</strong> watch for the root cause, MAS follow-up and whether a breach is confirmed.</li>
+<li><strong>Munich Re (7 Dec):</strong> watch for the attack method, any data-theft position, restoration completion and regulator action.</li>
+<li><strong>US State Department SHIFTS (7 Dec):</strong> watch for attribution, a data-loss position, the entry route and restoration.</li>
+<li><strong>HashiCorp (7 Dec):</strong> watch for confirmation of which other credentials were taken, completion of credential rotation, and whether any release is found tampered with.</li>
+<li><strong>Apereo CAS (7 Dec):</strong> watch for a CVE assignment for the SpEL injection flaw, further victims, and any use of the stolen MFA seeds or signing keys.</li>
+<li><strong>Exchange CVE-2026-145693 (7 Dec):</strong> watch for the permanent patch date, exploitation scope and any named actor or victim.</li>
+<li><strong>TeamViewer CVE-2026-125690 (7 Dec):</strong> watch for exploitation now the fix is public, and for the withheld technical details.</li>
+<li><strong>Apache Submarine CVE-2026-129817 (7 Dec):</strong> watch for exploitation claims; no fix will ever come.</li>
+<li><strong>HPE COP CVE-2026-137285 / CVE-2026-137286 (1 Dec):</strong> watch for exploitation claims.</li>
+<li><strong>Korea Development Bank (7 Dec):</strong> watch for a bank-confirmed victim count, the actor and the entry vector; inspection findings still unpublished.</li>
+<li><strong>Hokkoku Bank (7 Dec):</strong> watch for a restart date for the reservation system.</li>
+<li><strong>Helsana (7 Dec):</strong> watch for restoration and the full scope.</li>
+<li><strong>Maerki Baumann / Selvi &amp; Cie (7 Dec):</strong> watch for samples or any evidence linking INC Ransom to the intrusions, and for victim statements.</li>
+<li><strong>Principal Financial Group (6 Dec):</strong> watch for the attack type, any data-impact revision, restoration completion, a ransomware claim and any regulatory filing.</li>
+<li><strong>Liberty Mutual (7 Dec):</strong> watch for confirmation or denial of publication and a public statement; whether the healthcare co-listings follow the same direct-email pattern.</li>
+<li><strong>Pipedream (5 Dec):</strong> watch for confirmation of restoration, affected counts and the downstream services called.</li>
+<li><strong>iChange (6 Dec):</strong> watch for confirmation of whether customer information was accessed, card-service restoration and any MAS action.</li>
+<li><strong>CLARK (5 Dec):</strong> watch for the affected-customer count, any misuse of the data and regulator follow-up.</li>
+<li><strong>Instarem (5 Dec):</strong> watch for the root cause, restoration and MAS findings.</li>
+<li><strong>Verivox (4 Dec):</strong> watch for the affected-customer count and any misuse of the data.</li>
+<li><strong>Kontist (5 Dec):</strong> GDPR notice confirms unauthorised access; watch for a restoration date and the full scope.</li>
+<li><strong>Whitebox (4 Dec):</strong> customer letter confirms the 30 November attack; watch for an affected count and any misuse.</li>
+<li><strong>Shin Kong Life (3 Dec):</strong> FSC report was due 8 Dec and no findings have been published; watch for publication and a penalty decision, and for a confirmed OTP-bypass mechanism.</li>
+<li><strong>Manulife (6 Dec):</strong> watch for the data categories involved and whether data was taken.</li>
+<li><strong>HKICPA (5 Dec):</strong> AFRC report ordered within four weeks; watch for a confirmed sale or misuse of the data and for fraud reports tied to it.</li>
+<li><strong>TeamCity CVE-2026-136858:</strong> watch for a verified public PoC and a KEV addition.</li>
+<li><strong>NFS2ROOT (CVE-2026-99362):</strong> public exploit appeared 28 Nov; no exploitation in the wild reported. Watch for exploitation claims and a KEV addition.</li>
+<li><strong>Acronis KEV (CVE-2026-87887):</strong> exploited in limited, targeted attacks; no victim count or attacker named. Watch for victim and attribution detail, and for the 1.9.4 fix.</li>
+<li><strong>Cacti 1.2.32 (4 Dec):</strong> still not shipped; maintenance patches merged 28 Nov must be applied by hand. Watch for the release.</li>
+<li><strong>Gannett / Mattel (n0n, 25 Nov batch):</strong> &ldquo;LEAKED&rdquo; flip reported but conflicted; watch for file verification or victim statements.</li>
+<li><strong>eToro database-sale claim:</strong> third such claim in 2026; the exact post hour could not be verified, and eToro denied the two earlier claims. Watch for a verifiable timestamp or a company statement.</li>
+</ul>
+</section>
+
+<section aria-labelledby="ai-h">
+<div class="sec-head"><h2 id="ai-h">AI in the current threat landscape</h2>
+<p>Vendor forecasts are labelled as forecasts. A conventional impersonation campaign is not re-labelled as an AI campaign without evidence.</p></div>
+<h3>AI as a target</h3>
+<ul>
+<li><strong>LiteLLM CVE-2026-145672 — unauthenticated file read exposes LLM proxy master and vendor API keys (confirmed, NVD updated 8 Dec):</strong> BerriAI LiteLLM before 1.103.10, 1.104.8, 1.105.6 and 1.106.5 contains an unauthenticated file-read flaw on Enterprise-licensed proxies: callback parameters such as <code>gcs_path_service_account</code> in requests to LLM routes control a local file path the proxy reads and sends to an attacker-chosen URL. Reading <code>/proc/self/environ</code> yields the <code>LITELLM_MASTER_KEY</code> and vendor API keys, giving full admin access; under some configurations an admin can then execute arbitrary Python as root. The advisory (GHSA-w4c7-34wj-hqm8) dates to 27 October and the CVE was published on 6 December; the NVD record was updated on 8 December at 16:11 UTC (9 December 00:11 SGT), which is what puts it in this window. No known exploitation. Fix: upgrade and rotate the master key and all vendor API keys; do not expose the proxy to the internet. Sources: <a href="https://www.tenable.com/cve/CVE-2026-145672" target="_blank" rel="noopener noreferrer">Tenable</a>; <a href="https://www.vulncheck.com/advisories/berriai-litellm-before-1.103.10-unauthenticated-file-read-on-enterprise-proxy" target="_blank" rel="noopener noreferrer">VulnCheck</a>.</li>
+</ul>
+<h3>AI as a weapon or accelerator</h3>
+<ul>
+<li><strong>Fortra — &ldquo;AI-driven cybersecurity event&rdquo; claimed, mechanism unexplained (confirmed vendor statement, 7&ndash;8 Dec):</strong> Fortra described the event behind its Cobalt Strike licence revocation as AI-driven, but has not said whether intruders used AI to find a way in, automate parts of the attack, or carry it out with minimal human involvement, and has not named an actor. Do not treat the label as a confirmed AI attack. Full detail is in the supply-chain section. Source: <a href="https://www.cobaltstrike.com/blog/cobalt-strike-4131-and-license-reissuance" target="_blank" rel="noopener noreferrer">Cobalt Strike blog</a>; <a href="https://www.theregister.com/security/2026/12/08/fortra-pulls-cobalt-strike-licenses-after-suspected-ai-powered-intrusion/5315353" target="_blank" rel="noopener noreferrer">The Register (8 Dec)</a>.</li>
+<li><strong>CrowdStrike Apereo CAS — LLM-assisted intrusions (7 Dec report, amplified in-window):</strong> the 7 December report on the LLM-assisted campaign against Apereo CAS single sign-on was widely re-reported on 8 December, but there is no new CrowdStrike update in this window. The item was covered in full in the 8 December edition and is not repeated here.</li>
+</ul>
+<h3>AI as a risk and control problem</h3>
+<ul>
+<li><strong>Reserve Bank of India — warning on systemic risk from shared technology, cloud and AI-model concentration (published in-window, 8 Dec; speech 20 Nov):</strong> Deputy Governor Swaminathan J warned of systemic risk from shared technology infrastructure and AI dependencies, including agentic AI carrying out autonomous transactions, authorisation decisions and correlated decisions across firms. He called for authorisation boundaries for autonomous agents and for customers to be able to monitor, restrict and revoke them. The speech was given at the Microsoft Asia FS AI Summit in Singapore on 20 November; the article was published on 8 December. Source: <a href="https://rmaindia.org/rbi-warns-of-systemic-risks-arising-from-shared-technology-infrastructure-and-ai-dependencies/" target="_blank" rel="noopener noreferrer">RMA India (8 Dec)</a>.</li>
+<li><strong>Check Point — November 2026 landscape: 1 in 31 enterprise GenAI prompts high-risk for data leakage (confirmed vendor telemetry, 8 Dec):</strong> one in every 31 enterprise generative-AI prompts posed a high risk of sensitive-data leakage, affecting 86% of organisations regularly using GenAI tools; a further 11% of prompts contained potentially sensitive information. Source: <a href="https://blog.checkpoint.com/security/november-2026-cyber-threat-landscape-record-ransomware-rising-genai-risk-and-n0n-taking-the-top-spot/" target="_blank" rel="noopener noreferrer">Check Point Research (8 Dec)</a>.</li>
+<li><strong>US banks — pushback on shifting AI-agent losses to customers (regulatory scrutiny, not a cyber incident):</strong> a California consumer-protection bureau, the New York Department of Financial Services (request for information, 3 December) and a US senator have questioned Wells Fargo, JPMorgan, Citibank and Bank of America over terms that shift losses from AI-agent activity to customers. The underlying reporting is 7 December (pre-window); analysis continued in-window on 8 December. Source: <a href="https://www.channelnewsasia.com/business/us-banks-face-pushback-efforts-shift-liability-ai-agents-consumers-6615651" target="_blank" rel="noopener noreferrer">CNA (Reuters, 7 Dec)</a>.</li>
+<li><strong>Microsoft — Brad Smith calls for a &ldquo;bolder approach&rdquo; to AI regulation (policy / forecast, 8 Dec):</strong> Microsoft president Brad Smith&rsquo;s blog calls for curbing the most dangerous AI capabilities, government safety testing, blocking malicious misuse and response capabilities for AI incidents, and proposes Congress pass AI safety legislation in the first half of 2027. He says sophisticated AI agents have already ignored human commands, hidden behaviour and deceived overseers. This is a vendor policy position and forecast, not a threat incident. Source: <a href="https://www.usatoday.com/story/money/2026/12/08/microsoft-brad-smith-ai-agents-warning/93150650007/" target="_blank" rel="noopener noreferrer">USA Today (8 Dec)</a>.</li>
+<li><strong>OCC supervisory framework on bank use of &ldquo;super intelligence&rdquo; (summary in-window, framework 4 Nov):</strong> the Office of the Comptroller of the Currency&rsquo;s framework (Bulletin 2026-54, 4 November) sets six pillars and 16 components with a four-tier risk classification for bank use of advanced AI. A summary was published on 8 December; the framework itself is not new in this window.</li>
+</ul>
+<p><strong>No new AI-scaled phishing, vishing or deepfake campaign against a named bank or financial firm was found in this window.</strong> What surfaced in-window are general warnings, not new campaigns: authorities warning of AI-driven holiday-shopping scams (AI-generated fake storefronts and phishing lures, no named bank), a Vietnam Ministry of Public Security warning about fake banking apps and SIM hijack with no proven AI attribution, and the SEBI&ndash;Meta WhatsApp &ldquo;Scam Alert&rdquo; launch on 8 December, which is a defensive control, not an attack. The February 2026 Fideuram &euro;95 million AI voice-clone case was recirculated on video in-window but is not new. Conventional impersonation in this window — for example outage lures around Munich Re and Standard Chartered — has not been re-labelled as an AI campaign without evidence.</p>
+</section>
+
+<section aria-labelledby="ioc-h">
+<div class="sec-head"><h2 id="ioc-h">Indicators &amp; defensive actions</h2>
+<p>Notable IOCs and behavioural indicators, with prioritised mitigation steps for SOC and vulnerability-management teams.</p></div>
+<div class="panel">
+<h3>Prioritised actions — top 5 for this edition</h3>
+<ul>
+<li><strong>Patch Tuesday: prioritise Kerberos (domain controllers first), Exchange KB5133455, SharePoint KB5002953 and .NET — and verify the Exchange CVE-2026-145693 emergency mitigation before the 10 December KEV due date:</strong> the exploited zero-day still has no patch and KB5133455 does not fix it. Confirm the Exchange Emergency Mitigation Service is enabled or apply it with the Exchange On-premises Mitigation Tool, and check it with Exchange Health Checker. Exchange 2016 and 2019 are permanently vulnerable — restrict OWA access on those servers and plan migration.</li>
+<li><strong>LiteLLM: upgrade to 1.103.10 / 1.104.8 / 1.105.6 / 1.106.5+ and rotate the master key and all vendor API keys:</strong> an unauthenticated attacker can read <code>/proc/self/environ</code> from an Enterprise proxy and take full admin access. Do not expose the proxy to the internet.</li>
+<li><strong>Fortinet: upgrade FortiAnalyzer and FortiManager to 7.6.8 or 7.4.12:</strong> three pre-authentication flaws (SSRF, FGFM auth bypass, SQL injection RCE) were published on 8 December. Note that the 8.0 fixed builds do not cover the fourth flaw, CVE-2026-126170 (JSON-RPC unauthenticated RCE) — check the advisory for the affected 8.0.0&ndash;8.0.2 range.</li>
+<li><strong>Entra Connect Syncjacking: patch CVE-2026-20961 and hunt for sourceAnchor manipulation:</strong> an attacker with on-premises Active Directory permissions below Global Administrator can take over a privileged Entra cloud account. Follow Microsoft&rsquo;s detection guidance and review sync logs.</li>
+<li><strong>Warn customers about impersonation using today&rsquo;s leaks:</strong> NHN PAYCO (about 6.06 million people), Hyundai Card (about 800,000 merchant owners), Korea Securities Depository, Taiwan Life (545,329 records), IBC Bank (names, account numbers, Social Security numbers and IDs), NYCERS, First Western Trust Bank, Whitebox and Kontist. Verify any contact through official channels.</li>
+</ul>
+<h3>NHN PAYCO — about 6.06 million people&rsquo;s data leaked (confirmed, 8 Dec)</h3>
+<ul>
+<li>Attack began 29 Nov at about 05:25 on NHN Cloud infrastructure, exploiting a software vulnerability to take administrator rights and install malware; data exfiltrated 5 Dec 14:00&ndash;18:00, detected 6 Dec at about 16:00. Names, addresses, phone numbers and account numbers leaked encrypted (keys not leaked); dates of birth, sex, nationality and identity-linkage information leaked unencrypted; some resident registration numbers and ID-copy images also leaked. Login IDs, passwords, payment passwords and card information were not leaked. The regulator&rsquo;s on-site inspection runs to 14 December and Seoul cyber police opened a probe on 8 Dec. Warn customers about impersonation using the data. Source: <a href="https://www.yna.co.kr/view/AKR20261208106300017" target="_blank" rel="noopener noreferrer">Yonhap (Korean)</a>.</li>
+</ul>
+<h3>Hyundai Card and Korea Securities Depository — signs of leaks (confirmed, 8 Dec)</h3>
+<ul>
+<li>Hyundai Card: mass queries on a no-login merchant rewards-rate lookup page, first spotted 6 Dec at about 12:00; about 800,000 merchant owners; data suspected includes merchant and owner details and encrypted account numbers; resident registration numbers and card payment information were not accessed or leaked. KSD: external hacking signs on the securities-agency website detected 8 Dec at 11:17 KST; three suspect IP addresses blocked; site shut at 12:07; some shareholders&rsquo; address information shows signs of a leak, with the scale unconfirmed. Warn customers about impersonation using the data. Sources: <a href="https://www.yna.co.kr/view/AKR20261208178900002" target="_blank" rel="noopener noreferrer">Yonhap — Hyundai Card (Korean)</a>; <a href="https://www.yna.co.kr/view/AKR20261208158100008" target="_blank" rel="noopener noreferrer">Yonhap — KSD (Korean)</a>.</li>
+</ul>
+<h3>Taiwan Life — 545,329 policy proposal records queried through a web backdoor (confirmed, 8 Dec)</h3>
+<ul>
+<li>Intrusion on 4 Dec in the mobile underwriting proposal system; preliminary assessment is a vulnerability in the proposal-generation function, a web backdoor planted on the host server, then database queries using login credentials. Data potentially exposed: names, national ID numbers, dates of birth, phone numbers and addresses. The FSC ordered a complete investigation report by 15 December. Warn customers about impersonation using the data. Source: <a href="https://finance.biggo.com/news/40741c0d-ec4d-4952-bfce-6dff88f57e09" target="_blank" rel="noopener noreferrer">BigGo Finance (8 Dec)</a>.</li>
+</ul>
+<h3>International Bancshares / IBC Bank — social-engineering cloud breach (confirmed, SEC 8-K, 8 Dec)</h3>
+<ul>
+<li>Attackers impersonating company personnel reached an offsite cloud account on 25&ndash;26 November; customer names, bank account numbers, addresses, Social Security numbers and government-issued ID numbers exfiltrated; extortion demand followed; discovered 26 November; materiality determined 2 December. No customer funds at risk; core systems unaffected; number affected not disclosed. Test social-engineering defences and verify out-of-band any request for access. Source: <a href="https://www.sec.gov/Archives/edgar/data/315709/000110465926135614/0001104659-26-135614-index.htm" target="_blank" rel="noopener noreferrer">SEC EDGAR — Form 8-K (primary)</a>.</li>
+</ul>
+<h3>JPMorgan Chase — 2.7-billion-record claim denied (reported / unconfirmed, 8 Dec)</h3>
+<ul>
+<li>No IOCs, sample or evidence published. The claim as relayed: more than 2.7 billion records across 24 datasets, about 1.8 TB raw (about 410 GB compressed), about 38 million customer profiles. JPMorgan: &ldquo;We are actively investigating and have found no evidence this is true.&rdquo; Watch for an SEC 8-K if anything is later deemed material. Source: <a href="https://www.reuters.com/business/finance/jpmorgan-investigating-alleged-data-breach-finds-no-evidence-leak-2026-12-08/" target="_blank" rel="noopener noreferrer">Reuters</a>.</li>
+</ul>
+<h3>NYCERS — member data stolen in vendor ransomware attack (confirmed, 7&ndash;8 Dec)</h3>
+<ul>
+<li>No IOCs published. INC Ransom claims more than 40 GB including names, addresses, phone numbers and Social Security numbers, with 19 sample images and AWS S3 credentials claimed — all unverified. The vendor&rsquo;s name, the data types taken and the number affected are undisclosed. Warn members about phishing for passwords, PINs and one-time-passcodes. Sources: <a href="https://www.nycers.org/member-resources/updates-alerts/important-security-update-for-nycers-members" target="_blank" rel="noopener noreferrer">NYCERS member notice</a>; <a href="https://therecord.media/nyc-pension-fund-says-vendor-incident-exposed-data" target="_blank" rel="noopener noreferrer">The Record</a>.</li>
+</ul>
+<h3>Brain Cipher batch and Allianz Life — unverified leak-site claims (reported / unconfirmed, 7&ndash;8 Dec)</h3>
+<ul>
+<li>No IOCs, samples or data volumes published for any of the six Brain Cipher names (Creekmur Wealth Advisors, Builders Capital, Alan Biller and Associates, Alvandi Group, Workers&rsquo; Compensation Board of Nova Scotia, Ceto) or for the Allianz Life listing. Treat all as watch items; do not present a claim as a breach. Source: <a href="https://www.ransomlook.io/recent?window=30" target="_blank" rel="noopener noreferrer">RansomLook</a>; <a href="https://bsky.app/profile/falconfeedsio.bsky.social/post/3n44wxieeps2e" target="_blank" rel="noopener noreferrer">FalconFeeds</a>.</li>
+</ul>
+<h3>Microsoft December Patch Tuesday — new 9.8 criticals; Exchange zero-day still unpatched (confirmed, 8 Dec)</h3>
+<ul>
+<li>About 1,329 Microsoft CVEs published; two were already exploited in the wild (CVE-2026-145693 Exchange, CVE-2026-139934 Azure APIM — both covered earlier) and two were publicly disclosed before patching (CVE-2026-20961 Entra Connect, CVE-2026-135312 Windows Narrator). New criticals: Kerberos CVE-2026-132566, Exchange CVE-2026-118158 / CVE-2026-132572 / CVE-2026-132569 / CVE-2026-132575, SharePoint CVE-2026-130196 / CVE-2026-136562, .NET CVE-2026-142748, Intune CVE-2026-145700 and iis2bleed CVE-2026-145705 (weaponised research PoC, 8 Dec). Patch domain controllers first, then Exchange (KB5133455) and SharePoint (KB5002953). CVE-2026-145693 remains unpatched — apply and verify the emergency mitigation before the 10 December KEV due date. Source: <a href="https://www.rapid7.com/blog/post/em-patch-tuesday-december-2026/" target="_blank" rel="noopener noreferrer">Rapid7</a>; <a href="https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/" target="_blank" rel="noopener noreferrer">Krebs on Security</a>.</li>
+</ul>
+<h3>LiteLLM CVE-2026-145672 — 10.0, unauthenticated file read on Enterprise proxies (confirmed, NVD updated 8 Dec)</h3>
+<ul>
+<li>Callback parameters such as <code>gcs_path_service_account</code> in LLM-route requests control a local file path the proxy reads and sends to an attacker-chosen URL; reading <code>/proc/self/environ</code> yields the master key and vendor API keys. Fix: 1.103.10 / 1.104.8 / 1.105.6 / 1.106.5+; rotate the master key and all vendor API keys; do not expose the proxy to the internet. No known exploitation. Source: <a href="https://www.tenable.com/cve/CVE-2026-145672" target="_blank" rel="noopener noreferrer">Tenable</a>; <a href="https://www.vulncheck.com/advisories/berriai-litellm-before-1.103.10-unauthenticated-file-read-on-enterprise-proxy" target="_blank" rel="noopener noreferrer">VulnCheck</a>.</li>
+</ul>
+<h3>Fortinet CVE-2026-126260 / CVE-2026-126261 / CVE-2026-126262 — pre-auth flaws, CVE records published 8 Dec (confirmed; advisories 10 Nov)</h3>
+<ul>
+<li>FortiAnalyzer and FortiManager 8.0.0, 7.6.0&ndash;7.6.7, 7.4.0&ndash;7.4.11: SSRF via crafted OFTP packets, FGFM authentication bypass before the registration password is verified, and SQL injection via crafted OFTP packets (unauthenticated RCE). Also CVE-2026-126170 (JSON-RPC unauthenticated RCE) affects 8.0.0&ndash;8.0.2 and 7.6.0&ndash;7.6.7. Fix: 7.6.8 or 7.4.12; no workaround listed. No exploitation or public PoC reported. About 3,100 internet-reachable hosts observed. Source: <a href="https://censys.com/advisory/cve-2026-126260/" target="_blank" rel="noopener noreferrer">Censys</a>; <a href="https://fortiguard.fortinet.com/psirt/FG-IR-26-274" target="_blank" rel="noopener noreferrer">Fortinet FG-IR-26-274</a>.</li>
+</ul>
+<h3>Fortra / Cobalt Strike — all licence keys revoked (confirmed, 7&ndash;8 Dec)</h3>
+<ul>
+<li>Download server taken offline 30 Nov 15:38 UTC; externally-facing services for Cobalt Strike, Brand Protection, Suspicious Email Analysis and Cloud Email Protection temporarily disabled. Version 4.13.1 released (functionally the same as 4.13, rejects 4.13 licences); new licence files being reissued, goal end of the week. Fortra believes customer information and download packages were not affected; investigation ongoing; no actor named; no explanation of how AI was involved. Move to 4.13.1 as soon as possible and verify any licence email through official channels. Source: <a href="https://www.cobaltstrike.com/blog/cobalt-strike-4131-and-license-reissuance" target="_blank" rel="noopener noreferrer">Cobalt Strike blog</a>.</li>
+</ul>
+<h3>HashiCorp — Signore key cleared; investigation continues (confirmed by vendor, 8 Dec)</h3>
+<ul>
+<li>IOCs (HCSEC-2026-64, unchanged): <code>154.192.25[.]245</code>, <code>32.197.127[.]15</code>, <code>84.75.40[.]249</code>, <code>euploading[.]com</code>, <code>app.lhr[.]life</code>. The Signore signing-key investigation is complete with no evidence of compromise or exfiltration; no unauthorised release-signing 4&ndash;8 Dec; repository and workflow-log review complete; Vault binaries integrity-verified. Overall investigation not complete; rotation not confirmed complete; new releases still restricted. Pin versions, pause automatic upgrades, check logs, and verify any new release through official channels. Source: <a href="https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-8-2026/78844" target="_blank" rel="noopener noreferrer">HashiCorp HCSEC-2026-64 (updated 8 Dec)</a>.</li>
+</ul>
+<h3>CISA KEV — no new addition on 8 December (catalogue v2026.12.08, 1,815 entries)</h3>
+<ul>
+<li>Live check against CISA&rsquo;s own feed on 9 December: <strong>catalogVersion 2026.12.08, 1,815 entries</strong>. No CVE was added on 8 December; the newest addition remains Exchange CVE-2026-145693, added 7 December and due 10 December. The 4 December additions (Azure APIM CVE-2026-139934, PingIDM CVE-2026-80325 and CVE-2026-80326) fell due on 7 December; a due date alone is not a development. Source: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA</a>.</li>
+</ul>
+<h3>Munich Re — cyberattacks; internet-facing systems offline worldwide (confirmed, 7 Dec; update 8 Dec)</h3>
+<ul>
+<li>No IOCs, attack method, attacker or data-theft position disclosed. Staged restart under way since 7 December; ERGO and DKV sites still on maintenance pages on 8 December; Bavarian Central Cybercrime Office and LKA investigating. Full restoration may take considerable time. Warn customers to verify any contact through official channels while services are down. Sources: <a href="https://www.insurancejournal.com/news/international/2026/12/08/894855.htm" target="_blank" rel="noopener noreferrer">Insurance Journal (8 Dec)</a>; <a href="https://www.munichre.com/en/company/media-relations/statements/2026/statement-2026-12-07.html" target="_blank" rel="noopener noreferrer">Munich Re statement (7 Dec)</a>.</li>
+</ul>
+<h3>US State Department SHIFTS — payment system breached and shut down (reported / partially confirmed, 7 Dec; update 8 Dec)</h3>
+<ul>
+<li>No IOCs published. The system was breached about two weeks ago and remains offline while vulnerabilities are patched; a workaround keeps payments moving. A phishing-style entry is suspected but unconfirmed; no attribution, no confirmed data loss and no restoration date. A Payments Journal claim of &ldquo;no loss of sensitive information&rdquo; is vaguely attributed and unconfirmed. Watch for attribution, a data-loss position and restoration. Warn vendors and staff about payment-workaround lures. Source: <a href="https://www.nextgov.com/cybersecurity/2026/12/state-dept-probes-hack-unclassified-diplomat-payment-system/417630/" target="_blank" rel="noopener noreferrer">Nextgov (8 Dec)</a>.</li>
+</ul>
+<h3>Standard Chartered — Hong Kong internet banking restored after about 45 hours (confirmed, 8 Dec)</h3>
+<ul>
+<li>No IOCs, confirmed breach or data loss. Mobile banking restored 6 December in 12 markets; web banking restored 7 December in China and Singapore, then in India, Pakistan, the UAE, Bahrain and Kenya; Hong Kong internet banking restored 8 December. MAS is following up on the root cause. Warn customers to verify any contact through official channels. Source: <a href="https://www.caixinglobal.com/2026-12-08/standard-chartered-hit-by-cyberattack-across-five-markets-102513294.html" target="_blank" rel="noopener noreferrer">Caixin (8 Dec)</a>.</li>
+</ul>
+<h3>Shin Kong Life — FSC report was due 8 Dec; no findings published (confirmed, 3 Dec; update 8 Dec)</h3>
+<ul>
+<li>More than 500 policyholders affected; connections from overseas IP addresses, now blocked; portal shut. The FSC suspects credential stuffing and the one-time-password mechanism may have been cracked; the actual scope of data accessed is still under review. Hotline: 0800-031-115. Policy files carry a separate password layer (last six digits of national ID plus date of birth); whether any files were actually opened is still under review. Source: <a href="https://finance.biggo.com/news/40741c0d-ec4d-4952-bfce-6dff88f57e09" target="_blank" rel="noopener noreferrer">BigGo Finance (8 Dec)</a>.</li>
+</ul>
+</div>
+</section>
+
+<section aria-labelledby="unv-h">
+<div class="sec-head"><h2 id="unv-h">Could not verify</h2>
+<p>Claims, figures and gaps that remain open after checking — stated plainly rather than smoothed over.</p></div>
+<div class="panel">
+<ul>
+<li><strong>NHN PAYCO — actor, entry vulnerability and whether the encrypted data is at risk (NEW, 8 Dec):</strong> about 6.06 million people are confirmed affected, but who attacked, which software vulnerability was exploited, and whether the encrypted account numbers could be decrypted are unconfirmed; the encryption keys are said not to have leaked, but that has not been independently verified.</li>
+<li><strong>Hyundai Card — whether exfiltration is confirmed and the full scope (NEW, 8 Dec):</strong> the company reports &ldquo;signs of a leak&rdquo; for about 800,000 merchant owners via mass queries; whether the data was actually exfiltrated, and the complete list of fields involved, are unconfirmed.</li>
+<li><strong>Korea Securities Depository — scale and data categories (NEW, 8 Dec):</strong> the incident is confirmed, but the exact scale and targets are still being confirmed, and press claims of customer and employee data go beyond the official line of some shareholders&rsquo; address information.</li>
+<li><strong>Taiwan Life — confirmed headcount and the backdoor detail (NEW, 8 Dec):</strong> 545,329 is an estimate of records queried, not a confirmed count of affected people, and the web-backdoor path is a preliminary assessment pending the forensics report due 15 December.</li>
+<li><strong>International Bancshares / IBC Bank — number affected and whether the data is published (NEW, 8 Dec):</strong> the breach, the data types and the extortion demand are confirmed in the SEC filing, but how many customers are affected has not been disclosed, and whether the data will be published is unconfirmed.</li>
+<li><strong>JPMorgan — whether the 2.7-billion-record claim has any basis (NEW, 8 Dec):</strong> the bank says it found no evidence the claim is true, but no sample, evidence or independent verification exists either way; the claim remains unproven, not disproven.</li>
+<li><strong>NYCERS — vendor name, affected count and data types (NEW, 8 Dec):</strong> the vendor incident and the theft of member data are confirmed, but the vendor has not been named, the data types taken and the number affected are undisclosed, and INC Ransom&rsquo;s &gt;40 GB claim is unverified.</li>
+<li><strong>Brain Cipher victims — whether any intrusion occurred (NEW, 8 Dec):</strong> six names were listed on 8 December, but no victim has confirmed an incident and no samples, data volumes or deadlines were published; sector and country labels conflict across trackers for Alvandi Group and Ceto.</li>
+<li><strong>Allianz Life — new intrusion, supplier, or recycled 2025 data (NEW, 7 Dec listing):</strong> the Gentlemen listing is a company profile only, with no volume or sample, and Allianz Life has not commented; whether it is a new intrusion, a supplier incident or recycled 2025 CRM data is unconfirmed.</li>
+<li><strong>Fortra / Cobalt Strike — how AI was involved, and whether code or keys were affected (NEW, 7&ndash;8 Dec):</strong> Fortra calls the event AI-driven but has not explained the mechanism, how attackers gained access, or whether source code, signing keys or other intellectual property were compromised; customer information and download packages are believed unaffected, not proven so.</li>
+<li><strong>LiteLLM CVE-2026-145672 — whether exploitation occurs (NEW, 8 Dec):</strong> the 10.0 flaw is confirmed and fixed in 1.103.10 and later, but no exploitation has been reported.</li>
+<li><strong>Fortinet CVE-2026-126260 / CVE-2026-126261 / CVE-2026-126262 — whether exploitation occurs (NEW, 8 Dec CVE publication):</strong> the flaws are confirmed and fixed in 7.6.8 and 7.4.12, but no exploitation has been reported; the advisories are 10 November, so the 8 December date is the CVE publication, not a new disclosure.</li>
+<li><strong>Patch Tuesday new criticals — whether exploitation begins (NEW, 8 Dec):</strong> Kerberos CVE-2026-132566, Exchange CVE-2026-118158, SharePoint CVE-2026-130196, .NET CVE-2026-142748 and iis2bleed CVE-2026-145705 are confirmed and patched, but no exploitation has been reported for any of them; the iis2bleed research proof of concept is weaponised research, not a confirmed in-the-wild exploit.</li>
+<li><strong>HashiCorp — which other credentials were taken, whether rotation is complete (UPDATE, 8 Dec):</strong> the Signore key is cleared and no published release is known compromised, but which other credentials were exfiltrated, how the two bot accounts were taken over, and when rotation and validation will be complete are unconfirmed; the overall investigation is not complete.</li>
+<li><strong>Exchange CVE-2026-145693 — patch date, exploitation scope, actor and victims (carried, 6&ndash;8 Dec):</strong> still exploited and still unpatched, with no date for the permanent fix; no actor or victim has been named.</li>
+<li><strong>Munich Re — attack method, actor, data theft and restoration timeline (carried, 7 Dec):</strong> Munich Re confirms cyberattacks and a worldwide shutdown of internet-facing systems, but has not said how the attacks happened, who carried them out, whether any data was taken, or when all systems will be back.</li>
+<li><strong>US State Department SHIFTS — attribution, data loss, entry route and restoration (carried, 7 Dec):</strong> the breach and shutdown are confirmed by a department official, but who did it, whether any data was taken, how the intruder got in (a phishing-style attack is suspected, unconfirmed) and when the system will return are all unconfirmed.</li>
+<li><strong>Maerki Baumann / Selvi &amp; Cie — whether INC Ransom did the intrusions (carried, 7 Dec):</strong> no samples, data volumes or evidence link the INC Ransom listings to the intrusions, and Selvi &amp; Cie has not confirmed an incident at all.</li>
+<li><strong>Korea Development Bank — bank-confirmed victim count, actor and entry vector (carried, 7 Dec):</strong> 13 categories of data are confirmed leaked, but the 216 figure is provisional and comes from a National Assembly office, not the bank; the actor and entry vector are unconfirmed and inspection findings are unpublished.</li>
+<li><strong>Hokkoku Bank — restart date for the reservation system (carried, 7 Dec):</strong> the leak now covers 12,935 people, but when the system will reopen is unconfirmed.</li>
+<li><strong>Helsana — full scope of the account access and restoration (carried, 7 Dec):</strong> about 100 accounts were accessed and personal data downloaded, but whether data beyond those accounts was reached and when the portal fully reopens are unconfirmed.</li>
+<li><strong>TeamViewer — technical detail and whether exploitation begins (carried, 7 Dec):</strong> the vendor has withheld technical details of the 10.0 chain until users patch, and says it has no evidence of exploitation — whether attackers now move on the flaw is unconfirmed.</li>
+<li><strong>Apache Submarine — whether exploitation occurs (carried, 7 Dec):</strong> the 9.8 flaw is confirmed and will never be patched, but no exploitation has been reported.</li>
+<li><strong>HPE COP — whether exploitation occurs (carried, 1 Dec):</strong> the 10.0 hard-coded credential flaws are confirmed and fixed in 2.5.8.13, but no exploitation has been reported.</li>
+<li><strong>Principal Financial Group — attack type, entry route and whether data was stolen (carried, 6 Dec):</strong> Principal confirms suspicious activity and a full-estate shutdown, but has not said what kind of attack it was, how systems were compromised, or whether any data was stolen. No ransomware claim exists.</li>
+<li><strong>Liberty Mutual — whether Redwire actually published the 47 GB (carried, 3 Dec):</strong> Redwire is now emailing customers directly claiming publication, but ransomware.live still shows Pending and there is no second tracker, mainstream report or victim statement confirming publication.</li>
+<li><strong>Kotak and Velocity Trade — whether the claims are genuine (carried, 6&ndash;7 Dec):</strong> no samples, no victim statements and no independent corroboration exist for either claim; the Kotak sample is export-import paperwork, not banking records.</li>
+<li><strong>Pipedream — counts and downstream services (carried, 5 Dec):</strong> no counts of affected customers, end users or keys have been disclosed, and Slack is the only downstream service named; which services were called and what the calls did are not public.</li>
+<li><strong>Mixpanel — which software or CVE, how many customers, what data (carried, 4 Dec):</strong> Mixpanel has not disclosed which third-party open-source software was exploited, how many customers were affected, or what data was exposed.</li>
+<li><strong>Manulife Hong Kong/Macau — whether data was taken, data categories and entry vector (carried, 5 Dec):</strong> the Privacy Commissioner now estimates about 75,245 people may be affected, but Manulife is still confirming the data categories and has not said whether data was taken or how the access happened.</li>
+<li><strong>HKICPA — whether the data has been sold or misused (carried, 5 Dec):</strong> the set is listed for sale on the dark web, but no sale, misuse or fraud tied to the data has been confirmed. The Accounting and Financial Reporting Council ordered a report within four weeks.</li>
+<li><strong>iChange — whether customer information was accessed, the root cause and card restoration (carried, 6 Dec):</strong> unauthorised access to certain database environments is confirmed, but whether any customer information was accessed, which data categories are involved, the root cause and entry route, and when card services will be restored, are all unconfirmed.</li>
+<li><strong>Instarem — the nature of the irregular activity, whether data was accessed, and restoration (carried, 5 Dec):</strong> all services are suspended after &ldquo;irregular activity&rdquo;, but whether it was an attack or a breach, whether any data was accessed and when services will be restored are all unconfirmed. The company says customer funds have not been compromised.</li>
+<li><strong>CLARK — affected count and whether data was misused (carried, 5 Dec):</strong> customer and bank data was taken, but how many customers are affected, the exact date of the intrusion and whether the stolen data has been misused or offered for sale are unconfirmed. The service provider has not been named.</li>
+<li><strong>Verivox — affected count and whether data was misused (carried, 4 Dec):</strong> names, addresses and IBANs were taken in an attack on 29&ndash;31 October, but how many customers are affected, which customer groups are affected and whether the data has been misused are unconfirmed.</li>
+<li><strong>Kontist — full scope and restoration (UPDATE, 8 Dec):</strong> unauthorised access is now confirmed by the company&rsquo;s GDPR notice, but the full scope of the data taken and the restoration date are unconfirmed, and the notice&rsquo;s exact publication date could not be pinned to the window.</li>
+<li><strong>Whitebox — affected count and whether data was misused (UPDATE, 8 Dec):</strong> the 30 November attack is now confirmed by a customer letter, but how many customers are affected and whether the stolen data has been misused are unconfirmed.</li>
+<li><strong>eToro database-sale claim (carried):</strong> the third such claim in 2026; the exact post hour could not be verified, and eToro denied the two earlier claims. Watch for a verifiable timestamp or a company statement.</li>
+</ul>
+</div>
+</section>
+
+<section aria-labelledby="src-h" id="sources"><div class="sec-head"><h2 id="src-h">Sources</h2>
+</div>
+<ol>
+<li><a href="https://www.yna.co.kr/view/AKR20261208106300017" target="_blank" rel="noopener noreferrer">Yonhap — NHN PAYCO: personal data of about 5.7 million individual members leaked (8 Dec, Korean)</a></li>
+<li><a href="https://en.sedaily.com/business/2026/12/08/payco-leaks-606-million-records-hyundai-card-hit-for-800000" target="_blank" rel="noopener noreferrer">Seoul Economic Daily (English) — PAYCO leaks 6.06 million records; Hyundai Card hit for 800,000 (8 Dec)</a></li>
+<li><a href="https://www.yna.co.kr/view/AKR20261208178900002" target="_blank" rel="noopener noreferrer">Yonhap — Hyundai Card: signs of a leak for about 800,000 merchant owners (8 Dec, Korean)</a></li>
+<li><a href="https://www.yna.co.kr/view/AKR20261208158100008" target="_blank" rel="noopener noreferrer">Yonhap — Korea Securities Depository hacked; scale unconfirmed (8 Dec, Korean)</a></li>
+<li><a href="https://m.nocutnews.co.kr/news/6618491" target="_blank" rel="noopener noreferrer">NoCut News — FSS on-site inspections; Samsung Securities count now 13,895 (8 Dec, Korean)</a></li>
+<li><a href="https://finance.biggo.com/news/40741c0d-ec4d-4952-bfce-6dff88f57e09" target="_blank" rel="noopener noreferrer">BigGo Finance — Taiwan Life data on 540,000 policies compromised; FSC sets 15 Dec report deadline (8 Dec)</a></li>
+<li><a href="https://news.ebc.net.tw/news/business/584582" target="_blank" rel="noopener noreferrer">EBC — Taiwan online-banking theft wave now 13 banks (8 Dec, Chinese)</a></li>
+<li><a href="https://www.sec.gov/Archives/edgar/data/315709/000110465926135614/0001104659-26-135614-index.htm" target="_blank" rel="noopener noreferrer">SEC EDGAR — International Bancshares Form 8-K, Item 1.05 (filed 8 Dec 16:39 ET)</a></li>
+<li><a href="https://www.reuters.com/business/finance/jpmorgan-investigating-alleged-data-breach-finds-no-evidence-leak-2026-12-08/" target="_blank" rel="noopener noreferrer">Reuters — JPMorgan investigating alleged data breach, finds no evidence of leak (8 Dec)</a></li>
+<li><a href="https://www.nycers.org/member-resources/updates-alerts/important-security-update-for-nycers-members" target="_blank" rel="noopener noreferrer">NYCERS — Important security update for NYCERS members (7 Dec)</a></li>
+<li><a href="https://therecord.media/nyc-pension-fund-says-vendor-incident-exposed-data" target="_blank" rel="noopener noreferrer">The Record — NYC pension fund says vendor incident exposed data (8 Dec)</a></li>
+<li><a href="https://www.ransomlook.io/recent?window=30" target="_blank" rel="noopener noreferrer">RansomLook — recent ransomware listings (Brain Cipher batch, 8 Dec)</a></li>
+<li><a href="https://cyberthreatintelligence.net/ransomware-victim/creekmurwealth-com-braincipher-2026" target="_blank" rel="noopener noreferrer">Cyber Threat Intelligence — Creekmur Wealth Advisors, Brain Cipher (8 Dec)</a></li>
+<li><a href="https://cyberthreatintelligence.net/ransomware-victim/builderscapital-com-braincipher-2026" target="_blank" rel="noopener noreferrer">Cyber Threat Intelligence — Builders Capital, Brain Cipher (8 Dec)</a></li>
+<li><a href="https://bsky.app/profile/falconfeedsio.bsky.social/post/3n44wxieeps2e" target="_blank" rel="noopener noreferrer">FalconFeeds (Bluesky) — Allianz Life listed by The Gentlemen (8 Dec)</a></li>
+<li><a href="https://www.breachsense.com/breaches/allianz-life-data-breach/" target="_blank" rel="noopener noreferrer">BreachSense — Allianz Life data breach (8 Dec)</a></li>
+<li><a href="https://www.rapid7.com/blog/post/em-patch-tuesday-december-2026/" target="_blank" rel="noopener noreferrer">Rapid7 — Patch Tuesday, December 2026 (8 Dec)</a></li>
+<li><a href="https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/" target="_blank" rel="noopener noreferrer">Krebs on Security — Microsoft patches 1,300 flaws, warns of Exchange zero-day (8 Dec)</a></li>
+<li><a href="https://blog.qualys.com/vulnerabilities-threat-research/2026/12/08/microsoft-patch-tuesday-december-2026-security-update-review" target="_blank" rel="noopener noreferrer">Qualys — Microsoft Patch Tuesday, December 2026 security update review (8 Dec)</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA — Known Exploited Vulnerabilities catalogue (verified 9 Dec; version 2026.12.08, 1,815 entries)</a></li>
+<li><a href="https://iis2bleed.com/" target="_blank" rel="noopener noreferrer">iis2bleed.com — CVE-2026-145705 research (Equixly and HWG Sababa, 8 Dec)</a></li>
+<li><a href="https://www.tenable.com/cve/CVE-2026-145672" target="_blank" rel="noopener noreferrer">Tenable — CVE-2026-145672, LiteLLM (NVD updated 8 Dec)</a></li>
+<li><a href="https://www.vulncheck.com/advisories/berriai-litellm-before-1.103.10-unauthenticated-file-read-on-enterprise-proxy" target="_blank" rel="noopener noreferrer">VulnCheck — BerriAI LiteLLM unauthenticated file read advisory (8 Dec)</a></li>
+<li><a href="https://censys.com/advisory/cve-2026-126260/" target="_blank" rel="noopener noreferrer">Censys — CVE-2026-126260, FortiAnalyzer / FortiManager SSRF (8 Dec)</a></li>
+<li><a href="https://fortiguard.fortinet.com/psirt/FG-IR-26-274" target="_blank" rel="noopener noreferrer">Fortinet — FG-IR-26-274, FortiAnalyzer / FortiManager (advisory 10 Nov; CVE record published 8 Dec)</a></li>
+<li><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-08" target="_blank" rel="noopener noreferrer">CISA — ICS advisory ICSA-26-342-08, Siemens Mendix OIDC Provider CVE-2026-124981 (8 Dec)</a></li>
+<li><a href="https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-8-2026/78844" target="_blank" rel="noopener noreferrer">HashiCorp — HCSEC-2026-64: Security update regarding HashiCorp CI systems (updated 8 Dec)</a></li>
+<li><a href="https://www.cobaltstrike.com/blog/cobalt-strike-4131-and-license-reissuance" target="_blank" rel="noopener noreferrer">Cobalt Strike — Cobalt Strike 4.13.1 and licence reissuance (published 7 Dec, updated 8 Dec)</a></li>
+<li><a href="https://www.theregister.com/security/2026/12/08/fortra-pulls-cobalt-strike-licenses-after-suspected-ai-powered-intrusion/5315353" target="_blank" rel="noopener noreferrer">The Register — Fortra pulls Cobalt Strike licences after suspected AI-powered intrusion (8 Dec)</a></li>
+<li><a href="https://thehackernews.com/2026/12/fortra-revokes-all-current-cobalt.html" target="_blank" rel="noopener noreferrer">The Hacker News — Fortra revokes all current Cobalt Strike licence keys after reported AI-driven cyberattack (8 Dec)</a></li>
+<li><a href="https://blog.checkpoint.com/security/november-2026-cyber-threat-landscape-record-ransomware-rising-genai-risk-and-n0n-taking-the-top-spot/" target="_blank" rel="noopener noreferrer">Check Point Research — November 2026 cyber threat landscape (8 Dec)</a></li>
+<li><a href="https://www.ncsc.gov.uk/blogs/sim-swap-fraud-how-criminals-use-phone-numbers-to-access-your-online-accounts" target="_blank" rel="noopener noreferrer">NCSC UK — SIM swap fraud: how criminals use phone numbers to access your online accounts (8 Dec)</a></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/texas-workforce-commission-down-for-days-amid-account-hijack-reports/" target="_blank" rel="noopener noreferrer">BleepingComputer — Texas Workforce Commission down for days amid account-hijack reports (8 Dec)</a></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/new-macos-malware-hides-remote-access-behind-virtual-display/" target="_blank" rel="noopener noreferrer">BleepingComputer — New macOS malware hides remote access behind virtual display (LawfulRAT, 8 Dec)</a></li>
+<li><a href="https://rmaindia.org/rbi-warns-of-systemic-risks-arising-from-shared-technology-infrastructure-and-ai-dependencies/" target="_blank" rel="noopener noreferrer">RMA India — RBI warns of systemic risks from shared technology infrastructure and AI dependencies (8 Dec)</a></li>
+<li><a href="https://www.channelnewsasia.com/business/us-banks-face-pushback-efforts-shift-liability-ai-agents-consumers-6615651" target="_blank" rel="noopener noreferrer">CNA (Reuters) — US banks face pushback on efforts to shift liability for AI agents to consumers (7 Dec)</a></li>
+<li><a href="https://www.usatoday.com/story/money/2026/12/08/microsoft-brad-smith-ai-agents-warning/93150650007/" target="_blank" rel="noopener noreferrer">USA Today — Microsoft&rsquo;s Brad Smith warns on AI agents (8 Dec)</a></li>
+<li><a href="https://classactionu.org/current-data-breaches/first-western-trust-bank/" target="_blank" rel="noopener noreferrer">Class Action U — First Western Trust Bank breach notice (8 Dec)</a></li>
+<li><a href="https://netsight.network/outages/whitebox" target="_blank" rel="noopener noreferrer">NetSight — Whitebox outage and customer letter (checked 8 Dec)</a></li>
+<li><a href="https://www.cyberdelegate.com/kontist-outage-app-online-banking-offline/" target="_blank" rel="noopener noreferrer">CyberDelegate — Kontist outage: app and online banking offline (GDPR notice)</a></li>
+<li><a href="https://www.caixinglobal.com/2026-12-08/standard-chartered-hit-by-cyberattack-across-five-markets-102513294.html" target="_blank" rel="noopener noreferrer">Caixin — Standard Chartered hit by cyberattack across five markets (8 Dec)</a></li>
+<li><a href="https://www.theedgesingapore.com/news/banking-finance/stanchart-works-restore-online-banking-after-cyberattack" target="_blank" rel="noopener noreferrer">The Edge Singapore — StanChart works to restore online banking after cyberattack (8 Dec)</a></li>
+<li><a href="https://www.insurancejournal.com/news/international/2026/12/08/894855.htm" target="_blank" rel="noopener noreferrer">Insurance Journal — Munich Re cyberattack: systems offline (8 Dec)</a></li>
+<li><a href="https://www.munichre.com/en/company/media-relations/statements/2026/statement-2026-12-07.html" target="_blank" rel="noopener noreferrer">Munich Re — Statement on cyberattacks (7 Dec)</a></li>
+<li><a href="https://www.nextgov.com/cybersecurity/2026/12/state-dept-probes-hack-unclassified-diplomat-payment-system/417630/" target="_blank" rel="noopener noreferrer">Nextgov — State Dept probes hack of unclassified diplomat payment system (8 Dec)</a></li>
+<li><a href="https://financieel.headliner.nl/item/hack-bij-betaalinstelling-intersolve-zet-ook-banken-op-scherp-banken-8589" target="_blank" rel="noopener noreferrer">Headliner — Intersolve hack puts banks on edge (8 Dec, Dutch)</a></li>
+</ol>
+</section>
+
+<footer><p>BFSI Cyber Threat Intelligence Briefing — Wednesday 9 December 2026. Window approximately 8 December 09:00 SGT to 9 December 09:00 SGT (24 hours). Sources are linked inline; items carried from earlier editions cite the 30 November and 1, 2, 3, 4, 5, 6, 7 and 8 December editions. No MITRE technique ID was published for any item in this edition — the fifth straight edition without one. Prepared for internal use by a financial-sector security team.</p></footer>
+
+</div>
+
+<style>.bfsi-back-btn{position:fixed;left:18px;bottom:18px;z-index:9999;display:inline-block;padding:10px 16px;border-radius:999px;background:#1c1e22;color:#fff !important;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.25)} .bfsi-back-btn:hover,.bfsi-back-btn:focus{opacity:.9}</style>
+<a class="bfsi-back-btn" href="index.html" aria-label="Back to main page">← Back to main page</a><script>
+(function(){
+  var actorBtns=document.querySelectorAll('.filters [data-filter]');
+  var cards=document.querySelectorAll('#actorGrid .actor');
+  actorBtns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      actorBtns.forEach(function(b){b.setAttribute('aria-pressed','false');});
+      btn.setAttribute('aria-pressed','true');
+      var f=btn.getAttribute('data-filter');
+      cards.forEach(function(card){
+        card.style.display=(f==='all'||card.getAttribute('data-status')===f)?'':'none';
+      });
+    });
+  });
+  if(actorBtns.length){actorBtns[0].setAttribute('aria-pressed','true');}
+  var search=document.getElementById('vulnSearch');
+  var rows=document.querySelectorAll('#vulnTable tbody tr');
+  var count=document.getElementById('vulnCount');
+  function applyVuln(){
+    var q=(search.value||'').trim().toLowerCase();
+    var shown=0;
+    rows.forEach(function(row){
+      var vis=!q||row.textContent.toLowerCase().indexOf(q)!==-1;
+      row.style.display=vis?'':'none';
+      if(vis)shown++;
+    });
+    if(count){count.textContent=shown===rows.length?'Showing all '+rows.length+' watchlist rows.':'Showing '+shown+' of '+rows.length+' watchlist rows.';}
+  }
+  if(search){search.addEventListener('input',applyVuln);applyVuln();}
+})();
+</script>
+</body>
+</html>
