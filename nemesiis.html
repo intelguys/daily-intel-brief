@@ -480,6 +480,29 @@ section > p { margin-bottom: 14px; }
   .upd-details:not([open]) .upd-hide { display: none; }
   .upd-details[open] .upd-show { display: none; }
 
+
+  /* ---- Uniform liquid column — every content block shares the wrap width (9 Dec 2026) ----
+     The page had several competing widths (prose 70ch/74ch, timeline 860px, footer 900px,
+     board/tables at 100% of a 1080px wrap), which left a staircase of different right
+     edges on desktop. These overrides put every block on the wrap's own width so the
+     column has one left edge and one right edge at every viewport. Nothing below changes
+     colours, fonts, themes, the sticky TOC, progress bar, collapsibles or print styles.
+     Table behaviour is untouched: .scroll keeps overflow-x: auto and table keeps
+     min-width: 560px, so wide tables scroll inside a full-width container. */
+  body { padding-left: 0; padding-right: 0; }
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding-inline: clamp(16px, 4vw, 32px);
+    box-sizing: border-box;
+  }
+  section > p, section > ul, section > ol,
+  p, ul, ol,
+  .lede, .subtitle, .timeline, .callout, .board, .scroll, .toc,
+  .bluf, .bluf li, .code, figure, figcaption, .paths, .upd-title,
+  footer, footer p {
+    max-width: 100%;
+  }
 </style>
 </head>
 <body>
