@@ -590,9 +590,9 @@ section > p { margin-bottom: 14px; }
 
   <header class="masthead">
     <div class="meta-row">
-      <span class="chip chip-crit">Critical &middot; no confirmed exploitation</span>
+      <span class="chip chip-crit">Critical &middot; exploitation reported</span>
       <span class="chip chip-mute">TLP:CLEAR</span>
-      <span>Compiled 9 Dec 2026 &middot; disclosed and patched 8 Dec &middot; reported to Microsoft 2 Dec &middot; not in CISA KEV (catalogue v2026.12.07, 1,815 entries) &middot; NVD record published 8 Dec 18:23 UTC</span>
+      <span>Compiled 9 Dec 2026 &middot; disclosed and patched 8 Dec &middot; reported to Microsoft 2 Dec &middot; not in CISA KEV (catalogue v2026.12.07, 1,815 entries) &middot; NVD record published 8 Dec 18:23 UTC &middot; full write-up published 9 Dec</span>
     </div>
     <h1>NemesIIS: <span class="nw">CVE-2026-142748</span></h1>
 
@@ -669,13 +669,13 @@ section > p { margin-bottom: 14px; }
       </div>
       <div class="tile">
         <div class="k">Exploited in the wild</div>
-        <div class="v">None confirmed</div>
-        <div class="n">Microsoft records Exploited: No &middot; no reports as of the morning of 9 Dec (SGT); Microsoft&rsquo;s assessment is &ldquo;Exploitation More Likely&rdquo;</div>
+        <div class="v">Reported 9 Dec</div>
+        <div class="n">GreyNoise records in-the-wild exploitation as of 23:24:59 UTC on 8 Dec (noted in Searchlight&rsquo;s 9 Dec write-up); its tracker reports probes from ExpressVPN exits &middot; Microsoft&rsquo;s 8 Dec advisory still records Exploited: No</div>
       </div>
       <div class="tile">
         <div class="k">Public exploit</div>
-        <div class="v">None verified</div>
-        <div class="n">Three repositories seen by the morning of 9 Dec: a 21-byte placeholder (8 Dec 21:09 UTC) and two defensive tools; still no verified working PoC &middot; Searchlight is withholding its full technical write-up</div>
+        <div class="v">Verified 9 Dec</div>
+        <div class="n">Searchlight&rsquo;s full write-up (9 Dec) publishes a complete one-shot RCE request, reproduced by the discoverer; VulnCheck&rsquo;s RCA (9 Dec) publishes an independent basic PoC tested on stock IIS and default WSUS &middot; the 21-byte GitHub placeholder remains unverified</div>
       </div>
       <div class="tile">
         <div class="k">Affected range</div>
@@ -703,9 +703,9 @@ section > p { margin-bottom: 14px; }
     <p class="lede">A logic flaw in the .NET Framework itself, disclosed and patched on 8 December 2026. This section is a summary only &mdash; every figure here is stated in full, with its caveats, in the sections below.</p>
     <ul>
       <li><strong>The flaw.</strong> CVE-2026-142748, improper control of generation of code (CWE-94) in .NET Framework. A chain of logic flaws, not memory corruption: crafted characters in a request URL path break out of compiler directives in the source ASP.NET generates when it compiles a page, and the injected code is then compiled and run. One HTTP request, no authentication, no user interaction, on a default install.</li>
-      <li><strong>Scores: one score, no disagreement.</strong> Microsoft and NVD agree on CVSS 3.1 9.8 (AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H). Microsoft&rsquo;s exploitability assessment is &ldquo;Exploitation More Likely&rdquo;, with Exploited: No and Publicly Disclosed: No.</li>
+      <li><strong>Scores: one score, no disagreement.</strong> Microsoft and NVD agree on CVSS 3.1 9.8 (AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H). Microsoft&rsquo;s exploitability assessment is &ldquo;Exploitation More Likely&rdquo;, with Exploited: No and Publicly Disclosed: No (Microsoft&rsquo;s 8 Dec record; GreyNoise has since reported in-the-wild exploitation).</li>
       <li><strong>Who is affected.</strong> IIS with classic ASP.NET (<code>System.Web</code>) on .NET Framework 3.5, 4.6.2&ndash;4.8.1; Windows Server 2012&ndash;2025 per Searchlight. .NET 5+ and ASP.NET Core are not affected. Exchange Server and SharePoint Server share the vulnerable code &mdash; OpenAI says that on the Exchange server it tested, an attacker could run code without signing in, while on SharePoint the same chain needed an account with permission to add or edit site content.</li>
-      <li><strong>Exploitation, as of the morning of 9 December.</strong> Demonstrated by the discoverers in controlled environments only. No confirmed exploitation in the wild, no verified public proof of concept, and the flaw is not in CISA KEV.</li>
+      <li><strong>Exploitation, as of the afternoon of 9 December.</strong> GreyNoise records in-the-wild exploitation as of 23:24:59 UTC on 8 December, and two verified proofs of concept were published on 9 December &mdash; Searchlight&rsquo;s full write-up with a complete one-shot RCE request, and VulnCheck&rsquo;s RCA with a basic PoC. The flaw is not in CISA KEV.</li>
       <li><strong>The AI angle.</strong> Adam Kues of Searchlight Cyber found the flaw during about a month reviewing Microsoft IIS, assisted by OpenAI&rsquo;s Daybreak models; OpenAI also used Codex to map the affected products and to design and test temporary protections. Searchlight and OpenAI reported it to Microsoft jointly on 2 December, OpenAI also notified CISA, and Microsoft patched it on 8 December &mdash; six days from report to fix.</li>
       <li><strong>Patch Tuesday context.</strong> December 2026 Patch Tuesday carried about 1,329 CVEs; NemesIIS was one of its most notable items, alongside new 9.8 flaws in Kerberos, Exchange and SharePoint and the still-unpatched exploited Exchange zero-day CVE-2026-145693.</li>
     </ul>
@@ -717,8 +717,10 @@ section > p { margin-bottom: 14px; }
     <h2>Timeline of reporting</h2>
     <p class="lede">Newest first. Times are UTC unless stated; UTC is eight hours behind Singapore time.</p>
     <ul class="timeline">
+      <li><span class="t">9 Dec, afternoon SGT</span><span class="e"><strong>Full write-ups published; first verified working PoCs.</strong> Searchlight publishes &ldquo;NemesIIS: The Path to RCE in Microsoft IIS&rdquo; (9 Dec), giving the complete one-shot pre-authentication RCE request with the three gadgets; VulnCheck publishes its root-cause analysis (9 Dec) with an independent basic PoC tested on a stock IIS install and a default WSUS service, plus Snort and Suricata rules. The Searchlight write-up also notes GreyNoise recorded in-the-wild exploitation as of 23:24:59 UTC.</span></li>
       <li><span class="t">9 Dec, morning SGT</span><span class="e"><strong>PoC tracker baseline set: three repositories seen, still no verified working PoC.</strong> The earliest repository, 0x0asif/CVE-2026-142748 (8 Dec 21:09 UTC), holds only a 21-byte placeholder file; two defensive tools followed the same evening &mdash; the offseq/nemesiis-check detection toolkit and Scorp10N FortiGate IPS signatures. New repositories are recorded in the PoC tracker below as they appear, verified before any link is added.</span></li>
       <li><span class="t">9 Dec, morning SGT</span><span class="e"><strong>No confirmed exploitation; no verified PoC; not in KEV.</strong> As of the morning of 9 December (Singapore time), no exploitation in the wild has been confirmed, no public proof of concept has been verified, and CVE-2026-142748 is not in CISA&rsquo;s KEV catalogue (v2026.12.07, 1,815 entries). This page is compiled.</span></li>
+      <li><span class="t">8 Dec, 23:24:59 UTC</span><span class="e"><strong>GreyNoise records in-the-wild exploitation.</strong> Noted in Searchlight&rsquo;s write-up of 9 Dec; GreyNoise&rsquo;s tracker reports specific probes from a cluster of ExpressVPN exits. First reported exploitation of the flaw; Microsoft&rsquo;s advisory of 8 Dec still records Exploited: No.</span></li>
       <li><span class="t">8 Dec, 21:09&ndash;22:36 UTC</span><span class="e"><strong>Three GitHub repositories appear; no working PoC among them.</strong> The earliest, 0x0asif/CVE-2026-142748 (21:09 UTC), holds only a 21-byte placeholder file. Two defensive tools follow the same evening: offseq/nemesiis-check (21:54 UTC), an exposure and detection toolkit with no exploit code, and Scorp10N/iis-fortigate-ips-signatures (22:36 UTC), FortiGate IPS signatures for the CVE.</span></li>
       <li><span class="t">8 Dec, 18:40 UTC</span><span class="e"><strong>Searchlight Cyber announces NemesIIS and holds back its technical write-up.</strong> OpenAI publishes &ldquo;Scaling a coordinated response to critical vulnerabilities&rdquo; (18:00 UTC), describing how Codex and its Daybreak models were used to map the affected products and to design and test temporary protections, and announcing expanded Daybreak access for trusted defenders.</span></li>
       <li><span class="t">8 Dec, 18:23 UTC</span><span class="e"><strong>NVD publishes the CVE record.</strong> Status &ldquo;Awaiting Analysis&rdquo;, with Microsoft&rsquo;s CVSS 3.1 score of 9.8 and CWE-94.</span></li>
@@ -732,14 +734,14 @@ section > p { margin-bottom: 14px; }
     <p class="eyebrow">The vulnerability</p>
     <h2>What the bug is</h2>
     <p>ASP.NET compiles requested pages on demand. When IIS receives a request, it hands the URL path to ASP.NET as a virtual path, and ASP.NET writes that path into the source code it generates &mdash; as a string. Microsoft describes the failure without naming the directive: &ldquo;When an affected ASP.NET application processes a request whose URL path contains specially crafted characters, such as encoded quotation marks or line separators, those characters can break out of compiler directives in the generated source code.&rdquo; The injected characters close the literal and end the directive, so what follows the path is compiled as code &mdash; and then executed inside the IIS worker process, with the web application&rsquo;s rights.</p>
-    <p>The chain, as Searchlight describes it, is entirely logic-based: it does not depend on a specific application, a non-default configuration or prior access to the server, and it does not rely on memory corruption. Secondary analysis describes three behaviours chained together in default configurations &mdash; legacy path handling in IIS, cookieless session URL rewriting in ASP.NET, and the VB.NET compilation injection itself &mdash; but the full technical write-up is withheld, so the exact request structure is not public. What is public is the shape of it: a request path carrying encoded quotation marks and line separators (U+2028, U+2029, U+0085) that survives IIS normalisation and reaches the compilation pipeline.</p>
+    <p>The chain, as Searchlight describes it, is entirely logic-based: it does not depend on a specific application, a non-default configuration or prior access to the server, and it does not rely on memory corruption. Searchlight&rsquo;s full write-up (9 Dec) confirms the chain as three gadgets in default configurations &mdash; legacy path handling in IIS, where a multi-dot &ldquo;...&rdquo; segment bypasses ASP.NET&rsquo;s suspicious-path check on over-long paths; cookieless session URL rewriting in ASP.NET, where a stale saved-query pointer smuggles traversal and colon characters into the path; and the VB.NET compilation injection itself, where unescaped filenames in <code>#ExternalSource</code> pragmas are broken out of with curly quotes and U+2028. The exact request structure is now public: the write-up&rsquo;s TL;DR is a single request that returns 200 OK with a marker header on a stock install, and VulnCheck&rsquo;s independent RCA (9 Dec) reproduces the same shape with a basic PoC.</p>
     <p>The flaw is not new code. It sits in the ASP.NET runtime compilation pipeline, which third-party applications and web frameworks also use &mdash; so the risk is not limited to Microsoft&rsquo;s own products. That is also why the fix is a platform update rather than an application patch: every IIS-hosted application on the affected .NET Framework versions shares the same vulnerable code.</p>
         <p class="to-contents"><a href="#toc">↑ Back to contents</a></p>
     </section>
 
   <section id="exploitation-status">
     <p class="eyebrow">Exploitation status</p>
-    <h2>Demonstrated by the discoverers, not seen in the wild</h2>
+    <h2>Demonstrated by the discoverers; exploitation now reported</h2>
     <p>The central question of this case is not whether the flaw is real &mdash; Microsoft patched it the same day it was disclosed &mdash; but whether anyone is using it. The table below keeps each party&rsquo;s claim separate from what anyone else confirmed.</p>
     <div class="scroll">
       <table class="adv">
@@ -748,13 +750,14 @@ section > p { margin-bottom: 14px; }
           <tr><td data-l="Party">Searchlight Cyber / OpenAI</td><td data-l="Claim / finding">Pre-authentication RCE demonstrated in controlled environments: Exchange/OWA (apparent, as SYSTEM), RD Web Access, WSUS, an apparent Citrix StoreFront portal and the default IIS site; on SharePoint the same chain needed an account with permission to add or edit site content</td><td data-l="Status"><span class="chip chip-warn">Medium</span> &mdash; the discoverers&rsquo; own testing; demonstration video, not independently confirmed</td></tr>
           <tr><td data-l="Party">Microsoft</td><td data-l="Claim / finding">Exploited: No; Publicly Disclosed: No; Exploitation More Likely</td><td data-l="Status"><span class="chip chip-ok">High</span> &mdash; vendor CVE record</td></tr>
           <tr><td data-l="Party">Previdian</td><td data-l="Claim / finding">No exploitation attempts targeting the vulnerability observed in its honeypot network yet; the demonstration video is evidence of apparent successful exploitation in controlled environments, not of real-world compromise</td><td data-l="Status"><span class="chip chip-ok">High</span> &mdash; sensor telemetry, as of 8 Dec</td></tr>
+          <tr><td data-l="Party">GreyNoise</td><td data-l="Claim / finding">In-the-wild exploitation recorded as of 23:24:59 UTC on 8 Dec; tracker reports specific probes from a cluster of ExpressVPN exits</td><td data-l="Status"><span class="chip chip-warn">Medium</span> &mdash; sensor telemetry, as noted in Searchlight&rsquo;s 9 Dec write-up and GreyNoise&rsquo;s tracker</td></tr>
           <tr><td data-l="Party">HoneyLabs</td><td data-l="Claim / finding">No request with a line separator or a typographic quote in its path reached its honeypots in the 14 days to 8 Dec 18:40 UTC</td><td data-l="Status"><span class="chip chip-ok">High</span> &mdash; sensor telemetry, as stated</td></tr>
           <tr><td data-l="Party">CISA KEV</td><td data-l="Claim / finding">Not listed (catalogue v2026.12.07, 1,815 entries)</td><td data-l="Status"><span class="chip chip-ok">High</span></td></tr>
           <tr><td data-l="Party">NVD</td><td data-l="Claim / finding">Record published 8 Dec 18:23 UTC; status &ldquo;Awaiting Analysis&rdquo;</td><td data-l="Status"><span class="chip chip-ok">High</span></td></tr>
         </tbody>
       </table>
     </div>
-    <p>Two readings of the same disclosure coexist. The discoverers and Microsoft agree the flaw is trivially triggerable on a default install &mdash; which is why Microsoft rates exploitation as more likely than for most Patch Tuesday flaws. No party has yet reported exploitation in the wild, and the only public exploit material is the discoverers&rsquo; own demonstration. What no party disputes: the vulnerable code is reachable before authentication on any IIS server running classic ASP.NET on the affected .NET Framework versions, and the only complete fix is the December update.</p>
+    <p>The picture changed on 9 December. GreyNoise records in-the-wild exploitation as of 23:24:59 UTC on 8 Dec, and both Searchlight and VulnCheck have now published working proof-of-concept material. Microsoft&rsquo;s 8 December advisory still records Exploited: No, and the flaw is not yet in CISA KEV &mdash; both predate the GreyNoise observation. What no party disputes: the vulnerable code is reachable before authentication on any IIS server running classic ASP.NET on the affected .NET Framework versions, and the only complete fix is the December update.</p>
         <p class="to-contents"><a href="#toc">↑ Back to contents</a></p>
     </section>
 
@@ -820,8 +823,8 @@ section > p { margin-bottom: 14px; }
 
   <section id="poc-status">
     <p class="eyebrow">Exploit availability</p>
-    <h2>What exploit code exists, and what is withheld</h2>
-    <p><strong>No verified public proof of concept exists.</strong> Three GitHub repositories appeared on the evening of 8 December. The earliest, 0x0asif/CVE-2026-142748 (21:09 UTC), holds only a single 21-byte file, <code>exploit.py</code>, containing <code>print("Hello World")</code> &mdash; a placeholder, not a working exploit, and not linked here. Two defensive tools followed the same evening: offseq/nemesiis-check (21:54 UTC), an exposure and detection toolkit that contains no exploit code, and Scorp10N/iis-fortigate-ips-signatures (22:36 UTC), FortiGate custom IPS signatures for the CVE. Both are linked below, in Detection and Mitigations, as defensive resources &mdash; not as proof-of-concept material. Searchlight is withholding its full technical write-up &mdash; explicitly because of the widespread use of IIS and the easy-to-exploit nature of the flaw &mdash; and says it will share further technical details, affected versions, test results, detection guidance and recommended mitigations in a separate blog, with no date given.</p>
+    <h2>What exploit code exists</h2>
+    <p><strong>Two verified working proofs of concept were published on 9 December.</strong> Searchlight&rsquo;s full technical write-up, <a href="https://www.slcyber.io/research/nemesiis-writeup" target="_blank" rel="noopener noreferrer">&ldquo;NemesIIS: The Path to RCE in Microsoft IIS&rdquo;</a> (9 Dec), publishes a complete one-shot pre-authentication RCE request, reproduced by the discoverer and returning a marker header on a stock install; VulnCheck&rsquo;s root-cause analysis, <a href="https://www.vulncheck.com/blog/cve-2026-142748-nemesiis" target="_blank" rel="noopener noreferrer">&ldquo;CVE-2026-142748: Microsoft .NET Framework RCE Analysis&rdquo;</a> (9 Dec), publishes an independent basic PoC that makes a callback to an HTTP server, tested on a stock IIS install and a default WSUS service (not yet tested on OWA, RD Web Access or Citrix StoreFront). VulnCheck&rsquo;s production-grade exploit, version scanner, PCAPs and Snort/Suricata rules are available to its Initial Access Intelligence customers only, not public. Three GitHub repositories had appeared on the evening of 8 December. The earliest, 0x0asif/CVE-2026-142748 (21:09 UTC), holds only a single 21-byte file, <code>exploit.py</code>, containing <code>print("Hello World")</code> &mdash; a placeholder, not a working exploit, and not linked here. Two defensive tools followed the same evening: offseq/nemesiis-check (21:54 UTC), an exposure and detection toolkit that contains no exploit code, and Scorp10N/iis-fortigate-ips-signatures (22:36 UTC), FortiGate custom IPS signatures for the CVE. Both are linked below, in Detection and Mitigations, as defensive resources &mdash; not as proof-of-concept material.</p>
     <div class="scroll">
       <table class="adv">
         <thead><tr><th>Repository</th><th>First seen (UTC)</th><th>Contents</th><th>Status</th></tr></thead>
@@ -832,20 +835,21 @@ section > p { margin-bottom: 14px; }
         </tbody>
       </table>
     </div>
-    <p>New repositories are recorded here as they appear, verified &mdash; author, date and contents &mdash; before any link is added. A verified working exploit would be linked here, and would change the patching urgency.</p>
-    <p>What is public is the discoverers&rsquo; demonstration video, embedded in Searchlight&rsquo;s post, showing the exploit in action across the five environments in the table above. That is a preview, not a reproduction kit: the request structure, the exact trigger and the detection guidance are all in the withheld write-up. Fake proof-of-concept repositories delivering malware are a known pattern after high-profile disclosures, so read any script before running it &mdash; and treat any repository claiming to be the NemesIIS exploit as unverified until its author, date and contents check out.</p>
+    <p>A verified working exploit is now linked above, and it changes the patching urgency: exploitation is reported in the wild. New repositories are still recorded here as they appear, verified &mdash; author, date and contents &mdash; before any link is added.</p>
+    <p>What is public now is the full request structure: Searchlight&rsquo;s write-up gives the complete one-shot request, and VulnCheck&rsquo;s RCA gives an independent basic PoC. The discoverers&rsquo; demonstration video, embedded in Searchlight&rsquo;s original post, shows the exploit in action across the five environments in the table above. Fake proof-of-concept repositories delivering malware are a known pattern after high-profile disclosures, so read any script before running it &mdash; and treat any repository claiming to be the NemesIIS exploit as unverified until its author, date and contents check out.</p>
         <p class="to-contents"><a href="#toc">↑ Back to contents</a></p>
     </section>
 
   <section id="detection">
     <p class="eyebrow">Detection and hunting</p>
     <h2>Hunt the request, not an indicator</h2>
-    <p><strong>No network indicators have been published.</strong> There are no IPs, domains, file hashes or malware families tied to NemesIIS exploitation, because no exploitation in the wild has been reported. Do not import indicators from unrelated IIS or .NET incidents. What exists to hunt on is the request pattern:</p>
+    <p><strong>No network indicators have been published.</strong> There are no IPs, domains, file hashes or malware families tied to NemesIIS exploitation, even though GreyNoise now reports in-the-wild exploitation. Do not import indicators from unrelated IIS or .NET incidents. What exists to hunt on is the request pattern:</p>
     <ul>
       <li><strong>The characters.</strong> IIS writes the <code>cs-uri-stem</code> field decoded and in UTF-8, so a request for <code>%E2%80%A8</code> appears in the log as the U+2028 character itself. Hunt for the line separators U+2028, U+2029 and U+0085 and the typographic and full-width quotes, decoded or still percent-encoded, since proxy and WAF logs record the raw request.</li>
       <li><strong>The sequence.</strong> A hit with a quotation mark, a comma, a number, a closing parenthesis and a line separator, in that order, matches the sequence Microsoft&rsquo;s WAF rule blocks. A lone curly quote can be an ordinary file name &mdash; the sequence is the signal, not any single character.</li>
       <li><strong>The error signature.</strong> On a default IIS 10 install, paths with a quote and a line separator before <code>.aspx</code> answered 500 where other missing pages answered 404. A spike of 500s on IIS paths that should 404 is a hunt marker for probing.</li>
       <li><strong>Ready-made queries.</strong> HoneyLabs published log hunts for PowerShell, Splunk and Microsoft Sentinel, with a regex covering the separators and quotes in both decoded and encoded forms &mdash; linked from the Sources list below.</li>
+      <li><strong>VulnCheck Snort and Suricata rules.</strong> VulnCheck&rsquo;s RCA publishes two rules (SIDs 12705019 and 12705018): one matching the Unicode-quote plus line-separator sequence in the raw URI, the other matching the long-path canonicalisation bypass &mdash; a path over 150 characters carrying multi-dot segments. Both are in the blog post, linked from the Sources list below.</li>
       <li><strong>Community detection toolkit.</strong> <a href="https://github.com/offseq/nemesiis-check" target="_blank" rel="noopener noreferrer">offseq/nemesiis-check</a> (8 Dec) bundles a host patch check, an exposure probe and an IIS log hunt, plus Sentinel and Splunk queries; its README states it contains no exploit code and never sends exploit-shaped requests.</li>
       <li><strong>Exposure inventory.</strong> The check that matters most is the simplest: which of your servers run IIS with the ASP.NET 4.x feature (<code>Get-WindowsFeature Web-Asp-Net45</code>) and lack the December .NET Framework update (<code>Get-HotFix -Id &lt;KB&gt;</code>). Include Exchange, SharePoint, WSUS and RD Web hosts, and any server whose only web role is serving one product.</li>
     </ul>
@@ -878,21 +882,21 @@ section > p { margin-bottom: 14px; }
   <section id="exposure">
     <p class="eyebrow">Exposure</p>
     <h2>How much IIS is actually out there</h2>
-    <p><strong>Unknown, and that is the honest answer.</strong> No vendor or sensor operator has published a count of internet-facing hosts running a vulnerable .NET Framework on IIS, and none is quoted here. What is known:</p>
+    <p><strong>A first count exists, with limits.</strong> VulnCheck&rsquo;s Target Intelligence (9 Dec) counts at least two million internet-facing hosts running Microsoft products that employ IIS in some manner, but patch level is not visible remotely, so the count is of exposed products, not of vulnerable servers. What is known:</p>
     <ul>
       <li>IIS is the default web server on Windows Server, and classic ASP.NET on .NET Framework is the stack behind Exchange, SharePoint, WSUS, RD Web and Citrix StoreFront &mdash; all products with large installed bases in financial services.</li>
       <li>The vulnerable code has shipped in every .NET Framework release from 3.5 through 4.8.1, and the vulnerable path is the default one: no configuration is needed to be exposed.</li>
       <li>The flaw needs no custom application. A server running only the default IIS website is exposed, which means the exposed population includes servers nobody thinks of as web servers.</li>
       <li>Searchlight counts Windows Server 2012 through 2025 as vulnerable; Microsoft&rsquo;s update covers 2016 onward, leaving 2012 and 2012 R2 without a fix.</li>
     </ul>
-    <p>Exposure is therefore best measured per estate &mdash; how many of your servers run IIS with classic ASP.NET, including the ones inside vendor products &mdash; rather than from any global count. If a global count appears, it belongs here with its methodology, not as a bare number.</p>
+    <p>VulnCheck&rsquo;s breakdown (lower bound, current fingerprint state): IIS, ASP.NET, Exchange or SharePoint combined, about 2.2 million; ASP.NET version 4.0, 245,377; Exchange (OWA or Exchange Server), 111,094; SharePoint Server, 6,046; IIS on WSUS default ports 8530/8531, 1,797; Citrix StoreFront / Receiver for Web, 1,420; RD Web Access, 53. Exposure is therefore best measured per estate &mdash; how many of your servers run IIS with classic ASP.NET, including the ones inside vendor products &mdash; rather than from any global count.</p>
         <p class="to-contents"><a href="#toc">↑ Back to contents</a></p>
     </section>
 
   <section id="confidence">
     <p class="eyebrow">Confidence calibration</p>
     <h2>What is settled, and what is not</h2>
-    <p>The standing rule for this project is to state what is missing rather than round up. On day one, the flaw, the affected range and the fix are settled; the reach of exploitation and the 2012 question are not.</p>
+    <p>The standing rule for this project is to state what is missing rather than round up. The flaw, the affected range, the fix and the exploit chain are settled; the reach of exploitation in the wild and the 2012 question are not.</p>
     <div class="scroll">
       <table class="adv">
         <thead><tr><th>Claim</th><th>Confidence</th><th>Why</th></tr></thead>
@@ -902,8 +906,9 @@ section > p { margin-bottom: 14px; }
           <tr><td data-l="Claim">Windows Server 2012&ndash;2025 per Searchlight; no Microsoft update for 2012 / 2012 R2</td><td data-l="Confidence"><span class="chip chip-warn">Medium</span></td><td data-l="Why">Researcher claim for the range; the absence from Microsoft&rsquo;s CVRF remediation list is verifiable, but whether 2012 is truly exploitable rests on Searchlight&rsquo;s claim alone</td></tr>
           <tr><td data-l="Claim">Exchange: unauthenticated RCE; SharePoint: needs content-edit rights</td><td data-l="Confidence"><span class="chip chip-warn">Medium</span></td><td data-l="Why">OpenAI&rsquo;s account of its own testing; single source</td></tr>
           <tr><td data-l="Claim">Demo video shows code execution as SYSTEM on Exchange OWA</td><td data-l="Confidence"><span class="chip chip-warn">Medium</span></td><td data-l="Why">Demonstration in controlled environments; &ldquo;apparent&rdquo; per independent analysis; not independently confirmed</td></tr>
-          <tr><td data-l="Claim">No exploitation in the wild as of the morning of 9 Dec; not in CISA KEV</td><td data-l="Confidence"><span class="chip chip-ok">High</span></td><td data-l="Why">Microsoft: Exploited: No; Previdian and HoneyLabs honeypots; catalogue v2026.12.07, 1,815 entries</td></tr>
-          <tr><td data-l="Claim">No verified public proof of concept</td><td data-l="Confidence"><span class="chip chip-ok">High</span></td><td data-l="Why">Three repositories seen by the morning of 9 Dec: a 21-byte placeholder (0x0asif, 8 Dec 21:09 UTC) and two defensive tools (offseq detection toolkit; Scorp10N FortiGate signatures); Searchlight withholding its write-up</td></tr>
+          <tr><td data-l="Claim">Exploitation in the wild reported on 9 Dec; not in CISA KEV</td><td data-l="Confidence"><span class="chip chip-warn">Medium</span></td><td data-l="Why">GreyNoise records exploitation as of 23:24:59 UTC on 8 Dec, noted in Searchlight&rsquo;s 9 Dec write-up; its tracker reports probes from ExpressVPN exits; Microsoft&rsquo;s 8 Dec advisory still records Exploited: No; KEV catalogue v2026.12.07, 1,815 entries</td></tr>
+          <tr><td data-l="Claim">Verified public proof of concept published 9 Dec</td><td data-l="Confidence"><span class="chip chip-ok">High</span></td><td data-l="Why">Searchlight&rsquo;s full write-up gives a complete one-shot RCE request, reproduced by the discoverer; VulnCheck&rsquo;s RCA gives an independent basic PoC tested on stock IIS and default WSUS</td></tr>
+          <tr><td data-l="Claim">The exploit chains legacy path handling, cookieless-session rewriting and VB.NET compilation injection</td><td data-l="Confidence"><span class="chip chip-ok">High</span></td><td data-l="Why">Searchlight&rsquo;s 9 Dec write-up (three gadgets, with request examples) and VulnCheck&rsquo;s independent RCA</td></tr>
           <tr><td data-l="Claim">Microsoft rates exploitation &ldquo;More Likely&rdquo;</td><td data-l="Confidence"><span class="chip chip-ok">High</span></td><td data-l="Why">Microsoft&rsquo;s CVE record, exploit status field</td></tr>
         </tbody>
       </table>
@@ -915,14 +920,14 @@ section > p { margin-bottom: 14px; }
     <p class="eyebrow">Open questions</p>
     <h2>Watches</h2>
     <ul>
-      <li><strong>Whether exploitation begins.</strong> Microsoft rates it &ldquo;More Likely&rdquo;; no confirmed exploitation as of the morning of 9 December. Sensor operators&rsquo; first probing reports belong here when they appear.</li>
-      <li><strong>Whether a verified public proof of concept appears.</strong> Three repositories have surfaced so far &mdash; a 21-byte placeholder and two defensive tools, recorded in the PoC tracker above. A verified PoC changes the patching urgency; an unverified one does not. New repositories are recorded in the tracker as they appear, verified before any link is added.</li>
+      <li><strong>How far exploitation spreads.</strong> Microsoft rates it &ldquo;More Likely&rdquo;; GreyNoise records in-the-wild exploitation as of 23:24:59 UTC on 8 December, with probes from ExpressVPN exits. Watch for a KEV addition, victim reports and actor attribution.</li>
+      <li><strong>Whether further PoC repositories appear.</strong> Two verified PoCs are now published (Searchlight&rsquo;s write-up; VulnCheck&rsquo;s RCA). New repositories are recorded in the tracker as they appear, verified before any link is added; an unverified one does not change the patching urgency.</li>
       <li><strong>Whether CVE-2026-142748 is added to CISA KEV.</strong> Not listed as of catalogue v2026.12.07 (1,815 entries).</li>
       <li><strong>Whether Microsoft publishes a fix or guidance for Windows Server 2012 / 2012 R2.</strong> No update exists in the December release; the gap is the largest open item on this page.</li>
-      <li><strong>When Searchlight publishes its full technical write-up.</strong> Promised to include technical details, affected versions, test results, detection guidance and recommended mitigations; no date given.</li>
+      <li><strong>Whether Searchlight publishes the promised detection guidance.</strong> The 9 Dec write-up gives the full chain and request but no detection guidance, IOCs or MITRE mapping, although the original post promised detection guidance among the write-up&rsquo;s contents.</li>
       <li><strong>Whether Exchange and SharePoint get vendor-specific advisories.</strong> Beyond the .NET Framework update, no product-specific fixed-version confirmation has been published.</li>
       <li><strong>Whether the demo-video applications get vendor-specific guidance.</strong> OWA, RD Web, WSUS and Citrix StoreFront were all in the demonstration; none has published its own advisory yet.</li>
-      <li><strong>Whether Microsoft&rsquo;s Azure WAF rules, or the Cloudflare and Akamai rules, are tested against a real exploit.</strong> They block the shared request pattern; their coverage against variants is unproven.</li>
+      <li><strong>Whether Microsoft&rsquo;s Azure WAF rules, or the Cloudflare and Akamai rules, block the published exploit.</strong> They block the shared request pattern; their coverage against the published request and its variants is unproven.</li>
     </ul>
         <p class="to-contents"><a href="#toc">↑ Back to contents</a></p>
     </section>
@@ -946,6 +951,8 @@ section > p { margin-bottom: 14px; }
     <details open class="ref-details"><summary>Source register &mdash; click to collapse</summary>
     <ul class="sources">
       <li><span class="src-title"><a href="https://www.slcyber.io/research/nemesiis" target="_blank" rel="noopener noreferrer">Searchlight Cyber &mdash; NemesIIS: Pre-Authentication Remote Code Execution in Microsoft IIS and ASP.NET Framework</a></span><span class="src-meta"><strong>Primary &middot; the disclosure itself &middot; 8 Dec &middot; Adam Kues; single HTTP request; default install confirmed; Server 2012&ndash;2025; reported to Microsoft 2 Dec; write-up withheld; demo video</strong></span></li>
+      <li><span class="src-title"><a href="https://www.slcyber.io/research/nemesiis-writeup" target="_blank" rel="noopener noreferrer">Searchlight Cyber &mdash; NemesIIS: The Path to RCE in Microsoft IIS</a></span><span class="src-meta"><strong>Primary &middot; the full technical write-up &middot; 9 Dec &middot; Adam Kues; complete one-shot RCE request; three gadgets confirmed; notes GreyNoise in-the-wild exploitation as of 23:24:59 UTC and a VulnCheck PoC</strong></span></li>
+      <li><span class="src-title"><a href="https://www.vulncheck.com/blog/cve-2026-142748-nemesiis" target="_blank" rel="noopener noreferrer">VulnCheck &mdash; CVE-2026-142748: Microsoft .NET Framework RCE Analysis</a></span><span class="src-meta"><strong>Primary &middot; independent root-cause analysis &middot; 9 Dec &middot; Basic PoC with HTTP callback, tested on stock IIS and default WSUS; Snort/Suricata rules (SIDs 12705019, 12705018); exposure counts; production-grade exploit customer-gated</strong></span></li>
       <li><span class="src-title"><a href="https://openai.com/index/vulnerability-response-with-ai" target="_blank" rel="noopener noreferrer">OpenAI &mdash; Scaling a coordinated response to critical vulnerabilities</a></span><span class="src-meta">Primary &middot; 8 Dec &middot; Codex and Daybreak; Exchange unauthenticated RCE vs SharePoint needs content-edit rights; jointly reported to Microsoft, CISA notified; temporary protections designed and tested; Daybreak access expanded</span></li>
       <li><span class="src-title"><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748" target="_blank" rel="noopener noreferrer">Microsoft Security Update Guide &mdash; CVE-2026-142748</a></span><span class="src-meta">Primary &middot; 8 Dec &middot; CVSS 3.1 9.8; CWE-94; Exploited: No; Publicly Disclosed: No; Exploitation More Likely; December .NET Framework updates</span></li>
       <li><span class="src-title"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748" target="_blank" rel="noopener noreferrer">NVD &mdash; CVE-2026-142748</a></span><span class="src-meta">Government &middot; published 8 Dec 18:23 UTC &middot; status &ldquo;Awaiting Analysis&rdquo;; CVSS 3.1 9.8 (AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H); CWE-94</span></li>
