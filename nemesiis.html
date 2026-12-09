@@ -574,7 +574,7 @@ section > p { margin-bottom: 14px; }
       <div class="tile">
         <div class="k">Public exploit</div>
         <div class="v">None verified</div>
-        <div class="n">Two GitHub repositories named after the CVE appeared 8 Dec 21:05 UTC &mdash; one empty, one unverified; neither is linked here &middot; Searchlight is withholding its full technical write-up</div>
+        <div class="n">Three repositories seen by the morning of 9 Dec: a 21-byte placeholder (8 Dec 21:09 UTC) and two defensive tools; still no verified working PoC &middot; Searchlight is withholding its full technical write-up</div>
       </div>
       <div class="tile">
         <div class="k">Affected range</div>
@@ -616,8 +616,9 @@ section > p { margin-bottom: 14px; }
     <h2>Timeline of reporting</h2>
     <p class="lede">Newest first. Times are UTC unless stated; UTC is eight hours behind Singapore time.</p>
     <ul class="timeline">
+      <li><span class="t">9 Dec, morning SGT</span><span class="e"><strong>PoC tracker baseline set: three repositories seen, still no verified working PoC.</strong> The earliest repository, 0x0asif/CVE-2026-142748 (8 Dec 21:09 UTC), holds only a 21-byte placeholder file; two defensive tools followed the same evening &mdash; the offseq/nemesiis-check detection toolkit and Scorp10N FortiGate IPS signatures. New repositories are recorded in the PoC tracker below as they appear, verified before any link is added.</span></li>
       <li><span class="t">9 Dec, morning SGT</span><span class="e"><strong>No confirmed exploitation; no verified PoC; not in KEV.</strong> As of the morning of 9 December (Singapore time), no exploitation in the wild has been confirmed, no public proof of concept has been verified, and CVE-2026-142748 is not in CISA&rsquo;s KEV catalogue (v2026.12.07, 1,815 entries). This page is compiled.</span></li>
-      <li><span class="t">8 Dec, 21:05 UTC</span><span class="e"><strong>First two GitHub repositories named after the CVE appear.</strong> One is empty and the other is unverified. Neither is linked here.</span></li>
+      <li><span class="t">8 Dec, 21:09&ndash;22:36 UTC</span><span class="e"><strong>Three GitHub repositories appear; no working PoC among them.</strong> The earliest, 0x0asif/CVE-2026-142748 (21:09 UTC), holds only a 21-byte placeholder file. Two defensive tools follow the same evening: offseq/nemesiis-check (21:54 UTC), an exposure and detection toolkit with no exploit code, and Scorp10N/iis-fortigate-ips-signatures (22:36 UTC), FortiGate IPS signatures for the CVE.</span></li>
       <li><span class="t">8 Dec, 18:40 UTC</span><span class="e"><strong>Searchlight Cyber announces NemesIIS and holds back its technical write-up.</strong> OpenAI publishes &ldquo;Scaling a coordinated response to critical vulnerabilities&rdquo; (18:00 UTC), describing how Codex and its Daybreak models were used to map the affected products and to design and test temporary protections, and announcing expanded Daybreak access for trusted defenders.</span></li>
       <li><span class="t">8 Dec, 18:23 UTC</span><span class="e"><strong>NVD publishes the CVE record.</strong> Status &ldquo;Awaiting Analysis&rdquo;, with Microsoft&rsquo;s CVSS 3.1 score of 9.8 and CWE-94.</span></li>
       <li><span class="t">8 Dec, 16:00 UTC</span><span class="e"><strong>Microsoft publishes CVE-2026-142748 and the .NET Framework updates in December Patch Tuesday.</strong> About 1,329 CVEs in the month&rsquo;s release. Microsoft&rsquo;s exploit status reads Publicly Disclosed: No; Exploited: No; Exploitation More Likely.</span></li>
@@ -690,6 +691,7 @@ section > p { margin-bottom: 14px; }
     <ul>
       <li><strong>Microsoft Azure WAF.</strong> Custom rules for Azure Front Door and Azure Application Gateway, published in Microsoft&rsquo;s CVE-2026-142748 Azure WAF guide.</li>
       <li><strong>Cloudflare and Akamai.</strong> Both providers&rsquo; existing free and managed rulesets include a &ldquo;Code Injection &mdash; Anomalous URL Path&rdquo; rule for CVE-2026-142748, with Block as the default action.</li>
+      <li><strong>FortiGate IPS signatures.</strong> <a href="https://github.com/Scorp10N/iis-fortigate-ips-signatures" target="_blank" rel="noopener noreferrer">Scorp10N/iis-fortigate-ips-signatures</a> (8 Dec) provides custom FortiGate IPS signatures and a deployment guide for CVE-2026-142748.</li>
     </ul>
     <p>These are a first line of defence, not a substitute for patching: they block the request pattern the researchers shared, and a WAF can only inspect the places it sees. OpenAI also used Codex to design and test temporary protections in its lab while Microsoft developed the patch; those protections have not been published as a standalone workaround.</p>
         <p class="to-contents"><a href="#toc">↑ Back to contents</a></p>
@@ -718,7 +720,18 @@ section > p { margin-bottom: 14px; }
   <section id="poc-status">
     <p class="eyebrow">Exploit availability</p>
     <h2>What exploit code exists, and what is withheld</h2>
-    <p><strong>No verified public proof of concept exists.</strong> The first two GitHub repositories named after the CVE appeared on 8 December at 21:05 UTC. One is empty and the other is unverified; neither is linked here, and neither has been read as a working exploit. Searchlight is withholding its full technical write-up &mdash; explicitly because of the widespread use of IIS and the easy-to-exploit nature of the flaw &mdash; and says it will share further technical details, affected versions, test results, detection guidance and recommended mitigations in a separate blog, with no date given.</p>
+    <p><strong>No verified public proof of concept exists.</strong> Three GitHub repositories appeared on the evening of 8 December. The earliest, 0x0asif/CVE-2026-142748 (21:09 UTC), holds only a single 21-byte file, <code>exploit.py</code>, containing <code>print("Hello World")</code> &mdash; a placeholder, not a working exploit, and not linked here. Two defensive tools followed the same evening: offseq/nemesiis-check (21:54 UTC), an exposure and detection toolkit that contains no exploit code, and Scorp10N/iis-fortigate-ips-signatures (22:36 UTC), FortiGate custom IPS signatures for the CVE. Both are linked below, in Detection and Mitigations, as defensive resources &mdash; not as proof-of-concept material. Searchlight is withholding its full technical write-up &mdash; explicitly because of the widespread use of IIS and the easy-to-exploit nature of the flaw &mdash; and says it will share further technical details, affected versions, test results, detection guidance and recommended mitigations in a separate blog, with no date given.</p>
+    <div class="scroll">
+      <table class="adv">
+        <thead><tr><th>Repository</th><th>First seen (UTC)</th><th>Contents</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>0x0asif/CVE-2026-142748</td><td>8 Dec, 21:09</td><td>Single 21-byte <code>exploit.py</code> containing only <code>print("Hello World")</code></td><td>Not linked &mdash; placeholder, not a working exploit</td></tr>
+          <tr><td>offseq/nemesiis-check</td><td>8 Dec, 21:54</td><td>Exposure and detection toolkit: host patch check, exposure probe, IIS log hunt, Sentinel and Splunk queries; no exploit code</td><td>Defensive tool &mdash; linked in Detection</td></tr>
+          <tr><td>Scorp10N/iis-fortigate-ips-signatures</td><td>8 Dec, 22:36</td><td>FortiGate custom IPS signatures and deployment guide for CVE-2026-142748</td><td>Defensive signatures &mdash; linked in Mitigations</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>New repositories are recorded here as they appear, verified &mdash; author, date and contents &mdash; before any link is added. A verified working exploit would be linked here, and would change the patching urgency.</p>
     <p>What is public is the discoverers&rsquo; demonstration video, embedded in Searchlight&rsquo;s post, showing the exploit in action across the five environments in the table above. That is a preview, not a reproduction kit: the request structure, the exact trigger and the detection guidance are all in the withheld write-up. Fake proof-of-concept repositories delivering malware are a known pattern after high-profile disclosures, so read any script before running it &mdash; and treat any repository claiming to be the NemesIIS exploit as unverified until its author, date and contents check out.</p>
         <p class="to-contents"><a href="#toc">↑ Back to contents</a></p>
     </section>
@@ -732,6 +745,7 @@ section > p { margin-bottom: 14px; }
       <li><strong>The sequence.</strong> A hit with a quotation mark, a comma, a number, a closing parenthesis and a line separator, in that order, matches the sequence Microsoft&rsquo;s WAF rule blocks. A lone curly quote can be an ordinary file name &mdash; the sequence is the signal, not any single character.</li>
       <li><strong>The error signature.</strong> On a default IIS 10 install, paths with a quote and a line separator before <code>.aspx</code> answered 500 where other missing pages answered 404. A spike of 500s on IIS paths that should 404 is a hunt marker for probing.</li>
       <li><strong>Ready-made queries.</strong> HoneyLabs published log hunts for PowerShell, Splunk and Microsoft Sentinel, with a regex covering the separators and quotes in both decoded and encoded forms &mdash; linked from the Sources list below.</li>
+      <li><strong>Community detection toolkit.</strong> <a href="https://github.com/offseq/nemesiis-check" target="_blank" rel="noopener noreferrer">offseq/nemesiis-check</a> (8 Dec) bundles a host patch check, an exposure probe and an IIS log hunt, plus Sentinel and Splunk queries; its README states it contains no exploit code and never sends exploit-shaped requests.</li>
       <li><strong>Exposure inventory.</strong> The check that matters most is the simplest: which of your servers run IIS with the ASP.NET 4.x feature (<code>Get-WindowsFeature Web-Asp-Net45</code>) and lack the December .NET Framework update (<code>Get-HotFix -Id &lt;KB&gt;</code>). Include Exchange, SharePoint, WSUS and RD Web hosts, and any server whose only web role is serving one product.</li>
     </ul>
         <p class="to-contents"><a href="#toc">↑ Back to contents</a></p>
@@ -788,7 +802,7 @@ section > p { margin-bottom: 14px; }
           <tr><td>Exchange: unauthenticated RCE; SharePoint: needs content-edit rights</td><td><span class="chip chip-warn">Medium</span></td><td>OpenAI&rsquo;s account of its own testing; single source</td></tr>
           <tr><td>Demo video shows code execution as SYSTEM on Exchange OWA</td><td><span class="chip chip-warn">Medium</span></td><td>Demonstration in controlled environments; &ldquo;apparent&rdquo; per independent analysis; not independently confirmed</td></tr>
           <tr><td>No exploitation in the wild as of the morning of 9 Dec; not in CISA KEV</td><td><span class="chip chip-ok">High</span></td><td>Microsoft: Exploited: No; Previdian and HoneyLabs honeypots; catalogue v2026.12.07, 1,815 entries</td></tr>
-          <tr><td>No verified public proof of concept</td><td><span class="chip chip-ok">High</span></td><td>Two repositories appeared 8 Dec 21:05 UTC &mdash; one empty, one unverified; Searchlight withholding its write-up</td></tr>
+          <tr><td>No verified public proof of concept</td><td><span class="chip chip-ok">High</span></td><td>Three repositories seen by the morning of 9 Dec: a 21-byte placeholder (0x0asif, 8 Dec 21:09 UTC) and two defensive tools (offseq detection toolkit; Scorp10N FortiGate signatures); Searchlight withholding its write-up</td></tr>
           <tr><td>Microsoft rates exploitation &ldquo;More Likely&rdquo;</td><td><span class="chip chip-ok">High</span></td><td>Microsoft&rsquo;s CVE record, exploit status field</td></tr>
         </tbody>
       </table>
@@ -801,7 +815,7 @@ section > p { margin-bottom: 14px; }
     <h2>Watches</h2>
     <ul>
       <li><strong>Whether exploitation begins.</strong> Microsoft rates it &ldquo;More Likely&rdquo;; no confirmed exploitation as of the morning of 9 December. Sensor operators&rsquo; first probing reports belong here when they appear.</li>
-      <li><strong>Whether a verified public proof of concept appears.</strong> Two repositories surfaced on 8 December evening &mdash; one empty, one unverified. A verified PoC changes the patching urgency; an unverified one does not.</li>
+      <li><strong>Whether a verified public proof of concept appears.</strong> Three repositories have surfaced so far &mdash; a 21-byte placeholder and two defensive tools, recorded in the PoC tracker above. A verified PoC changes the patching urgency; an unverified one does not. New repositories are recorded in the tracker as they appear, verified before any link is added.</li>
       <li><strong>Whether CVE-2026-142748 is added to CISA KEV.</strong> Not listed as of catalogue v2026.12.07 (1,815 entries).</li>
       <li><strong>Whether Microsoft publishes a fix or guidance for Windows Server 2012 / 2012 R2.</strong> No update exists in the December release; the gap is the largest open item on this page.</li>
       <li><strong>When Searchlight publishes its full technical write-up.</strong> Promised to include technical details, affected versions, test results, detection guidance and recommended mitigations; no date given.</li>
@@ -844,6 +858,8 @@ section > p { margin-bottom: 14px; }
       <li><span class="src-title"><a href="https://labs.beazley.security/advisories/BSL-A1259" target="_blank" rel="noopener noreferrer">Beazley Labs &mdash; Critical Remote Code Execution Vulnerability in Microsoft .NET Framework (CVE-2026-142748)</a></span><span class="src-meta">Vendor &middot; 8 Dec &middot; no public proof of concept known at time of writing; exploitation not reported</span></li>
       <li><span class="src-title"><a href="https://dev.to/dohyeontech/one-request-was-compiled-as-code-nemesiis-turns-a-url-path-into-aspnet-source-2mgc" target="_blank" rel="noopener noreferrer">DEV Community &mdash; One Request Was Compiled as Code: NemesIIS Turns a URL Path Into ASP.NET Source</a></span><span class="src-meta">Independent analysis &middot; 8 Dec &middot; mechanism walkthrough; KEV checked against catalogue 2026.12.07; no vendor workaround published</span></li>
       <li><span class="src-title"><a href="https://www.rapid7.com/blog/post/em-patch-tuesday-december-2026/" target="_blank" rel="noopener noreferrer">Rapid7 &mdash; Patch Tuesday, December 2026</a></span><span class="src-meta">Vendor &middot; 8 Dec &middot; December Patch Tuesday coverage (about 1,329 CVEs)</span></li>
+      <li><span class="src-title"><a href="https://github.com/offseq/nemesiis-check" target="_blank" rel="noopener noreferrer">offseq/nemesiis-check &mdash; NemesIIS exposure and detection toolkit</a></span><span class="src-meta">Community &middot; 8 Dec &middot; Host patch check, exposure probe, IIS log hunt, Sentinel and Splunk queries; README states no exploit code and no exploit-shaped requests</span></li>
+      <li><span class="src-title"><a href="https://github.com/Scorp10N/iis-fortigate-ips-signatures" target="_blank" rel="noopener noreferrer">Scorp10N/iis-fortigate-ips-signatures &mdash; FortiGate IPS signatures for CVE-2026-142748</a></span><span class="src-meta">Community &middot; 8 Dec &middot; Custom FortiGate IPS signatures and deployment guide</span></li>
       <li><span class="src-title"><a href="12092026.html">Daily BFSI Cyber Threat Intelligence Briefing &mdash; 9 December 2026</a></span><span class="src-meta">This project &middot; 9 Dec &middot; NemesIIS as a Patch Tuesday item; the daily-brief record of the same disclosure</span></li>
     </ul>
     </details>
