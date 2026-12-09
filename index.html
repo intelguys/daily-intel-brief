@@ -119,6 +119,11 @@
 .brief-toggle:hover { border-color: rgba(168,237,196,.45); color: var(--mint); }
 .brief-toggle[aria-expanded="true"] { color: var(--mint); }
 .card-brief-hidden { display: none; }
+.card-weekly-hidden { display: none; }
+.weekly-dates { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.weekly-date-btn { min-height: 38px; padding: 0 14px; border-radius: 5px; font-size: 13px; font-weight: 650; background: transparent; border: 1px solid var(--line); color: #d3dddf; cursor: pointer; transition: border-color .2s, color .2s; }
+.weekly-date-btn:hover { border-color: rgba(168,237,196,.45); color: var(--mint); }
+.weekly-date-btn[aria-pressed="true"] { border-color: rgba(168,237,196,.65); color: var(--mint); background: rgba(168,237,196,.08); }
 
 .brief-search { margin: 0 0 18px; }
 .brief-search label { display: block; margin-bottom: 8px; color: var(--text); font-size: 13px; font-weight: 650; letter-spacing: .04em; }
@@ -544,6 +549,61 @@
   }
   btn.addEventListener('click', function () { expanded = !expanded; render(); });
   render();
+})();
+</script>
+<script>
+(function () {
+  /* Weekly date buttons — one per edition, built from the cards themselves.
+     Each weekly card links to weekly-YYYYMMDD.html (or -exec.html); the date
+     in the href groups the full report with its executive edition. The newest
+     edition shows by default; earlier editions are one tap away. New Monday
+     editions land on top automatically, so no edit is needed when a new
+     weekly is added. */
+  var grid = document.querySelector('#weekly .grid');
+  if (!grid) return;
+  var cards = Array.prototype.slice.call(grid.querySelectorAll(':scope > a.card'));
+  if (cards.length === 0) return;
+  var groups = [];
+  var byDate = {};
+  cards.forEach(function (card) {
+    var m = (card.getAttribute('href') || '').match(/weekly-(\d{8})/);
+    var key = m ? m[1] : 'latest';
+    if (!byDate[key]) {
+      var labelEl = card.querySelector('.card-index');
+      var label = labelEl ? labelEl.textContent.split(' / ')[0].trim() : key;
+      byDate[key] = { key: key, label: label, cards: [] };
+      groups.push(byDate[key]);
+    }
+    byDate[key].cards.push(card);
+  });
+  if (groups.length <= 1) return;
+  var row = document.createElement('div');
+  row.className = 'weekly-dates';
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', 'Weekly editions by date');
+  var buttons = groups.map(function (group, gi) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'weekly-date-btn';
+    btn.textContent = group.label;
+    btn.setAttribute('aria-pressed', String(gi === 0));
+    btn.addEventListener('click', function () { show(gi); });
+    row.appendChild(btn);
+    return btn;
+  });
+  grid.parentNode.insertBefore(row, grid);
+  function show(active) {
+    groups.forEach(function (group, gi) {
+      var on = gi === active;
+      group.cards.forEach(function (card) {
+        card.classList.toggle('card-weekly-hidden', !on);
+        if (!on) card.setAttribute('aria-hidden', 'true');
+        else card.removeAttribute('aria-hidden');
+      });
+      buttons[gi].setAttribute('aria-pressed', String(on));
+    });
+  }
+  show(0);
 })();
 </script>
 <script>
