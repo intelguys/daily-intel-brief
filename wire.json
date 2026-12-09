@@ -1,6 +1,20 @@
 {
   "breaking": [
     {
+      "bfsi_impact": "A US bank holding company has confirmed the theft of full customer identity data — names, account numbers, Social Security numbers and government-issued ID numbers — through a social-engineering attack on a dormant offsite cloud account. Banks should treat dormant or rarely used cloud accounts holding customer data as in scope for access review, and watch for the stolen data surfacing for fraud or identity theft.",
+      "headline": "IBC Bank parent International Bancshares discloses material breach; customer account numbers, SSNs and ID numbers stolen in social-engineering cloud attack",
+      "id": "breaking-ibc-bank-20261208",
+      "known": "International Bancshares Corporation, the Texas holding company for International Bank of Commerce (IBC Bank), disclosed in a Form 8-K Item 1.05 filing on 8 December 2026 that a threat actor gained unauthorised access to an offsite cloud account holding Bank records and exfiltrated customer data between 25 and 26 November 2026. The company learned of the incident on 26 November after the actor contacted it claiming to hold customer data and demanding payment not to disclose it. The actor used social engineering, impersonating company personnel in communications with an employee, to gain access. The data includes customer names, account numbers, addresses, Social Security numbers and identifying numbers of government-issued identification documents. No customer funds were accessed or at risk, the Bank's core operating systems were unaffected, and the incident was limited to an offsite cloud account with no active use outside the company. The company determined on 2 December that the incident was material under SEC rules, notified federal law enforcement, and engaged outside cybersecurity experts and legal counsel. The filing was accepted by the SEC at 16:39 EST on 8 December (05:39 SGT, 9 December). International Bancshares shares fell 5.6% in late trading after the disclosure (Dow Jones Newswires, 8 December 2026).",
+      "severity": "high",
+      "source_name": "U.S. Securities and Exchange Commission (SEC EDGAR), Form 8-K, 8 December 2026",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/315709/000110465926135614/iboc-20261202x8k.htm",
+      "status": "confirmed",
+      "summary": "International Bancshares Corp., the holding company for Texas-based International Bank of Commerce, disclosed in an SEC Form 8-K on 8 December 2026 that a threat actor used social engineering to access an offsite cloud account on 25–26 November and exfiltrate customer names, account numbers, addresses, Social Security numbers and government-issued ID numbers, then demanded payment not to publish the data. No customer funds were accessed and core banking systems were unaffected; the number of affected customers has not been disclosed.",
+      "timestamp_sgt": "2026-12-09T05:39:00+08:00",
+      "type": "Bank data breach — United States",
+      "unknown": "The number of customers affected; whether the stolen data has been published or sold; the identity of the threat actor; any regulator action beyond the notifications already made."
+    },
+    {
       "bfsi_impact": "A major Indian payments firm lost about US$8 million to unauthorised payouts in two months — one through a merchant-account compromise, one through a test environment reaching production — a control-failure pattern other payment firms should check. Watch for the investigation findings, any regulator action by the RBI or Bank Negara Malaysia, and whether the diverted funds are recovered.",
       "headline": "Razorpay discloses about US$8 million diverted in two payout incidents at Curlec and in India",
       "id": "breaking-razorpay-curlec-20261202",
@@ -4427,8 +4441,8 @@
       "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
     }
   ],
-  "last_checked_sgt": "2026-12-09T04:00:00+08:00",
-  "next_check_sgt": "2026-12-09T08:00:00+08:00",
-  "updated_sgt": "2026-12-09T07:47:00+08:00",
+  "last_checked_sgt": "2026-12-09T08:00:00+08:00",
+  "next_check_sgt": "2026-12-09T12:00:00+08:00",
+  "updated_sgt": "2026-12-09T08:03:00+08:00",
   "version": 1
 }
