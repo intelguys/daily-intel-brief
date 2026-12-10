@@ -1,10 +1,66 @@
 {
  "breaking": [
   {
+   "bfsi_impact": "Build systems are software supply-chain infrastructure: a compromised build agent can tamper with build artefacts and steal build secrets, including signing credentials. Banks running TeamCity On-Premises should patch or mitigate immediately and check build agents for compromise.",
+   "headline": "CISA adds JetBrains TeamCity flaw CVE-2026-136858 to KEV; build-agent takeover",
+   "id": "breaking-kev-teamcity-cve-2026-136858-20261210",
+   "known": "CISA added CVE-2026-136858 (JetBrains TeamCity On-Premises, authorization bypass through a user-controlled key in build-agent registration) to its Known Exploited Vulnerabilities catalogue on 10 December 2026, with a due date of 13 December 2026 and forensic triage required. An unauthenticated remote attacker can impersonate or take over an authorized build agent, intercepting builds and build secrets. The catalogue gives dates only; the addition was first publicly noted at 23:17 SGT on 10 December and the catalogue crawl at 23:47 SGT already listed it. The three additions of 10 December (this flaw, Fortinet CVE-2026-147577 and Palo Alto CVE-2026-0342) took the catalogue to 1,824 entries. (CISA Known Exploited Vulnerabilities Catalog, 10 December 2026, https://www.cisa.gov/known-exploited-vulnerabilities-catalog .)",
+   "severity": "critical",
+   "source_name": "CISA Known Exploited Vulnerabilities Catalog, 10 December 2026",
+   "source_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+   "status": "confirmed",
+   "summary": "CISA added CVE-2026-136858 (JetBrains TeamCity On-Premises authorization bypass via build-agent registration) to its KEV catalogue on 10 December, due 13 December.",
+   "timestamp_sgt": "2026-12-10T23:17:00+08:00",
+   "type": "KEV addition — JetBrains TeamCity auth bypass",
+   "unknown": "Which organisations have been hit; whether any BFSI deployment is affected; whether the flaw is being used in ransomware campaigns (CISA lists this as unknown)."
+  },
+  {
+   "bfsi_impact": "PAN-OS firewalls guard bank perimeters; a SAML authentication flaw that can force a firewall into maintenance mode or make it issue unauthorised requests to internal services is a direct availability and lateral-movement risk. Patch or mitigate on the vendor's schedule and check for unexpected reboots or internal requests.",
+   "headline": "CISA adds Palo Alto PAN-OS flaw CVE-2026-0342 to KEV; SAML signature flaw",
+   "id": "breaking-kev-panos-cve-2026-0342-20261210",
+   "known": "CISA added CVE-2026-0342 (Palo Alto Networks PAN-OS, improper verification of cryptographic signature in SAML authentication, CVSS 8.3) to its Known Exploited Vulnerabilities catalogue on 10 December 2026, with a due date of 24 December 2026; no forensic triage required. An unauthenticated attacker can cause a denial of service (the firewall is forced to reboot into maintenance mode) or make the firewall send unauthorised requests to internal services. The catalogue gives dates only; the addition was first publicly noted at 23:17 SGT on 10 December and the catalogue crawl at 23:47 SGT already listed it. (CISA Known Exploited Vulnerabilities Catalog, 10 December 2026, https://www.cisa.gov/known-exploited-vulnerabilities-catalog .)",
+   "severity": "high",
+   "source_name": "CISA Known Exploited Vulnerabilities Catalog, 10 December 2026",
+   "source_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+   "status": "confirmed",
+   "summary": "CISA added CVE-2026-0342 (Palo Alto PAN-OS improper verification of cryptographic signature in SAML authentication, CVSS 8.3) to its KEV catalogue on 10 December, due 24 December.",
+   "timestamp_sgt": "2026-12-10T23:17:00+08:00",
+   "type": "KEV addition — Palo Alto PAN-OS SAML flaw",
+   "unknown": "Which organisations have been hit; whether any BFSI deployment is affected; whether the flaw is being used in ransomware campaigns (CISA lists this as unknown)."
+  },
+  {
+   "bfsi_impact": "A major Japanese brokerage disclosing a ~1.57m-record third-party breach extends the KARTE supply-chain wave that has already hit SMBC (up to ~14m) and others; even without contact details or credentials, the data aids profiling and targeted phishing against brokerage customers. Banks and brokers using Plaid KARTE should confirm their own exposure and watch for follow-on disclosures.",
+   "headline": "Rakuten Securities discloses KARTE breach; customer data for up to ~1.57m accounts leaked via third-party Plaid service",
+   "id": "breaking-rakuten-securities-karte-20261210",
+   "known": "Rakuten Securities said on 10 December 2026 that unauthorised access to the KARTE marketing service provided by its contractor Plaid leaked customer data for up to about 1,568,000 accounts. Leaked data includes age band / age, sex, birth year-month and the last-change date of registered contact information; hashed branch and customer codes for up to about 64,000 accounts were also leaked. No contact details themselves, login IDs or passwords, or trading data were included, and Rakuten says the leaked data alone cannot identify individuals; no unauthorised access or trading has been confirmed so far. The intrusion was at Plaid's KARTE service (13 November), not Rakuten's own systems; Rakuten was notified on 13 November and received the scope report on 25 November. This is a new disclosure tranche in the known KARTE wave, in which Plaid reported on 20 November that 570 companies had data leaked. Figures are upper bounds ('up to'). (Nikkei, 10 December 2026, translated from Japanese, https://www.nikkei.com/article/DGXZQOUB10BSB0Q6A211C2000000/ .)",
+   "severity": "high",
+   "source_name": "Nikkei, 10 December 2026 (translated from Japanese)",
+   "source_url": "https://www.nikkei.com/article/DGXZQOUB10BSB0Q6A211C2000000/",
+   "status": "confirmed",
+   "summary": "Rakuten Securities says unauthorised access to third-party Plaid's KARTE marketing service leaked customer data for up to about 1,568,000 accounts; no contact details, login credentials or trading data were included.",
+   "timestamp_sgt": "2026-12-10T21:08:00+08:00",
+   "type": "Breach — brokerage, third-party service",
+   "unknown": "Whether the data has been misused; the full list of affected KARTE customers; whether any other financial firm will disclose a tranche."
+  },
+  {
+   "bfsi_impact": "A national credit-information centre is core BFSI infrastructure: borrowing and identity data for ~124,000 people, including identity-document images for some, is prime material for loan fraud and identity theft. Banks should watch for fraud signals tied to the affected population and for the association's 11 December press conference for scope confirmation.",
+   "headline": "Japan Bankers Association credit centre breached; data of ~124,000 people may have leaked, including borrowing data for ~8,000",
+   "id": "breaking-jba-credit-centre-breach-20261210",
+   "known": "The Japan Bankers Association (Zenginkyo) said on 10 December 2026 that unauthorised access to its National Bank Personal Credit Information Center system may have leaked personal data of about 124,000 people in total. The access was detected on 9 December to the centre's internet self-declaration / self-disclosure system, used by people who filed lost-ID declarations or requested credit disclosure online from 14 September. About 112,000 people are in the declaration group and about 12,000 in the disclosure group, of whom about 8,000 had borrowing information included. Data that may have leaked includes names, addresses, dates of birth, phone numbers, email addresses and employer details, plus identity-document images for some people. The service was suspended the same day; the association will hold a press conference on 11 December at 16:00 JST. The figures are cumulative counts across the two user groups. (Jiji Press, 10 December 2026, translated from Japanese, https://www.jiji.com/jc/article?k=2026121001439&g=eco ; corroborated by Nikkei, 10 December 2026, https://www.nikkei.com/article/DGXZQOUB10BRQ0Q6A211C2000000/ .)",
+   "severity": "high",
+   "source_name": "Jiji Press, 10 December 2026 (translated from Japanese)",
+   "source_url": "https://www.jiji.com/jc/article?k=2026121001439&g=eco",
+   "status": "confirmed",
+   "summary": "Japan Bankers Association says unauthorised access to its National Bank Personal Credit Information Center system may have leaked personal data of about 124,000 people, including borrowing information for about 8,000.",
+   "timestamp_sgt": "2026-12-10T20:39:00+08:00",
+   "type": "Breach — credit information centre",
+   "unknown": "Whether data was actually exfiltrated — all sources say it 'may have leaked'; the actor and intrusion route; whether any data has been misused."
+  },
+  {
    "bfsi_impact": "FortiManager centrally manages firewall fleets and FortiAnalyzer aggregates their logs; compromise of either gives an attacker control of a bank's network security infrastructure and visibility into its traffic. Banks running affected versions should patch immediately, hunt the four published IPs and the /tmp/a_auth_keys.bak marker, and restrict administrative access to trusted hosts.",
    "headline": "Fortinet confirms FortiManager auth bypass CVE-2026-147577 exploited in the wild; unauthenticated RCE",
    "id": "breaking-fortinet-fortimanager-cve-2026-147577-20261210",
-   "known": "Fortinet disclosed CVE-2026-147577 on 9 December 2026 (advisory FG-IR-26-290): an improper authentication flaw (CWE-287) in FortiManager and FortiAnalyzer (8.0.1-8.0.2 and 7.6.8; 7.4 and 7.2 unaffected) that lets an unauthenticated attacker execute code or commands via crafted HTTP or HTTPS requests. Fortinet confirms the flaw is being exploited in the wild on FortiManager and published indicators: four IPs (166.88.100.226, 13.193.195.208, 96.126.191.254, 107.149.105.246) and a dropped file /tmp/a_auth_keys.bak. Fixes are 8.0.3+ and 7.6.9+; workarounds include local-in policies, trusted hosts, or disabling HTTP/HTTPS. Fortinet scores the flaw CVSS 9.6; some trackers list 9.8. Late catch: the advisory was published 9 December and covered in the morning briefing, but was not on the wire until this check. (Fortinet PSIRT, 9 December 2026, https://fortiguard.fortinet.com/psirt/FG-IR-26-290 .)",
+   "known": "Fortinet disclosed CVE-2026-147577 on 9 December 2026 (advisory FG-IR-26-290): an improper authentication flaw (CWE-287) in FortiManager and FortiAnalyzer (8.0.1-8.0.2 and 7.6.8; 7.4 and 7.2 unaffected) that lets an unauthenticated attacker execute code or commands via crafted HTTP or HTTPS requests. Fortinet confirms the flaw is being exploited in the wild on FortiManager and published indicators: four IPs (166.88.100.226, 13.193.195.208, 96.126.191.254, 107.149.105.246) and a dropped file /tmp/a_auth_keys.bak. Fixes are 8.0.3+ and 7.6.9+; workarounds include local-in policies, trusted hosts, or disabling HTTP/HTTPS. Fortinet scores the flaw CVSS 9.6; some trackers list 9.8. Late catch: the advisory was published 9 December and covered in the morning briefing, but was not on the wire until this check. (Fortinet PSIRT, 9 December 2026, https://fortiguard.fortinet.com/psirt/FG-IR-26-290 .) Update 11 December: CISA added CVE-2026-147577 to its Known Exploited Vulnerabilities catalogue on 10 December 2026, with a due date of 13 December 2026 and forensic triage required. The catalogue gives dates only; the addition was first publicly noted at 23:17 SGT on 10 December. (CISA Known Exploited Vulnerabilities Catalog, 10 December 2026, https://www.cisa.gov/known-exploited-vulnerabilities-catalog .)",
    "severity": "critical",
    "source_name": "Fortinet PSIRT FG-IR-26-290, 9 December 2026",
    "source_url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-290",
@@ -18,7 +74,7 @@
    "bfsi_impact": "A pre-authentication remote code execution flaw (CVSS 9.8) in a web-server component widely deployed across banking is now confirmed exploited in the wild and on CISA's KEV list with a 12 December due date. Banks running IIS with classic ASP.NET should treat this as patch-or-mitigate now: GreyNoise records in-the-wild exploitation since 8 December and Mandiant reports a cluster of intrusions involving theft of ASP.NET secrets from multiple victims. Watch for vendor and regulator follow-up and for any BFSI victim naming.",
    "headline": "CISA adds NemesIIS flaw CVE-2026-142748 to KEV; unauthenticated .NET RCE exploited in the wild",
    "id": "breaking-kev-nemesiis-cve-2026-142748-20261210",
-   "known": "CISA added CVE-2026-142748 (Microsoft .NET Framework, unauthenticated remote code execution, CVSS 9.8, 'NemesIIS') to its Known Exploited Vulnerabilities catalogue on 9 December 2026, with a due date of 12 December and forensic triage required. The flaw allows unauthenticated remote code execution in IIS / classic ASP.NET via a machine-key / ViewState weakness; a patch was issued 8 December. In-the-wild exploitation is confirmed: GreyNoise records exploitation from 8 December, and Mandiant's Charles Carmakal said Google observed a cluster of intrusions involving theft of ASP.NET secrets from multiple victims. The KEV addition was first observed in this wire window: the catalogue still listed CVE-2026-145693 as newest at 08:44 UTC 9 December and a briefing covering to 16:00 UTC still said NemesIIS was not yet in KEV; the catalogue update was released 17:20 UTC 9 December (01:20 SGT 10 December). (CISA Known Exploited Vulnerabilities Catalog, 9 December 2026, https://www.cisa.gov/known-exploited-vulnerabilities-catalog .) Update 10 December: Cynet telemetry reports exploitation has moved well past reconnaissance — 1,500+ compromised IIS servers across 1,400+ organisations in one vendor's telemetry, with webshell staging, GodPotato privilege escalation, SQL database hunting, crypto-wallet sweeps and Cobalt Strike / ransomware staging, plus a suspected ARTEX-linked implant campaign (ARTEX-FLEET); the ARTEX link is assessed as suspected, not confirmed, by Cynet. (Cynet, 10 December 2026, https://www.cynet.com/blog/beyond-recon-what-cynet-telemetry-reveals-about-nemesiis-cve-2026-142748-ransomware-staging-artex-fleet-and-active-post-exploitation/ .) Update 10 December (16:00 SGT check): Australia's ASD Australian Cyber Security Centre issued a critical alert on 10 December 2026 confirming active exploitation of Australian organisations through CVE-2026-142748, warning that 'patching will not remediate an already compromised system' and listing Exchange Server (Outlook on the Web), SharePoint, RD Web, WSUS and Citrix web portals on vulnerable ASP.NET / .NET Framework 3.5 and 4.6.2-4.8.1 as potentially vulnerable; ASD also called Australian corporations to an emergency meeting on the risk. CERT-UA likewise warned on 10 December of active exploitation. (Enact Cyber, 10 December 2026, https://www.enactcyber.com/blog/asd-alert-nemesiis-australian-organisations-exploited .)",
+   "known": "CISA added CVE-2026-142748 (Microsoft .NET Framework, unauthenticated remote code execution, CVSS 9.8, 'NemesIIS') to its Known Exploited Vulnerabilities catalogue on 9 December 2026, with a due date of 12 December and forensic triage required. The flaw allows unauthenticated remote code execution in IIS / classic ASP.NET via a machine-key / ViewState weakness; a patch was issued 8 December. In-the-wild exploitation is confirmed: GreyNoise records exploitation from 8 December, and Mandiant's Charles Carmakal said Google observed a cluster of intrusions involving theft of ASP.NET secrets from multiple victims. The KEV addition was first observed in this wire window: the catalogue still listed CVE-2026-145693 as newest at 08:44 UTC 9 December and a briefing covering to 16:00 UTC still said NemesIIS was not yet in KEV; the catalogue update was released 17:20 UTC 9 December (01:20 SGT 10 December). (CISA Known Exploited Vulnerabilities Catalog, 9 December 2026, https://www.cisa.gov/known-exploited-vulnerabilities-catalog .) Update 10 December: Cynet telemetry reports exploitation has moved well past reconnaissance — 1,500+ compromised IIS servers across 1,400+ organisations in one vendor's telemetry, with webshell staging, GodPotato privilege escalation, SQL database hunting, crypto-wallet sweeps and Cobalt Strike / ransomware staging, plus a suspected ARTEX-linked implant campaign (ARTEX-FLEET); the ARTEX link is assessed as suspected, not confirmed, by Cynet. (Cynet, 10 December 2026, https://www.cynet.com/blog/beyond-recon-what-cynet-telemetry-reveals-about-nemesiis-cve-2026-142748-ransomware-staging-artex-fleet-and-active-post-exploitation/ .) Update 10 December (16:00 SGT check): Australia's ASD Australian Cyber Security Centre issued a critical alert on 10 December 2026 confirming active exploitation of Australian organisations through CVE-2026-142748, warning that 'patching will not remediate an already compromised system' and listing Exchange Server (Outlook on the Web), SharePoint, RD Web, WSUS and Citrix web portals on vulnerable ASP.NET / .NET Framework 3.5 and 4.6.2-4.8.1 as potentially vulnerable; ASD also called Australian corporations to an emergency meeting on the risk. CERT-UA likewise warned on 10 December of active exploitation. (Enact Cyber, 10 December 2026, https://www.enactcyber.com/blog/asd-alert-nemesiis-australian-organisations-exploited .) Update 11 December: Check Point Research reports 625,000+ exploitation attempts in the first 30 hours of monitoring from 9 December, impacting 11% of organisations worldwide, with exploitation attempts specifically directed at APAC government websites using payloads consistent with attempted ASPX web-shell deployment; the heaviest geographic focus is the US. (Check Point Research, 10 December 2026, https://blog.checkpoint.com/security/check-point-research-observed-mass-exploitation-attempts-of-nemesiis-cve-2026-142748/ .)",
    "severity": "critical",
    "source_name": "CISA Known Exploited Vulnerabilities Catalog, 9 December 2026",
    "source_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
@@ -1570,6 +1626,20 @@
   }
  ],
  "entries": [
+  {
+   "bfsi_impact": "A crypto exchange is a financial-services victim; if the claim holds and the name is revealed, customer and transaction data could be exposed. Watch for the 5 January reveal, a data sample or corroborating reporting. If confirmed with a named victim, promote to breaking.",
+   "headline": "Ven0m lists unnamed Singapore crypto exchange; claim unverified",
+   "id": "entry-crypto-exchange-ven0m-20261210",
+   "known": "Ransomware.live recorded on 10 December 2026 (discovered 13:49 UTC / 21:49 SGT) that Ven0m listed a Singapore-based crypto exchange on its leak site. The victim name is locked and not yet revealed; the listing gives a reveal date of 5 January 2027 and a deadline of the same date. No data volume, sample or ransom demand was published, and no victim statement exists. Ransomware.live flags Ven0m as an emerging group and says the claim should be treated with caution until independently verified. (Ransomware.live, 10 December 2026, https://ransomware.live/id/Q3J5cHRvIEV4Y2hhbmdlQHZlbjBt .)",
+   "severity": "watch",
+   "source_name": "Ransomware.live, 10 December 2026 (leak-site listing, unconfirmed)",
+   "source_url": "https://ransomware.live/id/Q3J5cHRvIEV4Y2hhbmdlQHZlbjBt",
+   "status": "reported / unconfirmed",
+   "summary": "Ven0m listed an unnamed Singapore crypto exchange on its leak site on 10 December. The victim name is locked until 5 January 2027 and the claim is unverified.",
+   "timestamp_sgt": "2026-12-10T21:49:00+08:00",
+   "type": "Unverified ransomware claim — crypto exchange",
+   "unknown": "The victim's identity; whether any data was actually stolen; whether the claim is genuine."
+  },
   {
    "bfsi_impact": "Pacific Capital is an investment banking and capital management firm; if the claim holds, client and transaction data could be exposed. Watch for a victim statement, a data sample or corroborating reporting. If confirmed with client data, promote to breaking.",
    "headline": "Qilin lists Honduran investment firm Pacific Capital; claim unverified",
@@ -4763,8 +4833,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2026-12-10T20:00:00+08:00",
- "next_check_sgt": "2026-12-11T00:00:00+08:00",
- "updated_sgt": "2026-12-10T20:00:00+08:00",
+ "last_checked_sgt": "2026-12-11T00:00:00+08:00",
+ "next_check_sgt": "2026-12-11T04:00:00+08:00",
+ "updated_sgt": "2026-12-11T00:00:00+08:00",
  "version": 1
 }
