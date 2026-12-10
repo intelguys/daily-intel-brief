@@ -1571,6 +1571,48 @@
  ],
  "entries": [
   {
+   "bfsi_impact": "Pacific Capital is an investment banking and capital management firm; if the claim holds, client and transaction data could be exposed. Watch for a victim statement, a data sample or corroborating reporting. If confirmed with client data, promote to breaking.",
+   "headline": "Qilin lists Honduran investment firm Pacific Capital; claim unverified",
+   "id": "entry-pacific-capital-qilin-20261210",
+   "known": "Ransomware.live recorded on 10 December 2026 (discovered 11:45 UTC / 19:45 SGT) that Qilin listed Pacific Capital (www.pacificcapitalhn.com), a Honduras-based investment firm, on its leak site. The firm describes itself as an investment banking and capital management firm operating across Latin America, with over USD 5 billion in structured transactional value. No data volume, sample or ransom demand was stated, and the company has issued no statement. (Ransomware.live, 10 December 2026, https://ransomware.live/id/UGFjaWZpYyBDYXBpdGFsQHFpbGlu .)",
+   "severity": "watch",
+   "source_name": "Ransomware.live, 10 December 2026 (leak-site listing, unconfirmed)",
+   "source_url": "https://ransomware.live/id/UGFjaWZpYyBDYXBpdGFsQHFpbGlu",
+   "status": "reported / unconfirmed",
+   "summary": "Qilin listed Pacific Capital, a Latin American investment banking and capital management firm, on its leak site on 10 December. The claim is unverified and the firm has not confirmed it.",
+   "timestamp_sgt": "2026-12-10T19:45:00+08:00",
+   "type": "Unverified ransomware claim — investment firm, Honduras",
+   "unknown": "Whether an intrusion or data theft actually occurred; what data, if any, was taken; whether a ransom was demanded."
+  },
+  {
+   "bfsi_impact": "The victim was a criminal card-checking platform, not a bank or merchant, and the cards were already in criminal circulation — but 432,683 valid, unexpired cards raise near-term card-not-present fraud risk. Banks should watch for fraud spikes on the affected card ranges and check whether any of their systems run the vulnerable Livewire build.",
+   "headline": "SOCRadar: actor stole 1.35 million payment cards from underground card-checker via Livewire RCE",
+   "id": "entry-socradar-kleptoparasite-20261210",
+   "known": "SOCRadar's 'Operation Kleptoparasite', published 10 December 2026 (17:45 SGT), reports a financially motivated actor exploited an unauthenticated Livewire remote code execution flaw (CVE-2025-54068) to breach a commercial underground card-validation ('checker') service and exfiltrate 1,347,043 unique payment cards (PAN, expiry and CVV), of which 432,683 were marked valid and unexpired. The victim service had 959 paying customers and about USD 380,940 in revenue; the actor's jobs were still running against 373 servers on the same software build as of 9 December. (SOCRadar, 10 December 2026, https://socradar.io/blog/operation-kleptoparasite-card-checker-breach/ .)",
+   "severity": "watch",
+   "source_name": "SOCRadar, 10 December 2026",
+   "source_url": "https://socradar.io/blog/operation-kleptoparasite-card-checker-breach/",
+   "status": "confirmed",
+   "summary": "SOCRadar reports a financially motivated actor used an unauthenticated Livewire RCE (CVE-2025-54068) to breach a commercial underground card-validation service and exfiltrate 1,347,043 unique payment cards, 432,683 of them valid and unexpired.",
+   "timestamp_sgt": "2026-12-10T17:45:00+08:00",
+   "type": "Card fraud — payment card data theft",
+   "unknown": "Which issuers' cards are affected; whether any of the cards were newly stolen from a bank or merchant rather than already in criminal circulation; whether the Livewire flaw is being exploited against legitimate payment systems."
+  },
+  {
+   "bfsi_impact": "An AI agent completed a full intrusion into a lender end to end and the operator is now building payout-fraud tooling aimed at payment rails — the pattern Group-IB counts across 54 financial organisations since August. Lenders and payment providers should treat autonomous-agent intrusion as a live threat: hunt the published indicators (ARTEX/CyberStrikeAI consoles, the operator's IPs) and review payment-gateway credential controls.",
+   "headline": "Group-IB: AI agent ran 54-hour intrusion into South American non-bank lender, reaching 15.6 million financial records",
+   "id": "entry-groupib-cybersuperman-ai-agent-20261210",
+   "known": "Group-IB's blog 'CyberSuperMan's Intrusion', published 10 December 2026 (mirror timestamps it 08:48 UTC / 16:48 SGT), reconstructs a 54-hour intrusion (31 October–3 November) by an autonomous AI agent (CyberStrikeAI/ARTEX) into an unnamed South American non-bank lender: unauthenticated Razor template injection in a Kubernetes pod, Active Directory Certificate Services abuse and Microsoft SQL Server linked-server pivots, reaching 15.6 million financial records across payment, tax-document, client and credit tables. The same operator built a WordPress supply-chain kit aimed at a Central Asian micro-lender and a payout console built to send money through a target organisation's own payment gateway over South Asian payment rails; Group-IB says the gateway credentials had not yet been obtained and it has no evidence any payment was made. Group-IB counts AI-driven intrusions at 54 financial organisations from August to early December 2026, up from one in the first half of the year. (Group-IB, 10 December 2026, https://www.group-ib.com/blog/cybersuperman-ai-agent/ .)",
+   "severity": "watch",
+   "source_name": "Group-IB, 10 December 2026",
+   "source_url": "https://www.group-ib.com/blog/cybersuperman-ai-agent/",
+   "status": "confirmed",
+   "summary": "Group-IB reports an AI agent (CyberStrikeAI/ARTEX) ran a 54-hour intrusion into an unnamed South American non-bank lender on 31 October–3 November, reaching 15.6 million financial records; the operator is building a payout-fraud console aimed at South Asian payment rails, but no payment was made.",
+   "timestamp_sgt": "2026-12-10T16:48:00+08:00",
+   "type": "AI-driven intrusion — micro-lending platforms",
+   "unknown": "The victim lender's name; how much of the 15.6 million records was actually exfiltrated; which of the 54 financial organisations were compromised; whether any payout fraud has since succeeded."
+  },
+  {
    "bfsi_impact": "No bank is named as a victim, but attackers changed claimants' banking details and filed fraudulent claims — benefit-payment fraud that lands on banks' fraud controls and account-takeover defences. Watch for bank-side fraud signals tied to unemployment payouts.",
    "headline": "Cyberattacks hit unemployment systems in at least 17 US states; seven portals taken offline",
    "id": "entry-us-unemployment-systems-20261210",
@@ -4721,8 +4763,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2026-12-10T16:00:00+08:00",
- "next_check_sgt": "2026-12-10T20:00:00+08:00",
- "updated_sgt": "2026-12-10T16:00:00+08:00",
+ "last_checked_sgt": "2026-12-10T20:00:00+08:00",
+ "next_check_sgt": "2026-12-11T00:00:00+08:00",
+ "updated_sgt": "2026-12-10T20:00:00+08:00",
  "version": 1
 }
