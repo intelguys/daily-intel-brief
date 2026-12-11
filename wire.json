@@ -1,6 +1,20 @@
 {
   "breaking": [
     {
+      "bfsi_impact": "One of Brazil's largest crypto exchanges confirming that customer personal and financial data was accessed — after initially saying none was — is a major breach development for a licence applicant with 4.5 million customers. The data (CPF, bank details, transaction records) is directly usable for identity fraud and targeted phishing against customers. Banks and payment firms in Brazil should watch for fraud using Mercado Bitcoin customer details, and for the ANPD's response, given the 38-day gap between the attack and the customer notice.",
+      "headline": "Mercado Bitcoin reverses position: 2 November hack also exposed customers' personal and financial data",
+      "id": "breaking-mercado-bitcoin-20261210",
+      "known": "Brazilian crypto exchange Mercado Bitcoin said in a customer notice sent on 10 December 2026 that the attack on its hot wallets in the early hours of 2 November also accessed customer databases containing identification data and financial and transaction data. The notice lists, per customer, the data held in the accessed databases, including name, CPF (Brazilian tax ID), email, date of birth, phone, address, bank details used for deposits and withdrawals, and transaction records. This reverses the exchange's statements on 2 November and 6 November that no customer data had leaked. The exchange says its investigation, which finished verifying affected customers on 8 December, found no evidence so far of the data being published or misused; customer balances and investments remain intact. It notified Brazil's data protection authority (ANPD) and the Federal Police. The number of affected customers was not disclosed. The hot-wallet theft itself totalled about US$49.2 million, per the exchange's 3 November figures (about US$36.3 million still with the attacker, about US$12.9 million frozen). Late catch: the customer notice was sent on 10 December and flagged by the 12:00 check for verification; this check verified it against the WB3News report of the notice. (WB3News, 10 December 2026, translated from Portuguese, https://wb3news.com.br/noticia/mercado-bitcoin-dados-pessoais-clientes-ataque/amp .)",
+      "severity": "high",
+      "source_name": "WB3News, 10 December 2026 (translated from Portuguese)",
+      "source_url": "https://wb3news.com.br/noticia/mercado-bitcoin-dados-pessoais-clientes-ataque/amp",
+      "status": "confirmed",
+      "summary": "Mercado Bitcoin said on 10 December that the 2 November hot-wallet hack (about US$49.2m) also accessed customer databases with personal and financial data, reversing its earlier statement that no customer data had leaked; the ANPD and the Federal Police have been notified.",
+      "timestamp_sgt": "2026-12-10T20:00:00+08:00",
+      "type": "Major breach — crypto exchange, customer data",
+      "unknown": "How many customers are affected; when the exchange first identified the database access; whether the data has been published or misused; whether the ANPD will take action over the notification timing."
+    },
+    {
       "bfsi_impact": "A central bank taking its public website offline as a proactive measure against a potential exploit is a confirmed incident at the top of the financial system, even though the bank says payments and settlement systems are unaffected. Banks should watch for the RBNZ's follow-up on what the potential exploit was and whether other central banks or financial institutions face the same issue; the incident also sits in a wider Australasian wave (Woolworths online-shopping outage, Australian banks fending off attackers, NZ National Cyber Security Centre handling about one AI cyberattack a day).",
       "headline": "Reserve Bank of New Zealand takes website offline over potential cyber exploit; payments unaffected",
       "id": "breaking-rbnz-website-offline-20261211",
@@ -85,15 +99,15 @@
       "unknown": "Whether the data has been misused; the full list of affected KARTE customers; whether any other financial firm will disclose a tranche."
     },
     {
-      "bfsi_impact": "A national credit-information centre is core BFSI infrastructure: borrowing and identity data for ~124,000 people, including identity-document images for some, is prime material for loan fraud and identity theft. Banks should watch for fraud signals tied to the affected population and for the association's 11 December press conference for scope confirmation.",
+      "bfsi_impact": "A national credit-information centre is core BFSI infrastructure: borrowing and identity data for ~124,000 people, including identity-document images for some, is prime material for loan fraud and identity theft. Banks should watch for fraud signals tied to the affected population; the association apologised at its 11 December press conference and is still investigating the impact, with no scope confirmation yet.",
       "headline": "Japan Bankers Association credit centre breached; data of ~124,000 people may have leaked, including borrowing data for ~8,000",
       "id": "breaking-jba-credit-centre-breach-20261210",
-      "known": "The Japan Bankers Association (Zenginkyo) said on 10 December 2026 that unauthorised access to its National Bank Personal Credit Information Center system may have leaked personal data of about 124,000 people in total. The access was detected on 9 December to the centre's internet self-declaration / self-disclosure system, used by people who filed lost-ID declarations or requested credit disclosure online from 14 September. About 112,000 people are in the declaration group and about 12,000 in the disclosure group, of whom about 8,000 had borrowing information included. Data that may have leaked includes names, addresses, dates of birth, phone numbers, email addresses and employer details, plus identity-document images for some people. The service was suspended the same day; the association will hold a press conference on 11 December at 16:00 JST. The figures are cumulative counts across the two user groups. (Jiji Press, 10 December 2026, translated from Japanese, https://www.jiji.com/jc/article?k=2026121001439&g=eco ; corroborated by Nikkei, 10 December 2026, https://www.nikkei.com/article/DGXZQOUB10BRQ0Q6A211C2000000/ .)",
+      "known": "The Japan Bankers Association (Zenginkyo) said on 10 December 2026 that unauthorised access to its National Bank Personal Credit Information Center system may have leaked personal data of about 124,000 people in total. The access was detected on 9 December to the centre's internet self-declaration / self-disclosure system, used by people who filed lost-ID declarations or requested credit disclosure online from 14 September. About 112,000 people are in the declaration group and about 12,000 in the disclosure group, of whom about 8,000 had borrowing information included. Data that may have leaked includes names, addresses, dates of birth, phone numbers, email addresses and employer details, plus identity-document images for some people. The service was suspended the same day; the association will hold a press conference on 11 December at 16:00 JST. The figures are cumulative counts across the two user groups. (Jiji Press, 10 December 2026, translated from Japanese, https://www.jiji.com/jc/article?k=2026121001439&g=eco ; corroborated by Nikkei, 10 December 2026, https://www.nikkei.com/article/DGXZQOUB10BRQ0Q6A211C2000000/ .) Update 11 December: the association held its press conference in Tokyo on 11 December; Vice Chairman Yasuyuki Matsumoto apologised for the trouble and concern caused. The association said it is still investigating the impact, and no new figures were given beyond the about 124,000 people already disclosed. (Kyodo, 11 December 2026, translated from Japanese, https://www.okinawatimes.co.jp/articles/-/1986572 .)",
       "severity": "high",
       "source_name": "Jiji Press, 10 December 2026 (translated from Japanese)",
       "source_url": "https://www.jiji.com/jc/article?k=2026121001439&g=eco",
       "status": "confirmed",
-      "summary": "Japan Bankers Association says unauthorised access to its National Bank Personal Credit Information Center system may have leaked personal data of about 124,000 people, including borrowing information for about 8,000.",
+      "summary": "Japan Bankers Association says unauthorised access to its National Bank Personal Credit Information Center system may have leaked personal data of about 124,000 people, including borrowing information for about 8,000; the association apologised at a press conference on 11 December and is still investigating the impact.",
       "timestamp_sgt": "2026-12-10T20:39:00+08:00",
       "type": "Breach — credit information centre",
       "unknown": "Whether data was actually exfiltrated — all sources say it 'may have leaked'; the actor and intrusion route; whether any data has been misused."
@@ -1668,6 +1682,48 @@
     }
   ],
   "entries": [
+    {
+      "bfsi_impact": "Brazil's largest state-owned bank reportedly shutting internal systems amid a month-long attack, days after the Federal Police's 'Black Token' operation against coordinated attacks on Caixa, Itaú, Bradesco and BV, is a significant sector signal even though the bank has not confirmed an intrusion. Banks should watch for a Caixa statement or regulator comment, and for any link to the confirmed Caixa Vida breach or the Black Token investigation.",
+      "headline": "Caixa Econômica Federal reported under cyberattack for over a month; bank neither confirms nor denies intrusion",
+      "id": "entry-caixa-economica-federal-20261210",
+      "known": "Press reports published 10 December 2026, citing unnamed sources in Brasília, say Caixa Econômica Federal, Brazil's state-owned bank, has been under a hacker attack for more than a month and that its IT department shut down internal systems on 9 December to contain it, with the bidding and legal departments reported affected. The bank has not confirmed an intrusion. In a note sent at 21:20 on 9 December (Brazil time), it said its cyber-defence measures can cause temporary unavailability in internal systems and that no financial impact on the bank or harm to clients' funds and investments had been identified. The note does not say which systems were offline, for how long, or whether client data was accessed. This is distinct from the confirmed Caixa Vida e Previdência breach disclosed 12 November (7.6 million customers), which is already on the wire as a breaking item. Late catch: the reports were published on 10 December and flagged by the 12:00 check for verification; this check verified the reporting and the bank's non-denial. (Revista São Roque, 10 December 2026, translated from Portuguese, https://revistasaoroque.com.br/artigo/ataque-hacker-a-caixa-o-que-esta-confirmado-e-o-que-o-banco-ainda-nao-explicou.html .)",
+      "severity": "watch",
+      "source_name": "Revista São Roque, 10 December 2026 (translated from Portuguese)",
+      "source_url": "https://revistasaoroque.com.br/artigo/ataque-hacker-a-caixa-o-que-esta-confirmado-e-o-que-o-banco-ainda-nao-explicou.html",
+      "status": "reported / unconfirmed",
+      "summary": "Press reports citing unnamed sources say Caixa Econômica Federal has been under attack for over a month and shut internal systems on 9 December; the bank neither confirms nor denies an intrusion and says no client funds were affected.",
+      "timestamp_sgt": "2026-12-10T12:00:00+08:00",
+      "type": "Reported attack — state-owned bank, Brazil",
+      "unknown": "Whether an intrusion actually occurred; which systems were shut down and for how long; whether any client data was accessed; whether the episode is linked to the Caixa Vida breach or the Black Token operation."
+    },
+    {
+      "bfsi_impact": "A regulator confirming 40 hacked payment and lending firms and KRW 6 billion in unauthorised transfers shows the Korean breach wave reaching the thinly resourced fintech tier, not just the large banks — and the FSC's response (mandatory 2FA for admin accounts, IP whitelists, pre-police-report account freezes) is a supervisory shift other APAC regulators may follow. Banks with Korean fintech or payment partners should check counterparty exposure and watch for the FSC guidelines this month.",
+      "headline": "Korea FSC: 40 e-finance and P2P firms hacked since late September; KRW 6 billion transferred without authorisation",
+      "id": "entry-korea-fsc-fintech-hacks-20261210",
+      "known": "South Korea's Financial Services Commission (FSC) said at a security meeting on 10 December 2026, chaired by Vice Chairman Shin Jin-chang, that 47 hacking incidents have been reported since late September at 40 small and mid-sized financial firms — 35 electronic-finance firms and five online investment-linked finance (P2P) firms. In eight cases, attackers stole administrator accounts and transferred a combined KRW 6 billion (about US$4 million) of company funds without authorisation. No customer losses have been identified, and core transaction infrastructure was not breached; the incidents exploited peripheral business-support systems. The FSC said it will issue security guidelines this month, including mandatory two-factor authentication for administrator accounts, IP whitelists and transfer kill switches, and will push banks to freeze accounts immediately when a hacking report reaches the Financial Supervisory Service, before a police report is filed. The FSC did not name the affected firms. The meeting also reviewed the Korea Exchange (27 November), Korea Development Bank (4 December) and Korea Securities Depository (8 December) incidents, all already on the wire. Late catch: disclosed on 10 December and missed by earlier checks; added by this check. (NoCut News, English edition, 10 December 2026, https://en.nocutnews.co.kr/news/6620023 ; corroborated by Herald Business, 10 December 2026, https://biz.heraldcorp.com/article/10965653 .)",
+      "severity": "watch",
+      "source_name": "NoCut News (English), 10 December 2026",
+      "source_url": "https://en.nocutnews.co.kr/news/6620023",
+      "status": "confirmed",
+      "summary": "Korea's FSC disclosed on 10 December that 47 hacking incidents hit 40 e-finance and P2P firms since late September, with KRW 6 billion of company funds transferred without authorisation in eight cases; no customer losses identified.",
+      "timestamp_sgt": "2026-12-10T13:25:00+08:00",
+      "type": "Sector disclosure — fintech breaches, South Korea",
+      "unknown": "Which firms lost funds; whether any customer data was taken; whether the incidents share an actor or tooling; the timetable for the new guidelines."
+    },
+    {
+      "bfsi_impact": "Australia's financial regulators briefing the whole sector at once — and the ASD pushing post-quantum cryptography now, not as a future project — signals that the current wave is being treated as a systemic financial-sector threat, not a set of isolated company incidents. Banks operating in Australia should expect supervisory follow-up on cyber resilience and crypto-agility, and watch for the ASD's further guidance.",
+      "headline": "Australian regulators hold emergency briefing with about 600 banks, insurers and super funds over AI-accelerated attack wave",
+      "id": "entry-australia-regulator-briefing-20261210",
+      "known": "Australia's corporate and prudential regulators held an emergency briefing on 10 December 2026 with around 600 representatives from banks, insurers and superannuation funds, backed by the Australian Signals Directorate (ASD), after a wave of cyberattacks hit Woolworths (about 14 million customer records), Australia Post (about 5 million customers), Bunnings and National Australia Bank (DDoS, 9 December). The Australian Securities and Investments Commission (ASIC) and the Australian Prudential Regulation Authority (APRA) connected the sector directly with the ASD for threat guidance, and the ASD urged financial institutions to accelerate the move to post-quantum cryptography. Treasurer Jim Chalmers warned on 11 December that the AI-fuelled attacks could deepen Australia's economic troubles. Prime Minister Anthony Albanese said on 10 December there was no evidence so far that the attacks were coordinated by a single foreign state actor. Late catch: the briefing took place on 10 December and was missed by earlier checks; added by this check on the Banking Daily report of 11 December. (Banking Daily, 11 December 2026, https://www.bankingdaily.com.au/articles/banks-and-aus-organisations-to-meet-with-government-over-cybercrime-wave ; corroborated by Reuters, 11 December 2026, via Dunya News, https://dunyanews.tv/amp/english/987531.php .)",
+      "severity": "watch",
+      "source_name": "Banking Daily, 11 December 2026",
+      "source_url": "https://www.bankingdaily.com.au/articles/banks-and-aus-organisations-to-meet-with-government-over-cybercrime-wave",
+      "status": "confirmed",
+      "summary": "ASIC, APRA and the ASD held an emergency briefing on 10 December with about 600 banks, insurers and super funds over the AI-accelerated attack wave hitting Woolworths, Australia Post, Bunnings and NAB; the ASD urged faster post-quantum transition.",
+      "timestamp_sgt": "2026-12-11T12:06:00+08:00",
+      "type": "Sector response — regulator briefing, Australia",
+      "unknown": "Whether the attacks share infrastructure or an actor; what further ASD guidance will require of banks; whether more institutions will disclose incidents."
+    },
     {
       "bfsi_impact": "Markel is a US insurance, reinsurance and financial holding company; if the claim is genuine, policyholder and claims data, including Social Security numbers, could be exposed, along with Markel's own cyber-insurance portfolio details (client policy terms, limits and incident notifications). Watch for a Markel statement or independent validation of the claimed volumes. If confirmed with client data, promote to breaking.",
       "headline": "Everest claims US insurer Markel Group; alleges 1.5m files including policyholder data and SSNs",
@@ -5001,8 +5057,8 @@
       "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
     }
   ],
-  "last_checked_sgt": "2026-12-11T12:00:00+08:00",
-  "next_check_sgt": "2026-12-11T16:00:00+08:00",
-  "updated_sgt": "2026-12-11T12:00:00+08:00",
+  "last_checked_sgt": "2026-12-11T16:00:00+08:00",
+  "next_check_sgt": "2026-12-11T20:00:00+08:00",
+  "updated_sgt": "2026-12-11T16:00:00+08:00",
   "version": 1
 }
