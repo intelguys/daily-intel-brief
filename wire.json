@@ -1,6 +1,20 @@
 {
   "breaking": [
     {
+      "bfsi_impact": "A central bank taking its public website offline as a proactive measure against a potential exploit is a confirmed incident at the top of the financial system, even though the bank says payments and settlement systems are unaffected. Banks should watch for the RBNZ's follow-up on what the potential exploit was and whether other central banks or financial institutions face the same issue; the incident also sits in a wider Australasian wave (Woolworths online-shopping outage, Australian banks fending off attackers, NZ National Cyber Security Centre handling about one AI cyberattack a day).",
+      "headline": "Reserve Bank of New Zealand takes website offline over potential cyber exploit; payments unaffected",
+      "id": "breaking-rbnz-website-offline-20261211",
+      "known": "The Reserve Bank of New Zealand (RBNZ) took its website offline on 11 December 2026 as a proactive measure against a potential cybersecurity exploit and stood up a temporary backup site to publish urgent information. The bank said the website is expected to remain offline while work is carried out, and that the move relates only to the website: 'It relates only to the website and does not affect any other RBNZ systems,' with no impact on payments and settlement systems. No actor is named and no breach has been confirmed. Reported by Bloomberg at 03:11 UTC (11:11 SGT) and by RNZ the same morning. (RNZ, 11 December 2026, https://www.rnz.co.nz/news/business/3167311/reserve-bank-sets-up-second-website-after-cyber-threat ; 1News, 11 December 2026, https://www.1news.co.nz/2026/12/11/reserve-bank-takes-website-offline-over-potential-cyber-exploit/ .)",
+      "severity": "high",
+      "source_name": "RNZ, 11 December 2026",
+      "source_url": "https://www.rnz.co.nz/news/business/3167311/reserve-bank-sets-up-second-website-after-cyber-threat",
+      "status": "confirmed",
+      "summary": "The Reserve Bank of New Zealand took its website offline on 11 December as a proactive measure against a potential cyber exploit, standing up a temporary site; payments and settlement systems are unaffected and no breach has been confirmed.",
+      "timestamp_sgt": "2026-12-11T11:11:00+08:00",
+      "type": "Central-bank incident — website taken offline",
+      "unknown": "What the potential exploit was; whether any RBNZ system beyond the website was probed; when the main website will return; whether the same exploit affects other institutions."
+    },
+    {
       "bfsi_impact": "IIS/ASP.NET hosts banking web applications, customer portals and Exchange/SharePoint front ends; an unauthenticated access-control bypass on internet-facing IIS is directly exploitable against financial institutions. Banks running IIS should apply the out-of-band update immediately and check protected endpoints for unauthorised access. Note this patch is separate from the 8 December .NET update that fixes NemesIIS (CVE-2026-142748) — both are needed on IIS servers.",
       "headline": "CISA adds Microsoft IIS flaw CVE-2026-105519 to KEV; out-of-band patch issued",
       "id": "breaking-kev-iis-cve-2026-105519-20261211",
@@ -326,15 +340,15 @@
       "bfsi_impact": "South Korea's central securities depository — the core settlement and custody infrastructure for the capital market — has been hit by an external hacking attack, and KSD now confirms shareholder address data leaked, extending the Korean financial hacking wave from banks and securities firms to market infrastructure. Watch for KSD's full official statement, the confirmed extent of the leak, and any market or settlement disruption.",
       "headline": "Korea Securities Depository confirms hacking attack; names and encrypted ID numbers also leaked alongside shareholder addresses",
       "id": "breaking-ksd-20261208",
-      "known": "The Korea Securities Depository (KSD), South Korea's central securities depository handling issuance, distribution and settlement of stocks and bonds, shareholder rights, overseas-stock settlement and fund trading, detected an abnormal external intrusion on 8 December 2026 and moved to block it and respond. In a press release on 8 December, KSD said it detected signs of an external cyberattack on its securities transfer agent website at 11:17 a.m., blocked three IP addresses suspected of involvement, and blocked all access to the website at 12:07 p.m. to prevent further damage. The leaked information consisted of address information for some individual shareholders; the exact extent and who was affected are still being determined. Investor deposits are held at a separate institution, so the breach is not expected to result in losses of assets. Earlier reporting conflicted on the leak: Financial News reported at 14:07 SGT, quoting a KSD official, that customer and staff information was leaked (count unknown); Newsis reported at 15:28 SGT, quoting a KSD official, that no staff information leak had been confirmed so far. Chosun Biz's report states employee information was leaked, but the press-release detail it quotes covers shareholder addresses, so whether staff data leaked remains unclear. The attack follows the Korea Exchange disclosure-system compromise on 27 November and the Korea Financial Investment Association incident the same day. (Chosun Biz, 8 December 2026, https://biz.chosun.com/en/en-finance/2026/12/08/X6K2P45PPBGDFGIHTHZUZT46DQ/ , AI-translated from Korean; Newsis, 8 December 2026, https://www.newsis.com/view/NISX20261208_0003900709 ; Financial News, 8 December 2026, https://n.news.naver.com/mnews/article/014/0005616013?sid=101 . Latter two translated from Korean.) Update 9 December: KSD said on its website on 9 December that, in addition to addresses and postcodes, the names of shareholders and the encrypted real-name numbers of some customers were also confirmed leaked. The encrypted numbers cannot be read back to the original numbers, KSD said. The exact number of affected customers is still being determined. The securities transfer agent website remains suspended, with new contracts, share-schedule enquiries and name-transfer work handled through the contact centre and email; KSD warned of possible identity theft and voice-phishing using the leaked data and asked customers to beware of calls, texts and emails from unclear sources and to change passwords once the website is restored. (SBS Biz, 9 December 2026, in Korean, https://n.news.naver.com/article/374/0000548505 .)",
+      "known": "The Korea Securities Depository (KSD), South Korea's central securities depository handling issuance, distribution and settlement of stocks and bonds, shareholder rights, overseas-stock settlement and fund trading, detected an abnormal external intrusion on 8 December 2026 and moved to block it and respond. In a press release on 8 December, KSD said it detected signs of an external cyberattack on its securities transfer agent website at 11:17 a.m., blocked three IP addresses suspected of involvement, and blocked all access to the website at 12:07 p.m. to prevent further damage. The leaked information consisted of address information for some individual shareholders; the exact extent and who was affected are still being determined. Investor deposits are held at a separate institution, so the breach is not expected to result in losses of assets. Earlier reporting conflicted on the leak: Financial News reported at 14:07 SGT, quoting a KSD official, that customer and staff information was leaked (count unknown); Newsis reported at 15:28 SGT, quoting a KSD official, that no staff information leak had been confirmed so far. Chosun Biz's report states employee information was leaked, but the press-release detail it quotes covers shareholder addresses, so whether staff data leaked remains unclear. The attack follows the Korea Exchange disclosure-system compromise on 27 November and the Korea Financial Investment Association incident the same day. (Chosun Biz, 8 December 2026, https://biz.chosun.com/en/en-finance/2026/12/08/X6K2P45PPBGDFGIHTHZUZT46DQ/ , AI-translated from Korean; Newsis, 8 December 2026, https://www.newsis.com/view/NISX20261208_0003900709 ; Financial News, 8 December 2026, https://n.news.naver.com/mnews/article/014/0005616013?sid=101 . Latter two translated from Korean.) Update 9 December: KSD said on its website on 9 December that, in addition to addresses and postcodes, the names of shareholders and the encrypted real-name numbers of some customers were also confirmed leaked. The encrypted numbers cannot be read back to the original numbers, KSD said. The exact number of affected customers is still being determined. The securities transfer agent website remains suspended, with new contracts, share-schedule enquiries and name-transfer work handled through the contact centre and email; KSD warned of possible identity theft and voice-phishing using the leaked data and asked customers to beware of calls, texts and emails from unclear sources and to change passwords once the website is restored. (SBS Biz, 9 December 2026, in Korean, https://n.news.naver.com/article/374/0000548505 .) Update 11 December: KSD announced the results of its investigation on 11 December: the personal data of 63 shareholders was confirmed leaked — names, addresses and encrypted real-name numbers; no account numbers or dividend-payment data were leaked, and the securities settlement and rights business was unaffected. A further 16,888 pre-August-1993 shareholder records were also exposed, but KSD says they contain no identifiable real-name number, so it is unclear whether real persons are involved. The 63 affected shareholders have been individually notified, and the securities-agency website stays closed until early next week. (Newsis, 11 December 2026, in Korean, https://mobile.newsis.com/view/NISX20261211_0003905112 ; YTN, 11 December 2026, in Korean, https://m.ytn.co.kr/news_view.php?key=202612111054296875&s_mcd=0102 ; Yonhap TV, 11 December 2026, in Korean, https://m.yonhapnewstv.co.kr/news/AKR20261211110930kZ5 . All translated from Korean.)",
       "severity": "high",
       "source_name": "Chosun Biz, 8 December 2026 (AI-translated from Korean); Newsis, 8 December 2026 (translated from Korean); Financial News, 8 December 2026 (translated from Korean); SBS Biz, 9 December 2026 (translated from Korean)",
       "source_url": "https://biz.chosun.com/en/en-finance/2026/12/08/X6K2P45PPBGDFGIHTHZUZT46DQ/",
-      "status": "confirmed — attack; shareholder address data leaked; extent under investigation",
-      "summary": "Korea Securities Depository confirmed an external hacking attack detected on 8 December; shareholder addresses and postcodes leaked, and on 9 December KSD confirmed names and some customers’ encrypted real-name numbers also leaked. The exact number affected is still being determined; the transfer-agent website remains suspended.",
+      "status": "confirmed — attack; 63 shareholders' personal data leaked; pre-1993 tranche unclear",
+      "summary": "Korea Securities Depository confirmed an external hacking attack detected on 8 December; shareholder addresses and postcodes leaked, names and some customers' encrypted real-name numbers also leaked, and on 11 December KSD confirmed the final scope: 63 shareholders' personal data leaked, plus 16,888 pre-1993 records of unclear identifiability. The transfer-agent website remains suspended until early next week.",
       "timestamp_sgt": "2026-12-08T15:28:00+08:00",
       "type": "Market-infrastructure hacking attack — South Korea",
-      "unknown": "The exact number of shareholders affected; the attack vector and actor; whether settlement or custody operations were affected; when KSD will issue its full official position; whether staff data was leaked (conflicting press reports on 8 December)."
+      "unknown": "Whether the 16,888 pre-1993 records identify real persons; the attack vector and actor; whether settlement or custody operations were affected; whether staff data was leaked (conflicting press reports on 8 December)."
     },
     {
       "bfsi_impact": "A DNB-licensed Dutch payment institution behind about 80% of Dutch gift cards has been largely shut down by a cyberattack since 3 December, with personal data stolen; digital wallets processing about €20 million a month are also down. Watch for the DNB and Dutch Payments Association response, restoration timing, and any impact on banks and merchants in the peak gift-card season.",
@@ -1654,6 +1668,76 @@
     }
   ],
   "entries": [
+    {
+      "bfsi_impact": "Markel is a US insurance, reinsurance and financial holding company; if the claim is genuine, policyholder and claims data, including Social Security numbers, could be exposed, along with Markel's own cyber-insurance portfolio details (client policy terms, limits and incident notifications). Watch for a Markel statement or independent validation of the claimed volumes. If confirmed with client data, promote to breaking.",
+      "headline": "Everest claims US insurer Markel Group; alleges 1.5m files including policyholder data and SSNs",
+      "id": "entry-markel-everest-20261211",
+      "known": "Ransomware.live recorded on 11 December 2026 (discovered 02:03 UTC / 10:03 SGT) that the Everest group listed Markel Group, a US insurance, reinsurance and financial holding company based in Richmond, Virginia, on its leak site. No victim confirmation and no data volume was published on the leak site. French outlet FrenchBreaches, reporting at 10:38 SGT the same day, says Everest claims 1,544,403 files (327.95 GB compressed / 784.16 GB uncompressed), including insurance contracts, claims files, names, addresses, dates of birth, policy numbers, premiums and Social Security numbers (about 19,000 PDFs said to potentially contain SSNs; 119 complete distinct SSNs identified in a 92-document sample) — all attacker-supplied figures, with screenshots and a file inventory published. No intrusion date, method or victim count is known. (Ransomware.live, 11 December 2026, https://www.ransomware.live/id/TWFya2VsQGV2ZXJlc3Q ; FrenchBreaches, 11 December 2026, https://frenchbreaches.com/blog/markel-cyberattaque-fuite-donnees-assurance-france , translated from French.)",
+      "severity": "watch",
+      "source_name": "Ransomware.live, 11 December 2026 (leak-site listing, unconfirmed); FrenchBreaches, 11 December 2026 (translated from French)",
+      "source_url": "https://www.ransomware.live/id/TWFya2VsQGV2ZXJlc3Q",
+      "status": "reported / unconfirmed",
+      "summary": "Everest listed US insurer Markel Group on its leak site on 11 December, claiming about 1.5 million files including policyholder data and Social Security numbers. The claim is unverified and Markel has not confirmed it.",
+      "timestamp_sgt": "2026-12-11T10:03:00+08:00",
+      "type": "Unverified ransomware claim — insurer, United States",
+      "unknown": "Whether an intrusion or data theft actually occurred; whether the claimed volumes are real; what data, if any, was taken; whether a ransom was demanded."
+    },
+    {
+      "bfsi_impact": "Trucordia is one of the largest US insurance brokers, holding client insurance and risk-management data. If the claim holds, broker client data could be exposed. Watch for a victim statement, a data sample or corroborating reporting. If confirmed with client data, promote to breaking.",
+      "headline": "INC Ransom lists US insurance broker Trucordia; claim unverified",
+      "id": "entry-trucordia-incransom-20261211",
+      "known": "Ransomware.live recorded on 11 December 2026 (discovered 01:11 UTC / 09:11 SGT) that INC Ransom listed Trucordia, one of the largest insurance brokers in the United States, on its leak site, with a deadline of 27 December 23:40 UTC. No intrusion method, data volume, sample or ransom demand was stated, and Trucordia has issued no statement. (Ransomware.live, 11 December 2026, https://www.ransomware.live/id/VHJ1Y29yZGlhQGluY3JhbnNvbQ .)",
+      "severity": "watch",
+      "source_name": "Ransomware.live, 11 December 2026 (leak-site listing, unconfirmed)",
+      "source_url": "https://www.ransomware.live/id/VHJ1Y29yZGlhQGluY3JhbnNvbQ",
+      "status": "reported / unconfirmed",
+      "summary": "INC Ransom listed US insurance broker Trucordia on its leak site on 11 December, with a deadline of 27 December. The claim is unverified and the company has not confirmed it.",
+      "timestamp_sgt": "2026-12-11T09:11:00+08:00",
+      "type": "Unverified ransomware claim — insurance broker, United States",
+      "unknown": "Whether an intrusion or data theft actually occurred; what data, if any, was taken; whether a ransom was demanded."
+    },
+    {
+      "bfsi_impact": "A financial advisory firm holding client planning agreements, retirement presentations and an annuity application including a Social Security number — if genuine, client financial-planning data is exposed. The claiming group is brand new and ransomware.live flags it as emerging, so treat with extra caution. Watch for a victim statement or corroboration. If confirmed with client data, promote to breaking.",
+      "headline": "New group 2027 Dataleaks claims Florida Financial Advisors; alleges client planning files and an SSN",
+      "id": "entry-florida-financial-advisors-2027dataleaks-20261211",
+      "known": "Ransomware.live recorded on 11 December 2026 (discovered 00:51 UTC / 08:51 SGT) that the group 2027 Dataleaks listed Florida Financial Advisors, a US financial advisory firm, on its leak site. The group alleges client planning agreements, retirement presentations and an annuity application including a Social Security number. No victim confirmation. 2027 Dataleaks is a brand-new group, first seen in early December; ransomware.live flags it as an emerging group to treat with caution. (Ransomware.live, 11 December 2026, https://www.ransomware.live/id/RmxvcmlkYSBGaW5hbmNpYWwgQWR2aXNvcnNAMjAyNyBEYXRhbGVha3M .)",
+      "severity": "watch",
+      "source_name": "Ransomware.live, 11 December 2026 (leak-site listing, unconfirmed)",
+      "source_url": "https://www.ransomware.live/id/RmxvcmlkYSBGaW5hbmNpYWwgQWR2aXNvcnNAMjAyNyBEYXRhbGVha3M",
+      "status": "reported / unconfirmed",
+      "summary": "The new group 2027 Dataleaks listed US financial advisory firm Florida Financial Advisors on its leak site on 11 December, alleging client planning files and an annuity application including an SSN. The claim is unverified.",
+      "timestamp_sgt": "2026-12-11T08:51:00+08:00",
+      "type": "Unverified ransomware claim — financial adviser, United States",
+      "unknown": "Whether an intrusion or data theft actually occurred; what data, if any, was taken; whether a ransom was demanded; whether the new group is genuine."
+    },
+    {
+      "bfsi_impact": "A US small-business lender; the group alleges an application export of 3,893 records with passport and driving-licence images and credit reviews on 40 loans totalling US$78.46 million. If genuine, borrower identity documents and loan data are exposed. The claiming group is brand new and ransomware.live flags it as emerging, so treat with extra caution. Watch for a victim statement or corroboration. If confirmed, promote to breaking.",
+      "headline": "New group 2027 Dataleaks claims US small-business lender Lendistry; alleges 3,893 records with ID images",
+      "id": "entry-lendistry-2027dataleaks-20261211",
+      "known": "Ransomware.live recorded on 11 December 2026 (discovered 00:50 UTC / 08:50 SGT) that the group 2027 Dataleaks listed Lendistry, a US small-business lender, on its leak site. The group alleges an application export of 3,893 records, passport and driving-licence images, and credit reviews on 40 loans totalling US$78.46 million. No victim confirmation. 2027 Dataleaks is a brand-new group, first seen in early December; ransomware.live flags it as an emerging group to treat with caution. (Ransomware.live, 11 December 2026, https://www.ransomware.live/id/TGVuZGlzdHJ5QDIwMjcgRGF0YWxlYWtz .)",
+      "severity": "watch",
+      "source_name": "Ransomware.live, 11 December 2026 (leak-site listing, unconfirmed)",
+      "source_url": "https://www.ransomware.live/id/TGVuZGlzdHJ5QDIwMjcgRGF0YWxlYWtz",
+      "status": "reported / unconfirmed",
+      "summary": "The new group 2027 Dataleaks listed US small-business lender Lendistry on its leak site on 11 December, alleging 3,893 records including passport and driving-licence images. The claim is unverified.",
+      "timestamp_sgt": "2026-12-11T08:50:00+08:00",
+      "type": "Unverified ransomware claim — lender, United States",
+      "unknown": "Whether an intrusion or data theft actually occurred; whether the claimed volumes are real; what data, if any, was taken; whether a ransom was demanded; whether the new group is genuine."
+    },
+    {
+      "bfsi_impact": "Ziegler is a professional-services firm, not a pure BFSI victim, but the group alleges stored credentials, an OpenPGP keyring and client, deal and investor records — a clear possible BFSI client angle. Watch for a victim statement or corroboration.",
+      "headline": "2027 Dataleaks lists Ziegler; alleges client, deal and investor records",
+      "id": "entry-ziegler-2027dataleaks-20261211",
+      "known": "Ransomware.live recorded on 11 December 2026 (discovered 00:50 UTC / 08:50 SGT) that the group 2027 Dataleaks listed Ziegler, a professional-services firm, on its leak site. The group alleges stored credentials, an OpenPGP keyring, and client, deal and investor records. Sources conflict on the firm's country — Threadlinqs/OffSet7 say Switzerland, Dark Eye says the United States. No victim confirmation. 2027 Dataleaks is a brand-new group, first seen in early December; ransomware.live flags it as an emerging group to treat with caution. (Ransomware.live, 11 December 2026, https://www.ransomware.live/id/WmllZ2xlckAyMDI3IERhdGFsZWFrcw .)",
+      "severity": "watch",
+      "source_name": "Ransomware.live, 11 December 2026 (leak-site listing, unconfirmed)",
+      "source_url": "https://www.ransomware.live/id/WmllZ2xlckAyMDI3IERhdGFsZWFrcw",
+      "status": "reported / unconfirmed",
+      "summary": "The new group 2027 Dataleaks listed professional-services firm Ziegler on its leak site on 11 December, alleging client, deal and investor records. Not a pure BFSI victim, but a possible BFSI client angle; the claim is unverified.",
+      "timestamp_sgt": "2026-12-11T08:50:00+08:00",
+      "type": "Unverified ransomware claim — professional services, possible BFSI client angle",
+      "unknown": "The firm's country (sources conflict: Switzerland vs United States); whether an intrusion or data theft actually occurred; what data, if any, was taken; whether the new group is genuine."
+    },
     {
       "bfsi_impact": "FortiGate firewalls are widespread in BFSI estates; harvested VPN, local and LDAP credentials and rogue admin accounts enable network infiltration and ransomware staging. Banks running FortiGate should audit for the rogue admin account 'forticloud-sync' and 'Automatically Syncing' automation rules, review admin sessions and rotate credentials.",
       "headline": "SOCRadar: exposed ransomware server reveals 238 compromised FortiGate firewalls",
@@ -4917,8 +5001,8 @@
       "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
     }
   ],
-  "last_checked_sgt": "2026-12-11T08:00:00+08:00",
-  "next_check_sgt": "2026-12-11T12:00:00+08:00",
-  "updated_sgt": "2026-12-11T08:00:00+08:00",
+  "last_checked_sgt": "2026-12-11T12:00:00+08:00",
+  "next_check_sgt": "2026-12-11T16:00:00+08:00",
+  "updated_sgt": "2026-12-11T12:00:00+08:00",
   "version": 1
 }
