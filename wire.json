@@ -1809,6 +1809,48 @@
   ],
   "entries": [
     {
+      "bfsi_impact": "No BFSI victim is named. The pattern matters for any BFSI firm still running IIS/ASP.NET on Windows Server 2012 or 2012 R2, which has no NemesIIS patch: isolating and cleaning such a server, then returning it to service, has now led to ransomware. Keep those hosts offline or behind a VPN and migrate them; on supported versions, patch, reboot and hunt for persistence rather than treating patching as eviction.",
+      "headline": "Huntress Update #8: ransomware deployed after NemesIIS exploitation on returned-to-service Server 2012 R2 hosts; 3,395 servers impacted",
+      "id": "entry-nemesiis-huntress-update8-20261213",
+      "known": "Huntress published Update #8 to its NemesIIS (CVE-2026-142748) report at 11:40 ET on 12 December 2026 (00:40 SGT on 13 December). It has observed ransomware deployed shortly after NemesIIS exploitation in a limited number of incidents, so far affecting hosts running Windows Server 2012 R2, whose final Extended Security Update was released in October 2026 and which receives no new security patches. Huntress had previously isolated the hosts and notified the organisations; the hosts were later returned to service and ransomware was subsequently deployed. Scheduled tasks ran MSBuild as SYSTEM, followed by database service shutdowns and a check of whether the server was joined to a Windows domain; files were encrypted with a .sorry extension. As of 13:33 UTC on 12 December Huntress had seen at least 3,395 servers in about 3,066 organisations under 1,584 partners impacted since 8 December, with exploitation continuing at a slower pace. No victim is named and no actor is attributed in the update. (Huntress, Update #8, 12 December 2026, https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet .)",
+      "severity": "watch",
+      "source_name": "Huntress research, Update #8, 12 December 2026",
+      "source_url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet",
+      "status": "confirmed",
+      "summary": "Huntress reports ransomware deployed shortly after NemesIIS exploitation in a limited number of incidents, so far on unpatchable Windows Server 2012 R2 hosts that had been isolated and then returned to service; at least 3,395 servers in about 3,066 organisations are now impacted.",
+      "timestamp_sgt": "2026-12-13T00:40:00+08:00",
+      "type": "Active exploitation development — NemesIIS CVE-2026-142748, ransomware follow-on",
+      "unknown": "Which organisations were hit by the ransomware; actor attribution; whether data was taken before encryption; whether supported Windows versions will see the same follow-on."
+    },
+    {
+      "bfsi_impact": "NICE is a major South Korean payment gateway, following reported hacks at NHN KCP, Welcome Payments and KIS Information & Telecommunication last month. Merchant-data exposure enables targeted phishing and settlement fraud, and the temporary service blocks affect merchants and hospital acquiring. Whether card or personal data was exposed, and at what scale, is not stated, so issuer exposure cannot be sized.",
+      "headline": "South Korea's NICE Payments reported hacked: Money Plus merchant data leaked, signs of a second leak (late catch)",
+      "id": "entry-nice-payments-korea-20261213",
+      "known": "South Korea's Electronic Times reported on 12 December 2026 (13:17 SGT; caught late at the 04:00 check) that major payment gateway NICE Information & Telecommunication (NICE Payments) confirmed on 10 December that merchant information had leaked in a hacking attack on its Money Plus service, and found signs of a second information leak on 11 December while defending against further attacks. The firm is analysing access logs to establish whether there was further leakage and the scale of damage, and has reported the incident to the Financial Services Commission and the Financial Supervisory Service. External access to Money Plus, the Money Plus API, terminal dispatch management and hospital acquiring and settlement services was temporarily blocked, attacks were reported to be continuing, and weekend emergency checks were under way. The report does not state which data fields or how many records leaked, or whether payment users' personal or card data was exposed; no public company statement was found. The 'confirmed on 10 December' and 'second leak' points are the newspaper's account, translated from Korean, not a published company statement. (Electronic Times via Naver, 12 December 2026, translated from Korean, https://n.news.naver.com/article/030/0003496199 .)",
+      "severity": "watch",
+      "source_name": "Electronic Times via Naver, 12 December 2026 (translated from Korean)",
+      "source_url": "https://n.news.naver.com/article/030/0003496199",
+      "status": "reported",
+      "summary": "NICE Payments reportedly confirmed on 10 December that Money Plus merchant information leaked in a hack, found signs of a second leak on 11 December, blocked external access to several services and notified Korean regulators; scale and card-data exposure are undisclosed.",
+      "timestamp_sgt": "2026-12-12T13:17:00+08:00",
+      "type": "Reported breach — South Korean payment gateway (late catch)",
+      "unknown": "Data fields and record count; whether card or personal data was exposed; entry vector and actor; company or regulator confirmation in a public statement."
+    },
+    {
+      "bfsi_impact": "BusyKid offers prepaid Visa debit cards and youth investing features, so a genuine breach would raise sponsor-bank and programme-manager questions and expose family and possibly minor-linked account data. The claim is unverified, with no data volume or sample described, so it should be treated as a claim only until the firm or a regulator speaks.",
+      "headline": "Kotik lists US family fintech BusyKid on leak site; claim unverified (late catch)",
+      "id": "entry-busykid-kotik-20261213",
+      "known": "The Kotik ransomware group listed BusyKid (busykid.com), a US family fintech platform offering chore and allowance management, youth investing features and prepaid Visa debit cards, on its leak site; ransomware.live first saw the listing at 04:22 UTC on 12 December 2026 (12:22 SGT; caught late at the 04:00 check). No data volume, sample or dataset is described in the sources checked, and no BusyKid statement was found. Kotik is flagged by ransomware.live as an emerging group. The listing is a criminal-group claim and the breach is unconfirmed. (ransomware.live, discovered 12 December 2026, https://www.ransomware.live/id/YnVzeWtpZC5jb21AS290aWs .)",
+      "severity": "watch",
+      "source_name": "ransomware.live listing, 12 December 2026",
+      "source_url": "https://www.ransomware.live/id/YnVzeWtpZC5jb21AS290aWs",
+      "status": "reported",
+      "summary": "Kotik listed US family fintech BusyKid on its leak site on 12 December; no data volume or sample is described and the company has not confirmed a breach.",
+      "timestamp_sgt": "2026-12-12T12:22:00+08:00",
+      "type": "Ransomware leak-site claim — US family fintech (late catch)",
+      "unknown": "Whether any data was taken, and what kind; number of customers affected; company response."
+    },
+    {
       "bfsi_impact": "No BFSI victim is named; the value is the persistence picture. Webshells plus stolen ASP.NET MachineKeys give re-entry after patching, so BFSI firms running IIS/ASP.NET should hunt for shells and rotate MachineKeys, not treat a patched server as clean. Figures are the operator's own log claims, not victim-confirmed.",
       "headline": "SOCRadar update: NemesIIS US-government operation now 150 webshells on 92 hosts at 78 organisations",
       "id": "entry-nemesiis-socradar-update-20261213",
@@ -2428,12 +2470,12 @@
       "bfsi_impact": "Huntington is a large US bank (Huntington Bancshares, about US$287 billion in assets). The claim is an email only — no actor named, no data shown, no leak-site listing. If a breach were confirmed it would be breaking; for now it is an unverified claim under investigation. Watch for a bank statement, a filing or leak-site evidence.",
       "headline": "Email to Huntington Bank executives claims 'Tier-1 data breach'; bank investigating, no breach confirmed",
       "id": "entry-huntington-bank-breach-claim-20261211",
-      "known": "News 5 Cleveland (WEWS) reported on 10 December 2026 at about 23:05 UTC (07:05 SGT on 11 December) that an email sent to Huntington Bank executives claimed the bank had suffered a 'Tier-1 data breach'. Huntington said it is investigating the claim. No breach has been publicly confirmed, no actor is named, no data has been shown and no leak-site listing has been found. The report was also posted by News 5 Cleveland on Facebook at 00:00:11 UTC (08:00:11 SGT). (News 5 Cleveland, 10 December 2026, via Sighted, https://www.sighted.com/news/huntington-bank-investigates-emailed-claim-of-a-tier-1-data-breach-eef0e1 .)",
+      "known": "News 5 Cleveland (WEWS) reported on 10 December 2026 at about 23:05 UTC (07:05 SGT on 11 December) that an email sent to Huntington Bank executives claimed the bank had suffered a 'Tier-1 data breach'. Huntington said it is investigating the claim. No breach has been publicly confirmed, no actor is named, no data has been shown and no leak-site listing has been found. The report was also posted by News 5 Cleveland on Facebook at 00:00:11 UTC (08:00:11 SGT). (News 5 Cleveland, 10 December 2026, via Sighted, https://www.sighted.com/news/huntington-bank-investigates-emailed-claim-of-a-tier-1-data-breach-eef0e1 .) Reporting since the first wire entry adds the claim's detail: the unnamed group said it had breached, mapped and extracted the entirety of the Huntington enterprise environment, taking more than a terabyte of data including commercial loan and lease extracts, customer valuations and transaction histories of businesses and individuals; Huntington said it was investigating with outside experts and was not aware of impacts to its operations or customer accounts, and had not confirmed that customer data was taken. A proposed class action, Spicuzza v. The Huntington National Bank, No. 2:26-cv-01840, was filed on 11 December 2026 in the Southern District of Ohio; the complaint's claims are allegations and no class has been certified. (Hall Attorneys class-action announcement, 11 December 2026, https://www.hallattorneys.com/news/huntington-class-action .)",
       "severity": "watch",
       "source_name": "News 5 Cleveland (WEWS), 10 December 2026",
       "source_url": "https://www.sighted.com/news/huntington-bank-investigates-emailed-claim-of-a-tier-1-data-breach-eef0e1",
       "status": "reported / unconfirmed",
-      "summary": "An email to Huntington Bank executives claimed a 'Tier-1 data breach'; the bank says it is investigating and no breach has been confirmed.",
+      "summary": "An email to Huntington Bank executives claimed a 'Tier-1 data breach'; the bank says it is investigating and no breach has been confirmed. The group claimed more than a terabyte of commercial loan, lease, valuation and transaction-history data; a proposed class action was filed on 11 December, and the bank has not confirmed data was taken.",
       "timestamp_sgt": "2026-12-11T07:05:00+08:00",
       "type": "Unverified breach claim — US bank",
       "unknown": "Whether any breach occurred; who sent the email; whether any data was taken."
@@ -5673,8 +5715,8 @@
       "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
     }
   ],
-  "last_checked_sgt": "2026-12-13T00:00:00+08:00",
-  "next_check_sgt": "2026-12-13T04:00:00+08:00",
-  "updated_sgt": "2026-12-13T00:00:00+08:00",
+  "last_checked_sgt": "2026-12-13T04:00:00+08:00",
+  "next_check_sgt": "2026-12-13T08:00:00+08:00",
+  "updated_sgt": "2026-12-13T04:00:00+08:00",
   "version": 1
 }
