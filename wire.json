@@ -1,6 +1,34 @@
 {
   "breaking": [
     {
+      "bfsi_impact": "A major insurer in Hong Kong and Macau has confirmed unauthorised access to personal information of some customers and their financial consultants, in the latest of the recent Hong Kong insurance-sector incidents. Customer-plus-adviser data is well suited to impersonation and phishing against policyholders, including fake adviser or claims contact. Scale and data types are undisclosed, so firms should watch for AXA's direct notifications and any regulator statement before sizing exposure.",
+      "headline": "AXA Hong Kong and Macau confirms unauthorised access to some customers' and financial consultants' personal data",
+      "id": "breaking-axa-hk-macau-20261212",
+      "known": "AXA Hong Kong and Macau said in a notice published on 12 December 2026 (first local reports about 13:10 SGT) that on 8 December it identified an information security incident involving a non-customer-facing system, resulting in unauthorised access to certain personal information relating to some customers and their financial consultants. AXA said it contained the incident, suspended the affected functionality, strengthened security and monitoring, reported to the relevant regulatory authorities, and is contacting affected individuals; customer services continue as usual. AXA has not disclosed how many people are affected, what data types were accessed, or whether data was downloaded or exfiltrated; some local headlines describing data as stolen go beyond AXA's wording of unauthorised access. (AXA Hong Kong and Macau, 12 December 2026, https://www.axa.com.hk/en/article/information-security-incident ; Metro Radio, 12 December 2026, translated from Chinese, https://www.metroradio.com.hk/news/details.aspx?NewsId=20261212131011 .)",
+      "severity": "high",
+      "source_name": "AXA Hong Kong and Macau notice, 12 December 2026",
+      "source_url": "https://www.axa.com.hk/en/article/information-security-incident",
+      "status": "confirmed",
+      "summary": "AXA Hong Kong and Macau confirmed on 12 December that an incident identified on 8 December gave unauthorised access to certain personal information of some customers and their financial consultants via a non-customer-facing system; scale and data types are undisclosed and services are normal.",
+      "timestamp_sgt": "2026-12-12T13:10:00+08:00",
+      "type": "Confirmed unauthorised access — insurer, Hong Kong and Macau",
+      "unknown": "Number of customers and consultants affected; data types accessed; whether data was exfiltrated; intrusion date and vector; actor; whether any ransom demand was made."
+    },
+    {
+      "bfsi_impact": "If the reported diversion is accurate, attackers reached internal systems of a major Brazilian state bank and moved about R$140 million out through instant payments, which points to internal-account controls and possible insider knowledge as the risk, not customer-account compromise. Caixa disputes any recent financial loss, so the gross diverted figure and any net loss must not be conflated; other Pix participants should watch for the Federal Police findings and for mule-account patterns.",
+      "headline": "Caixa Economica Federal: about R$140m reported diverted from internal account via Pix; bank says no recent financial loss",
+      "id": "breaking-caixa-pix-diversion-20261212",
+      "known": "UOL reported on 11 December 2026 (Brazil time; exact hour not established, caught late at this check) that attackers accessed Caixa Economica Federal systems and diverted about R$140 million from an internal departmental account through Pix transfers, that about 90% was recovered, and that there was no customer data leak; the case was first reported by Coluna Esplanada and UOL said it had confirmed it. Caixa told UOL there is no recent record of financial loss or customer data leak, and that when it identifies fraud involving financial resources it alerts other institutions to try to recover the funds; it has not publicly confirmed the R$140 million figure. Other Brazilian reporting says the Federal Police is investigating, including possible involvement of bank staff, which is unconfirmed. The roughly R$14 million residual implied by the reported figures is arithmetic, not a confirmed loss. (UOL Economia, 11 December 2026, translated from Portuguese, https://economia.uol.com.br/noticias/redacao/2026/12/11/ataque-hacker-a-caixa-desviou-cerca-de-r-140-milhoes-via-pix.ghtm .)",
+      "severity": "high",
+      "source_name": "UOL Economia, 11 December 2026 (translated from Portuguese)",
+      "source_url": "https://economia.uol.com.br/noticias/redacao/2026/12/11/ataque-hacker-a-caixa-desviou-cerca-de-r-140-milhoes-via-pix.ghtm",
+      "status": "reported / partly disputed",
+      "summary": "Brazilian reporting on 11 December says about R$140 million was diverted from a Caixa internal account via Pix with about 90% recovered and no customer data leak; Caixa says it has no recent record of financial loss or customer data leak and has not confirmed the amount.",
+      "timestamp_sgt": "2026-12-11T12:00:00+08:00",
+      "type": "Reported instant-payment diversion — state bank, Brazil (late catch)",
+      "unknown": "Whether the R$140 million figure and 90% recovery are accurate; net loss, if any; how internal systems were accessed; whether staff were involved; dates of the transfers; actor."
+    },
+    {
       "bfsi_impact": "Network-exposed Vite development servers in BFSI build and staging estates now carry a CISA-confirmed exploited RCE: unauthenticated code execution in the dev-server process, where source code, secrets and signing material often sit. Firms should find any dev server exposed with --host or server.host, patch or take it off the network, and hunt for the Unit 42 indicators (Rust loader cellbudget.exe, Havoc Demon); production builds are not affected.",
       "headline": "CISA adds Vite dev-server RCE CVE-2026-140097 to KEV; actively exploited, patches available",
       "id": "breaking-kev-vite-cve-2026-140097-20261212",
@@ -1767,15 +1795,85 @@
   ],
   "entries": [
     {
+      "bfsi_impact": "Redbridge advises corporates on debt, treasury and payments, so genuine client treasury or payment data could enable downstream payment fraud against its clients. The claim is unverified and the firm has not confirmed any breach; clients should watch for a company statement and treat unexpected payment-instruction changes with caution.",
+      "headline": "Scarlettgroup claims UK financial consulting firm Redbridge Debt & Treasury Advisory; claim unverified",
+      "id": "entry-redbridge-scarlettgroup-20261212",
+      "known": "Ransomware.live recorded Scarlettgroup listing redbridgedta.com at 05:28 UTC on 12 December 2026 (13:28 SGT), with a leak deadline of 19 December; the tracker describes Redbridge Debt & Treasury Advisory as a global financial consulting firm specialising in debt financing, treasury management and payment optimisation, and notes exposure signals including infostealer infections. No statement from Redbridge confirming a breach was found at this check, and no data volume or contents have been independently verified. (Ransomware.live listing, 12 December 2026, https://www.ransomware.live/id/cmVkYnJpZGdlZHRhLmNvbUBTY2FybGV0dGdyb3Vw .)",
+      "severity": "watch",
+      "source_name": "Ransomware.live leak-site listing, 12 December 2026 (unconfirmed)",
+      "source_url": "https://www.ransomware.live/id/cmVkYnJpZGdlZHRhLmNvbUBTY2FybGV0dGdyb3Vw",
+      "status": "reported / unconfirmed",
+      "summary": "Scarlettgroup listed Redbridge Debt & Treasury Advisory at 13:28 SGT on 12 December; the claim is unverified and the firm has not confirmed a breach.",
+      "timestamp_sgt": "2026-12-12T13:28:00+08:00",
+      "type": "Ransomware leak-site claim — financial consulting firm, United Kingdom",
+      "unknown": "Whether an intrusion occurred; what data, if any, was taken; which clients could be affected; Redbridge's response."
+    },
+    {
+      "bfsi_impact": "Juniper Payments hosts wire, ACH and instant-payment portals for US banks and credit unions, so a credential- and OTP-harvesting script aimed at those logins is a direct payments-fraud risk even if this attempt failed. Client institutions should watch for Velera's client notifications and for anomalous portal logins; no compromise is established.",
+      "headline": "Velera website attack targeted Juniper Payments portal logins with credential and OTP-logging script; no compromise established",
+      "id": "entry-velera-juniper-20261212",
+      "known": "American Banker reported at 06:32 SGT on 12 December 2026 (caught late at this check) that attacker-published pages flooded the press-release list of Velera's online newsroom on Thursday morning US time, targeting subsidiary Juniper Payments and the payment portals it hosts for banks and credit unions, and that the final script uploaded was designed to record usernames, passwords and one-time passcodes entered on those portal login pages. Velera described the incident as an attempted brute-force attack and said it had no evidence client data or portals were compromised. Whether any credentials were captured or brute-forcing succeeded has not been disclosed. (Skylance summary of American Banker reporting, 12 December 2026, https://skylancesecurity.com/briefings/global-2026-12-12-velera-website-attack .)",
+      "severity": "watch",
+      "source_name": "American Banker via Skylance summary, 12 December 2026",
+      "source_url": "https://skylancesecurity.com/briefings/global-2026-12-12-velera-website-attack",
+      "status": "reported",
+      "summary": "Attacker pages on Velera's website targeted Juniper Payments portal logins with a script built to log usernames, passwords and one-time passcodes; Velera calls it an attempted brute-force attack with no evidence portals or client data were compromised.",
+      "timestamp_sgt": "2026-12-12T06:32:00+08:00",
+      "type": "Attempted credential harvesting — payments provider, United States (late catch)",
+      "unknown": "Entry vector into the website; how long pages were live; whether any credentials were captured; number of client institutions affected; actor."
+    },
+    {
+      "bfsi_impact": "Benefits-payment systems are a bank-detail diversion and identity-fraud channel: altered claimant banking details route payments to attacker accounts, and the separate CGI incident shows state financial-system vendors as a concentration risk. BFSI fraud teams should watch for benefit-payment mule patterns; the AI-assistance claim is officials' assessment, not established attribution.",
+      "headline": "Maryland declares state of emergency over AI-linked attacks on unemployment systems; CGI state financial systems also hit",
+      "id": "entry-maryland-emergency-20261212",
+      "known": "Maryland Governor Wes Moore declared a state of emergency on Friday 11 December 2026 (reported by Reuters by 07:53 SGT on 12 December; caught late at this check) over what he called AI-driven cybersecurity incidents that forced the state's unemployment insurance system, BEACON, offline, deploying National Guard cybersecurity specialists. Maryland is one of at least a dozen states whose unemployment or benefits systems were at least partially offline; the US Labor Department's inspector general is leading an active criminal investigation, consulting the FBI. Separately, CGI took accounting and financial systems in several states, including Michigan, offline over a cyber incident at the company; CGI and officials say that issue is distinct from the unemployment-system incidents. This develops the 10 December wire entry on attacks against at least 17 states' unemployment systems. (Reuters, 11 December 2026, https://www.reuters.com/legal/litigation/maryland-governor-declares-state-emergency-amid-cyberattacks-unemployment-2026-12-11/ .)",
+      "severity": "watch",
+      "source_name": "Reuters, 11 December 2026",
+      "source_url": "https://www.reuters.com/legal/litigation/maryland-governor-declares-state-emergency-amid-cyberattacks-unemployment-2026-12-11/",
+      "status": "confirmed",
+      "summary": "Maryland declared a state of emergency on 11 December over AI-linked attacks that took its unemployment system offline amid a multi-state wave under federal criminal investigation; vendor CGI separately took state financial systems offline.",
+      "timestamp_sgt": "2026-12-12T07:53:00+08:00",
+      "type": "Government emergency declaration — benefits-payment systems, United States (late catch)",
+      "unknown": "Actor and whether AI tools were in fact used; claimant data accessed or altered in Maryland; restoration timing; any link between the unemployment attacks and the CGI incident beyond officials saying they are distinct."
+    },
+    {
+      "bfsi_impact": "Deloitte is a major auditor and adviser to BFSI firms, but it says no clients or client systems were affected; the established risk is to its own US personnel, whose SSNs and bank details enable identity and account fraud. BFSI clients should watch for any change to the no-client-impact position rather than assume exposure.",
+      "headline": "Deloitte confirms US payroll-record breach: SSNs and bank details possibly accessed; no clients affected, firm says",
+      "id": "entry-deloitte-payroll-20261212",
+      "known": "Deloitte confirmed on 11 December 2026 (exact hour not established; caught late at this check) that on 21 September 2026 an unauthorised third party accessed internal data relating to certain US personnel payroll records, that it identified and blocked the access the same day, and that it determined in November that some employees' personal information was affected. Its notification letter, filed with the California Attorney General, says the information may have included name, Social Security number, date of birth, financial account and bank routing numbers, corporate credit card numbers without expiry or security code, and compensation information. Deloitte says no clients or client systems were affected, that it reported the incident to law enforcement, and that affected staff are offered 24 months of identity monitoring; the number affected has not been disclosed. Reporting notes The Gentlemen listed Deloitte on its leak site on 9 October, but Deloitte has not attributed the incident. (Search and Shield summary of Deloitte's notice letter, 12 December 2026, https://searchandshield.com/news/deloitte-data-breach ; Free Press Journal reporting Bloomberg, 11 December 2026, https://www.freepressjournal.in/tech/deloitte-confirms-data-breach-after-hackers-access-us-employees-social-security-numbers-bank-details-report .)",
+      "severity": "watch",
+      "source_name": "Deloitte notice letter via Search and Shield, 12 December 2026",
+      "source_url": "https://searchandshield.com/news/deloitte-data-breach",
+      "status": "confirmed",
+      "summary": "Deloitte confirmed on 11 December that a 21 September intrusion accessed US personnel payroll records possibly including SSNs and bank account details; it says no clients or client systems were affected and has not disclosed how many staff are affected.",
+      "timestamp_sgt": "2026-12-11T12:00:00+08:00",
+      "type": "Confirmed payroll-data breach — professional services firm, United States (late catch)",
+      "unknown": "Number of personnel affected; entry vector; actor and any link to The Gentlemen's October listing; whether data was published or misused."
+    },
+    {
+      "bfsi_impact": "Contact, account and historical transaction details from a mutual bank enable highly targeted scams against members, including impersonation using genuine transaction knowledge. Scale is undisclosed and core banking was not compromised on the bank's account; other Australian mutuals should watch for the member count and vector.",
+      "headline": "Regional Australia Bank confirms unauthorised access; contact, account and transaction details may be involved",
+      "id": "entry-regional-australia-bank-20261212",
+      "known": "Regional Australia Bank, which also trades as Summerland Bank since their 1 July 2026 merger, said in a statement published at 13:21 SGT on 10 December 2026 (caught late at this check) that it identified a cyber security incident on the morning of 9 December involving unauthorised access to some bank information, contained it, and is investigating with external specialists, having informed regulators. The bank said its core banking system, internet banking and mobile app were not compromised, there is no evidence card numbers, PINs or passwords were compromised, and contact, account and historical transaction details may be involved; it is still establishing which members are affected and has not disclosed a count. (Regional Australia Bank statement via Summerland Bank, 10 December 2026, https://www.summerland.com.au/regional-australia-bank-cyber-security-incident/ .)",
+      "severity": "watch",
+      "source_name": "Regional Australia Bank statement, 10 December 2026",
+      "source_url": "https://www.summerland.com.au/regional-australia-bank-cyber-security-incident/",
+      "status": "confirmed",
+      "summary": "Regional Australia Bank confirmed unauthorised access identified on 9 December, with contact, account and historical transaction details possibly involved; core banking was not compromised and the affected-member count is undisclosed.",
+      "timestamp_sgt": "2026-12-10T13:21:00+08:00",
+      "type": "Confirmed unauthorised access — mutual bank, Australia (late catch)",
+      "unknown": "Number of members affected and across which brand; entry vector and dwell time; whether data was exfiltrated; actor."
+    },
+    {
       "bfsi_impact": "A confirmed DeFi exploit with a stablecoin depeg and an emergency pause is a watch item for BFSI crypto exposure: firms holding hyUSD, providing liquidity to Hylo-linked vaults, or accepting the token as collateral face loss and contagion risk, and the rate-gap technique is a design lesson for any BFSI tokenised-fund or stablecoin product that mixes live and stored valuations. Figures are preliminary and the protocol is not a regulated bank.",
       "headline": "Hylo confirms Earn Pool attack: about 9.86m hyUSD burned, attacker net gain estimated at US$5.19m",
       "id": "entry-hylo-earn-pool-20261212",
-      "known": "Solana protocol Hylo said in a preliminary incident report on its official X account, reported by PANews at about 10:40 SGT on 12 December 2026, that an attacker exploited the gap between hyloSOL's live exchange rate and its stored epoch rate: the staking-pool rate was manipulated so the two diverged by about 13%, then a single wallet ran 11 flash-loan transactions in about 12 seconds from 06:16 SGT on 12 December, and about 9,863,700 hyUSD was burned from the Earn Pool as a rebalancing loss. Hylo activated its emergency pause at 06:29 SGT. Its preliminary estimate puts the attacker's net profit at about US$5.19 million, with about US$2.68 million retained as protocol fees and about US$1.61 million of additional value to hyloSOL holders; funds were moved from Solana to one Ethereum address in 36 cross-chain transactions. The cbBTC, HYPE, ZEC and ONyc collateral vaults were said to be unaffected. (PANews, 12 December 2026, https://panews.io/articles/01a2681f-7a53-71e3-a441-e4ed739549cf .)",
+      "known": "Solana protocol Hylo said in a preliminary incident report on its official X account, reported by PANews at about 10:40 SGT on 12 December 2026, that an attacker exploited the gap between hyloSOL's live exchange rate and its stored epoch rate: the staking-pool rate was manipulated so the two diverged by about 13%, then a single wallet ran 11 flash-loan transactions in about 12 seconds from 06:16 SGT on 12 December, and about 9,863,700 hyUSD was burned from the Earn Pool as a rebalancing loss. Hylo activated its emergency pause at 06:29 SGT. Its preliminary estimate puts the attacker's net profit at about US$5.19 million, with about US$2.68 million retained as protocol fees and about US$1.61 million of additional value to hyloSOL holders; funds were moved from Solana to one Ethereum address in 36 cross-chain transactions. The cbBTC, HYPE, ZEC and ONyc collateral vaults were said to be unaffected. (PANews, 12 December 2026, https://panews.io/articles/01a2681f-7a53-71e3-a441-e4ed739549cf .) Hylo later offered the attacker a 10% white-hat bounty by on-chain message at 11:22 SGT on 12 December, saying it would take no further action if 90% of the funds were returned within 48 hours and would otherwise pursue legal action with law enforcement and centralised exchanges; no return had been reported by this check. (crypto.news reporting Hylo's posts, 12 December 2026, https://crypto.news/hylo-earn-pool-9-86-million-hyusd-exploit/ .)",
       "severity": "watch",
       "source_name": "PANews reporting Hylo's preliminary incident report, 12 December 2026",
       "source_url": "https://panews.io/articles/01a2681f-7a53-71e3-a441-e4ed739549cf",
       "status": "confirmed",
-      "summary": "Hylo confirmed a flash-loan attack at 06:16 SGT on 12 December burned about 9.86 million hyUSD from its Earn Pool, with attacker net profit preliminarily estimated at US$5.19 million; the protocol remains paused.",
+      "summary": "Hylo confirmed a flash-loan attack at 06:16 SGT on 12 December burned about 9.86 million hyUSD from its Earn Pool, with attacker net profit preliminarily estimated at US$5.19 million; the protocol remains paused. Hylo has offered a 10% bounty for return of 90% of the funds within 48 hours.",
       "timestamp_sgt": "2026-12-12T10:40:00+08:00",
       "type": "Confirmed DeFi exploit — stablecoin protocol, Solana",
       "unknown": "Final loss and compensation arrangements; attacker identity; whether the pause has lifted; knock-on losses at linked lending vaults; whether figures change after the full post-mortem."
@@ -5435,8 +5533,8 @@
       "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
     }
   ],
-  "last_checked_sgt": "2026-12-12T12:00:00+08:00",
-  "next_check_sgt": "2026-12-12T16:00:00+08:00",
-  "updated_sgt": "2026-12-12T12:00:00+08:00",
+  "last_checked_sgt": "2026-12-12T16:00:00+08:00",
+  "next_check_sgt": "2026-12-12T20:00:00+08:00",
+  "updated_sgt": "2026-12-12T16:00:00+08:00",
   "version": 1
 }
