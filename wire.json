@@ -43,18 +43,18 @@
       "unknown": "Which Microsoft product and CVE were exploited; actor; whether data was accessed or exfiltrated; which services are offline and restoration timing."
     },
     {
-      "bfsi_impact": "A major insurer in Hong Kong and Macau has confirmed unauthorised access to personal information of some customers and their financial consultants, in the latest of the recent Hong Kong insurance-sector incidents. Customer-plus-adviser data is well suited to impersonation and phishing against policyholders, including fake adviser or claims contact. Scale and data types are undisclosed, so firms should watch for AXA's direct notifications and any regulator statement before sizing exposure.",
+      "bfsi_impact": "A major insurer in Hong Kong and Macau has confirmed unauthorised access to personal information of some customers and their financial consultants, in the latest of the recent Hong Kong insurance-sector incidents. The Privacy Commissioner's preliminary scale of about 80 customers, possibly including health information, is small, but customer-plus-adviser data is well suited to impersonation and phishing against policyholders, including fake adviser or claims contact. Firms should watch for AXA's direct notifications and the compliance check outcome before treating the scale as settled.",
       "headline": "AXA Hong Kong and Macau confirms unauthorised access to some customers' and financial consultants' personal data",
       "id": "breaking-axa-hk-macau-20261212",
-      "known": "AXA Hong Kong and Macau said in a notice published on 12 December 2026 (first local reports about 13:10 SGT) that on 8 December it identified an information security incident involving a non-customer-facing system, resulting in unauthorised access to certain personal information relating to some customers and their financial consultants. AXA said it contained the incident, suspended the affected functionality, strengthened security and monitoring, reported to the relevant regulatory authorities, and is contacting affected individuals; customer services continue as usual. AXA has not disclosed how many people are affected, what data types were accessed, or whether data was downloaded or exfiltrated; some local headlines describing data as stolen go beyond AXA's wording of unauthorised access. (AXA Hong Kong and Macau, 12 December 2026, https://www.axa.com.hk/en/article/information-security-incident ; Metro Radio, 12 December 2026, translated from Chinese, https://www.metroradio.com.hk/news/details.aspx?NewsId=20261212131011 .)",
+      "known": "AXA Hong Kong and Macau said in a notice published on 12 December 2026 (first local reports about 13:10 SGT) that on 8 December it identified an information security incident involving a non-customer-facing system, resulting in unauthorised access to certain personal information relating to some customers and their financial consultants. AXA said it contained the incident, suspended the affected functionality, strengthened security and monitoring, reported to the relevant regulatory authorities, and is contacting affected individuals; customer services continue as usual. Hong Kong's Privacy Commissioner told Ming Pao on 12 December (13:23 SGT) that it was notified on 10 December and that preliminary information indicates about 80 customers are affected, possibly including name, phone, email, address and health information; the Commissioner has opened a compliance check and said all affected individuals have been notified and the affected platform closed. The about-80 figure is the Commissioner's preliminary assessment, not an AXA-confirmed count; AXA itself has not disclosed how many people are affected or whether data was downloaded or exfiltrated, and some local headlines describing data as stolen go beyond AXA's wording of unauthorised access. (AXA Hong Kong and Macau, 12 December 2026, https://www.axa.com.hk/en/article/information-security-incident ; Ming Pao, 12 December 2026, translated from Chinese, https://news.mingpao.com/ins/%e6%b8%af%e8%81%9e/article/20261212/s00001/1797053152046/axa%e5%ae%89%e7%9b%9b%e9%83%a8%e5%88%86%e5%ae%a2%e6%88%b6%e5%8f%8a%e7%90%86%e8%b2%a1%e9%a1%a7%e5%95%8f%e5%80%8b%e4%ba%ba%e8%b3%87%e6%96%99%e6%9c%aa%e7%b6%93%e6%8e%88%e6%ac%8a%e8%a2%ab%e6%9f%a5%e9%96%b1 ; Metro Radio, 12 December 2026, translated from Chinese, https://www.metroradio.com.hk/news/details.aspx?NewsId=20261212131011 .)",
       "severity": "high",
       "source_name": "AXA Hong Kong and Macau notice, 12 December 2026",
       "source_url": "https://www.axa.com.hk/en/article/information-security-incident",
       "status": "confirmed",
-      "summary": "AXA Hong Kong and Macau confirmed on 12 December that an incident identified on 8 December gave unauthorised access to certain personal information of some customers and their financial consultants via a non-customer-facing system; scale and data types are undisclosed and services are normal.",
+      "summary": "AXA Hong Kong and Macau confirmed on 12 December that an incident identified on 8 December gave unauthorised access to certain personal information of some customers and their financial consultants via a non-customer-facing system; Hong Kong's Privacy Commissioner put the preliminary scale at about 80 customers, possibly including health information, while AXA has not confirmed a count and services are normal.",
       "timestamp_sgt": "2026-12-12T13:10:00+08:00",
       "type": "Confirmed unauthorised access — insurer, Hong Kong and Macau",
-      "unknown": "Number of customers and consultants affected; data types accessed; whether data was exfiltrated; intrusion date and vector; actor; whether any ransom demand was made."
+      "unknown": "AXA-confirmed number of customers and consultants affected (the about-80 figure is the Privacy Commissioner's preliminary assessment); whether data was exfiltrated; intrusion date and vector; actor; whether any ransom demand was made."
     },
     {
       "bfsi_impact": "If the reported diversion is accurate, attackers reached internal systems of a major Brazilian state bank and moved about R$140 million out through instant payments, which points to internal-account controls and possible insider knowledge as the risk, not customer-account compromise. Caixa disputes any recent financial loss, so the gross diverted figure and any net loss must not be conflated; other Pix participants should watch for the Federal Police findings and for mule-account patterns.",
@@ -1836,6 +1836,62 @@
     }
   ],
   "entries": [
+    {
+      "bfsi_impact": "If genuine, policyholder names, dates of birth, policy numbers, face amounts, balances and cash values would support targeted impersonation of policyholders and beneficiaries and fraudulent beneficiary or payout changes. The claim is unverified, with no record count, so exposure cannot be sized; similar fraternal and small life insurers should watch for follow-on claims.",
+      "headline": "Forum seller claims Polish Falcons of America life-insurance policy data; claim unverified",
+      "id": "entry-polish-falcons-forum-claim-20261213",
+      "known": "Darkwiser recorded a dark-web forum listing discovered on 13 December 2026 (date only, no time; cannot confirm whether it appeared before or after the 12:00 SGT wire check) in which a seller using the name Jaded claims policy and financial data from Polish Falcons of America, a US nonprofit fraternal benefit society offering life insurance and annuities. Claimed data types are policy numbers, full names, postal addresses, phone numbers, email addresses, dates of birth, policy face amounts and balances, and cash values, with a sample of the claimed policy administration structure. No record count, data size or sale price was stated. Darkwiser marks the claim unverified, and no company statement was found.",
+      "severity": "watch",
+      "source_name": "Darkwiser leak tracker, 13 December 2026",
+      "source_url": "https://www.darkwiser.com/leaks/polish-falcons-of-america-polishfalcons-org-policy",
+      "status": "reported/unconfirmed",
+      "summary": "A forum seller claims life-insurance policy data from Polish Falcons of America, including policy numbers, dates of birth, balances and cash values; no record count was stated and the claim is unverified.",
+      "timestamp_sgt": "2026-12-13T16:00:00+08:00",
+      "type": "Data-sale claim - life-insurance policy records, United States, unverified",
+      "unknown": "Authenticity; record count; origin and date of any breach; whether data has been sold or published."
+    },
+    {
+      "bfsi_impact": "Pizza Hut is not a BFSI firm, but claimed payroll bank account and routing numbers, if genuine and published as the listing states, create direct ACH fraud and account-takeover risk for affected employees and a mule-account recruitment pool. The same Inception group listed Carvana and Arthrex this weekend, so its claims should be tracked as a batch while remaining unverified.",
+      "headline": "Inception lists Pizza Hut, claims 79 GB including payroll bank account and routing numbers; claim unverified (late catch)",
+      "id": "entry-pizza-hut-inception-20261212",
+      "known": "Ransomware.live recorded an Inception leak-site listing for Pizza Hut, LLC first seen on 12 December 2026 at 03:22 UTC (11:22 SGT; caught late at the 16:00 check on 13 December). The group claims 79 GB, described as 8 years of payroll records with bank account and routing numbers, signed offer letters and compensation packages, contracts, a franchisee contact database with 200+ names and emails, store-to-POS network mapping and 300k-row production menu-platform exports. The listing status is leaked and the deadline expired. Ransomware.live flags Inception as an emerging group whose claims need caution; no Pizza Hut confirmation or incident statement was found.",
+      "severity": "watch",
+      "source_name": "Ransomware.live leak-site tracker, 12 December 2026",
+      "source_url": "https://www.ransomware.live/id/UGl6emEgSHV0LCBMTENASW5jZXB0aW9u",
+      "status": "reported/unconfirmed",
+      "summary": "Inception listed Pizza Hut on 12 December claiming 79 GB including payroll bank account and routing numbers, marked leaked; the claim is unverified and the company has not confirmed an incident.",
+      "timestamp_sgt": "2026-12-12T11:22:00+08:00",
+      "type": "Ransomware leak claim - non-BFSI with payroll bank-account data angle, unverified (late catch)",
+      "unknown": "Authenticity and freshness of the data; whether bank account and routing numbers are complete and usable; how many employees are affected; any BFSI client angle."
+    },
+    {
+      "bfsi_impact": "Fiserv is a core payments and digital-banking processor, so a genuine 874 GB leak would carry wide downstream risk for client banks, merchants and their customers. The claim states no data types, record count or sample and has drawn no corroboration in two days, so it should be treated as an unverified forum claim, not evidence of a processor breach.",
+      "headline": "Forum seller claims 874 GB Fiserv data leak; claim unverified (late catch)",
+      "id": "entry-fiserv-forum-claim-20261211",
+      "known": "Darkwiser recorded a dark-web forum listing discovered on 11 December 2026 (date only, no time; caught late at the 16:00 check on 13 December) in which a seller using the name Z_Union claims to have posted an 874 GB leak of data from Fiserv, Inc., a US payments processing and financial technology company. The listing states no record count, data types, sample details or price. Darkwiser marks the claim unverified, and no Fiserv statement or corroborating report was found.",
+      "severity": "watch",
+      "source_name": "Darkwiser leak tracker, 11 December 2026",
+      "source_url": "https://www.darkwiser.com/leaks/fiserv-inc-fiserv-com-data-types-not-specified",
+      "status": "reported/unconfirmed",
+      "summary": "A forum seller claims an 874 GB leak from payments processor Fiserv with no data types or sample stated; the claim is unverified and uncorroborated.",
+      "timestamp_sgt": "2026-12-11T12:00:00+08:00",
+      "type": "Data-leak claim - payments processor, United States, unverified (late catch)",
+      "unknown": "Authenticity; what data, if any, the claimed 874 GB contains; origin and date of any breach; whether client institutions are affected."
+    },
+    {
+      "bfsi_impact": "Magnolia runs corporate and banking portals, and an unauthenticated RCE reachable through public forms or registration is a direct route into internet-facing BFSI web estates. Exploitation is listed by ENISA's EUVD and VulnCheck but is not in CISA KEV and no public exploit is indexed, so patch urgency rests on the EUVD listing; instances with public forms or registration should be patched first and form submissions reviewed since 11 December.",
+      "headline": "Magnolia CMS CVE-2026-141170 (CVSS 9.8 unauthenticated RCE) listed exploited by ENISA EUVD; not in CISA KEV (late catch)",
+      "id": "entry-magnolia-cve-2026-141170-20261211",
+      "known": "CVE-2026-141170 is a server-side template injection in the FreeMarker e-mail rendering of Magnolia DX Core and Magnolia CMS Community Edition: an unauthenticated attacker submitting crafted input through public forms or the public user registration function can execute arbitrary code on the server. It affects 6.2 before 6.2.78-sp1, 6.3 before 6.3.28-sp1 and 6.4 before 6.4.11-sp1; service packs fix all three branches. ENISA's European Vulnerability Database (EUVD-2026-153848) lists the flaw as exploited since 11 December 2026 (date only), and VulnCheck added it to its known-exploited catalogue the same day. It is not in CISA's KEV catalogue (version 2026.12.11), no public exploit is indexed, and no victim, BFSI or otherwise, has been named. Caught late at the 16:00 check on 13 December.",
+      "severity": "watch",
+      "source_name": "ENISA EUVD EUVD-2026-153848 via vulnerable.now, 11 December 2026",
+      "source_url": "https://vulnerable.now/CVE-2026-141170",
+      "status": "reported/unconfirmed",
+      "summary": "Magnolia CMS CVE-2026-141170, a CVSS 9.8 unauthenticated RCE via public forms or registration, is listed exploited by ENISA EUVD and VulnCheck since 11 December; it is not in CISA KEV and no public exploit or victim is known.",
+      "timestamp_sgt": "2026-12-11T12:00:00+08:00",
+      "type": "Reported active exploitation - enterprise CMS RCE, EUVD-listed, not in CISA KEV (late catch)",
+      "unknown": "Who is exploiting it and against whom; whether any BFSI portal is affected; whether CISA will add it to KEV; exploitation evidence behind the EUVD listing."
+    },
     {
       "bfsi_impact": "If genuine, card records at India's largest bank would carry card-fraud, phishing and SIM-swap risk. The claim is single-source, gated and explicitly unverified, with no SBI statement found.",
       "headline": "Forum seller claims 250,000 State Bank of India credit-card records for sale; claim unverified",
@@ -5967,8 +6023,8 @@
       "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
     }
   ],
-  "last_checked_sgt": "2026-12-13T12:00:00+08:00",
-  "next_check_sgt": "2026-12-13T16:00:00+08:00",
-  "updated_sgt": "2026-12-13T12:00:00+08:00",
+  "last_checked_sgt": "2026-12-13T16:00:00+08:00",
+  "next_check_sgt": "2026-12-13T20:00:00+08:00",
+  "updated_sgt": "2026-12-13T16:00:00+08:00",
   "version": 1
 }
