@@ -1,6 +1,34 @@
 {
   "breaking": [
     {
+      "bfsi_impact": "Densan is an information-processing provider holding customers' financial-institution names, branch names and account numbers for a data-transmission service, so a confirmed leak of about 350,000 such records is a direct bank-impersonation and fraud risk for the account holders and another Japanese BFSI supply-chain incident. The company confirms third-party unauthorised access and outflow of some stored personal data; how much of the about 350,000 was actually taken, and by whom, is not established.",
+      "headline": "Japan's Densan confirms unauthorised access; about 350,000 data-transmission records including bank account numbers leaked or at risk (translated from Japanese)",
+      "id": "breaking-densan-20261214",
+      "known": "Densan, an information-processing company in the MRT Group headquartered in Miyazaki, announced on 14 December 2026 that its system was accessed without authorisation and about 350,000 records containing customer personal information were leaked, MRT Miyazaki Broadcasting reported via Yahoo! News Japan at 18:34 JST (17:34 SGT) on 14 December. Densan said it found suspicious server activity on 11 December and investigation confirmed third-party unauthorised access and outflow of some personal data stored on the server. The records leaked or at risk of leaking (the Japanese wording keeps that hedge) are about 350,000 items of personal information of customers using its data-transmission service, including financial institution name, branch name and account numbers. NHK, reporting at 20:12 JST (19:12 SGT) the same day, put the figure at more than 340,000 records including financial-institution account numbers and account-holder names entrusted by customers; the two figures are reported separately and not averaged. No attacker, entry method or confirmed exfiltration count within the about 350,000 is published in these reports. (MRT Miyazaki Broadcasting via Yahoo! News Japan, 14 December 2026, translated from Japanese, https://news.yahoo.co.jp/articles/9081988affe7d863843ba62deaed50a80dc571f0 ; NHK, 14 December 2026, translated from Japanese, https://news.web.nhk/newsweb/na/nd-20261214de91494 .)",
+      "severity": "high",
+      "source_name": "MRT Miyazaki Broadcasting via Yahoo! News Japan, 14 December 2026 (translated from Japanese)",
+      "source_url": "https://news.yahoo.co.jp/articles/9081988affe7d863843ba62deaed50a80dc571f0",
+      "status": "confirmed by company; leaked-or-at-risk scope about 350,000 (NHK: more than 340,000)",
+      "summary": "Japanese information processor Densan confirmed on 14 December that third-party unauthorised access, found on 11 December, caused outflow of some stored personal data, with about 350,000 data-transmission customer records including financial institution names, branch names and account numbers leaked or at risk; NHK put the figure at more than 340,000.",
+      "timestamp_sgt": "2026-12-14T17:34:00+08:00",
+      "type": "Data processor breach / bank account numbers - Japan",
+      "unknown": "How many of the about 350,000 records were actually exfiltrated; the attacker and entry method; which financial institutions' customers are affected; any misuse."
+    },
+    {
+      "bfsi_impact": "A vendor access-control flaw in the IFA web trading system let a third party view 45,602 PWM Japan Securities accounts including buying power and balances, with 303 accounts exposing declared income/assets, withdrawal accounts and transaction details - a direct impersonation and targeted-fraud risk even though no passwords or My Number data leaked and no unauthorised trades are confirmed. It is the second Japanese securities data-viewing incident this month after Rakuten Securities, via a different route.",
+      "headline": "ODK Solutions second report: third-party viewing of 45,602 PWM Japan Securities accounts confirmed via KIZUNA-X access-control flaw (translated from Japanese; late catch)",
+      "id": "breaking-odk-pwm-japan-securities-20261214",
+      "known": "Late catch (incident not previously on the wire; disclosure just before this check's window): ODK Solutions published a second report at 16:50 JST (15:50 SGT) on 14 December 2026 on unauthorised access to KIZUNA-X, the IFA web trading system it provides to PWM Japan Securities, confirming third-party viewing of customer information affecting 45,602 accounts after deduplication - 42,187 active and 3,415 closed. The first report on 7 December said up to about 42,000 accounts might have been viewed; the second report confirms viewing and adds the closed accounts, and the figures must not be added together. Viewed data included account numbers, names, buying power and total holdings balances for active accounts; email addresses for 6,213 accounts; and for 303 individual accounts (302 personal, 1 corporate) details including date of birth, address, occupation/employer, withdrawal and deposit account information, declared income and assets, holdings and transaction details. The cause was flawed checking of authentication state and permissions in staff functions and a proxy-login function. ODK says login passwords and My Number data did not leak and no unauthorised trades or withdrawals from this incident are confirmed; unauthorised access was detected on 2 December, the service resumed with access restrictions on 4 December, and forensic investigation continues. KIZUNA-X is used only by PWM Japan Securities. (ODK Solutions second report, 14 December 2026, via Security Measures Lab, translated from Japanese, https://rocket-boys.co.jp/security-measures-lab/odk-pwm-kizuna-x-data-breach-45602-second-report-20261214/ .)",
+      "severity": "high",
+      "source_name": "ODK Solutions second report via Security Measures Lab, 14 December 2026 (translated from Japanese)",
+      "source_url": "https://rocket-boys.co.jp/security-measures-lab/odk-pwm-kizuna-x-data-breach-45602-second-report-20261214/",
+      "status": "confirmed by vendor second report; no passwords/My Number, no unauthorised trades confirmed",
+      "summary": "ODK Solutions' 14 December second report confirms a third party viewed 45,602 PWM Japan Securities accounts (42,187 active, 3,415 closed) through authentication/permission flaws in staff and proxy-login functions of the KIZUNA-X IFA system, including balances and, for 303 accounts, income, withdrawal-account and transaction details; no passwords or My Number data leaked and no unauthorised trades are confirmed.",
+      "timestamp_sgt": "2026-12-14T15:50:00+08:00",
+      "type": "Securities vendor access-control breach - Japan",
+      "unknown": "The attacker and whether viewed data was copied or sold; any misuse; final forensic findings and customer remediation."
+    },
+    {
       "bfsi_impact": "Huntington is a top-10 US commercial bank with US$288 billion in assets, so a confirmed social-engineering incident follows the same pattern as the LCNB and International Bancshares cases this month and is directly relevant to BFSI identity-verification and help-desk controls. The bank says it has seen no disruption and no impact on customer accounts, but it has not said whether data was taken, and the earlier extortion claim of more than a terabyte of data remains unconfirmed and must not be treated as established.",
       "headline": "Huntington Bancshares confirms social-engineering cybersecurity incident under investigation; no disruption or customer-account impact seen, data theft unconfirmed",
       "id": "breaking-huntington-social-engineering-20261214",
@@ -1878,6 +1906,104 @@
     }
   ],
   "entries": [
+    {
+      "bfsi_impact": "Resumption ends a nearly two-week halt to purchases, encashments and profit payments on a state savings channel, but it does not settle the cause: the official line remains a completed upgrade while the Bangladesh Computer Council's AI-agent cyberattack claim on the wire is neither confirmed nor withdrawn, and whether holder data was accessed remains unknown.",
+      "headline": "Bangladesh National Savings Certificates server back online after nearly two weeks; upgrade line maintained, attack claim unresolved",
+      "id": "entry-bangladesh-national-savings-resumed-20261214",
+      "known": "Update to entry-bangladesh-national-savings-20261214: The Daily Star reported at 16:27 Dhaka time (18:27 SGT) on 14 December 2026 that customers can again buy and encash national savings certificates online after the government server resumed operation following nearly two weeks of disruption. The Department of National Savings said in a website notice that the upgrade of the National Savings Scheme Online Management System had been successfully completed and purchase and encashment services are operational; its director general (current charge), ASM Shafiul Azam, confirmed to The Daily Star that the server was back in operation. The report does not confirm or withdraw the Bangladesh Computer Council claim, already on the wire, that an AI-agent cyberattack caused the outage, and publishes no data-access scope. (The Daily Star, 14 December 2026, https://www.thedailystar.net/business/news/national-savings-certificate-server-back-online-4360686 .)",
+      "severity": "watch",
+      "source_name": "The Daily Star, 14 December 2026",
+      "source_url": "https://www.thedailystar.net/business/news/national-savings-certificate-server-back-online-4360686",
+      "status": "confirmed resumption; cause still disputed",
+      "summary": "Bangladesh's National Savings Certificates server resumed on 14 December after nearly two weeks, with purchase and encashment operational and the department maintaining the upgrade explanation; the AI-agent cyberattack claim remains neither confirmed nor withdrawn.",
+      "timestamp_sgt": "2026-12-14T18:27:00+08:00",
+      "type": "State savings system resumption - Bangladesh",
+      "unknown": "Whether an attack occurred; whether certificate-holder, nominee or bank-account data was accessed; any loss."
+    },
+    {
+      "bfsi_impact": "Etherscan is a named, company-confirmed victim of the live NemesIIS/IIS2Bleed exploitation wave and a widely used Ethereum explorer, so the open questions are registered-user data and phishing/impersonation of its users; it holds no user funds and reports no confirmed user data breach, which keeps this at watch rather than breaking.",
+      "headline": "Etherscan confirms NemesIIS/IIS2Bleed exploitation on some servers; patching and key rotation, user-data impact unconfirmed (late catch)",
+      "id": "entry-etherscan-nemesiis-20261214",
+      "known": "Late catch: Etherscan disclosed on 14 December 2026 (status notice reported 14:17 SGT; X statement 06:49 UTC = 14:49 SGT) that a review of its infrastructure after the NemesIIS (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705) disclosures identified instances of exploitation on some of its servers. It said it has applied relevant security patches, is rotating security keys and credentials and strengthening infrastructure security, and is still assessing scope and potential impact, urging users to be wary of unsolicited messages claiming to be from the project. The Block reported no confirmed data breach affecting users as of 14 December and that the company does not hold user funds; which flaw was used on which server, how many servers, and whether registered-user data was accessed are not disclosed. (The Block, 14 December 2026, https://www.theblock.co/news/defi/2026-12-14-etherscan-microsoft-exploitation-vulnerabilities-455127 ; HoneyLabs NemesIIS timeline, 14 December 2026, https://honeylabs.net/blog/nemesiis-cve-2026-142748-iis-aspnet .)",
+      "severity": "watch",
+      "source_name": "The Block, 14 December 2026",
+      "source_url": "https://www.theblock.co/news/defi/2026-12-14-etherscan-microsoft-exploitation-vulnerabilities-455127",
+      "status": "confirmed exploitation by company; user-data impact unconfirmed",
+      "summary": "Etherscan confirmed on 14 December that attackers exploited NemesIIS/IIS2Bleed on some of its servers, with patching and key/credential rotation under way and scope still being assessed; no confirmed user data breach and no user funds held.",
+      "timestamp_sgt": "2026-12-14T14:17:00+08:00",
+      "type": "Crypto infrastructure exploitation / NemesIIS - global",
+      "unknown": "Server count and which flaw was used where; whether user account data or API keys were accessed; the attacker."
+    },
+    {
+      "bfsi_impact": "A ready-made mass-exploitation kit with a 9,837-host target list lowers the bar for attacks on unpatched IIS/ASP.NET estates, including BFSI Exchange, RD Web Access and Citrix portals; the X-C-header command and temp-file readback pattern is a concrete hunt. The repository is not linked: its author and genuineness are unverified.",
+      "headline": "NemesIIS mass-exploitation kit posted to GitHub with 9,837 host:port pairs; X-C-header command pattern (late catch, repo not linked)",
+      "id": "entry-nemesiis-mass-exploitation-kit-20261214",
+      "known": "Late catch: HoneyLabs' NemesIIS timeline records that at 03:33 UTC (11:33 SGT) on 14 December 2026 a mass-exploitation kit went up on GitHub with a list of 9,837 host and port pairs that its commit message credits to Shodan. Its exploit.py sends two requests per command - the first starts cmd with the command line from the X-C header and writes output to %TEMP%\\o and %TEMP%\\e, the second returns both files - assembles marker strings at run time so antivirus signatures for those strings miss the file, and a Go listener on port 17777 sends one command to each server that connects back and records its address. The repository name and author are not given in the timeline text and are not linked here, per the rule to verify a PoC repository before linking. (HoneyLabs, 14 December 2026, https://honeylabs.net/blog/nemesiis-cve-2026-142748-iis-aspnet .)",
+      "severity": "watch",
+      "source_name": "HoneyLabs NemesIIS timeline, 14 December 2026",
+      "source_url": "https://honeylabs.net/blog/nemesiis-cve-2026-142748-iis-aspnet",
+      "status": "reported by HoneyLabs; repository unverified and not linked",
+      "summary": "A NemesIIS mass-exploitation kit with 9,837 Shodan-credited host:port pairs was posted to GitHub on 14 December, using an X-C-header command with temp-file readback and a Go listener on port 17777; the repository is unverified and not linked.",
+      "timestamp_sgt": "2026-12-14T11:33:00+08:00",
+      "type": "Exploitation kit / NemesIIS CVE-2026-142748",
+      "unknown": "Repository author and whether the target list is accurate; any use against BFSI hosts."
+    },
+    {
+      "bfsi_impact": "NICE is a Korean card VAN/payment processor; the confirmed count and the 520 staff records including IDs and passwords are the sharp edge for follow-on access, while the company says card numbers, bank account numbers and resident registration numbers were excluded.",
+      "headline": "NICE Information & Telecommunication confirms 45,980 records leaked, including 520 staff IDs/passwords; no card or account numbers (update)",
+      "id": "entry-nice-payments-count-20261214",
+      "known": "Update to entry-nice-payments-korea-20261213: NICE Information & Telecommunication said on 14 December 2026 that unauthorised access to two systems exposed 45,980 records associated with merchant staff and company personnel, NBNTV Global reported at 02:40 UTC (10:40 SGT) on 14 December. Access to Money Plus, a merchant services platform, and SAPERP, its terminal shipment management system, began at about 23:28 KST on 9 December and was detected at 06:59 KST on 10 December. NICE counted 45,460 merchant-staff records (names, mobile and other phone numbers, email addresses) and 520 employee records; 9,899 records contained only names. SAPERP data included headquarters staff IDs, names, passwords, employee numbers, phone numbers and emails, and agency staff IDs, passwords, names, emails and phone numbers. The company said card numbers, bank account numbers and South Korean resident registration numbers were excluded, that it reported to the Personal Information Protection Commission, Financial Services Commission and Financial Supervisory Service, and that individual notices began on 12 December. (NBNTV Global, 14 December 2026, https://www.nbntv.co.kr/en/news/articleView.html?idxno=4028943 .)",
+      "severity": "watch",
+      "source_name": "NBNTV Global, 14 December 2026",
+      "source_url": "https://www.nbntv.co.kr/en/news/articleView.html?idxno=4028943",
+      "status": "confirmed by company",
+      "summary": "NICE Information & Telecommunication confirmed 45,980 records exposed from Money Plus and SAPERP from 9 December - 45,460 merchant-staff and 520 employee records including staff IDs and passwords - with card numbers, bank account numbers and resident registration numbers excluded, the company says.",
+      "timestamp_sgt": "2026-12-14T10:40:00+08:00",
+      "type": "Payment processor breach update - South Korea",
+      "unknown": "Attacker and entry method; whether the staff credentials have been misused; final count."
+    },
+    {
+      "bfsi_impact": "A named insurer downstream of the Global Financial Sales GA breach already on the wire; the estimated about 80 records are small, but the fields leaked are still being established, so impersonation risk cannot yet be sized.",
+      "headline": "BNP Paribas Cardif Life Korea: about 80 customer records leaked via Global Financial Sales GA system (translated from Korean; late catch)",
+      "id": "entry-cardif-life-korea-gfs-20261214",
+      "known": "Late catch: Asiae reported at 15:52 KST (14:52 SGT) on 14 December 2026 that BNP Paribas Cardif Life Korea posted a homepage apology and notice the same day over a personal-information leak at a sales-partner general agency. Cardif Life said unauthorised external access to the sales-support system of Global Financial Sales, one of its insurance sales partners, leaked some personal information related to its insurance contracts; the access occurred on 8 December and Cardif Life learned of it on 11 December. A Cardif Life official said the leak scale is currently estimated at about 80 cases (an estimate, not a final count), with leaked fields and customer count under precise investigation with Global Financial Sales and individual notice promised as facts are confirmed. This is downstream of the Global Financial Sales breach already on the wire. (Asiae, 14 December 2026, translated from Korean, https://view.asiae.co.kr/article/2026121415522307080 .)",
+      "severity": "watch",
+      "source_name": "Asiae, 14 December 2026 (translated from Korean)",
+      "source_url": "https://view.asiae.co.kr/article/2026121415522307080",
+      "status": "confirmed by insurer; about 80 is an estimate, fields under investigation",
+      "summary": "BNP Paribas Cardif Life Korea confirmed on 14 December that about 80 customer records, by current estimate, leaked through the 8 December Global Financial Sales sales-support system intrusion, with fields and final count still under investigation.",
+      "timestamp_sgt": "2026-12-14T14:52:00+08:00",
+      "type": "Insurer downstream GA breach - South Korea",
+      "unknown": "Final count and leaked fields; any misuse."
+    },
+    {
+      "bfsi_impact": "Pension-sector supply-chain concentration: test data at a shared software supplier was only pseudonymised and re-identifiable, covering AHV numbers, salary, pension assets and, for pensioners, bank details, across at least eight pension institutions. The attack is more than two months old and exfiltration extent is unknown, so this is a scope-widening watch update, not a new incident.",
+      "headline": "PK Softech scope widens: pension test data only pseudonymised, all customers may be affected; at least eight pension funds linked (translated from German; late catch)",
+      "id": "entry-pk-softech-scope-20261214",
+      "known": "Late catch: investrends.ch reported on 14 December 2026 (07:43 CET = 14:43 SGT), citing Watson research, that test data held at hacked software supplier PK Softech for about 110,000 Publica insured and pensioners was not anonymised but only pseudonymised and can be assigned to individuals with reasonable effort; names were removed but birth dates, salaries and balances remained. Per Publica's 7 December newsletter the test data covers all current and former insured and pensioners, about 110,000 active insured and pensioners, and may include personal and contact details, AHV numbers, salary data, old-age assets and benefits, marital status and partner details, plus bank details for pensioners. More than two months after the Akira ransomware attack on PK Softech, the company must assume all its customers are affected; at least eight pension institutions have publicly confirmed a connection, including Publica (about 110,000), Migros pension fund (about 75,000), Post pension fund (about 68,000), Stadt Zurich (about 63,000) and Bernische (about 60,000) - institution sizes, not leak counts, and not to be summed. Which data actually left the systems cannot be conclusively determined because attackers destroyed records; no ransom was paid and the data has not appeared on Akira's leak site. (investrends.ch, 14 December 2026, translated from German, https://investrends.ch/aktuell/news/hack-bei-pk-softech-publica-testdaten-waren-nicht-anonymisiert/ .)",
+      "severity": "watch",
+      "source_name": "investrends.ch, 14 December 2026 (translated from German)",
+      "source_url": "https://investrends.ch/aktuell/news/hack-bei-pk-softech-publica-testdaten-waren-nicht-anonymisiert/",
+      "status": "reported scope-widening; exfiltration extent unknown",
+      "summary": "Reporting on 14 December says pension test data at Akira-hit supplier PK Softech was only pseudonymised and re-identifiable - including AHV numbers, salary, pension assets and pensioners' bank details - with all PK Softech customers possibly affected and at least eight pension institutions publicly linked; exfiltration extent remains unknown.",
+      "timestamp_sgt": "2026-12-14T14:43:00+08:00",
+      "type": "Pension supplier ransomware scope update - Switzerland",
+      "unknown": "What data actually left PK Softech; total affected individuals; whether data will be published or misused."
+    },
+    {
+      "bfsi_impact": "If genuine, names, emails and mobile numbers for about 300,000 people attributed to a major bank would support targeted phishing, smishing and impersonation calls; but there is no sample, provenance or bank comment, and no account, card or credential data is even claimed, so this stays an unverified sale claim, not a breach.",
+      "headline": "Seller advertises alleged BNP Paribas dataset of about 300,000 records; claim unverified, no account/card data claimed (late catch)",
+      "id": "entry-bnp-paribas-sale-claim-20261213",
+      "known": "Late catch from 13 December: a seller on a Russian-language cybercrime forum advertised on 13 December 2026 an alleged database of about 300,000 individual records attributed to BNP Paribas, reported by Dark Web Intelligence (@DailyDarkWeb) via Undercode News (page crawled 15:34 UTC = 23:34 SGT on 13 December). Claimed fields are full names, email addresses, mobile phone numbers, timestamps and other unspecified details; the advertisement does not claim bank account numbers, payment card information, online banking credentials, passwords or transaction histories. No publicly accessible sample or provenance was provided, the dataset is offered commercially behind the forum's hidden-content mechanism, and BNP Paribas had not commented in the reporting. Nothing establishes a BNP Paribas breach or that the records came from its systems; recycled or aggregated contact data remains a live alternative. (Undercode News, 13 December 2026, https://undercodenews.com/bnp-paribas-underground-seller-advertises-alleged-dataset-containing-300000-individuals-video/ .)",
+      "severity": "watch",
+      "source_name": "Undercode News reporting @DailyDarkWeb, 13 December 2026",
+      "source_url": "https://undercodenews.com/bnp-paribas-underground-seller-advertises-alleged-dataset-containing-300000-individuals-video/",
+      "status": "reported / unverified sale claim; no BNP Paribas comment found",
+      "summary": "A forum seller advertised on 13 December an alleged BNP Paribas dataset of about 300,000 records with names, emails, mobile numbers and timestamps; no account, card or credential data is claimed, no sample or provenance was provided, and BNP Paribas had not commented.",
+      "timestamp_sgt": "2026-12-13T23:34:00+08:00",
+      "type": "Bank data-sale claim - France",
+      "unknown": "Whether the data is genuine, current, unique or from BNP Paribas at all; any bank or regulator findings."
+    },
     {
       "bfsi_impact": "This is the same unverified Zurich Hong Kong sale claim already on the wire from 13 December, but the SCMP account widens the claimed fields to dates of birth, claim details, billing and payment records and account balances, which would materially raise impersonation and claims-fraud risk if genuine. The claimed 5 million records remain irreconcilable with the roughly 38,453 people possibly affected in the confirmed November platform incident, and neither Zurich nor the Hong Kong privacy regulator had corroborated the sale claim by the 16:00 check, so it stays a watch update, not a confirmed breach scale.",
       "headline": "Zurich Hong Kong sale claim: SCMP reports claimed records include DOB, claims, billing/payment and balances; still uncorroborated",
@@ -6275,8 +6401,8 @@
       "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
     }
   ],
-  "last_checked_sgt": "2026-12-14T16:00:00+08:00",
-  "next_check_sgt": "2026-12-14T20:00:00+08:00",
-  "updated_sgt": "2026-12-14T16:00:00+08:00",
+  "last_checked_sgt": "2026-12-14T20:00:00+08:00",
+  "next_check_sgt": "2026-12-15T00:00:00+08:00",
+  "updated_sgt": "2026-12-14T20:00:00+08:00",
   "version": 1
 }
