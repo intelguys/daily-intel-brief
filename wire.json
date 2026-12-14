@@ -1,6 +1,34 @@
 {
   "breaking": [
     {
+      "bfsi_impact": "Huntington is a top-10 US commercial bank with US$288 billion in assets, so a confirmed social-engineering incident follows the same pattern as the LCNB and International Bancshares cases this month and is directly relevant to BFSI identity-verification and help-desk controls. The bank says it has seen no disruption and no impact on customer accounts, but it has not said whether data was taken, and the earlier extortion claim of more than a terabyte of data remains unconfirmed and must not be treated as established.",
+      "headline": "Huntington Bancshares confirms social-engineering cybersecurity incident under investigation; no disruption or customer-account impact seen, data theft unconfirmed",
+      "id": "breaking-huntington-social-engineering-20261214",
+      "known": "Huntington Bancshares said in a statement issued at 19:00 EST on 13 December 2026 (08:00 SGT on 14 December) that it is conducting an investigation with third-party experts into an incident focused on a case of social engineering, that it took immediate containment measures as soon as it became aware of the incident, and that it has seen no disruption to its systems and operations and no impacts to customer accounts while the investigation continues. This is a material development on the claim already on the wire (entry-huntington-bank-breach-claim-20261211): the bank's earlier wording was that it was aware of a report and investigating, whereas it now confirms an incident occurred and names social engineering as the focus. The statement does not confirm the earlier extortion email's claim of more than a terabyte of data, including commercial loan and lease extracts and customer valuations, and does not say whether any data was taken. Huntington describes itself as a US$288 billion asset regional bank holding company headquartered in Columbus, Ohio, a top-10 US commercial bank with more than 1,400 branches in 21 states. (Huntington Bancshares statement via PR Newswire, 13 December 2026, https://ir.huntington.com/news-presentations/press-releases/detail/1037/huntington-issues-statement-regarding-recent-cybersecurity-reports .)",
+      "severity": "high",
+      "source_name": "Huntington Bancshares statement (PR Newswire), 13 December 2026",
+      "source_url": "https://ir.huntington.com/news-presentations/press-releases/detail/1037/huntington-issues-statement-regarding-recent-cybersecurity-reports",
+      "status": "confirmed incident; scope and data theft unconfirmed",
+      "summary": "Huntington Bancshares confirmed at 08:00 SGT on 14 December that it is investigating a social-engineering cybersecurity incident with third-party experts and took immediate containment measures; it has seen no disruption and no customer-account impact, and the earlier claim of more than a terabyte of stolen data remains unconfirmed.",
+      "timestamp_sgt": "2026-12-14T08:00:00+08:00",
+      "type": "Confirmed social-engineering incident - US bank",
+      "unknown": "How the social engineering was carried out and what access it obtained; whether data was taken, and if so what; whether the extortion claim is connected to the confirmed incident; any regulatory filing or materiality assessment; remediation and customer-notification plans."
+    },
+    {
+      "bfsi_impact": "Bank Kalsel is a named Indonesian regional bank and QRIS is Indonesia's national QR payment standard, so a regulator-confirmed cyber incident that has restricted mobile banking and QRIS payments for days is directly relevant to APAC BFSI payments resilience and third-party and channel controls. No data loss, funds loss or attacker has been established in the reporting found, so the incident should not be described as a confirmed breach or theft.",
+      "headline": "Bank Kalsel restricts mobile banking and QRIS after anomalous transactions; Bank Indonesia confirms cyber-incident report, OJK monitoring (late catch, translated from Indonesian)",
+      "id": "breaking-bank-kalsel-20261213",
+      "known": "Late catch: published 22:01 SGT on 13 December 2026 and missed by the 00:00 and 04:00 checks. Bank Kalsel, the South Kalimantan regional bank, has temporarily restricted digital transaction services including mobile banking (AKSEL) and QRIS as a security measure after anomalous transaction activity was detected, with interbank transfers via AKSEL and scanning of non-Bank-Kalsel QRIS codes unavailable while ATM, branch and inbound services continued. In a joint statement in Banjarmasin on 13 December, the provincial governor, Bank Indonesia and the Financial Services Authority (OJK) addressed the restrictions: Bank Indonesia's South Kalimantan office head said it had received a report of a cyber incident (insiden siber, in the original Indonesian - a cyber incident, not a confirmed breach) on Bank Kalsel's service system and had asked the bank to mitigate, secure and restore services; OJK said it was monitoring and had asked the bank to maintain ATM and branch services; and the bank's chief commissioner said management had been instructed to prioritise customer funds, reopen services gradually and complete an independent forensic audit. The bank's president director said anomalous transactions were first detected on 7 December 2026, apologised for the disruption, and said some services had begun reopening gradually, with customers warned to guard PINs, passwords and one-time codes against impersonation. No attacker, entry vector, data exfiltration, funds loss or affected-customer figure is established in the reporting found. (HabarDigital, 13 December 2026, translated from Indonesian, https://www.habardigital.com/2026/12/bersama-bi-dan-ojk-gubernur-muhidin.html .)",
+      "severity": "high",
+      "source_name": "HabarDigital (Indonesian, translated), 13 December 2026",
+      "source_url": "https://www.habardigital.com/2026/12/bersama-bi-dan-ojk-gubernur-muhidin.html",
+      "status": "confirmed cyber incident and service restriction; cause and impact unconfirmed",
+      "summary": "Bank Kalsel has restricted mobile banking (AKSEL) and QRIS after anomalous transactions first detected on 7 December; Bank Indonesia confirmed it received a cyber-incident report, OJK is monitoring, an independent forensic audit was ordered and services are reopening gradually, with no data-loss or funds-loss figure established (late catch, translated from Indonesian).",
+      "timestamp_sgt": "2026-12-13T22:01:00+08:00",
+      "type": "Cyber incident and payment-service restriction - Indonesian regional bank (translated from Indonesian)",
+      "unknown": "Attacker or attribution; entry vector; whether customer data was taken or funds were lost; number of customers affected; forensic audit findings; full restoration timing."
+    },
+    {
       "bfsi_impact": "A confirmed leak of identity data with deposit, withdrawal and trade histories at a Japanese securities firm in the Singapore PhillipCapital group is a further affiliate/vendor-system case in the current Japanese securities wave. Names, dates of birth and trading histories together support convincing impersonation of the firm and other financial institutions, even though no unauthorised logins or trades are reported. Firms should treat affiliate- and group-company-managed cloud systems as inside their own security perimeter.",
       "headline": "PhillipCapital Securities Japan confirms leak of 6,585 FX/CFD clients' identity and trade histories via affiliate system (late catch)",
       "id": "breaking-phillipcapital-japan-20261209",
@@ -1850,6 +1878,34 @@
     }
   ],
   "entries": [
+    {
+      "bfsi_impact": "No BFSI victim is named, but the report extends Sorry ransomware beyond unpatchable Server 2012 R2 hosts to a supported Windows Server 2019 estate and shows exploitation attempts still arriving on 13 December, so BFSI IIS, Exchange, SharePoint and WSUS estates should treat patching alone as insufficient: install every December .NET update, reboot, rotate ASP.NET machine keys and hunt for the MSBuild DeviceHealth and injected-notepad chains, and treat a miner-only NemesIIS hit as a ransomware precursor.",
+      "headline": "Sophos MDR: NemesIIS leads to multiple ransomware strains, more than 1,600 servers investigated 8-13 December, .sorry on supported Server 2019",
+      "id": "entry-sophos-nemesiis-ransomware-20261214",
+      "known": "Sophos Managed Detection and Response reported, in a post published at about 07:22 SGT on 14 December 2026 (23:22 UTC on 13 December), that more than one ransomware operation is using NemesIIS (CVE-2026-142748) as a way in. Between 8 and 13 December Sophos MDR investigated NemesIIS activity on more than 1,600 IIS servers at more than 1,200 customers across the Americas, Europe and Asia-Pacific, with cases for more than 600 customers on 10 December against fewer than 10 a day before disclosure. Two unrelated chains are detailed: Weaxor (a Mallox variant, .rox) at a software company, where exploitation on 9 December was followed by a cryptominer and then ransomware about 22 hours after the first exploit, on an end-of-life Windows Server 2012 R2 host; and a .sorry encryptor (FileEncryptor20.dll loaded in memory by the Microsoft-signed MSBuild.exe through a hidden SYSTEM scheduled task under \\Microsoft\\Windows\\DeviceHealth\\, MITRE T1127.001; initial access consistent with NemesIIS, T1190) at a retail business running supported Windows Server 2019, beginning 11 December, with the actor returning the next morning to re-register tasks. The same MSBuild chain was recorded on 27 servers at 25 organisations from 10 December. Sophos Endpoint IPS still blocked NemesIIS exploit attempts on 479 devices by early afternoon UTC on 13 December, and Sophos CTU assesses with moderate confidence that ransomware deployment through NemesIIS will increase and that stolen machine keys and backdoors will be used to re-enter patched servers. IOCs published include 45.39.198[.]18, 192.163.172[.]224:36351, 193.143.1[.]163, 180.71.194[.]241:1999 and 198.211.104[.]54. The Sophos primary page was not surfaced by search at check time; the full Sophos-attributed text was read via syndication and corroborated by Sophos's LinkedIn post. (Sophos MDR, 13-14 December 2026, via syndication, https://blog.nationalcybersecuritytrainingacademy.com/nemesiis-leads-to-multiple-strains-of-ransomware-hacking-cybersecurity-infosec-comptia-pentest-ransomware/ .)",
+      "severity": "watch",
+      "source_name": "Sophos MDR (via syndication; primary not yet indexed), 13-14 December 2026",
+      "source_url": "https://blog.nationalcybersecuritytrainingacademy.com/nemesiis-leads-to-multiple-strains-of-ransomware-hacking-cybersecurity-infosec-comptia-pentest-ransomware/",
+      "status": "confirmed (vendor telemetry)",
+      "summary": "Sophos MDR investigated NemesIIS activity on more than 1,600 IIS servers at more than 1,200 customers between 8 and 13 December and detailed two unrelated ransomware chains, Weaxor on Server 2012 R2 and .sorry via MSBuild on supported Server 2019, with exploit attempts still being blocked on 479 devices on 13 December.",
+      "timestamp_sgt": "2026-12-14T07:22:00+08:00",
+      "type": "Active exploitation / ransomware - NemesIIS CVE-2026-142748",
+      "unknown": "Whether any BFSI organisation is among the affected customers; the operators behind the two chains; how the second .sorry server was reached; the Sophos primary URL (not yet indexed at check time)."
+    },
+    {
+      "bfsi_impact": "JM Contactless is a named Swiss cashless payment processor, so the claimed IBANs, unspent customer balances and TWINT/MyPOS payment-integration material, if genuine, are a direct payments and fraud risk: TWINT and MyPOS participants and client venues should confirm whether payment certificates and keys have been revoked and rotated and whether the claimed balances and IBANs can be misused. The claim is unverified, the organisation has not confirmed it, and its figures overlap the linked Kestuboua listing already on the wire, so they must not be added together.",
+      "headline": "Ven0m lists Swiss cashless payment processor JMCO / JM Contactless, claims 944,594 wristband holders including 41,553 IBANs; claim unverified",
+      "id": "entry-jmco-ven0m-20261214",
+      "known": "The Ven0m ransomware group listed JMCO / JM Contactless, the Swiss company behind a wristband cashless payment platform for festivals, sports events and ski venues, on its leak site at 00:14 SGT on 14 December 2026 (16:14 UTC 13 December). The group's claim, reproduced by HackerFeeds and not independently verified, is 223 MB with status FULL, including full platform source code with TWINT and MyPOS payment integrations, plaintext deployment secrets, TWINT payment certificates and a MyPOS private key, and data on 944,594 wristband holders including 110,690 full names, 62,931 email addresses, 33,345 phone numbers, 41,553 IBANs and 53,657 minors, plus CHF 5,753,063 in unspent customer balances and CHF 78.5 million in payment flow over 2023-2026, with a 19 December 2026 deadline for a threatened full leak. The same 944,594-holder and 41,553-IBAN figures appear in Ven0m's simultaneous BTEE SA listing, and the claimed payment records overlap the linked Kestuboua listing already on the wire, so the figures appear to be one claimed dataset recycled across Ven0m's Swiss listings and must not be added together. JM Contactless has not confirmed the claim in the reporting found. (HackerFeeds, listing dated 13 December 2026, https://hackerfeeds.com/ransomware/jmco-by-ven0m-l0z1e ; ransomware.live listing, discovered 13 December 2026, https://www.ransomware.live/id/Sk1DT0B2ZW4wbQ .)",
+      "severity": "watch",
+      "source_name": "HackerFeeds / ransomware.live leak-site listing, 13-14 December 2026",
+      "source_url": "https://hackerfeeds.com/ransomware/jmco-by-ven0m-l0z1e",
+      "status": "reported/unconfirmed",
+      "summary": "Ven0m listed Swiss cashless payment processor JMCO / JM Contactless at 00:14 SGT on 14 December, claiming 223 MB including data on 944,594 wristband holders with 41,553 IBANs and CHF 5,753,063 in unspent balances; the claim is unverified and overlaps the linked Kestuboua listing.",
+      "timestamp_sgt": "2026-12-14T00:14:00+08:00",
+      "type": "Ransomware leak-site claim - cashless payment processor, Switzerland, unverified",
+      "unknown": "Authenticity of the claim; whether payment certificates and keys have been revoked or rotated; whether IBANs, balances or payment records were taken or misused; any JM Contactless statement; how the claimed dataset relates to the Kestuboua and BTEE SA listings."
+    },
     {
       "bfsi_impact": "Kestuboua itself is a hospitality ordering platform, not a bank or insurer, but the claimed exposure of TWINT payment certificates and a MyPOS integration private key, if genuine, is a payment-credential compromise: TWINT and MyPOS participants should confirm whether the certificates and keys have been revoked and rotated and whether the claimed payment records can be misused. The claim is unverified and the organisation has not confirmed it.",
       "headline": "Ven0m lists Swiss POS platform Kestuboua, claims TWINT/MyPOS payment certificates and payment records; claim unverified",
@@ -6121,8 +6177,8 @@
       "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
     }
   ],
-  "last_checked_sgt": "2026-12-14T00:00:00+08:00",
-  "next_check_sgt": "2026-12-14T04:00:00+08:00",
-  "updated_sgt": "2026-12-14T00:00:00+08:00",
+  "last_checked_sgt": "2026-12-14T08:00:00+08:00",
+  "next_check_sgt": "2026-12-14T12:00:00+08:00",
+  "updated_sgt": "2026-12-14T08:00:00+08:00",
   "version": 1
 }
