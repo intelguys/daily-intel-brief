@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Monday BFSI Cyber Threat Intelligence Briefing — 14 December 2026</title>
+<style>
+:root{
+  --bg:#f4f2ec; --surface:#fffdf8; --surface2:#eceadf; --ink:#1c1e22; --muted:#5c6068;
+  --line:#d8d3c4; --accent:#8a3324; --accent2:#1f4e5f; --warn:#9a6a12; --ok:#2e6b4f;
+  --chip:#efe9db; --crit:#8a3324; --high:#b35c1e; --med:#9a6a12;
+  --shadow:0 1px 3px rgba(28,30,34,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14161a; --surface:#1d2025; --surface2:#262a31; --ink:#ece9e2; --muted:#a7abb3;
+    --line:#3a3e46; --accent:#e08a76; --accent2:#7fb8c9; --warn:#d9b45c; --ok:#7fc79e;
+    --chip:#2b2f36; --crit:#f0927f; --high:#eda26a; --med:#d9b45c;
+    --shadow:0 1px 3px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:16px;line-height:1.55;}
+.wrap{max-width:min(1180px,94vw);margin:0 auto;padding:0 18px 64px}
+h1,h2,h3{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;line-height:1.15;margin:0}
+h2{font-size:1.55rem;margin:0 0 6px}
+h3{font-size:1.12rem}
+a{color:var(--accent2);text-decoration:underline;text-underline-offset:2px}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+section{margin-top:44px}
+.sec-head{border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:18px}
+.sec-head p{margin:4px 0 0;color:var(--muted);max-width:72ch}
+
+/* Masthead */
+.mast{padding:34px 0 8px}
+.kicker{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.mast h1{font-size:2.35rem;margin:10px 0 8px;max-width:20ch}
+.mast .sub{color:var(--muted);max-width:68ch;font-size:1.02rem}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.meta{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:7px 12px;font-size:.83rem;box-shadow:var(--shadow)}
+.meta b{font-weight:700}
+
+/* Follow-up tracker */
+.tracker{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.track{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:14px;box-shadow:var(--shadow)}
+.track .t-label{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.track .t-status{font-family:Georgia,serif;font-size:1.15rem;margin:5px 0 4px}
+.track p{margin:0;font-size:.86rem;color:var(--muted)}
+.st-passed{color:var(--crit)} .st-due{color:var(--high)} .st-pending{color:var(--warn)} .st-done{color:var(--ok)}
+
+/* Executive summary */
+.exec{display:grid;gap:12px}
+.exec-card{display:flex;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;box-shadow:var(--shadow)}
+.exec-num{font-family:Georgia,serif;font-size:2rem;line-height:1;color:var(--accent);flex:0 0 auto}
+.exec-card p{margin:0}
+.exec-card b{font-weight:700}
+
+/* Badges */
+.badge{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  border-radius:999px;padding:3px 9px;background:var(--chip);color:var(--ink);vertical-align:middle}
+.badge.red{background:var(--crit);color:#fff}
+.badge.amber{background:var(--warn);color:#fff}
+.badge.teal{background:var(--accent2);color:#fff}
+.badge.grey{background:var(--chip);color:var(--muted)}
+.badge.green{background:var(--ok);color:#fff}
+@media (prefers-color-scheme: dark){.badge.red,.badge.amber,.badge.teal,.badge.green{color:#14161a}}
+
+/* Actor cards */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.filters button{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--surface);
+  color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.actor-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.actor{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;box-shadow:var(--shadow)}
+.actor .badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.actor h3{margin-bottom:4px}
+.actor .target{color:var(--accent2);font-weight:600;font-size:.92rem;margin:0 0 10px}
+.actor dl{margin:0;display:grid;gap:8px}
+.actor dt{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.actor dd{margin:2px 0 0;font-size:.93rem}
+.actor .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem;background:var(--surface2);border-radius:4px;padding:1px 5px}
+.none-card{border:1px dashed var(--line);border-radius:8px;padding:16px 18px;color:var(--muted);background:transparent;margin-top:14px}
+.none-card b{color:var(--ink)}
+
+/* Vuln table */
+.vuln-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.vuln-tools input{font:inherit;font-size:.9rem;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);min-width:220px;flex:1}
+.vuln-tools input:focus-visible{outline:3px solid var(--accent2);outline-offset:1px}
+table{width:100%;table-layout:fixed;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:var(--shadow)}
+th,td{text-align:left;padding:11px 12px;vertical-align:top;font-size:.9rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:var(--surface2);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase}
+tbody tr:last-child td{border-bottom:none}
+td.cve{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.84rem;font-weight:700;white-space:normal}
+.score{font-weight:700}
+.score.crit{color:var(--crit)} .score.high{color:var(--high)} .score.med{color:var(--med)}
+.status{font-size:.78rem;font-weight:700}
+.status.wild{color:var(--crit)} .status.none{color:var(--ok)} .status.verify{color:var(--warn)}
+.count-note{font-size:.85rem;color:var(--muted);margin-top:8px}
+
+.table-scroll{overflow-x:auto}
+/* Two-col panels */
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;box-shadow:var(--shadow)}
+.panel h3{margin-bottom:8px}
+.panel p,.panel li{font-size:.94rem}
+.panel ul{margin:6px 0 0;padding-left:20px}
+.panel li{margin-bottom:7px}
+
+/* IOC + actions */
+.ioc{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
+.ioc h3{margin-bottom:8px}
+.ioc ul{margin:6px 0 0;padding-left:20px}
+.ioc li{margin-bottom:8px;font-size:.94rem}
+.ioc .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.84rem;background:var(--surface2);border-radius:4px;padding:1px 5px}
+ol.actions{counter-reset:step;list-style:none;margin:0;padding:0;display:grid;gap:10px}
+ol.actions li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px 14px 52px;position:relative;box-shadow:var(--shadow);font-size:.95rem}
+ol.actions li::before{counter-increment:step;content:counter(step);position:absolute;left:14px;top:13px;
+  width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:.85rem;
+  display:flex;align-items:center;justify-content:center}
+@media (prefers-color-scheme: dark){ol.actions li::before{color:#14161a}}
+
+/* Unverified */
+.unverified{border:1px solid var(--warn);border-radius:8px;padding:18px;background:var(--surface)}
+.unverified ul{margin:8px 0 0;padding-left:20px}
+.unverified li{margin-bottom:8px;font-size:.94rem}
+
+/* Sources */
+.sources{font-size:.88rem}
+.sources li{margin-bottom:6px;overflow-wrap:anywhere}
+footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:.85rem}
+
+@media (max-width:820px){
+  .tracker{grid-template-columns:1fr 1fr}
+  .actor-grid,.panels{grid-template-columns:1fr}
+  .mast h1{font-size:1.9rem}
+  table,thead,tbody,tr,td{display:block}
+  thead{display:none}
+  tbody tr{border-bottom:2px solid var(--line);padding:8px 0}
+  td{border-bottom:none;padding:5px 12px}
+  td.cve{white-space:normal;font-size:.95rem}
+  td::before{content:attr(data-l);display:block;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:1px}
+}
+@media (max-width:460px){.tracker{grid-template-columns:1fr}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style></head>
+<body>
+<div class="wrap">
+<header class="mast"><div class="kicker">BFSI Cyber Threat Intelligence Briefing</div>
+<h1>Monday 14 December 2026</h1>
+<p class="sub">Window: approximately 11 December 09:00 SGT to 14 December 09:00 SGT (72 hours, Monday edition). New developments since the 13 December edition are shown first, deduplicated against it, with late catches labelled and gaps stated plainly.</p>
+<div class="meta-row"><span class="meta"><b>Window</b> 72 hours to ~09:00 SGT</span><span class="meta"><b>KEV</b> No new addition found 12–14 Dec</span><span class="meta"><b>NemesIIS</b> Multiple ransomware strains; &gt;1,600 servers (Sophos)</span><span class="meta"><b>Confirmed</b> Huntington, NICE, Bank Kalsel, Samsung Securities passwords</span></div>
+<div class="tracker">
+<div class="track"><div class="t-label">NemesIIS</div><div class="t-status st-passed">Multi-strain ransomware</div><p>Sophos MDR investigated activity on more than 1,600 IIS servers at more than 1,200 customers, 8–13 December. Attempts were still being blocked on 479 devices by early afternoon UTC on 13 December.</p></div>
+<div class="track"><div class="t-label">United States</div><div class="t-status st-due">Huntington confirms incident</div><p>Huntington confirmed a social-engineering incident under investigation at 08:00 SGT today. It has not confirmed the claimed data theft, and reports no customer-account impact so far.</p></div>
+<div class="track"><div class="t-label">Asia-Pacific</div><div class="t-status st-due">NICE and Bank Kalsel</div><p>Korea's NICE disclosed 45,980 leaked records including some staff passwords. Indonesia's Bank Kalsel, Bank Indonesia and OJK confirmed a cyber incident with mobile and QRIS limits.</p></div>
+<div class="track"><div class="t-label">Claims</div><div class="t-status st-due">Swiss payment data claimed</div><p>Ven0m claims JM Contactless and Kestuboua payment data, including certificates and IBANs. Neither firm has confirmed. Figures across the listings overlap and must not be added together.</p></div>
+</div></header>
+
+<section aria-labelledby="exec-h"><div class="sec-head"><h2 id="exec-h">Executive summary</h2></div>
+<ol>
+<li><strong>NemesIIS is now a multi-operator ransomware route, and exploitation is continuing.</strong> Sophos MDR (published 13 December) investigated NemesIIS activity on more than 1,600 IIS servers at more than 1,200 customers between 8 and 13 December, and detailed two unrelated chains: Weaxor ransomware about 22 hours after exploitation on an unpatchable Server 2012 R2 host, and .sorry ransomware on supported Windows Server 2019 hosts. Sophos was still blocking attempts on 479 devices by early afternoon UTC on 13 December. A miner-only hit should be treated as a possible ransomware precursor. Patch both IIS flaws, reboot fully, rotate machine keys and hunt for implants; isolate or rebuild Server 2012 R2. No new CISA KEV addition was found for 12–14 December.</li>
+<li><strong>Confirmed incidents widened in the United States and Asia-Pacific.</strong> Huntington Bancshares confirmed at 08:00 SGT today that it is investigating a social-engineering incident, with containment taken and no disruption or customer-account impact seen so far; the earlier claim of more than a terabyte taken remains unconfirmed. Korea's NICE Information &amp; Telecommunication disclosed 45,980 leaked records, including staff IDs and passwords for some, while saying card numbers, account numbers and resident registration numbers were not leaked. Bank Kalsel in Indonesia, with Bank Indonesia and OJK, confirmed a cyber incident after anomalous transactions on 7 December, with mobile banking and QRIS still restricted and an independent forensic audit ordered. Samsung Securities confirmed account passwords for fewer than 100 customers were in files taken in November.</li>
+<li><strong>Unverified claims and AI-linked fraud need careful labelling.</strong> Ven0m's claimed Swiss payment dataset (JM Contactless, Kestuboua and a bundled listing), a claimed Zurich Insurance (Hong Kong) dark-web sale that conflicts with the privacy authority's figure, and forum claims against Fiserv, Royal Financial, Polish Falcons and State Bank of India cards are all unverified, with no company confirmation found. India's Delhi Police say 41 people were arrested over about Rs 84 crore taken from non-bank lenders through vulnerable payout applications and APIs, and CSIRT-Fin linked attacker infrastructure to the CyberStrikeAI tool — a police assertion, with no indicators published in the reporting read. No new AI-as-target incident was found in-window.</li>
+</ol></section>
+
+<section aria-labelledby="actors-h"><div class="sec-head"><h2 id="actors-h">Threat actor activity</h2><p>Group | target sub-sector/geography | TTPs | impact. Confirmed, reported and unconfirmed items are labelled. No MITRE mapping is shown where the source published none.</p></div>
+<div class="filters"><button type="button" data-filter="all">All</button><button type="button" data-filter="confirmed">Confirmed</button><button type="button" data-filter="reported">Reported / unconfirmed</button></div>
+<div class="actor-grid" id="actorGrid">
+
+<div class="actor" data-status="confirmed"><div class="badges"><span class="badge red">New</span><span class="badge green">Confirmed</span></div>
+<h3>Weaxor and .sorry operators — multiple ransomware strains through NemesIIS</h3>
+<p class="target">IIS operators worldwide — Sophos MDR report, published 13 Dec</p>
+<dl><dt>TTPs</dt><dd>Sophos published MITRE T1190 (Exploit Public-Facing Application) and T1127.001 (Trusted Developer Utilities Proxy Execution: MSBuild). Weaxor chain: exploitation from 9 December, cryptominer early on 10 December, ransomware about 22 hours later, using an injected notepad.exe under the IIS worker. .sorry chain: miner downloader, then a hidden scheduled task under <code>\Microsoft\Windows\DeviceHealth\</code> running signed MSBuild with inline C# to load the encryptor in memory, stop SQL Server and MySQL, and encrypt databases and backups first. No shared infrastructure between the two chains and no lateral movement was observed in either.</dd>
+<dt>Impact</dt><dd><strong>Confirmed.</strong> More than 1,600 servers at more than 1,200 customers investigated, 8–13 December; most activity stopped at reconnaissance, mining or machine-key theft. The .sorry case extends the picture beyond unpatchable Server 2012 R2 to supported Server 2019. No named BFSI victim was published. <a href="https://www.sophos.com/en-us/blog/nemesiis-leads-to-multiple-strains-of-ransomware" target="_blank" rel="noopener noreferrer">Sophos</a> · <a href="https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet" target="_blank" rel="noopener noreferrer">Huntress Update #8</a></dd></dl></div>
+
+<div class="actor" data-status="confirmed"><div class="badges"><span class="badge red">New</span><span class="badge green">Confirmed incident</span></div>
+<h3>Unknown actor — Huntington confirms social-engineering incident investigation</h3>
+<p class="target">Regional bank, United States — company statement 08:00 SGT 14 Dec</p>
+<dl><dt>TTPs</dt><dd>No MITRE mapping published. Huntington says the investigation is focused on a case of social engineering and that immediate containment measures were taken. It does not describe the entry path in more detail.</dd>
+<dt>Impact</dt><dd><strong>Confirmed incident, scope unconfirmed.</strong> Huntington reports no disruption to systems or operations and no impacts to customer accounts so far. It has not confirmed the earlier extortion claim of more than a terabyte of loan, lease and transaction data, and no actor has been named. <a href="https://ir.huntington.com/news-presentations/press-releases/detail/1037/huntington-issues-statement-regarding-recent-cybersecurity-reports" target="_blank" rel="noopener noreferrer">Huntington statement</a></dd></dl></div>
+
+<div class="actor" data-status="confirmed"><div class="badges"><span class="badge red">New</span><span class="badge green">Confirmed disclosure</span></div>
+<h3>Unknown actor — NICE (Korea) discloses 45,980 leaked records</h3>
+<p class="target">Payment gateway / VAN operator, South Korea — company disclosure 13 Dec (translated from Korean reporting)</p>
+<dl><dt>TTPs</dt><dd>No MITRE mapping published. Abnormal access began late on 9 December Korea time against the Money Plus merchant add-on service and a terminal shipment management system; the company blocked attacker addresses and locked accounts on 10 December, but some data had already leaked. Entry vector and actor are not disclosed.</dd>
+<dt>Impact</dt><dd><strong>Confirmed disclosure.</strong> 45,980 personal records: merchant-staff names and contact details, plus head-office and agency staff IDs, names and, for some, passwords. The company says card numbers, account numbers and resident registration numbers were not leaked. It reported to the privacy commission, Financial Services Commission and Financial Supervisory Service, and warned of smishing and voice phishing impersonating NICE, card firms and VAN operators. <a href="https://cyberplux.com/en/advisories/kr-nice-information-telecom-moneyplus-terminal-erp-hack-45980-records-staff-credentials-2026-12" target="_blank" rel="noopener noreferrer">Summary of Korean disclosure (translated from Korean reporting)</a></dd></dl></div>
+
+<div class="actor" data-status="confirmed"><div class="badges"><span class="badge red">New</span><span class="badge green">Confirmed incident</span></div>
+<h3>Unknown actor — Bank Kalsel cyber incident, digital services restricted</h3>
+<p class="target">Regional bank, Indonesia — bank, Bank Indonesia and OJK statements 13 Dec (translated from Indonesian)</p>
+<dl><dt>TTPs</dt><dd>No MITRE mapping published. Anomalous transaction activity was detected on 7 December. Bank Indonesia said it received a report of a cyber incident on the bank's service system; that wording is kept here rather than upgraded to a confirmed intrusion. Actor, entry path and whether funds or data were taken are not established.</dd>
+<dt>Impact</dt><dd><strong>Confirmed incident and restrictions.</strong> Mobile banking and QRIS remain limited, with services reopening gradually; ATM, teller and inbound transfers continue. An independent forensic audit was ordered. No loss figure or customer count has been published. <a href="https://www.habardigital.com/2026/12/bersama-bi-dan-ojk-gubernur-muhidin.html" target="_blank" rel="noopener noreferrer">HabarDigital (translated from Indonesian)</a> · <a href="https://bakabar.com/post/bank-kalsel-pastikan-tetap-layani-transaksi-nasabah-mxk3ayql" target="_blank" rel="noopener noreferrer">Bakabar, 12 Dec service status (translated from Indonesian)</a></dd></dl></div>
+
+<div class="actor" data-status="confirmed"><div class="badges"><span class="badge">Late catch</span><span class="badge green">Confirmed</span></div>
+<h3>Unknown actor — PhillipCapital Securities Japan affiliate system breach</h3>
+<p class="target">Securities, Japan — company announcement 9 Dec (translated from Japanese reporting)</p>
+<dl><dt>TTPs</dt><dd>No MITRE mapping published. Unauthorised access in late 3 to early 4 December to an affiliate-managed AWS middle- and back-office system for online trading. Affiliate, vector and actor are undisclosed.</dd>
+<dt>Impact</dt><dd><strong>Confirmed, late catch.</strong> Records for 6,585 FX/CFD and security-token applicants leaked, including names, dates of birth, addresses, contact details and deposit, withdrawal and trade histories. No unauthorised logins or trades were reported. <a href="https://skylancesecurity.com/briefings/global-2026-12-09-phillip-capital-data-breach" target="_blank" rel="noopener noreferrer">Summary of company notice (translated from Japanese reporting)</a></dd></dl></div>
+
+<div class="actor" data-status="confirmed"><div class="badges"><span class="badge">Late catch</span><span class="badge green">Confirmed possible leak</span></div>
+<h3>Unknown actor — Japan bank credit-information centre, about 124,000 people</h3>
+<p class="target">Banking credit information, Japan — association press conference 11 Dec (translated from Japanese)</p>
+<dl><dt>TTPs</dt><dd>No MITRE mapping published. Unauthorised access detected on 9 December to an internet reception system for credit-information registration and disclosure; the online service was stopped. No unauthorised access to the interbank Zengin settlement system was confirmed.</dd>
+<dt>Impact</dt><dd><strong>Confirmed possible leak, late catch.</strong> About 112,000 self-declaration applicants and about 12,000 self-disclosure applicants may be affected, the latter including identity-document images and, for about 8,000, borrowing information. The association said no case of data being taken out or misused had been confirmed. <a href="https://www.jiji.com/jc/article?k=2026121101364&amp;g=eco" target="_blank" rel="noopener noreferrer">Jiji (translated from Japanese)</a></dd></dl></div>
+
+<div class="actor" data-status="reported"><div class="badges"><span class="badge red">New</span><span class="badge">Unconfirmed claims</span></div>
+<h3>Ven0m claims — JM Contactless, Kestuboua and bundled Swiss payment data</h3>
+<p class="target">Cashless wristband payments and point-of-sale, Switzerland — listings 13–14 Dec</p>
+<dl><dt>TTPs</dt><dd>No MITRE mapping published. The listings claim payment certificates and private keys for TWINT and MyPOS integrations, wristband-holder records including IBANs, and source code. Claimed credential values are not reproduced here.</dd>
+<dt>Impact</dt><dd><strong>Unconfirmed.</strong> Neither JM Contactless nor Kestuboua has publicly confirmed a breach. The same claimed dataset appears bundled across listings, so the claimed figures overlap and must not be added together. If payment keys were taken, rotation would be the material response, conditional on confirmation. <a href="https://hackerfeeds.com/ransomware/jmco-by-ven0m-l0z1e" target="_blank" rel="noopener noreferrer">HackerFeeds — JMCO listing</a></dd></dl></div>
+
+<div class="actor" data-status="reported"><div class="badges"><span class="badge red">New</span><span class="badge">Unverified claims</span></div>
+<h3>Forum and sale claims — Zurich HK, Fiserv, Royal Financial, Polish Falcons, SBI cards</h3>
+<p class="target">Insurance, payments processing, banking and fraternal insurance — claims 11–13 Dec</p>
+<dl><dt>TTPs</dt><dd>No MITRE mapping published for any claim. A forum or dark-web listing alone is not proof of a breach.</dd>
+<dt>Impact</dt><dd><strong>Unverified.</strong> A claimed sale of 5 million Zurich Insurance (Hong Kong) data items conflicts with the privacy authority's figure of about 38,453 people possibly affected in November; items are not necessarily people, and the figures are not merged. Fiserv (874 GB claimed, discovered 11 December), Royal Financial (about 220,000 records claimed), Polish Falcons policy data and State Bank of India card records (listed fields are contact data, not card data) have no company confirmation. A BNP Paribas forum claim is not carried as new: it appears to be a stale March 2025 listing. <a href="https://now-hacked.com/en/incidents/67838" target="_blank" rel="noopener noreferrer">Zurich HK sale claim summary</a> · <a href="https://www.darkwiser.com/leaks/fiserv-inc-fiserv-com-data-types-not-specified" target="_blank" rel="noopener noreferrer">Darkwiser — Fiserv claim</a></dd></dl></div>
+
+<div class="actor" data-status="reported"><div class="badges"><span class="badge">Update</span><span class="badge">Reported / disputed</span></div>
+<h3>Caixa Pix, DG Trésor, ANA and HSBC/n0n — no material change</h3>
+<p class="target">Brazil, France, Japan and United Kingdom — updates to 13 Dec</p>
+<dl><dt>TTPs</dt><dd>No MITRE mapping published for any of these. ANA describes attempted unauthorised access, not a confirmed intrusion. The DG Trésor Microsoft flaw remains unnamed and is not attributed to NemesIIS.</dd>
+<dt>Impact</dt><dd><strong>Reported / disputed.</strong> Caixa has still not confirmed the reported R$140 million Pix diversion and says it found no recent financial loss or customer-data leak; 13 December pieces are re-reports. ANA member, ANA Pay and domestic cargo services remain suspended as a precaution, with no leak confirmed. The n0n HSBC claim remains unverified, with its deadline at 01:29 SGT on 15 December and no release found. <a href="https://www.nippon.com/en/articles/print/58852" target="_blank" rel="noopener noreferrer">Nippon.com — ANA</a> · <a href="https://presse.economie.gouv.fr/?p=189447" target="_blank" rel="noopener noreferrer">Ministère des Finances (translated from French)</a></dd></dl></div>
+
+</div>
+
+<h3>Minor updates in-window</h3>
+<ul>
+<li><strong>Samsung Securities (confirmed update, translated from Korean reporting):</strong> account passwords for fewer than 100 customers were in files taken on 21 November from its complaints system; all were contacted and password changes completed. The final affected count stands at 13,895 including employees. <a href="https://globaleconomictimes.kr/article/1065578045591724" target="_blank" rel="noopener noreferrer">Global Economic Times (translated from Korean reporting)</a></li>
+<li><strong>AXA Hong Kong and Macau (update):</strong> Hong Kong's Privacy Commissioner told Ming Pao the preliminary figure is about 80 customers, possibly including health information, with a compliance check opened. That is the regulator's preliminary figure, not an AXA-confirmed count. <a href="https://www.axa.com.hk/en/article/information-security-incident" target="_blank" rel="noopener noreferrer">AXA Hong Kong notice</a></li>
+<li><strong>Bank of Khyber, Pakistan (reported allegation, late catch):</strong> the National Cyber Crime Investigation Agency alleges about Rs 320 million was withdrawn, with one arrest and Rs 4.7 million frozen. The bank has not confirmed that loss figure; the briefing found is from 11 December, and 13 December items are republication. <a href="https://thelahoretribune.com/1117/" target="_blank" rel="noopener noreferrer">Lahore Tribune</a></li>
+<li><strong>BPI Direct BanKo, Philippines (reported, late catch):</strong> customers alleged unauthorised transfers on 9–10 December; the central bank confirmed it is coordinating with BanKo, and app and outgoing InstaPay access was restricted to 14 December evening. No breach, affected count or total loss has been confirmed. <a href="https://tribune.net.ph/2026/12/11/bsp-probes-alleged-unauthorized-transfers-from-banko-accounts" target="_blank" rel="noopener noreferrer">Daily Tribune</a></li>
+<li><strong>AFX Trade bridge loss (reported, late catch):</strong> about US$24.15 million was withdrawn through legitimate bridge authorisation using hot-validator signatures, with no code flaw reported. No primary AFX statement was opened. <a href="https://ethdaily.net/2026/12/12/afx-trade-loses-about-24-15-million-through-bridge-authorization-abuse-on-arbitrum/" target="_blank" rel="noopener noreferrer">ETH Daily</a></li>
+<li><strong>Principal Financial (status only):</strong> 13 December reporting repeats that there is no full-restoration date; no new company update was found.</li>
+</ul>
+</section>
+
+<section aria-labelledby="vuln-h"><div class="sec-head"><h2 id="vuln-h">Vulnerability watchlist</h2><p>Critical vulnerabilities newly disclosed or actively exploited, with finance relevance. No new CISA KEV addition was found for 12–14 December; the catalogue stood at version 2026.12.11 with 1,826 entries, newest Vite CVE-2026-140097 added 11 December.</p></div>
+<div class="vuln-tools"><label>Filter watchlist <input id="vulnSearch" type="search" placeholder="CVE, product, status"></label><p id="vulnCount" class="muted small"></p></div>
+<div class="table-scroll"><table id="vulnTable"><colgroup><col style="width:24%"><col style="width:8%"><col style="width:18%"><col style="width:14%"><col style="width:36%"></colgroup>
+<thead><tr><th>CVE ID</th><th>CVSS score</th><th>Affected product</th><th>Exploitation status (PoC / in the wild)</th><th>Relevance to finance</th></tr></thead><tbody>
+<tr><td class="cve" data-l="CVE ID"><a href="https://www.sophos.com/en-us/blog/nemesiis-leads-to-multiple-strains-of-ransomware" target="_blank" rel="noopener noreferrer">CVE-2026-142748</a></td><td class="score crit" data-l="CVSS score">9.8</td><td data-l="Affected product">NemesIIS — .NET Framework (IIS / classic ASP.NET)</td><td data-l="Exploitation status"><span class="status wild">In the wild; multiple ransomware strains; verified PoC; KEV known ransomware use</span><br><small>Sophos: more than 1,600 servers at more than 1,200 customers, 8–13 Dec; Weaxor and .sorry chains; attempts still blocked on 479 devices on 13 Dec. Huntress count stands at at least 3,395 servers. PoC: <a href="https://www.vulncheck.io/blog/cve-2026-142748-nemesiis" target="_blank" rel="noopener noreferrer">VulnCheck RCA/basic PoC</a> and Searchlight's full write-up (9 Dec). New GitHub repositories named for the CVE were found on 13 Dec; none was verified as a working PoC and none is linked as one.</small></td><td data-l="Relevance to finance"><strong>High.</strong> Pre-authentication RCE on internet-facing IIS, including Exchange. Install the .NET update and the out-of-band IIS update, reboot fully, rotate machine keys, hunt implants, and isolate or rebuild Server 2012 R2.</td></tr>
+<tr><td class="cve" data-l="CVE ID">CVE-2026-105519</td><td class="score" data-l="CVSS score">8.1</td><td data-l="Affected product">IIS / ASP.NET Forms authentication and URL-based authorisation</td><td data-l="Exploitation status"><span class="status wild">Actively exploited; KEV added 10 Dec; ransomware use Unknown in KEV</span><br><small>Microsoft revision 2.1 on 12 Dec widened the condition to Forms authentication or URL-based authorisation, with denial of service possible regardless of authentication method. Both updates and a full reboot are needed. A public exploit is claimed in secondary reporting and was not verified here.</small></td><td data-l="Relevance to finance"><strong>High.</strong> Classic ASP.NET banking and insurance portals using Forms authentication or URL authorisation rules.</td></tr>
+<tr><td class="cve" data-l="CVE ID">CVE-2026-141170</td><td class="score crit" data-l="CVSS score">9.8</td><td data-l="Affected product">Magnolia CMS / DX Core (late catch, 11 Dec)</td><td data-l="Exploitation status"><span class="status wild">Listed as exploited since 11 Dec by ENISA EUVD and VulnCheck; not in CISA KEV</span><br><small>Unauthenticated template injection in mail rendering via public forms or registration, leading to RCE. No public exploit was indexed in sources read, and no vendor confirmation of exploitation was found. PoC: none known from sources read.</small></td><td data-l="Relevance to finance"><strong>Medium–high.</strong> Enterprise CMS behind bank and insurer public sites and portals with public forms. Patch to the fixed 6.2, 6.3 or 6.4 service-pack releases.</td></tr>
+<tr><td class="cve" data-l="CVE ID">CVE-2026-145705</td><td class="score" data-l="CVSS score">7.5</td><td data-l="Affected product">iis2bleed — HTTP.sys</td><td data-l="Exploitation status"><span class="status">Exploitation attempts reported; not in KEV</span><br><small>Can leak configuration and machine-key material. No new development found in-window.</small></td><td data-l="Relevance to finance"><strong>Medium.</strong> Same IIS estates as NemesIIS; machine-key exposure supports re-entry after patching.</td></tr>
+<tr><td class="cve" data-l="CVE ID"><a href="https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog" target="_blank" rel="noopener noreferrer">CVE-2026-140097</a></td><td class="score crit" data-l="CVSS score">9.1</td><td data-l="Affected product">Vite development server</td><td data-l="Exploitation status"><span class="status wild">Exploited in the wild; KEV added 11 Dec</span><br><small>Network-exposed development servers only; production builds are not affected. PoC for file access is reported in the Vite advisory.</small></td><td data-l="Relevance to finance"><strong>Medium.</strong> Developer workstations and CI in finance technology teams; do not expose development servers.</td></tr>
+<tr><td class="cve" data-l="CVE ID">CVE-2026-147577</td><td class="score crit" data-l="CVSS score">9.6*</td><td data-l="Affected product">FortiManager / FortiAnalyzer</td><td data-l="Exploitation status"><span class="status wild">Exploited in the wild; KEV 10 Dec</span><br><small>*Fortinet scores 9.6; NVD scoring differs and the discrepancy remains flagged. No new vendor development found in-window.</small></td><td data-l="Relevance to finance"><strong>High.</strong> Central management of branch and data-centre firewalls.</td></tr>
+<tr><td class="cve" data-l="CVE ID">CVE-2026-126124</td><td class="score crit" data-l="CVSS score">10.0</td><td data-l="Affected product">Ivanti ITSM</td><td data-l="Exploitation status"><span class="status">Honeypot attempt reported, attribution unconfirmed; not in KEV</span><br><small>Ivanti says it has no evidence of exploitation. The honeypot attempt cannot be attributed to this CVE rather than neighbouring Ivanti flaws. The Cegedim exfiltration through Ivanti ITSM is an incident, not proof this CVE was the vector.</small></td><td data-l="Relevance to finance"><strong>High.</strong> Service-desk systems hold credentials, tickets and client data for outsourcers and banks.</td></tr>
+<tr><td class="cve" data-l="CVE ID">CVE-2026-141110 to CVE-2026-141113</td><td class="score crit" data-l="CVSS score">9.3–9.4</td><td data-l="Affected product">Citrix NetScaler ADC / Gateway / SVM</td><td data-l="Exploitation status"><span class="status">No exploitation or PoC known at publication</span><br><small>No new development found in-window.</small></td><td data-l="Relevance to finance"><strong>High.</strong> Remote-access gateways for banking and insurance staff and vendors.</td></tr>
+<tr><td class="cve" data-l="CVE ID">CVE-2026-136858</td><td class="score crit" data-l="CVSS score">9.1</td><td data-l="Affected product">JetBrains TeamCity On-Premises</td><td data-l="Exploitation status"><span class="status">KEV 10 Dec; no new development</span><br><small>PoC: JetBrains published none; no verified public PoC was found.</small></td><td data-l="Relevance to finance"><strong>Medium–high.</strong> Build servers and signing pipelines in finance software supply chains.</td></tr>
+<tr><td class="cve" data-l="CVE ID">CVE-2026-0342</td><td class="score" data-l="CVSS score">8.3†</td><td data-l="Affected product">Palo Alto PAN-OS (SAML authentication profile only)</td><td data-l="Exploitation status"><span class="status">Exploit attempts reported by vendor; KEV 10 Dec</span><br><small>†CVSS v4 scoring as published by the vendor. No new development found in-window.</small></td><td data-l="Relevance to finance"><strong>Medium–high.</strong> Edge firewalls and VPN portals using SAML authentication.</td></tr>
+</tbody></table></div>
+<h3>Carried-rows status</h3>
+<ul>
+<li>CVE-2026-142748 (NemesIIS): Sophos multi-strain ransomware report added; exploitation attempts continued into 13 December.</li>
+<li>CVE-2026-105519: Microsoft widened the affected condition on 12 December to Forms authentication or URL-based authorisation.</li>
+<li>CVE-2026-141170 (Magnolia CMS): added as a late catch; exploited listing rests on ENISA EUVD and VulnCheck, without vendor confirmation found.</li>
+<li>Total watchlist rows tracked: 10.</li>
+</ul>
+</section>
+
+<section aria-labelledby="supply-h"><div class="sec-head"><h2 id="supply-h">Supply chain and third-party risk</h2></div>
+<ul>
+<li><strong>Vestwell retirement platform (confirmed, late catch):</strong> an outside party obtained personal information on the platform, found on 30 November; state treasuries were notified on 1 December and disclosed on 11 December. OregonSaves alone covers more than 650,000 enrolled people. States and Vestwell say no participant funds were taken and no financial or login-credential exposure was indicated. No national total has been published. <a href="https://apps.oregon.gov/oregon-newsroom/OR/OST/Posts/Post/OR-Retirement-Savings-Program-Among-Several-States-Impacted-by-third-party-Cybersecurity-Incident" target="_blank" rel="noopener noreferrer">Oregon State Treasury</a> · <a href="https://treasury.colorado.gov/press-release/colorado-department-of-the-treasury-issues-notice-on-third-party-data-incident" target="_blank" rel="noopener noreferrer">Colorado Treasury</a></li>
+<li><strong>Finzly payments disruption (reported, not vendor-confirmed):</strong> a fuller account published on 13 December ties wire and ACH delays since 8 December at banks and crypto firms to payments provider Finzly, which connects clients to Federal Reserve, Clearing House and SWIFT rails. Customers Bank blamed a security incident at an unnamed third-party payments provider. A claim that rail operators paused Finzly access over fraudulent transactions is not independently verified, and no public Finzly statement was found. <a href="https://fintechbusinessweekly.substack.com/p/outages-illustrate-growing-risks" target="_blank" rel="noopener noreferrer">Fintech Business Weekly</a></li>
+<li><strong>Avant vendor naming (reported):</strong> secondary reporting on 13 December says an Iowa attorney-general letter identifies the vendor in the Avant breach, affecting 10,986,148 people, as Qubole, with credentials revoked. This was not verified on the primary filing in this sweep. <a href="https://www.ipcrime.com/2026/12/13/avant-breach-vendor-credentials-oregon-filing/" target="_blank" rel="noopener noreferrer">IPCrime summary</a></li>
+<li><strong>Deloitte US payroll (confirmed, late catch):</strong> unauthorised access on 21 September to internal US personnel payroll records, confirmed on 11 December. Names, Social Security numbers, dates of birth and bank details may be affected; Deloitte says no clients or client systems were affected. <a href="https://www.channelnewsasia.com/business/deloitte-says-us-employee-payroll-data-affected-cybersecurity-incident-6711341" target="_blank" rel="noopener noreferrer">Channel NewsAsia</a></li>
+<li><strong>APEXX, Cegedim, HashiCorp and AU10TIX/Saxo (status only):</strong> no material new development was found after the 13 December edition for the APEXX airline breaches, Cegedim's Ivanti ITSM exfiltration, HashiCorp HCP Terraform suspension, or AU10TIX identity-document exposure.</li>
+</ul></section>
+
+<section aria-labelledby="fraud-h"><div class="sec-head"><h2 id="fraud-h">Fraud and emerging attack vectors</h2></div>
+<ul>
+<li><strong>Delhi non-bank lender syndicates (police allegation, confirmed arrests):</strong> Delhi Police say 41 people were arrested across seven cases involving about Rs 84 crore siphoned in 1,753 unauthorised transactions, with about Rs 27 crore frozen. The largest case moved Rs 41.27 crore in about three and a half hours on 16 November through more than 60,000 accounts at 282 banks. Police describe vulnerable public-facing loan and payout applications and APIs on cloud services, exposed keys and credentials, excessive privileges and delayed reconciliation, with mule accounts recruited over Telegram and proceeds converted to USDT. These are allegations, not convictions, and earlier smaller figures should not be added to the seven-case total. <a href="https://www.deccanherald.com/india/delhi/delhi-police-arrests-41-in-seven-cyber-fraud-cases-involving-rs-84-crore-rs-27-crore-frozen-4252583" target="_blank" rel="noopener noreferrer">Deccan Herald</a></li>
+<li><strong>Godfather Tech Android toolkit (reported research, re-reported 13 Dec):</strong> research impersonating 182 banks and 38 crypto or payment platforms, with overlay logins, SMS one-time-code interception and remote control. The underlying research is older; 13 December coverage is a re-report, and targeted brands are not breaches. <a href="https://www.gazetteherald.co.uk/news/26814447.android-users-warned-malware-impersonating-uk-banks/" target="_blank" rel="noopener noreferrer">Gazette &amp; Herald</a></li>
+<li><strong>WalletLink browser-extension kit (Cleafy research, 10 Dec, late catch):</strong> a man-in-the-browser extension swaps payee details on victim-initiated transfers across 14 banking apps in Italy and Germany and masks screens and history. No victim or loss count was published. <a href="https://www.malwarebytes.com/blog/threat-intel/2026/12/malicious-chrome-extension-secretly-redirects-your-bank-transfer-to-attackers" target="_blank" rel="noopener noreferrer">Malwarebytes summary of Cleafy research</a></li>
+</ul>
+<h3>Phishing watches</h3>
+<ul>
+<li>NICE merchant and agency staff in Korea: smishing and voice phishing impersonating NICE, card firms and VAN operators, including settlement-account change requests; verify through the official centre.</li>
+<li>PhillipCapital Securities Japan and Japan credit-information centre customers: names, contact details and transaction or borrowing histories support targeted fraud.</li>
+<li>Zurich Insurance (Hong Kong) and AXA Hong Kong and Macau customers: policy and identity data support impersonation; the Zurich sale claim itself remains unverified.</li>
+<li>Bank Kalsel customers: the bank warned about PIN, password and one-time-code impersonation while digital services are restricted.</li>
+<li>Vestwell state retirement savers: names, dates of birth and Social Security numbers support account-opening and tax-refund fraud.</li>
+</ul>
+</section>
+
+<section aria-labelledby="ttp-h"><div class="sec-head"><h2 id="ttp-h">TTP tracker</h2><p>Techniques actually published for this edition's actors and key vulnerabilities. No mapping is invented where a source published none.</p></div>
+<div class="table-scroll"><table><thead><tr><th>MITRE technique ID</th><th>Technique / behaviour</th><th>Seen in this edition</th><th>BFSI relevance / detection note</th><th>Status</th></tr></thead><tbody>
+<tr><td data-l="MITRE technique ID">T1190</td><td data-l="Technique / behaviour">Exploit Public-Facing Application</td><td data-l="Seen in this edition">Sophos NemesIIS ransomware report, .sorry incident</td><td data-l="BFSI relevance / detection note">Internet-facing IIS and Exchange remain the entry point; patch, reboot and rotate keys</td><td data-l="Status">Confirmed, published by Sophos</td></tr>
+<tr><td data-l="MITRE technique ID">T1127.001</td><td data-l="Technique / behaviour">Trusted Developer Utilities Proxy Execution: MSBuild</td><td data-l="Seen in this edition">Sophos .sorry chain; same MSBuild chain on 27 servers at 25 organisations from 10 Dec</td><td data-l="BFSI relevance / detection note">Hunt w3wp.exe spawning MSBuild.exe and DeviceHealth scheduled tasks</td><td data-l="Status">Confirmed, published by Sophos</td></tr>
+<tr><td data-l="MITRE technique ID">—</td><td data-l="Technique / behaviour">Social-engineering entry, containment, scope undisclosed</td><td data-l="Seen in this edition">Huntington statement, 14 Dec</td><td data-l="BFSI relevance / detection note">Help-desk and employee verification controls; watch for a data-impact update</td><td data-l="Status">No mapping published</td></tr>
+<tr><td data-l="MITRE technique ID">—</td><td data-l="Technique / behaviour">Vulnerable payout applications and APIs, exposed keys, excessive privileges, mule layering to USDT</td><td data-l="Seen in this edition">Delhi Police non-bank lender cases</td><td data-l="BFSI relevance / detection note">API-key hygiene, payout allowlists, real-time reconciliation and mule-cluster detection</td><td data-l="Status">No mapping published</td></tr>
+<tr><td data-l="MITRE technique ID">—</td><td data-l="Technique / behaviour">Miner-first intrusion followed by ransomware within about a day</td><td data-l="Seen in this edition">Sophos Weaxor and .sorry chains</td><td data-l="BFSI relevance / detection note">Treat cryptomining on an IIS host as a ransomware precursor, not a nuisance</td><td data-l="Status">Behaviour published, no separate ID</td></tr>
+</tbody></table></div>
+<p>The recurring behaviour to watch is public-facing exploitation followed by in-memory execution inside trusted Microsoft binaries, now confirmed across more than one ransomware operation. Sophos is the source that published technique IDs for this edition's new items; the other incident sources published none.</p>
+</section>
+
+<section aria-labelledby="ai-h"><div class="sec-head"><h2 id="ai-h">AI in the current threat landscape</h2></div>
+<h3>AI as a target</h3>
+<p>No new LLMjacking, LLM API-key theft or exposed-endpoint incident was found in-window.</p>
+<h3>AI as a weapon or accelerator</h3>
+<p><strong>Reported official assertion:</strong> India's CSIRT-Fin linked attacker infrastructure in the Delhi non-bank lender thefts to CyberStrikeAI, an open-source AI-driven tool with its own command-and-control, and police said AI-driven tools automated attack stages. No indicators or transcripts were published in the reporting read, so the link is carried as a police assertion rather than independently verified. <a href="https://newsable.asianetnews.com/india/ifso-unit-of-delhi-police-nabs-41-in-multi-state-nbfc-cyber-scams-articleshow-x8g1w5m" target="_blank" rel="noopener noreferrer">Asianet Newsable</a></p>
+<p><strong>Context only:</strong> no new ARTEX or NemesIIS agentic-framework development was found after the 13 December edition; 13 December pieces recap Microsoft's and Sophos's earlier observations. Group-IB's 10 December reporting on AI-driven intrusions reaching financial organisations is likewise context, not a new sighting in this window. <a href="https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/" target="_blank" rel="noopener noreferrer">Group-IB</a></p>
+<p>No new AI-scaled phishing, vishing or deepfake loss case was found in this window beyond the State Bank of India voice-cloning warning carried in the 13 December edition.</p>
+<h3>AI as a risk and control problem</h3>
+<p>Three control points follow from this window: API-key and credential hygiene with payout allowlists and real-time alerts for lender platforms; out-of-band voice verification before urgent payments; and machine-key rotation with implant hunting after NemesIIS exploitation, whether or not an agentic tool was involved. No new BFSI-specific AI control failure or regulator action was found in-window.</p>
+</section>
+
+<section aria-labelledby="ioc-h"><div class="sec-head"><h2 id="ioc-h">Indicators &amp; defensive actions</h2></div>
+<h3>Prioritised actions — top 5 for this edition</h3>
+<ol>
+<li><strong>Treat every NemesIIS miner or reconnaissance hit as a possible ransomware precursor.</strong> Sophos saw ransomware about 22 hours after exploitation in both chains, and attempts continued into 13 December.</li>
+<li><strong>Verify both IIS updates and a full reboot on supported servers; isolate or rebuild Server 2012 R2.</strong> Seven servers in the Sophos Weaxor case had the update installed but not restarted.</li>
+<li><strong>Rotate ASP.NET machine keys and exposed secrets, then hunt.</strong> Look for <code>w3wp.exe</code> spawning <code>notepad.exe</code> with no arguments or <code>MSBuild.exe</code>, DeviceHealth scheduled tasks, and <code>README.md</code> notes in SQL folders.</li>
+<li><strong>Patch Magnolia CMS, Ivanti ITSM, Citrix NetScaler, FortiManager and TeamCity</strong> where present, and review public forms and registration on CMS estates.</li>
+<li><strong>Brief fraud teams on the confirmed data in circulation:</strong> NICE staff credentials and merchant contacts, PhillipCapital trade histories, Japan credit-information records and Vestwell saver data, with callback verification for settlement-account changes.</li>
+</ol>
+<h3>NemesIIS ransomware indicators (Sophos, 13 Dec)</h3>
+<ul>
+<li>Parent-child process pairs <code>w3wp.exe</code> → <code>notepad.exe</code> (no arguments) and <code>w3wp.exe</code> → <code>MSBuild.exe</code> on IIS or Exchange servers.</li>
+<li>Hidden scheduled task under <code>\Microsoft\Windows\DeviceHealth\</code> running as SYSTEM, loading an encrypted payload in memory.</li>
+<li>Encrypted files with <code>.sorry</code> or <code>.rox</code> extensions, database services stopped, and databases and backups encrypted first.</li>
+<li>Network indicators published by Sophos include <code>45.39.198[.]18</code>, <code>192.163.172[.]224:36351</code>, <code>180.71.194[.]241:1999</code> and <code>198.211.104[.]54</code>; treat single-vendor network indicators as hunt leads, not blocklist proof.</li>
+<li>Defensive GitHub resources found this window, not vendor-endorsed and to be reviewed before running: <a href="https://github.com/valystrum/Valystrum-NemesIIS-Hunt" target="_blank" rel="noopener noreferrer">valystrum/Valystrum-NemesIIS-Hunt</a> and <a href="https://github.com/BLuef0x27/IIS2Bleed-Nemesiis-detection-kit" target="_blank" rel="noopener noreferrer">BLuef0x27/IIS2Bleed-Nemesiis-detection-kit</a>.</li>
+</ul>
+<h3>Other behavioural indicators</h3>
+<ul>
+<li>Payout API calls with exposed keys, excessive privileges or delayed reconciliation, followed by rapid mule layering (Delhi lender pattern).</li>
+<li>Settlement-account change requests impersonating a payment operator or card firm (NICE warning).</li>
+<li>Social-engineering approaches to bank staff followed by containment and scope uncertainty (Huntington pattern); verify identity out of band.</li>
+</ul>
+</section>
+
+<section aria-labelledby="verify-h"><div class="sec-head"><h2 id="verify-h">Could not verify</h2></div>
+<ul>
+<li>Whether Huntington data was taken: the bank confirms a social-engineering incident and no customer-account impact so far, but not the claimed terabyte-scale theft.</li>
+<li>Ven0m's Swiss payment claims: neither JM Contactless nor Kestuboua has confirmed, and claimed figures overlap across listings.</li>
+<li>The Zurich Insurance (Hong Kong) sale claim: 5 million claimed items conflict with the privacy authority's about 38,453 people; no Zurich confirmation of the listing was found.</li>
+<li>Forum claims against Fiserv, Royal Financial, Polish Falcons and State Bank of India cards: no company confirmation found for any; a BNP Paribas claim appears to be a stale March 2025 listing and is not carried as new.</li>
+<li>The Finzly attribution for United States wire delays and the claim that rail operators paused its access: reported, not vendor-confirmed.</li>
+<li>The Avant vendor name: secondary reporting only in this sweep, not verified on the primary filing.</li>
+<li>How CyberStrikeAI was used in the Delhi lender cases: CSIRT-Fin's link is a police assertion in reporting, without published indicators.</li>
+<li>Any new verified working NemesIIS proof of concept on GitHub: new repositories were found on 13 December, all unverified and not linked as working PoCs.</li>
+<li>Arabic-language BFSI reporting: that lane could not be completed in this sweep, so absence there is a gap, not a finding.</li>
+</ul></section>
+
+<section aria-labelledby="sources-h"><div class="sec-head"><h2 id="sources-h">Sources</h2></div>
+<ol>
+<li><a href="https://www.sophos.com/en-us/blog/nemesiis-leads-to-multiple-strains-of-ransomware" target="_blank" rel="noopener noreferrer">Sophos — NemesIIS leads to multiple strains of ransomware</a></li>
+<li><a href="https://ir.huntington.com/news-presentations/press-releases/detail/1037/huntington-issues-statement-regarding-recent-cybersecurity-reports" target="_blank" rel="noopener noreferrer">Huntington Bancshares — statement regarding recent cybersecurity reports</a></li>
+<li><a href="https://cyberplux.com/en/advisories/kr-nice-information-telecom-moneyplus-terminal-erp-hack-45980-records-staff-credentials-2026-12" target="_blank" rel="noopener noreferrer">NICE disclosure summary (translated from Korean reporting)</a></li>
+<li><a href="https://www.habardigital.com/2026/12/bersama-bi-dan-ojk-gubernur-muhidin.html" target="_blank" rel="noopener noreferrer">HabarDigital — Bank Kalsel, BI and OJK (translated from Indonesian)</a></li>
+<li><a href="https://skylancesecurity.com/briefings/global-2026-12-09-phillip-capital-data-breach" target="_blank" rel="noopener noreferrer">PhillipCapital Securities Japan summary (translated from Japanese reporting)</a></li>
+<li><a href="https://www.jiji.com/jc/article?k=2026121101364&amp;g=eco" target="_blank" rel="noopener noreferrer">Jiji — Japan credit-information centre (translated from Japanese)</a></li>
+<li><a href="https://hackerfeeds.com/ransomware/jmco-by-ven0m-l0z1e" target="_blank" rel="noopener noreferrer">HackerFeeds — Ven0m JMCO listing</a></li>
+<li><a href="https://www.deccanherald.com/india/delhi/delhi-police-arrests-41-in-seven-cyber-fraud-cases-involving-rs-84-crore-rs-27-crore-frozen-4252583" target="_blank" rel="noopener noreferrer">Deccan Herald — Delhi Police NBFC arrests</a></li>
+<li><a href="https://apps.oregon.gov/oregon-newsroom/OR/OST/Posts/Post/OR-Retirement-Savings-Program-Among-Several-States-Impacted-by-third-party-Cybersecurity-Incident" target="_blank" rel="noopener noreferrer">Oregon State Treasury — Vestwell incident</a></li>
+<li><a href="https://fintechbusinessweekly.substack.com/p/outages-illustrate-growing-risks" target="_blank" rel="noopener noreferrer">Fintech Business Weekly — Finzly outages account</a></li>
+<li><a href="https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog" target="_blank" rel="noopener noreferrer">CISA — KEV addition, Vite CVE-2026-140097 (latest found)</a></li>
+<li><a href="https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet" target="_blank" rel="noopener noreferrer">Huntress — NemesIIS exploitation, Update #8</a></li>
+<li><a href="https://www.vulncheck.io/blog/cve-2026-142748-nemesiis" target="_blank" rel="noopener noreferrer">VulnCheck — CVE-2026-142748 RCA and basic PoC</a></li>
+<li><a href="https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/" target="_blank" rel="noopener noreferrer">Group-IB — AI agent financial data breach research (10 Dec, context)</a></li>
+</ol></section>
+
+<footer><p>BFSI Cyber Threat Intelligence Briefing — Monday 14 December 2026. Window approximately 11 December 09:00 SGT to 14 December 09:00 SGT (72 hours). Sources are linked inline. Prepared for internal use by a financial-sector security team.</p></footer>
+</div>
+<style>.bfsi-back-btn{position:fixed;left:18px;bottom:18px;z-index:9999;display:inline-block;padding:10px 16px;border-radius:999px;background:#1c1e22;color:#fff !important;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.25)} .bfsi-back-btn:hover,.bfsi-back-btn:focus{opacity:.9}</style>
+<a class="bfsi-back-btn" href="index.html" aria-label="Back to main page">← Back to main page</a><script>
+(function(){
+  var actorBtns=document.querySelectorAll('.filters [data-filter]');
+  var cards=document.querySelectorAll('#actorGrid .actor');
+  actorBtns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      actorBtns.forEach(function(b){b.setAttribute('aria-pressed','false');});
+      btn.setAttribute('aria-pressed','true');
+      var f=btn.getAttribute('data-filter');
+      cards.forEach(function(card){
+        card.style.display=(f==='all'||card.getAttribute('data-status')===f)?'':'none';
+      });
+    });
+  });
+  if(actorBtns.length){actorBtns[0].setAttribute('aria-pressed','true');}
+  var search=document.getElementById('vulnSearch');
+  var rows=document.querySelectorAll('#vulnTable tbody tr');
+  var count=document.getElementById('vulnCount');
+  function applyVuln(){
+    var q=(search.value||'').trim().toLowerCase();
+    var shown=0;
+    rows.forEach(function(row){
+      var vis=!q||row.textContent.toLowerCase().indexOf(q)!==-1;
+      row.style.display=vis?'':'none';
+      if(vis)shown++;
+    });
+    if(count){count.textContent=shown===rows.length?'Showing all '+rows.length+' watchlist rows.':'Showing '+shown+' of '+rows.length+' watchlist rows.';}
+  }
+  if(search){search.addEventListener('input',applyVuln);applyVuln();}
+})();
+</script>
+</body>
+</html>
