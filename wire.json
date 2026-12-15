@@ -1991,6 +1991,34 @@
   ],
   "entries": [
     {
+      "bfsi_impact": "AMK is a named Cambodian bank whose mobile, corporate and agent channels and its connection to the national Bakong payment system were halted for several days, so the operational impact on customers and interbank transfers was real even though the bank and the Association of Banks in Cambodia describe the intrusion as an attempt that failed; the association says other Cambodian banks have also been targeted, which makes this a regional pattern to watch rather than a single-bank event.",
+      "headline": "Cambodia's AMK Bank confirms attempted intrusion forced multi-day digital shutdown; Bakong reconnection due 14 December (late catch)",
+      "id": "entry-amk-bank-cambodia-20261215",
+      "known": "Late catch (reported 15 December 2026, date-only in the source; the chief executive's video address was released on Friday evening, 11 December): AMK Bank Plc. in Cambodia confirmed that its online banking infrastructure was the target of an attempted cyber hack, Khmer Times reported on 15 December. Chief Executive Officer Kea Borann said internal monitoring detected an external attempt to breach the online banking platform several days earlier and management suspended digital channels to protect customer accounts and inspect and harden systems; the bank had initially described the suspension, which began earlier that week, as security enhancements. During the shutdown, AMK Mobile Banking, corporate internet banking, National Bank of Cambodia Bakong transfers and the AMK Agent network were halted, while branches, ATMs and cash deposit machines stayed open and select branches opened on Saturday. A rebuilt Android and iOS app began rolling out after a security audit, and Bakong reconnection was in final security checks with full service scheduled to resume by Monday 14 December; no confirmation that full service resumed on that date was found in this check. Sok Chan of the Association of Banks in Cambodia said hackers have recently attempted to infiltrate Cambodian banks and the association itself, and that the attempts have failed. The article synopsis calls the event an online cyber breach, but the body and both quoted officials describe an attempt; no successful breach, data theft or loss of customer funds is confirmed, and the attempt wording is kept here. (Khmer Times, 15 December 2026, https://www.khmertimeskh.com/502072673/amk-bank-reports-cyber-hack-attempt-on-online-platform/ .)",
+      "severity": "watch",
+      "source_name": "Khmer Times, 15 December 2026",
+      "source_url": "https://www.khmertimeskh.com/502072673/amk-bank-reports-cyber-hack-attempt-on-online-platform/",
+      "status": "attempted intrusion confirmed by bank chief executive; successful breach or data theft not confirmed",
+      "summary": "AMK Bank in Cambodia confirmed an attempted intrusion into its online banking platform forced a multi-day shutdown of mobile, corporate and agent banking and Bakong transfers, with branches and ATMs open, a rebuilt app rolling out and full Bakong service scheduled for 14 December; the Association of Banks in Cambodia says other Cambodian banks have also been targeted and the attempts failed, and no breach or data theft is confirmed.",
+      "timestamp_sgt": "2026-12-15T12:00:00+08:00",
+      "type": "Attempted intrusion, digital banking shutdown - Cambodia (late catch)",
+      "unknown": "Attacker and entry method; whether any system was actually breached or data accessed; whether Bakong and digital services fully resumed on 14 December; which other Cambodian banks were targeted."
+    },
+    {
+      "bfsi_impact": "The precise count does not change the BFSI exposure already on the wire - bank account numbers in Densan's collection data-transmission service for client institutions - but it fixes the scale at 348,329 records covering at most 91,000 people, so client institutions can size notification and account-monitoring work; the entry vector is not stated in the Japanese reporting and is not attributed here.",
+      "headline": "Densan update: 348,329 collection data-transmission records, at most 91,000 people, leaked or at risk (translated from Japanese; late catch)",
+      "id": "entry-densan-count-update-20261215",
+      "known": "Late catch (published 08:45 JST on 15 December 2026, 07:45 SGT, just before the 08:00 check): Japanese IT firm Densan, in Miyazaki, announced on 14 December that unauthorised access to its systems leaked, or may have leaked, some information including personal information, Miyazaki Nichinichi reported via Yahoo! Japan in Japanese, translated here. Within the scope confirmed so far, the data-transmission service that handles collection work for clients accounts for 348,329 records covering at most 91,000 people, and medical-institution systems account for 2 records covering 2 people. This refines the about 350,000 records already on the wire (breaking-densan-20261214), which included bank account numbers; the Japanese wording is leaked or possibly leaked, and that hedge is kept. The entry vector is not stated in this reporting. (Miyazaki Nichinichi via Yahoo! Japan, 15 December 2026, translated from Japanese, https://news.yahoo.co.jp/articles/1445c930bc60588798e0dd3ed18e4567ff51a836 .)",
+      "severity": "watch",
+      "source_name": "Miyazaki Nichinichi via Yahoo! Japan, 15 December 2026 (translated from Japanese)",
+      "source_url": "https://news.yahoo.co.jp/articles/1445c930bc60588798e0dd3ed18e4567ff51a836",
+      "status": "confirmed by company announcement; leaked or possibly leaked",
+      "summary": "Densan's confirmed scope so far is 348,329 collection data-transmission records covering at most 91,000 people, plus 2 medical-system records, leaked or possibly leaked after unauthorised access, Japanese reporting on 15 December shows, refining the about 350,000 records already on the wire.",
+      "timestamp_sgt": "2026-12-15T07:45:00+08:00",
+      "type": "Third-party data leak update - Japan (translated from Japanese; late catch)",
+      "unknown": "Entry vector and attacker; how many records were actually taken rather than at risk; which client institutions and account holders are affected."
+    },
+    {
       "bfsi_impact": "A self-spreading NemesIIS worm means any unpatched internet-facing IIS or classic ASP.NET server in BFSI is now scanned and reinfected automatically, not only operator-targeted, and patching does not remove an existing worm infection; the named victims so far are US government, with no BFSI victim named in this reporting.",
       "headline": "NemesIIS Autohunt worm spreads server to server; Reuters data names about 80 US government victims, no BFSI victim named",
       "id": "entry-nemesiis-autohunt-us-gov-victims-20261215",
@@ -6751,8 +6779,8 @@
       "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
     }
   ],
-  "last_checked_sgt": "2026-12-15T08:00:00+08:00",
-  "next_check_sgt": "2026-12-15T12:00:00+08:00",
-  "updated_sgt": "2026-12-15T08:00:00+08:00",
+  "last_checked_sgt": "2026-12-15T12:00:00+08:00",
+  "next_check_sgt": "2026-12-15T16:00:00+08:00",
+  "updated_sgt": "2026-12-15T12:00:00+08:00",
   "version": 1
 }
