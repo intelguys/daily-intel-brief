@@ -1,6 +1,20 @@
 {
   "breaking": [
     {
+      "bfsi_impact": "vCenter is core virtualisation management in banks and insurers, so a critical authentication bypass with confirmed exploitation is an immediate patch-and-hunt item for any BFSI estate on pre-fix builds, including checking that a build fixing the earlier related vCenter bypass also covers this flaw; ONLYOFFICE is the lesser BFSI exposure unless self-hosted for document work.",
+      "headline": "CISA adds VMware vCenter CVE-2026-123903 and ONLYOFFICE CVE-2026-142119 to KEV; both actively exploited",
+      "id": "breaking-kev-vcenter-onlyoffice-20261216",
+      "known": "CISA added two vulnerabilities to its Known Exploited Vulnerabilities catalogue on 15 December 2026, based on evidence of active exploitation, its alert of that date shows; tracker timestamps put the addition at about 18:17 UTC (02:17 SGT 16 December), with a secondary report at 13:47 EST (02:47 SGT) and one aggregator timestamp conflicting, so the exact publication minute is uncertain. CVE-2026-123903 is an improper authentication flaw in Broadcom VMware vCenter Server's VMware Directory Service (vmdir), rated CVSS 9.8 in secondary reporting; fixed builds are reported as vCenter 9.1.2, 9.0.2.0300 and 8.0 U3m and VMware Cloud Foundation 5.2.5, with no workaround reported, and a public proof of concept was reported in late November. CVE-2026-142119 is an insufficient verification of data authenticity flaw in ONLYOFFICE Workspace on Linux running Mono, versions 12.8 and earlier, allowing unauthenticated command execution via ViewState, also rated CVSS 9.8 and fixed in 12.9.0. Both entries carry a federal remediation due date of 18 December 2026; that date is a priority signal here, not a wire deadline watch. Known ransomware campaign use is recorded as Unknown for both in catalogue-derived reporting. No exploiting actor or named BFSI victim is published. (CISA, 15 December 2026, https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog .)",
+      "severity": "high",
+      "source_name": "CISA, 15 December 2026",
+      "source_url": "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+      "status": "confirmed active exploitation by CISA KEV listing; ransomware use Unknown for both; no named BFSI victim",
+      "summary": "CISA added the VMware vCenter authentication bypass CVE-2026-123903 and the ONLYOFFICE Workspace flaw CVE-2026-142119 to KEV on 15 December, both CVSS 9.8 and actively exploited, with fixes reported for both and ransomware use recorded as Unknown.",
+      "timestamp_sgt": "2026-12-16T02:17:00+08:00",
+      "type": "KEV additions, active exploitation - virtualisation management and office suite",
+      "unknown": "Exploiting actors and victim counts; any BFSI victim; whether ransomware use emerges; exact catalogue publication minute."
+    },
+    {
       "bfsi_impact": "MetLife is one of the world's largest insurers and its US group benefits portals hold personal and payment information for employer-plan members, so confirmed exposure there creates impersonation and benefits-fraud risk even though MetLife knows of no misuse; it is the latest in the life-insurer run after Athene, Principal, AJ Bell and Hargreaves Lansdown, and the undisclosed count and data types decide the scale.",
       "headline": "MetLife confirms data breach in US Group Benefits portals; count and data types undisclosed (late catch)",
       "id": "breaking-metlife-20261215",
@@ -2018,6 +2032,62 @@
     }
   ],
   "entries": [
+    {
+      "bfsi_impact": "No BFSI client is named, so the BFSI angle is only possible, through law-firm trust and client records if financial firms are among the unnamed clients; that is not established and keeps this at watch level.",
+      "headline": "Braincipher lists Flaster Greenberg, Harrison LLP and EC International in 15 December batch; claims unverified",
+      "id": "entry-braincipher-law-firms-20261216",
+      "known": "The Braincipher ransomware group listed a batch of organisations dated 15 December 2026, trackers recorded, with timed listings running from 18:21 UTC (02:21 SGT 16 December). Tracker summaries say the Flaster Greenberg law firm listing claims client lists, trust documents and financial records totalling 2.9 GB with a 29 December deadline, the Harrison LLP listing claims client trust documents, wills and powers of attorney, and the EC International listing claims 1,750 files including financial reports and client data for 55 major clients whose sectors are not named. No BFSI client is named in the sources read and no listed firm has confirmed an incident in those sources. A leak-site listing is the group's claim only and does not establish that systems were accessed or data taken. (ThreatCluster victims page, crawled 15 December 2026, https://threatcluster.io/dark-web/victims ; ExposureDrift Braincipher tracker, https://tracker.exposuredrift.com/groups/braincipher .)",
+      "severity": "watch",
+      "source_name": "ThreatCluster, 15 December 2026",
+      "source_url": "https://threatcluster.io/dark-web/victims",
+      "status": "reported/unconfirmed leak-site claims; no victim confirmation; no BFSI client named",
+      "summary": "Braincipher listed law firms Flaster Greenberg and Harrison LLP and EC International in a 15 December batch claiming trust, client and financial records; the claims are unverified and no BFSI client is named.",
+      "timestamp_sgt": "2026-12-16T02:23:00+08:00",
+      "type": "Ransomware leak-site claims, law and professional firms - possible BFSI client angle",
+      "unknown": "Authenticity and contents of any claimed data; whether any BFSI client records are involved; ransom demands beyond the one reported deadline."
+    },
+    {
+      "bfsi_impact": "Developer workstations at firms building Ethereum smart contracts are the target, so the risk is credential and source-code exposure inside BFSI and fintech engineering teams that installed typosquatted Solidity tooling, even though the extensions were removed months ago.",
+      "headline": "Unit 42: 16 malicious Open VSX Solidity extensions used an Ethereum contract for C2 (late catch)",
+      "id": "entry-unit42-open-vsx-solidity-20261215",
+      "known": "Late catch (published 15 December 2026, updated 05:54 PST, 21:54 SGT, after the 20:00 check): Palo Alto Networks Unit 42 identified 16 malicious Open VSX extensions typosquatting popular Solidity linters for Ethereum developers. The extensions worked as real linters while establishing cross-platform persistence on macOS, Linux and Windows; the Windows variant retrieved its next-stage payload URL from an attacker-controlled Ethereum smart contract, downloaded a Trojan hidden inside a JPEG image and loaded it into memory. By the time Unit 42 began investigating in April 2026 the extensions had already been removed from Open VSX. They accumulated more than 200,000 installs before removal, which Unit 42 assesses as likely artificially inflated, so that figure is not a victim count. Unit 42 notes infrastructure overlap with the SleepyDuck campaign without linking the two. (Unit 42, 15 December 2026, https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/ .)",
+      "severity": "watch",
+      "source_name": "Palo Alto Networks Unit 42, 15 December 2026",
+      "source_url": "https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/",
+      "status": "confirmed vendor research; extensions removed before April 2026; install count assessed inflated",
+      "summary": "Unit 42 reported 16 typosquatted Open VSX Solidity extensions that persisted on developer machines and, on Windows, fetched a JPEG-hidden Trojan via a payload URL stored in an Ethereum smart contract; the extensions were removed before April 2026 and the 200,000-plus install figure is assessed as inflated.",
+      "timestamp_sgt": "2026-12-15T21:54:00+08:00",
+      "type": "Developer supply chain, smart-contract tooling (late catch)",
+      "unknown": "What the Trojan steals; real victim count and any BFSI developer victim; actor attribution."
+    },
+    {
+      "bfsi_impact": "A fraudulent internet-banking login screen impersonating OCBC Hong Kong is a direct credential-phishing risk to its customers, and the repeat impersonation of Julius Baer within a week suggests sustained targeting of Hong Kong private-banking clients; no losses are reported.",
+      "headline": "HKMA scam alert: fraudulent OCBC Hong Kong login screen and Julius Baer website (late catch)",
+      "id": "entry-hkma-ocbc-julius-baer-20261215",
+      "known": "Late catch (issued before the 20:00 check and missed by it): the Hong Kong Monetary Authority issued a scam alert at 18:30 HKT on Tuesday 15 December 2026 covering a fraudulent website and internet banking login screen impersonating OCBC Bank (Hong Kong) Limited and a fraudulent website impersonating Bank Julius Baer & Co. Ltd., both reported to the HKMA by the banks. The HKMA reminded the public that banks do not send SMS or email hyperlinks to carry out transactions and do not ask for login passwords or one-time passwords by phone, email or SMS. No victim or loss figures are given. Julius Baer was also named in an HKMA scam alert on 9 December, on earlier reporting. (Hong Kong SAR Government release for the HKMA, 15 December 2026, https://www.info.gov.hk/gia/general/202612/15/P2026121500525.htm .)",
+      "severity": "watch",
+      "source_name": "HKMA via Hong Kong SAR Government, 15 December 2026",
+      "source_url": "https://www.info.gov.hk/gia/general/202612/15/P2026121500525.htm",
+      "status": "confirmed government scam alert; no loss figures published",
+      "summary": "The HKMA warned on 15 December of a fraudulent website and internet-banking login screen impersonating OCBC Bank (Hong Kong) and a fraudulent website impersonating Bank Julius Baer, with no victim or loss figures published.",
+      "timestamp_sgt": "2026-12-15T18:30:00+08:00",
+      "type": "Phishing watch, bank impersonation - Hong Kong (late catch)",
+      "unknown": "Fraudulent domains; how many customers were reached or lost money; operator identity."
+    },
+    {
+      "bfsi_impact": "If genuine, names, contact details and credit-card user data for about 160,000 people would support targeted phishing and card fraud against IDBI cardholders; authenticity and freshness are unestablished and the bank has not confirmed anything.",
+      "headline": "Seller claims about 160,000 IDBI Bank credit-card customer records; claim unverified (late catch)",
+      "id": "entry-idbi-bank-sale-claim-20261215",
+      "known": "Late catch (dated 15 December 2026 only, hour not established): a seller using the handle Data7785 advertised credit-card customer data said to be from IDBI Bank on a dark-web forum, monitoring service Darkwiser recorded, with the listing discovered on 15 December. The seller claims about 160,000 records including full names, email addresses, mobile numbers, timestamps and credit-card user data, with full content gated behind payment and no asking price stated; the listing summary read does not claim card numbers. The figures are the seller's own and are unverified, the proof screenshot is redacted, and no IDBI Bank confirmation was found in the sources read. A sale listing does not establish that the bank's systems were accessed or that the data is genuine or fresh. (Darkwiser, 15 December 2026, https://www.darkwiser.com/leaks/idbi-bank-credit-card-customer-data .)",
+      "severity": "watch",
+      "source_name": "Darkwiser, 15 December 2026",
+      "source_url": "https://www.darkwiser.com/leaks/idbi-bank-credit-card-customer-data",
+      "status": "reported/unconfirmed seller claim; bank has not confirmed",
+      "summary": "A seller claimed on 15 December to hold about 160,000 IDBI Bank credit-card customer records with names, emails, mobile numbers and card-user data; the claim is unverified and the bank has not confirmed it.",
+      "timestamp_sgt": "2026-12-15T12:00:00+08:00",
+      "type": "Data sale claim, bank card customers - India (late catch)",
+      "unknown": "Authenticity, provenance and age of the claimed data; whether card numbers are included; any bank or regulator statement."
+    },
     {
       "bfsi_impact": "A named Sri Lankan life insurer appearing on a leak site two weeks after confirming possible compromise of customer and financial data at its subsidiary raises the extortion and publication risk for policyholders; until the listing is verified, the confirmed facts remain the company's November disclosure, not the group's claim.",
       "headline": "Genesis lists Softlogic Life; claim unconfirmed, subsidiary breach was company-confirmed in November",
@@ -7073,8 +7143,8 @@
       "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
     }
   ],
-  "last_checked_sgt": "2026-12-16T00:00:00+08:00",
-  "next_check_sgt": "2026-12-16T04:00:00+08:00",
-  "updated_sgt": "2026-12-16T00:00:00+08:00",
+  "last_checked_sgt": "2026-12-16T04:00:00+08:00",
+  "next_check_sgt": "2026-12-16T08:00:00+08:00",
+  "updated_sgt": "2026-12-16T04:00:00+08:00",
   "version": 1
 }
