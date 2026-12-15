@@ -1,6 +1,34 @@
 {
   "breaking": [
     {
+      "bfsi_impact": "MetLife is one of the world's largest insurers and its US group benefits portals hold personal and payment information for employer-plan members, so confirmed exposure there creates impersonation and benefits-fraud risk even though MetLife knows of no misuse; it is the latest in the life-insurer run after Athene, Principal, AJ Bell and Hargreaves Lansdown, and the undisclosed count and data types decide the scale.",
+      "headline": "MetLife confirms data breach in US Group Benefits portals; count and data types undisclosed (late catch)",
+      "id": "breaking-metlife-20261215",
+      "known": "Late catch (disclosed just before the 20:00 check and missed by it): MetLife said on Tuesday 15 December 2026 that a data breach last month exposed certain information within its US group benefits portals, Reuters via CNA reported at 19:58 SGT, updated 20:31 SGT, citing MetLife's SEC Form 8-K filed the same day; the SEC record shows acceptance at 11:37 UTC (19:37 SGT) and TechCrunch reported the filing at 22:28 SGT. MetLife identified the security event on 18 November, took certain systems offline for less than a day, engaged external forensic specialists, notified law enforcement and added security measures; it has now determined certain portal data was exposed. It is not aware of any fraudulent or attempted misuse, the portals are operational, customer obligations were not affected and no material financial impact is expected; the investigation is ongoing and affected customers and regulators will be notified as required. MetLife has not disclosed what data was exposed or how many people are affected; TechCrunch's word 'stole' is stronger than the filing's 'exposed' wording and the two are kept apart. Figures of more than 55,000 US group customers and 50 million US employees and dependents describe the business, not the affected cohort. (Reuters via CNA, 15 December 2026, https://www.channelnewsasia.com/business/insurance-giant-metlife-reveals-data-breach-cyber-hacks-surge-6717701 ; TechCrunch, 15 December 2026, https://techcrunch.com/2026/12/15/metlife-confirms-data-breach-after-november-cyberattack/ .)",
+      "severity": "high",
+      "source_name": "Reuters via CNA, 15 December 2026",
+      "source_url": "https://www.channelnewsasia.com/business/insurance-giant-metlife-reveals-data-breach-cyber-hacks-surge-6717701",
+      "status": "confirmed by company SEC filing; count and data types undisclosed; no misuse known",
+      "summary": "MetLife disclosed on 15 December that a security event identified on 18 November exposed certain data in its US Group Benefits portals, with systems offline for less than a day, no known fraudulent misuse and no material impact expected; the affected count and data types are undisclosed.",
+      "timestamp_sgt": "2026-12-15T19:58:00+08:00",
+      "type": "Insurer group-benefits portal data breach - United States (late catch)",
+      "unknown": "Number of people affected and data types; entry method and attacker; whether data was copied or only exposed; any misuse; notification scope."
+    },
+    {
+      "bfsi_impact": "NetScaler appliances sit in the perimeter and management plane of many banks and payment firms, so reported live exploitation of a critical authentication bypass with configuration theft is an immediate patch-and-isolate issue for any BFSI estate still on pre-fix SVM builds with a reachable management IP; the single-source telemetry means prevalence is unknown, not that the risk is theoretical.",
+      "headline": "Citrix NetScaler SVM flaw CVE-2026-141110 reported actively exploited by suspected AI agent; public PoC known",
+      "id": "breaking-citrix-netscaler-cve-2026-141110-20261215",
+      "known": "Defused Cyber reported on 15 December 2026 that a suspected AI or agentic threat actor is exploiting CVE-2026-141110, a critical authentication bypass in Citrix NetScaler Service Virtual Machine (SVM) rated CVSS 9.4, The Hacker News reported the same day and Cybersecurity News at 14:57 UTC (22:57 SGT). Defused Cyber said a single AI pentest agent rotating across three IP addresses ran the public proof of concept, then spent six hours on reconnaissance, configuration theft, egress tests, bind shells and tampering. A public PoC is known, reported since 13 December; it is not linked here because the repository was not verified in this check. Citrix patched the flaw in NetScaler SVM 14.1-73.64 and 13.1-64.43 (bulletin CTX697390, 10 December), when no exploitation was known, and CERT-EU likewise reported no public exploitation reports on 10 December; exploitation requires network access to the SVM management IP. The flaw was not in CISA's KEV catalogue as of this check, and the exploitation report is single-source vendor telemetry via an X post, with no count of targeted or breached customer appliances. This updates the 11 December wire entry on the six patched NetScaler flaws, which recorded no exploitation reported. (The Hacker News, 15 December 2026, http://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html ; Cybersecurity News, 15 December 2026, https://cybersecuritynews.com/ai-agent-exploit-citrix-netscaler-vulnerability/ .)",
+      "severity": "high",
+      "source_name": "The Hacker News, 15 December 2026",
+      "source_url": "http://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html",
+      "status": "active exploitation reported by single vendor telemetry; not in CISA KEV; public PoC known",
+      "summary": "Defused Cyber reported on 15 December that a suspected AI agent exploited the critical Citrix NetScaler SVM authentication bypass CVE-2026-141110 (CVSS 9.4) using the public PoC, spending six hours on reconnaissance, configuration theft and bind shells; Citrix fixed it on 10 December in 14.1-73.64 and 13.1-64.43, exploitation needs SVM management-IP access, and it is not yet in KEV.",
+      "timestamp_sgt": "2026-12-15T22:57:00+08:00",
+      "type": "Active exploitation, perimeter appliance - Citrix NetScaler",
+      "unknown": "How many appliances were targeted or breached and whether any BFSI estate is among them; whether the actor is genuinely autonomous or human-driven tooling; KEV listing; configuration data taken."
+    },
+    {
       "bfsi_impact": "Redsys is bank-owned core card-payment infrastructure in Spain, so confirmed exposure of card number, expiry and CVV for manually entered online purchases enables card-not-present fraud and a likely issuer reissue and monitoring wave; the disputed scale (about 500,000 cards on Redsys's account against 2-3 million on banking sources) and the conflicting fraud picture (none identified by Redsys against a reported 200-300 million euros in blocked attempts) decide how large that wave is, and Andorran issuers are already affected.",
       "headline": "Redsys confirms card-data breach in e-commerce gateway: about 500,000 cards on its account, banking sources say 2-3 million (translated from Spanish)",
       "id": "breaking-redsys-confirmed-20261214",
@@ -1990,6 +2018,104 @@
     }
   ],
   "entries": [
+    {
+      "bfsi_impact": "A named Sri Lankan life insurer appearing on a leak site two weeks after confirming possible compromise of customer and financial data at its subsidiary raises the extortion and publication risk for policyholders; until the listing is verified, the confirmed facts remain the company's November disclosure, not the group's claim.",
+      "headline": "Genesis lists Softlogic Life; claim unconfirmed, subsidiary breach was company-confirmed in November",
+      "id": "entry-softlogic-life-genesis-20261215",
+      "known": "The Genesis ransomware group listed Softlogic Life in a late-evening batch on 15 December 2026: a sibling Genesis listing was discovered by ransomware.live at 15:38 UTC (23:38 SGT) and RansomLook observed the batch including Softlogic Life at 16:15 UTC (00:15 SGT on 16 December); the exact discovered time for Softlogic Life itself was not verified on a second tracker and both times are kept. No data size or record count was stated in the sources found and the company has not commented on the listing, so the claim is unconfirmed. Separately, Softlogic Life Insurance PLC disclosed on 29-30 November unauthorised access at its subsidiary Softlogic Life Insurance Lanka Limited, with an undetermined volume of customer and financial information possibly compromised, the parent unaffected, no financial loss to the subsidiary or customers, and authorities notified; as of 2 December reporting there was no verified confirmation of ransomware, extortion or dark-web publication. The Genesis listing, if genuine, would be the first extortion attribution, but it may also be opportunistic re-claiming of a public disclosure, and the two are kept apart. (RansomLook recent posts, observed 15-16 December 2026, https://www.ransomlook.io/recent?window=30 ; BizFocus, 1 December 2026, https://bizfocus.lk/2026/12/01/softlogic-life-discloses-subsidiary-breach-that-may-have-exposed-customer-data/ .)",
+      "severity": "watch",
+      "source_name": "RansomLook, observed 15-16 December 2026",
+      "source_url": "https://www.ransomlook.io/recent?window=30",
+      "status": "reported/unconfirmed leak-site claim; underlying subsidiary breach confirmed by company in November",
+      "summary": "Genesis listed Softlogic Life on 15 December with no stated data volume and no company comment; the insurer had confirmed in late November that unauthorised access at its subsidiary may have compromised customer and financial data, with no financial loss reported.",
+      "timestamp_sgt": "2026-12-15T23:38:00+08:00",
+      "type": "Ransomware leak-site claim, life insurer - Sri Lanka",
+      "unknown": "Whether Genesis holds any Softlogic data or is re-claiming the public disclosure; data volume and types; ransom demand and deadline; company response."
+    },
+    {
+      "bfsi_impact": "DG Tresor supervises French banks and markets, so the investigation picture matters for BFSI: a compromise about a day after the Microsoft flaws were announced, with AI-automated techniques judged highly probable, is the exploitation-speed problem banks face on their own IIS estates; no technical attribution has been made and none should be read into the reporting.",
+      "headline": "DG Tresor investigation points to high-level hackers, AI automation judged highly probable; no attribution (translated from French)",
+      "id": "entry-dg-tresor-investigation-20261215",
+      "known": "As of Tuesday 15 December 2026, the first findings of the DG Tresor investigation point to high-level hackers and no technical attribution has yet been made by the authorities, Le Monde reported on 15 December (caught at this check at about 22:13 SGT; the article is date-only), translated here from French. Le Monde says the use of AI-automated attack techniques is judged highly probable by the authorities given the speed of the attack, and notes as context, not as an attribution for DG Tresor, that Chinese hackers have specialised in very rapid exploitation of newly published flaws. The compromise occurred on the night of 9-10 December, a little over 24 hours after the Microsoft flaws and patch were announced late on 8 December and about 12 hours after ANSSI's alert at midday on 9 December, and was detected very quickly by ANSSI and DG Tresor systems; no data theft had been identified at the stage reported by the minister's office on 12 December. Translation and scope note: Le Monde's passage on sinophone hackers using the Artex tool sits in its paragraph on US public-sector victims, not the DG Tresor paragraphs, so Artex use against DG Tresor is not established by this source, and the paper refers to the Microsoft flaws in the plural without definitively naming NemesIIS (CVE-2026-142748) as the DG Tresor vector. This updates breaking-dg-tresor-france-20261213. (Le Monde, 15 December 2026, translated from French, https://www.lemonde.fr/pixels/article/2026/12/15/la-direction-generale-du-tresor-et-des-dizaines-d-organismes-publics-americains-pirates-a-cause-de-failles-dans-des-logiciels-de-microsoft_6821847_4408996.html .)",
+      "severity": "watch",
+      "source_name": "Le Monde, 15 December 2026 (translated from French)",
+      "source_url": "https://www.lemonde.fr/pixels/article/2026/12/15/la-direction-generale-du-tresor-et-des-dizaines-d-organismes-publics-americains-pirates-a-cause-de-failles-dans-des-logiciels-de-microsoft_6821847_4408996.html",
+      "status": "reported investigation findings; no technical attribution by authorities; AI automation judged highly probable",
+      "summary": "Le Monde reported on 15 December that the DG Tresor investigation points to high-level hackers, with AI-automated techniques judged highly probable given the speed, no technical attribution made, and no data theft identified at the stage last reported.",
+      "timestamp_sgt": "2026-12-15T22:13:00+08:00",
+      "type": "Treasury cyberattack investigation update - France (translated from French)",
+      "unknown": "Attacker attribution and tooling, including whether Artex was used against DG Tresor; exact Microsoft flaw used; whether any data was taken; service restoration state."
+    },
+    {
+      "bfsi_impact": "Restoration of retirement transactions ends the most acute customer harm from the Principal outage, but the data question remains open: whether personal information was compromised is still undetermined, and backlog delays will test employer-plan confidence through the year-end transaction season.",
+      "headline": "Principal says core systems restored and retirement customers can transact again after 12-day outage",
+      "id": "entry-principal-transactions-restored-20261215",
+      "known": "Principal Financial said on Tuesday 15 December 2026 that core customer capabilities have been restored, with all customers able to log in and view balances since Monday and retirement customers able to transact online and in the app; a spokesperson told CNBC full functionality was restored as of 07:55 ET on Tuesday (20:55 SGT), MarketWatch and the Wall Street Journal reported. Principal expects service delays while it works through outstanding requests, and says retirement savings remained secure and invested. This follows the account-access restoration already on the wire (entry-principal-account-access-restored-20261215) and is kept apart from Principal's own support page, revised on 14 December, which described access as largely restored with some services still limited and no full-restoration date; whether personal information was compromised remains undetermined and the investigation is ongoing. The outage began when Principal detected suspicious activity late on 2 December and took customer-facing systems offline on 3 December (breaking-principal-financial-group-20261207). (MarketWatch, 15 December 2026, https://www.marketwatch.com/story/principal-financials-401-k-plans-are-back-online-following-cybersecurity-outage-e7fa4735 .)",
+      "severity": "watch",
+      "source_name": "MarketWatch, 15 December 2026",
+      "source_url": "https://www.marketwatch.com/story/principal-financials-401-k-plans-are-back-online-following-cybersecurity-outage-e7fa4735",
+      "status": "confirmed by company; data compromise still undetermined",
+      "summary": "Principal said on 15 December that core systems are restored and retirement customers can transact again, about 12 days after it took systems offline over suspicious activity, with backlog delays expected and the data investigation still open.",
+      "timestamp_sgt": "2026-12-15T20:55:00+08:00",
+      "type": "Retirement provider outage restoration update - United States",
+      "unknown": "Whether personal data was accessed or taken; attacker and entry method; backlog clearance time; regulatory findings."
+    },
+    {
+      "bfsi_impact": "Nuek is a second Spanish payments platform to suspend services within a day of Redsys confirming its card-data breach, so the sector question is whether Spanish payment infrastructure is under a common campaign; no public evidence links the two incidents and Nuek reports no sign of data access, which keeps this at watch level.",
+      "headline": "Nuek (Indra/Minsait Payments) suspends payment services after cyber incident; no data-access evidence (late catch, translated from Spanish)",
+      "id": "entry-nuek-indra-payments-20261215",
+      "known": "Late catch (reported on 15 December 2026 before the 20:00 check and missed by it): Nuek, the Indra/Minsait payments company, confirmed on Tuesday 15 December that a cybersecurity incident on certain servers of its payments platform had affected service availability for several clients, Spanish reporting of its statement shows, translated here; Demócrata published at 12:47 CET (19:47 SGT) and the incident is reported to have occurred on Monday 14 December. Nuek interrupted part of its services preventively to contain the incident, had restored part of the services by Tuesday morning and expected full recovery during Tuesday. It said no evidence of unauthorised access or extraction of sensitive information had been identified in initial investigations, with the investigation open; affected client count and identities were not disclosed by the company, and reporting naming Getnet among platform users is reported only. Nuek provides card issuing, merchant acquiring and open-finance services to more than 150 clients in Europe and Latin America on reported figures. No public evidence links this incident to the Redsys breach confirmed on 14 December (breaking-redsys-confirmed-20261214), and the two are not merged. (Demócrata, 15 December 2026, translated from Spanish, https://www.democrata.es/economia/incidente-ciberseguridad-nuek-filial-indra/ ; Infobae, 15 December 2026, translated from Spanish, https://www.infobae.com/espana/2026/12/15/indra-sufre-un-ciberataque-que-paraliza-su-infraestructura-de-pagos-e-investiga-si-se-han-extraido-informacion-sensible/ .)",
+      "severity": "watch",
+      "source_name": "Demócrata, 15 December 2026 (translated from Spanish)",
+      "source_url": "https://www.democrata.es/economia/incidente-ciberseguridad-nuek-filial-indra/",
+      "status": "confirmed incident and preventive suspension by company; no data-access evidence identified so far",
+      "summary": "Nuek confirmed on 15 December that an incident on certain payments-platform servers disrupted availability for several clients, with services preventively interrupted and partly restored the same day and no evidence of unauthorised access or sensitive-data extraction identified so far.",
+      "timestamp_sgt": "2026-12-15T19:47:00+08:00",
+      "type": "Payments platform incident, preventive suspension - Spain (translated from Spanish)",
+      "unknown": "Attack type and actor; affected clients and transaction volume; whether any data was accessed; full restoration confirmation; any link to Redsys."
+    },
+    {
+      "bfsi_impact": "A security vendor's own partner-portal passwords leaking through NemesIIS is a credential-reuse and supply-chain risk for the banks and resellers in that portal, and a named-victim data point for the flaw's real-world impact; the reset limits portal risk but not reuse elsewhere.",
+      "headline": "Trend Micro confirms partner-portal names, emails and login passwords leaked via NemesIIS (late catch, translated from Japanese)",
+      "id": "entry-trend-micro-nemesiis-portal-20261215",
+      "known": "Late catch (notice updated before the 20:00 check and missed by it): Trend Micro announced in Japan on 15 December 2026 that customer information had leaked after attacks exploiting the Microsoft IIS NemesIIS flaw, its notice updated at 16:50 JST (15:50 SGT), Japanese reporting shows, translated here, with English reporting at 15:38 UTC (23:38 SGT). Information leaked from one affected IIS server: partner-portal names, company names, email addresses, usernames and login passwords. Trend Micro said it identified more than 50,000 assets across the group that could be affected by the attack method and took protective measures; that figure is defence scope, not a victim count. It has reset all affected passwords, has not confirmed unauthorised logins using the leaked information, says products, services and customer contracts were not affected, and is contacting affected customers individually; the affected count is not disclosed and password storage and multi-factor enforcement are not stated. Reporting discrepancy kept apart: ZDNET Japan's text names CVE-2026-105519 as the cause while its headline and other Japanese reports say NemesIIS, CVE-2026-142748, and the two CVEs are not merged here. (ClayPier reporting Trend Micro's Japanese notice, 15 December 2026, https://claypier.com/en/trend-micro-partner-portal-nemesiis-leak/ ; Nikkei, 15 December 2026, translated from Japanese, https://www.nikkei.com/article/DGXZQOUC15ABT0V11C26A2000000/ .)",
+      "severity": "watch",
+      "source_name": "ClayPier, 15 December 2026",
+      "source_url": "https://claypier.com/en/trend-micro-partner-portal-nemesiis-leak/",
+      "status": "confirmed by vendor notice; affected count undisclosed; passwords reset",
+      "summary": "Trend Micro confirmed on 15 December that partner-portal names, company names, emails, usernames and login passwords leaked from one IIS server in NemesIIS attacks, with passwords reset, no confirmed misuse and the affected count undisclosed.",
+      "timestamp_sgt": "2026-12-15T15:50:00+08:00",
+      "type": "Security vendor credential leak via NemesIIS - Japan (translated from Japanese)",
+      "unknown": "Number of affected partner accounts and whether BFSI partners are among them; password storage form; any credential reuse or misuse; which CVE was the entry point on the affected server."
+    },
+    {
+      "bfsi_impact": "Corporate banking credentials, session cookies and one-time codes harvested through add-ons still live on the official Firefox store is a direct account-takeover route against Banco do Brasil business customers; the small average-daily-user figure is not a victim count and a few corporate installs can mean large losses.",
+      "headline": "Socket: 19 malicious Firefox add-ons steal Banco do Brasil corporate credentials, cookies and one-time codes (late catch)",
+      "id": "entry-banco-do-brasil-firefox-addons-20261215",
+      "known": "Late catch (Socket published on 14 December 2026 and The Hacker News reported it on 15 December, hour not established; missed by earlier checks): Socket found 19 malicious Firefox add-ons on Mozilla's official add-ons site posing as diagnostic tools, designed to steal internet-banking credentials, session cookies and one-time codes from Banco do Brasil corporate customers. The add-ons were published from 19 throwaway developer accounts in 89 versions between 11 February and 7 December 2026, use 53 rotating command-and-control domains, and all 19 were still live when Socket published; a check of Mozilla's add-on API on 15 December still showed all 19 as public. Early builds copied login and token requests and showed a fake password dialog capturing branch, account and account password; from August 2026 builds captured every form field including passwords, uploaded cookies and browser storage, and later builds could display full-screen one-time-code overlays. The 53 average daily users figure is a Mozilla update-check metric, not a victim count. The lure matches Banco do Brasil's own fraud guidance describing criminals posing as support to get customers to install an extension. This is distinct from the November Banco do Brasil personal-data incident already on the wire (breaking-banco-do-brasil-20261118). (The Hacker News reporting Socket, 15 December 2026, http://thehackernews.com/2026/12/19-malicious-firefox-extensions-target.html .)",
+      "severity": "watch",
+      "source_name": "The Hacker News reporting Socket, 15 December 2026",
+      "source_url": "http://thehackernews.com/2026/12/19-malicious-firefox-extensions-target.html",
+      "status": "confirmed malicious add-ons by researcher; still live at publication; victim count unknown",
+      "summary": "Socket reported 19 malicious Firefox add-ons posing as diagnostic tools that steal Banco do Brasil corporate banking credentials, cookies and one-time codes, published in 89 versions since February 2026 and still live on Mozilla's store at publication.",
+      "timestamp_sgt": "2026-12-15T12:00:00+08:00",
+      "type": "Corporate banking credential theft, browser add-ons - Brazil (late catch)",
+      "unknown": "Number of victim companies and losses; operator identity; Mozilla takedown timing; whether stolen sessions have been used."
+    },
+    {
+      "bfsi_impact": "BioCatch sells behavioural-biometrics fraud prevention to banks and fintechs, so a genuine compromise there could expose client and payment-related records and undermine a control banks rely on; the claim is unverified, no client is named, and the vendor has not confirmed anything.",
+      "headline": "The Gentlemen claim BioCatch, bank fraud-prevention vendor; claim unverified (late catch)",
+      "id": "entry-biocatch-gentlemen-20261215",
+      "known": "Late catch (dated 15 December 2026 only, hour not established; caught at this check): the Gentlemen ransomware group listed BioCatch, a behavioural-biometrics and digital fraud-prevention vendor serving banks and fintechs, on its leak site on 15 December, trackers recorded. The listing reportedly references financial or payment information and customer or client records, according to HackNotice's summary of the listing, which is unverified; no data volume is stated, no BFSI client is named and BioCatch has not confirmed an incident or commented in the sources found. A leak-site listing is the group's claim only and does not establish that systems were accessed or data taken. (HackNotice, 15 December 2026, https://hacknotice.com/2026/12/15/gentleman-ransomware-group-claims-alleged-attack-on-biocatch/ ; Breach House, indexed 15 December 2026, https://www.breach.house/ransomware-victim/thegentlemen-biocatch-xh6bFOdbG4Hu .)",
+      "severity": "watch",
+      "source_name": "HackNotice, 15 December 2026",
+      "source_url": "https://hacknotice.com/2026/12/15/gentleman-ransomware-group-claims-alleged-attack-on-biocatch/",
+      "status": "reported/unconfirmed leak-site claim; company has not confirmed",
+      "summary": "The Gentlemen listed BioCatch on 15 December, with the listing reportedly referencing financial/payment and client records; the claim is unverified, no volume or client is named and BioCatch has not confirmed it.",
+      "timestamp_sgt": "2026-12-15T12:00:00+08:00",
+      "type": "Ransomware leak-site claim, BFSI fraud-prevention vendor (late catch)",
+      "unknown": "Whether an intrusion occurred; authenticity and contents of any claimed data; whether bank client records are involved; ransom demand and deadline."
+    },
     {
       "bfsi_impact": "A Singapore payments platform in its second week of suspension with wallet refunds under way and no disclosed cause or resumption date is a live MAS-supervised incident; linked-card exposure remains unanswered, so cardholders and partner banks should watch for unauthorised transactions until Nium and MAS publish the root cause.",
       "headline": "Instarem suspension enters second week: wallet refunds processing, cause and resumption still undisclosed",
@@ -6947,8 +7073,8 @@
       "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
     }
   ],
-  "last_checked_sgt": "2026-12-15T20:00:00+08:00",
-  "next_check_sgt": "2026-12-16T00:00:00+08:00",
-  "updated_sgt": "2026-12-15T20:00:00+08:00",
+  "last_checked_sgt": "2026-12-16T00:00:00+08:00",
+  "next_check_sgt": "2026-12-16T04:00:00+08:00",
+  "updated_sgt": "2026-12-16T00:00:00+08:00",
   "version": 1
 }
