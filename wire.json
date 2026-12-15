@@ -1991,6 +1991,90 @@
   ],
   "entries": [
     {
+      "bfsi_impact": "A Singapore payments platform in its second week of suspension with wallet refunds under way and no disclosed cause or resumption date is a live MAS-supervised incident; linked-card exposure remains unanswered, so cardholders and partner banks should watch for unauthorised transactions until Nium and MAS publish the root cause.",
+      "headline": "Instarem suspension enters second week: wallet refunds processing, cause and resumption still undisclosed",
+      "id": "entry-instarem-second-week-20261215",
+      "known": "Instarem's payment and Amaze card services remained unavailable on Tuesday 15 December 2026, more than a week after the company detected irregular activity and suspended services on 5 December (breaking-instarem-20261205), CNA reported at 19:35 SGT. Instarem said in a website notice on 15 December that it has begun processing refunds; customers told CNA refunds of wallet balances began arriving by PayNow last week, in some cases before any explanatory email. Users also reported being unable to access the platform from as early as 2 December, when it went offline for planned maintenance meant to last an hour, three days before the 5 December irregular-activity disclosure; that gap is reported, not explained. Instarem has not disclosed what the irregular activity was, whether linked credit-card details were compromised, or when services will resume, and CNA has asked both Instarem and MAS for updates. MAS said on 6 December it is following up with parent Nium and will require a thorough root-cause assessment and remedial measures; no newer MAS statement was reported. (CNA, 15 December 2026, https://www.channelnewsasia.com/singapore/instarem-amaze-card-suspended-refunds-6717466 .)",
+      "severity": "watch",
+      "source_name": "CNA, 15 December 2026",
+      "source_url": "https://www.channelnewsasia.com/singapore/instarem-amaze-card-suspended-refunds-6717466",
+      "status": "confirmed suspension and refunds (company notice via CNA); cause, card-data exposure and resumption undisclosed",
+      "summary": "Instarem and Amaze services remained suspended on 15 December, ten days after irregular activity was detected, with wallet refunds processing by PayNow and no disclosed cause, card-data answer or resumption date; MAS follow-up from 6 December stands.",
+      "timestamp_sgt": "2026-12-15T19:35:00+08:00",
+      "type": "Payments suspension update - Singapore",
+      "unknown": "Nature of the irregular activity and whether it was a cyberattack; whether linked card details or customer data were compromised; resumption date; MAS findings."
+    },
+    {
+      "bfsi_impact": "Insider-recruited malware generating unauthorised security tokens inside a major state bank is a direct authentication-integrity failure: token issuance, privileged IT access and contractor controls at Caixa are the issue, and the same recruitment model can be aimed at any bank with outsourced IT.",
+      "headline": "Brazil Federal Police operation against Caixa insider token fraud: at least 3,168 unauthorised tokens, 25,839 CPFs queried (translated from Portuguese)",
+      "id": "entry-caixa-pf-token-operation-20261215",
+      "known": "Brazil's Federal Police launched Operacao Servico Especializado on the morning of Tuesday 15 December 2026 against a multi-state group investigated for system intrusions and electronic fraud against Caixa Economica Federal account holders, Portuguese reporting of the police release shows, translated here; the article timestamp carries no timezone and the Brazil-morning wording places publication at about 19:30 SGT, which is inferred and kept as such. Officers executed one preventive arrest warrant, three search warrants and three non-custodial precautionary measures in Rio de Janeiro, Sao Paulo and Armacao dos Buzios. The investigation began in September 2023 after a Caixa manager was caught running malware to divert customer funds, and police say the group recruited Caixa employees and outsourced service providers, especially bank managers and IT professionals, to install malware that generated unauthorised security tokens used for fraudulent withdrawals. Analysed material shows at least 3,168 tokens generated in under a month and queries against data linked to 25,839 CPFs; a Sao Paulo systems programmer is investigated for developing malware for Caixa servers, and two bank managers and an IT contractor in Rio for installing and running it. No loss figure is given. This operation is distinct on its face from the reported R$140 million Caixa Pix diversion already on the wire (breaking-caixa-pix-diversion-20261212) and from the 1 December Black Token operation, and is not merged with either without primary confirmation; no Federal Police gov.br primary was located in this check. (Rede MRio, 15 December 2026, translated from Portuguese, https://redemrio.com.br/pf-deflagra-operacao-servico-especializado-para-reprimir-fraudes-contra-a-caixa/ .)",
+      "severity": "watch",
+      "source_name": "Rede MRio, 15 December 2026 (translated from Portuguese)",
+      "source_url": "https://redemrio.com.br/pf-deflagra-operacao-servico-especializado-para-reprimir-fraudes-contra-a-caixa/",
+      "status": "Federal Police operation reported from police release in Portuguese press; no gov.br primary located; loss figure not disclosed",
+      "summary": "Brazil's Federal Police moved on 15 December against a group accused of recruiting Caixa staff and IT contractors to run malware generating unauthorised security tokens, at least 3,168 in under a month with 25,839 CPFs queried, in an investigation running since September 2023.",
+      "timestamp_sgt": "2026-12-15T19:30:00+08:00",
+      "type": "Insider fraud operation, authentication tokens - Brazil (translated from Portuguese)",
+      "unknown": "Total loss and number of victims; period over which tokens were used; whether any link exists to the reported Caixa Pix diversion; charges and identities; Federal Police primary release."
+    },
+    {
+      "bfsi_impact": "Brillio is a professional-services firm, not a BFSI firm, but the claimed set includes 13,979 bank records alongside PAN, Aadhaar and SSN/ITIN data, which is a ready-made identity and payment-fraud dataset if genuine; BFSI relevance is downstream fraud against the named individuals, not a bank breach.",
+      "headline": "Takahashi lists Brillio, claims 13,979 bank records among employee identity data; claim unverified",
+      "id": "entry-brillio-takahashi-20261215",
+      "known": "The Takahashi ransomware group listed Brillio, a US professional-services firm, on 15 December 2026, detected at 10:00 UTC (18:00 SGT) by one tracker, with RansomLook recording the post later at 11:15 UTC (19:15 SGT); both tracker times are kept. The group claims 25,685 employee records, 13,862 PAN records, 13,961 Aadhaar numbers, 4,496 SSN/ITIN records and 13,979 bank records, with a publication deadline of 4 January 2027. Takahashi is described by trackers as an emerging actor and the claim has not been independently verified; Brillio has not confirmed an incident and no attack vector is disclosed. Every figure is the group's. (QPulse, 15 December 2026, https://qpulse.quasarcybertech.com/news/10721/ransomware-group-takahashi-claims-data-breach-of-brillio .)",
+      "severity": "watch",
+      "source_name": "QPulse, 15 December 2026",
+      "source_url": "https://qpulse.quasarcybertech.com/news/10721/ransomware-group-takahashi-claims-data-breach-of-brillio",
+      "status": "reported/unconfirmed leak-site claim; company has not confirmed",
+      "summary": "Takahashi listed Brillio on 15 December claiming 25,685 employee records including 13,979 bank records, PAN, Aadhaar and SSN/ITIN data, with a 4 January 2027 deadline; the claim is unverified and Brillio has not confirmed it.",
+      "timestamp_sgt": "2026-12-15T18:00:00+08:00",
+      "type": "Ransomware leak-site claim, bank-record data angle - United States",
+      "unknown": "Whether an intrusion occurred; authenticity and provenance of the claimed records; whether bank records are employee payroll details or client data; ransom demand."
+    },
+    {
+      "bfsi_impact": "A single compliance vendor's public bucket exposed payroll and identity records for 45-plus organisations including a digital-lending NBFC group, so the BFSI risk is third-party concentration in HR and statutory vendors that banks and lenders rarely audit for storage configuration; access was removed in November and malicious access is not established.",
+      "headline": "CloudSEK: compliance vendor's public S3 bucket exposed payroll records of 45+ Indian organisations including a digital-lending NBFC",
+      "id": "entry-cloudsek-payroll-s3-20261215",
+      "known": "CloudSEK reported on 15 December 2026 (hour not established; caught at this check) that a publicly accessible Amazon S3 bucket in the Mumbai region, attributed with high confidence to an unnamed India-based labour-law compliance platform, allowed unauthenticated listing and download of 31,085 objects totalling about 94.2 GB, uploaded between July 2023 and 10 November 2026 and still growing when last enumerated on 11 November. The files are statutory registers, wage slips, attendance and leave records, PF/ESI challans and registrations exposing names, family names, dates of birth and joining, designations, exact pay and deductions for employees of at least 45 client organisations (51 legal entities) across eight sectors including finance, with about 20 scanned Aadhaar or PAN files and one scanned registration letter carrying a handwritten government-portal username and password, which CloudSEK did not test. The sampled clients include a digital-lending NBFC group with 929 files covering about 766 workers; client and vendor names are anonymised. Public access was removed between 11 and 17 November 2026 and anonymous requests returned 403 as of 14 December. Whether anyone else accessed the data is not established. (CloudSEK, 15 December 2026, https://www.cloudsek.com/blog/indian-payroll-data-exposure-45-organisations-compliance-vendor .)",
+      "severity": "watch",
+      "source_name": "CloudSEK, 15 December 2026",
+      "source_url": "https://www.cloudsek.com/blog/indian-payroll-data-exposure-45-organisations-compliance-vendor",
+      "status": "confirmed exposure by researcher; vendor and clients anonymised; malicious access not established; access removed November 2026",
+      "summary": "CloudSEK found a compliance platform's public S3 bucket holding 94.2 GB of payroll and identity records for at least 45 Indian organisations including a digital-lending NBFC group; access was removed between 11 and 17 November and malicious access is not established.",
+      "timestamp_sgt": "2026-12-15T12:00:00+08:00",
+      "type": "Third-party data exposure - India",
+      "unknown": "Vendor and client identities; whether the bucket was accessed by anyone other than the researcher; whether the handwritten portal credential was used or rotated; full affected headcount."
+    },
+    {
+      "bfsi_impact": "Unauthorised transfers from customer accounts, a sixth day of suspended digital banking and a possible IT-insider line make this a material update to the Bank of Khyber incident; recovery so far is a small fraction of the alleged total, so customer reimbursement and service restoration are the open risks.",
+      "headline": "Bank of Khyber update: suspect arrested, Rs320 million allegedly withdrawn, Rs4.7 million recovered, insider line investigated (late catch)",
+      "id": "entry-bank-of-khyber-arrest-20261215",
+      "known": "Late catch (Profit by Pakistan Today, published 11:02 SGT on 15 December 2026, missed by the 12:00 and 16:00 checks): Pakistan's National Cyber Crime Investigation Agency confirmed the arrest in Multan of a suspect in the Bank of Khyber cyberattack, after investigators traced an account allegedly used to receive illegally transferred customer funds. The agency says Rs320 million was allegedly withdrawn from customers' accounts, a figure kept apart from the roughly Rs300 million unverified allegation reported on 8 December (breaking-bank-of-khyber-20261208); Rs20 million was allegedly transferred into the traced account, Rs4.7 million has been recovered and the account frozen, and those figures are not reconciled here. Mobile and internet banking remained suspended for a sixth consecutive day. An NCCIA deputy director said investigators are examining possible involvement of a bank IT department employee, citing a previous private-bank case; that line is unproven. A court has authorised access to the bank's account data and the exact number of affected accounts could take up to a week to determine. The bank itself is not quoted in this reporting. (Profit by Pakistan Today, 15 December 2026, https://profit.pakistantoday.com.pk/2026/12/15/bank-of-khyber-cyberattack-nccia-arrests-suspect-in-multan-recovers-rs47-million-in-rs320-million-fraud-probe .)",
+      "severity": "watch",
+      "source_name": "Profit by Pakistan Today, 15 December 2026",
+      "source_url": "https://profit.pakistantoday.com.pk/2026/12/15/bank-of-khyber-cyberattack-nccia-arrests-suspect-in-multan-recovers-rs47-million-in-rs320-million-fraud-probe",
+      "status": "arrest and unauthorised transactions confirmed by NCCIA via Profit; Rs320 million total alleged; insider involvement under investigation, unproven",
+      "summary": "Pakistan's NCCIA arrested a suspect in the Bank of Khyber attack, alleging Rs320 million withdrawn from customer accounts with Rs20 million traced to one account and Rs4.7 million recovered, while digital banking stayed suspended for a sixth day and a possible IT-insider line is investigated.",
+      "timestamp_sgt": "2026-12-15T11:02:00+08:00",
+      "type": "Bank cyberattack update, arrest - Pakistan (late catch)",
+      "unknown": "Number of affected accounts and final loss; how access was gained; whether a bank employee was involved; customer reimbursement; restoration date for digital banking."
+    },
+    {
+      "bfsi_impact": "A pre-emptive freeze on hacked-fund recipient accounts, triggered by an FSS report rather than a police report, shortens the window in which stolen BFSI funds can be layered onward; Korean banks and e-finance firms need the guideline's trigger and liability terms once issued.",
+      "headline": "Korea FSC moves to pre-emptive payment freeze for hacked funds on FSS report, before police report (translated from Korean)",
+      "id": "entry-korea-fsc-freeze-guideline-20261215",
+      "known": "South Korea's Financial Services Commission is preparing guidelines so banks can suspend payment and freeze accounts that received hacked funds as soon as a hacking incident is reported to the Financial Supervisory Service, before a police report or formal victim-relief procedure, Korean reporting on 15 December 2026 shows, translated here. The FSC is reviewing whether the existing telecommunications-fraud victim refund law can be applied to hacking cases and says legal or institutional changes will follow if interpretation alone is insufficient. The context is the wave already on the wire (entry-korea-fsc-fintech-hacks-20261210): 47 intrusion reports at 35 e-finance and five P2P firms from late September to 10 December, with about KRW 6 billion transferred without authorisation in eight cases. This is a guideline under preparation, not yet in force. (Korea Financial Times, 15 December 2026, translated from Korean, https://m.fntimes.com/html/view.php?ud=2026121509045659462a735e27af_18 .)",
+      "severity": "watch",
+      "source_name": "Korea Financial Times, 15 December 2026 (translated from Korean)",
+      "source_url": "https://m.fntimes.com/html/view.php?ud=2026121509045659462a735e27af_18",
+      "status": "regulator guideline under preparation, reported in Korean press; not yet in force",
+      "summary": "Korea's FSC is preparing a pre-emptive payment-freeze guideline so banks can freeze hacked-fund recipient accounts on an FSS report before a police report, after 47 e-finance and P2P intrusions with about KRW 6 billion unauthorised transfers.",
+      "timestamp_sgt": "2026-12-15T08:12:00+08:00",
+      "type": "Regulator measure, fund-freeze guideline - South Korea (translated from Korean)",
+      "unknown": "Guideline issue date and legal basis; freeze duration and refund procedure; bank liability terms; whether the telecom-fraud refund law will be extended to hacking."
+    },
+    {
       "bfsi_impact": "Connor Group advises on IPOs, mergers and acquisitions and financial close, so client deal and accounting material would be sensitive if the claim is genuine; the re-listing alone does not establish that data was taken or published, and no volume is disclosed.",
       "headline": "Connor Group re-listed by Handsome Boy Hacking Club, status shown as leaked by one tracker; claim still unverified",
       "id": "entry-connor-group-relisted-20261215",
@@ -6863,8 +6947,8 @@
       "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
     }
   ],
-  "last_checked_sgt": "2026-12-15T16:00:00+08:00",
-  "next_check_sgt": "2026-12-15T20:00:00+08:00",
-  "updated_sgt": "2026-12-15T16:00:00+08:00",
+  "last_checked_sgt": "2026-12-15T20:00:00+08:00",
+  "next_check_sgt": "2026-12-16T00:00:00+08:00",
+  "updated_sgt": "2026-12-15T20:00:00+08:00",
   "version": 1
 }
