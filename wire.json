@@ -1991,6 +1991,90 @@
   ],
   "entries": [
     {
+      "bfsi_impact": "Connor Group advises on IPOs, mergers and acquisitions and financial close, so client deal and accounting material would be sensitive if the claim is genuine; the re-listing alone does not establish that data was taken or published, and no volume is disclosed.",
+      "headline": "Connor Group re-listed by Handsome Boy Hacking Club, status shown as leaked by one tracker; claim still unverified",
+      "id": "entry-connor-group-relisted-20261215",
+      "known": "Ransomware.live re-published ConnorGP as a Handsome Boy Hacking Club victim on 15 December 2026, tracked at 05:57 UTC (13:57 SGT), QPulse reported. This is not a fresh intrusion claim: the group first listed Connor Group on 4 December with a disclosure countdown expiring around 5 December (entry-connor-group-hbhc-20261205), and no data publication had been reported then. Trackers now conflict on status: one records the listing as leaked, another as pending, and that conflict is kept here rather than resolved. No data volume, ransom demand or intrusion method is disclosed in the reporting, and Connor Group has not confirmed an incident. The claim is unverified. (QPulse, 15 December 2026, https://qpulse.quasarcybertech.com/news/10716/handsome-boy-hacking-club-claims-ransomware-attack-against-connor-group .)",
+      "severity": "watch",
+      "source_name": "QPulse, 15 December 2026",
+      "source_url": "https://qpulse.quasarcybertech.com/news/10716/handsome-boy-hacking-club-claims-ransomware-attack-against-connor-group",
+      "status": "reported/unconfirmed leak-site re-listing; leaked versus pending status conflict between trackers; company has not confirmed",
+      "summary": "Handsome Boy Hacking Club re-listed Connor Group on 15 December, tracked at 13:57 SGT, eleven days after its first listing; one tracker shows the status as leaked and another as pending, no data volume is disclosed and the company has not confirmed the claim.",
+      "timestamp_sgt": "2026-12-15T13:57:00+08:00",
+      "type": "Ransomware leak-site re-listing - United States",
+      "unknown": "Whether any data was taken or published; data volume and contents; ransom demand; whether the re-listing reflects a leak, a renewed demand or tracker re-indexing."
+    },
+    {
+      "bfsi_impact": "William Blair is a named investment bank and asset manager, so client and deal confidentiality would be at risk if the claim is genuine; with no data detail disclosed and the firm silent, this is a claim to monitor rather than a confirmed breach.",
+      "headline": "Handsome Boy Hacking Club lists William Blair & Company; claim unverified, no data detail disclosed",
+      "id": "entry-william-blair-hbhc-20261215",
+      "known": "The Handsome Boy Hacking Club listed William Blair & Company on its leak site on 15 December 2026, first detected by the ransomware.live tracker at 05:55 UTC (13:55 SGT), QPulse reported. The group is described as emerging and the claim has not been independently verified. No volume or nature of data is disclosed in the reporting. Trackers conflict on listing status, one showing leaked and another pending, and one tracker snippet labels the listing under a different group name, so actor attribution is not settled beyond the Handsome Boy Hacking Club name in the ransomware.live record. William Blair has not confirmed an incident. (QPulse, 15 December 2026, https://qpulse.quasarcybertech.com/news/10713/handsome-boy-hacking-club-claims-ransomware-attack-on-william-blair-company .)",
+      "severity": "watch",
+      "source_name": "QPulse, 15 December 2026",
+      "source_url": "https://qpulse.quasarcybertech.com/news/10713/handsome-boy-hacking-club-claims-ransomware-attack-on-william-blair-company",
+      "status": "reported/unconfirmed leak-site claim; company has not confirmed",
+      "summary": "Handsome Boy Hacking Club listed investment bank William Blair & Company on 15 December, detected at 13:55 SGT, with no data volume or contents disclosed, conflicting leaked/pending tracker status and no company confirmation.",
+      "timestamp_sgt": "2026-12-15T13:55:00+08:00",
+      "type": "Ransomware leak-site claim - United States",
+      "unknown": "Whether an intrusion occurred; data taken or published and its volume; ransom demand; correct actor attribution given conflicting tracker labels."
+    },
+    {
+      "bfsi_impact": "Singapore-hosted Akira infrastructure and at least 37 Singapore cases since 2023 make this directly relevant to Singapore BFSI defenders, and victim notifications from the operation may surface further named victims; a disruption is not a shutdown, so reconstitution and leak activity remain possible.",
+      "headline": "Singapore police seize Singapore-hosted Akira infrastructure; at least 37 Singapore cases and S$1.83 million losses since 2023",
+      "id": "entry-akira-singapore-seizure-20261215",
+      "known": "The Singapore Police Force seized infrastructure hosted in Singapore believed to have supported Akira ransomware operations, it said in a media release on Tuesday 15 December 2026, CNA reported at 13:13 SGT; no arrests were made in Singapore. Singapore has recorded at least 37 Akira cases since 2023 with losses of at least S$1.83 million. The seizure was part of the 9 December international operation coordinated by Europol and Eurojust, announced on 14 December and already on the wire (entry-akira-disruption-20261214), which seized or disrupted more than 300 servers and domains and arrested a suspect in Romania. Europol estimates Akira has extorted about 355 million euros globally from more than 12,000 victim businesses; those global figures are Europol's and are kept apart from the Singapore figures. (CNA, 15 December 2026, https://www.channelnewsasia.com/singapore/akira-ransomware-cybercrime-police-operation-infrastructure-6716701 .)",
+      "severity": "watch",
+      "source_name": "CNA, 15 December 2026",
+      "source_url": "https://www.channelnewsasia.com/singapore/akira-ransomware-cybercrime-police-operation-infrastructure-6716701",
+      "status": "confirmed by Singapore Police Force via CNA",
+      "summary": "Singapore police seized Singapore-hosted infrastructure believed to support Akira ransomware, disclosed 15 December, with at least 37 Singapore Akira cases and at least S$1.83 million in losses since 2023 and no Singapore arrests.",
+      "timestamp_sgt": "2026-12-15T13:13:00+08:00",
+      "type": "Ransomware disruption, Singapore angle",
+      "unknown": "Which Singapore victims are among the 37 cases and whether any are BFSI firms; whether Akira reconstitutes or publishes data after the disruption."
+    },
+    {
+      "bfsi_impact": "If genuine, a roster of lender employees with roles and last logins on a Fannie Mae analytics system is an access map for targeted phishing against named banks and lenders; it is not evidence those banks, or Fannie Mae borrowers, were breached, and the group itself says the files are not a customer list.",
+      "headline": "Emperador lists Fannie Mae, claims Tableau analytics exports covering 1,275 partner and bank domains; claim unverified",
+      "id": "entry-fannie-mae-emperador-20261215",
+      "known": "The Emperador ransomware group listed Fannie Mae, the US government-sponsored mortgage financier, on 15 December 2026, recorded at 04:57 UTC (12:57 SGT) as the last of five listings that morning, Ransomnews reported; ransomware.live discovered the listing later, at 13:51 SGT, and both tracker times are kept. The group claims two exports from a Tableau analytics environment totalling about 2.0 MB: a 40,967-row file it labels a PII master and a 41,485-row user roster with site role and last login, counting 4,292 accounts with an email address, 887 of them at fanniemae.com and the rest across 1,275 partner and bank domains, with 983 last-login IP addresses and 26 administrator accounts. It names Wells Fargo, Chase, PNC, Navy Federal and loanDepot among the partner domains, says the files are not a customer list and hold no passwords or phone numbers, and demands US$275,000 in Bitcoin or Monero. Fannie Mae has not confirmed an incident and no statement was found in this check; every figure is the group's and is unverified. (Ransomnews, 15 December 2026, https://ransomnews.com/gucci-prada-fannie-mae-emperador-claims-2026/ .)",
+      "severity": "watch",
+      "source_name": "Ransomnews, 15 December 2026",
+      "source_url": "https://ransomnews.com/gucci-prada-fannie-mae-emperador-claims-2026/",
+      "status": "reported/unconfirmed leak-site claim; Fannie Mae has not confirmed",
+      "summary": "Emperador listed Fannie Mae at 12:57 SGT on 15 December claiming Tableau analytics exports with a 41,485-row user roster across 1,275 partner and bank domains and demanding US$275,000; the group says it is not a customer list and Fannie Mae has not confirmed the claim.",
+      "timestamp_sgt": "2026-12-15T12:57:00+08:00",
+      "type": "Ransomware leak-site claim - United States",
+      "unknown": "Whether Fannie Mae systems were accessed; authenticity and currency of the claimed exports; whether any named partner bank account was misused; borrower data involvement, which the claim does not describe."
+    },
+    {
+      "bfsi_impact": "Authenticated spoofing of a named global bank and 100 other brands defeats the SPF/DMARC checks BFSI mail gateways and customers rely on, so the residual risk is phishing already delivered before the 6 December fix and DMARC-report review for spoofed domains; no spoofed brand was breached.",
+      "headline": "SoftSeal Microsoft 365 flaw spoofed 101 brands including UBS past SPF and DMARC; fixed 6 December (late catch)",
+      "id": "entry-softseal-m365-spoofing-20261215",
+      "known": "Late catch (Guardio Labs disclosure reported 14 December 2026; Microsoft advisory ADV260002 published 10 December): a Microsoft 365 flaw Guardio calls SoftSeal let an attacker with their own tenant send mail as 101 brands, including UBS, GitHub, Cisco, Accenture, Hilton and American Airlines, passing SPF, DMARC and ARC checks, by abusing Enhanced Filtering for Connectors with an on-premises-type inbound connector and a forged sending IP taken from the brand's SPF record. Guardio saw more than 50,000 such emails in its visibility over two months from October 2026 and estimates the campaign reached more than 10 million users; a higher tens-of-millions figure in other reporting is Guardio's extrapolation and is kept apart. Microsoft deployed a containment fix on 6 December, took action against attacker tenants and says no customer action is required and no evidence of access to customer tenants, mailboxes or data was found; the spoofed brands were impersonated, not breached, and the campaign went silent after the fix. SoftSeal has no CVE. (Search and Shield summary of Guardio and Microsoft ADV260002, 15 December 2026, https://searchandshield.com/news/softseal-microsoft-365-spoofing .)",
+      "severity": "watch",
+      "source_name": "Search and Shield, 15 December 2026",
+      "source_url": "https://searchandshield.com/news/softseal-microsoft-365-spoofing",
+      "status": "confirmed technique (Guardio Labs and Microsoft advisory ADV260002); campaign scale is Guardio's estimate; fixed 6 December",
+      "summary": "Guardio's SoftSeal Microsoft 365 flaw let attackers spoof 101 brands including UBS with SPF, DMARC and ARC passing, in a campaign from October 2026 that Microsoft fixed on 6 December; no spoofed brand was breached and residual risk is mail already delivered.",
+      "timestamp_sgt": "2026-12-15T09:18:00+08:00",
+      "type": "Email spoofing flaw, phishing - global (late catch)",
+      "unknown": "Full list of 101 spoofed brands; true campaign volume; whether delivered spoofed mail led to credential or payment fraud at any BFSI firm."
+    },
+    {
+      "bfsi_impact": "Powens aggregates bank-account data for downstream financial apps, so its professional console is a concentration point; suspicious login attempts with no established success or data leak make this a near-miss to watch, and downstream firms should confirm console access controls and two-factor rollout.",
+      "headline": "French account aggregator Powens restricts then restores professional console after suspicious login attempts; no bank-data leak established (translated from French; late catch)",
+      "id": "entry-powens-console-attempts-20261215",
+      "known": "Late catch (Powens customer emails 13 and 14 December 2026, reported in French, translated here): Powens, a French bank-account aggregation provider formerly called Budget Insight, detected suspicious login attempts against its professional administration console, temporarily restricted access over the weekend of 13 December, then restored access on the afternoon of 14 December with old console passwords invalidated, all active sessions closed, a 20-character minimum password, console hours limited to weekday daytime with weekend access suspended, and two-factor authentication hoped for by the end of the week. Powens says its production APIs and client integrations continued to function normally. Nothing in the reporting establishes that the attempts succeeded or that individual bank data was stolen, and that limit is kept. (FranceTransactions, December 2026, translated from French, https://www.francetransactions.com/actus/news-finances/cyberattaques-alerte-agregateur-comptes.html .)",
+      "severity": "watch",
+      "source_name": "FranceTransactions, December 2026 (translated from French)",
+      "source_url": "https://www.francetransactions.com/actus/news-finances/cyberattaques-alerte-agregateur-comptes.html",
+      "status": "suspicious login attempts reported from company customer emails; successful access or data leak not established",
+      "summary": "Powens restricted its professional console after suspicious login attempts on 13 December and restored it on 14 December with passwords invalidated and sessions closed, French reporting shows; production APIs were said to be normal and no bank-data leak is established.",
+      "timestamp_sgt": "2026-12-14T12:00:00+08:00",
+      "type": "Attempted intrusion, account aggregator - France (translated from French; late catch)",
+      "unknown": "Whether any login attempt succeeded; attacker and method; whether any client or end-user bank data was accessed; two-factor deployment date."
+    },
+    {
       "bfsi_impact": "AMK is a named Cambodian bank whose mobile, corporate and agent channels and its connection to the national Bakong payment system were halted for several days, so the operational impact on customers and interbank transfers was real even though the bank and the Association of Banks in Cambodia describe the intrusion as an attempt that failed; the association says other Cambodian banks have also been targeted, which makes this a regional pattern to watch rather than a single-bank event.",
       "headline": "Cambodia's AMK Bank confirms attempted intrusion forced multi-day digital shutdown; Bakong reconnection due 14 December (late catch)",
       "id": "entry-amk-bank-cambodia-20261215",
@@ -6779,8 +6863,8 @@
       "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
     }
   ],
-  "last_checked_sgt": "2026-12-15T12:00:00+08:00",
-  "next_check_sgt": "2026-12-15T16:00:00+08:00",
-  "updated_sgt": "2026-12-15T12:00:00+08:00",
+  "last_checked_sgt": "2026-12-15T16:00:00+08:00",
+  "next_check_sgt": "2026-12-15T20:00:00+08:00",
+  "updated_sgt": "2026-12-15T16:00:00+08:00",
   "version": 1
 }
