@@ -1,6 +1,34 @@
 {
   "breaking": [
     {
+      "bfsi_impact": "A major US insurer attributing weeks of attacks to AI tools, with customer service, agent support and new sales disrupted, is a direct BFSI incident and a disclosure precedent for AI-attributed attacks; no source ties it to the MetLife, Athene or Principal incidents, and data exposure is not stated.",
+      "headline": "Allstate discloses AI-driven cyberattacks since 18 November, applications taken offline; scope and data exposure unknown (late catch)",
+      "id": "breaking-allstate-ai-attacks-20261216",
+      "known": "Late catch (disclosed before the 08:00 check and missed by it): Allstate said in a regulatory filing made on 15 December 2026, reported by Reuters at 07:09 SGT on 16 December, that it first detected suspicious activity on 18 November and now believes the activity was AI-driven cyberattacks. Chief executive Tom Wilson told customers the company had been attacked almost continuously by artificial intelligence tools designed to break into or disable technology systems over several weeks. Allstate took applications offline and suspended access to certain systems, disrupting customer service, agent support and new business sales; it engaged external forensic experts, notified law enforcement and is responding to regulator inquiries. The company said the full scope, nature and impact are not yet known and it does not expect a material financial impact. Whether customer or personal data was accessed is not stated, and how AI was used, by whom, is not disclosed. (CNA/Reuters, 16 December 2026, https://www.channelnewsasia.com/business/allstate-investigates-ai-driven-cyberattacks-sees-no-material-financial-impact-6718881 ; TechCrunch, 15 December 2026, https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/ .)",
+      "severity": "high",
+      "source_name": "CNA/Reuters, 16 December 2026",
+      "source_url": "https://www.channelnewsasia.com/business/allstate-investigates-ai-driven-cyberattacks-sees-no-material-financial-impact-6718881",
+      "status": "company-confirmed AI-driven attacks and service disruption; scope, data access and attacker unknown; no material financial impact expected by the company",
+      "summary": "Allstate disclosed on 15 December that suspicious activity from 18 November is now believed to be AI-driven cyberattacks, with applications taken offline and customer service, agent support and new sales disrupted; scope and any data exposure are unknown and the company expects no material financial impact.",
+      "timestamp_sgt": "2026-12-16T06:01:00+08:00",
+      "type": "Confirmed cyberattack, AI-attributed by victim - US insurer",
+      "unknown": "Whether customer or personal data was accessed; how AI was used and by whom; full restoration status; any link to other insurer incidents, for which no source was found."
+    },
+    {
+      "bfsi_impact": "A million-record breach with Social Security numbers at a US insurer creates long-lived identity-theft and phishing risk for those affected; the entry route is undisclosed, so no control lesson can be drawn yet beyond the company's stated server isolation and MFA strengthening.",
+      "headline": "Mutual of Omaha breach lists 1,037,007 people with names, addresses and Social Security numbers in Texas filing (late catch)",
+      "id": "breaking-mutual-of-omaha-breach-20261216",
+      "known": "Late catch: a Texas Attorney General data security breach record published on 15 December 2026 (date only, no time stated) lists Mutual of Omaha Insurance Company with 1,037,007 people affected in total, including 120,132 Texas residents, with names, addresses and Social Security numbers involved, a breach date of 30 October 2026 and a discovery date of 17 November 2026. A sample notice letter filed with the California Attorney General and listed on 14 December says the company detected unusual activity on an internal server on 30 October, determined an unauthorised third party had accessed it and acquired personal information including full names and addresses, isolated the server, disabled affected accounts, revoked service-account administrator privileges and strengthened multi-factor authentication; business operations were not disrupted. A Vermont listing dated 7 December names 1,166 Vermont residents and Social Security numbers; whether the state filings describe the same incident is not stated, and the state counts are components, not additions to the Texas total. How the third party got in, and who the affected people are, is not stated; an aggregator attribution to a third-party script campaign is uncorroborated and conflicts with the internal-server account, so it is not carried here. (ClassActionU summary of state filings, 15 December 2026, https://classactionu.org/current-data-breaches/mutual-of-omaha-insurance-company/ ; Insurance Business, 15 December 2026, https://www.insurancebusinessmag.com/us/news/cyber/mutual-of-omaha-breach-exposes-social-security-numbers-draws-class-action-interest-601136.aspx .)",
+      "severity": "high",
+      "source_name": "Texas Attorney General record via ClassActionU, 15 December 2026",
+      "source_url": "https://classactionu.org/current-data-breaches/mutual-of-omaha-insurance-company/",
+      "status": "company-reported breach in state regulatory filings; entry vector and attacker unknown; no operational disruption reported",
+      "summary": "Mutual of Omaha reported a breach affecting 1,037,007 people in total, with names, addresses and Social Security numbers, after an unauthorised third party accessed an internal server on 30 October; the Texas record was published on 15 December and the entry route is undisclosed.",
+      "timestamp_sgt": "2026-12-15T12:00:00+08:00",
+      "type": "Confirmed major data breach - US insurer",
+      "unknown": "Entry vector and attacker; who the affected people are; whether dates of birth, policy numbers or other data were involved; whether the Vermont and Texas filings describe the same incident."
+    },
+    {
       "bfsi_impact": "vCenter is core virtualisation management in banks and insurers, so a critical authentication bypass with confirmed exploitation is an immediate patch-and-hunt item for any BFSI estate on pre-fix builds, including checking that a build fixing the earlier related vCenter bypass also covers this flaw; ONLYOFFICE is the lesser BFSI exposure unless self-hosted for document work.",
       "headline": "CISA adds VMware vCenter CVE-2026-123903 and ONLYOFFICE CVE-2026-142119 to KEV; both actively exploited",
       "id": "breaking-kev-vcenter-onlyoffice-20261216",
@@ -2032,6 +2060,90 @@
     }
   ],
   "entries": [
+    {
+      "bfsi_impact": "Atruvia is the central IT provider for more than 800 German cooperative banks, so a genuine flaw in the sector's transaction-authorisation app is a concentration-risk issue for those banks; the claim is researcher-only, disputed by the vendor as quoted, and no exploitation is claimed, which keeps it at watch level pending corroboration.",
+      "headline": "Researcher discloses 18 findings in Atruvia apps, three critical in SecureGo+ TAN app for 800+ German cooperative banks; vendor disputes, no exploitation claimed (translated from German)",
+      "id": "entry-atruvia-securego-disclosure-20261216",
+      "known": "Security researcher BuriLabs published advisory SA-2026-ATRUVIA-001 dated 16 December 2026 (no time of day stated; surfaced at the midday check), reporting 18 findings across five Atruvia Android apps from static analysis of public packages, with no backend or customer access. The three critical findings are in SecureGo+, the TAN transaction-authorisation app for the cooperative banking sector of more than 800 Volksbanken and Raiffeisenbanken with about 30 million customers: hard-coded backend credentials in plaintext in every app copy, trust of user-installed certificates, and no certificate pinning in the 2FA app. The researcher says credential values and proof-of-concept detail were withheld and lodged with BSI CERT-Bund, with reports also made in October to BaFin and the Baden-Wuerttemberg data protection authority, and quotes Atruvia's CISO first granting safe harbour on 7 October, then the same day calling the findings alleged and not verifiable, followed by a legal warning letter on 23 October. No independent corroboration, BSI or BaFin statement, or German press reporting was found in this check, and no exploitation is claimed; the researcher states the findings do not by themselves mean accounts can immediately be emptied. (BuriLabs, 16 December 2026, translated from German, https://brlabs.dev/news/atruvia-security-disclosure-2026/ .)",
+      "severity": "watch",
+      "source_name": "BuriLabs, 16 December 2026 (translated from German)",
+      "source_url": "https://brlabs.dev/news/atruvia-security-disclosure-2026/",
+      "status": "reported/unconfirmed researcher disclosure; vendor disputes verifiability as quoted by the researcher; no regulator corroboration found; no exploitation claimed",
+      "summary": "A researcher disclosed 18 findings in Atruvia banking apps on 16 December, three critical in the SecureGo+ TAN app used by 800+ German cooperative banks, including hard-coded backend credentials; Atruvia is quoted disputing the findings, no regulator corroboration was found and no exploitation is claimed.",
+      "timestamp_sgt": "2026-12-16T12:00:00+08:00",
+      "type": "Researcher full disclosure, banking app security - German cooperative sector (translated from German)",
+      "unknown": "Whether the findings are valid in current app versions or already fixed; Atruvia's current position; any BSI/BaFin action; any exploitation."
+    },
+    {
+      "bfsi_impact": "Accounting firms hold client financial and tax records, so genuine compromises would create phishing and fraud pretext material; neither firm is a BFSI institution, no BFSI client is named and the claims are unverified, keeping this at watch level.",
+      "headline": "Anubis claims two US accounting firms, Conrad Burnett Norris & Gordon and R. S. & Associates; claims unverified",
+      "id": "entry-anubis-accounting-firms-20261216",
+      "known": "The Anubis extortion group listed two US accounting firms on 16 December 2026 SGT: Conrad, Burnett, Norris, & Gordon, LLC, tracker-observed at about 08:21 SGT, and R. S. & Associates, CPA-PSC, tracker-observed at about 09:20 SGT, with tracker first-observed times about an hour later in each case. Tracker sector labelling conflicts between accounting, legal and finance, and no data types, record counts, deadlines or attack dates were stated in the sources read. No statement from either firm was found. A leak-site listing is the group's claim only and does not establish that systems were accessed or data taken. (RansomLook recent posts, 16 December 2026, https://www.ransomlook.io/recent?window=7 .)",
+      "severity": "watch",
+      "source_name": "RansomLook, 16 December 2026",
+      "source_url": "https://www.ransomlook.io/recent?window=7",
+      "status": "reported/unconfirmed leak-site claims; no victim confirmation; no data detail disclosed",
+      "summary": "Anubis claimed two US accounting firms on 16 December SGT, Conrad, Burnett, Norris, & Gordon and R. S. & Associates, with no data detail disclosed; both claims are unverified and no BFSI client is named.",
+      "timestamp_sgt": "2026-12-16T09:20:00+08:00",
+      "type": "Ransomware leak-site claims, accounting firms - possible BFSI client angle",
+      "unknown": "Whether any compromise occurred; client data involved; firm statements; ransom demands."
+    },
+    {
+      "bfsi_impact": "A named Korean bank closing out an October breach with identity protection is APAC follow-through rather than a new incident; the account, income and balance data involved keeps secondary-fraud risk in view.",
+      "headline": "OK Savings Bank to give one year of identity protection to all 518 customers hit in October intrusions (translated from Korean)",
+      "id": "entry-ok-savings-bank-20261216",
+      "known": "OK Savings Bank announced on 16 December 2026, reported by Yonhap at 10:18 KST (09:18 SGT), that it will provide one year of NICE financial identity-protection service to all 518 customers affected by two October intrusions, with cover for defined phishing and hacking fraud losses up to KRW 10 million and registration open to 31 December 2027. Korean reporting puts the October incidents at 250 loan-application-page customers, whose names, account numbers, income and loan amounts were involved, and 268 mobile deposit-service customers, whose names, account numbers, products and balances were involved; the 518 figure is the source-stated total. No secondary damage has been confirmed to date, per the bank as reported. The attack vector and actor are not stated in the announcement reporting. (Yonhap, 16 December 2026, translated from Korean, https://www.yna.co.kr/amp/view/AKR20261216064000002 .)",
+      "severity": "watch",
+      "source_name": "Yonhap, 16 December 2026 (translated from Korean)",
+      "source_url": "https://www.yna.co.kr/amp/view/AKR20261216064000002",
+      "status": "company remediation announcement reported by Korean press; October incidents, no new intrusion; no secondary damage confirmed",
+      "summary": "OK Savings Bank said on 16 December it will give one year of identity protection to all 518 customers affected by two October intrusions involving account, income and balance data, with no secondary damage confirmed to date.",
+      "timestamp_sgt": "2026-12-16T09:18:00+08:00",
+      "type": "Breach remediation announcement - South Korean savings bank (translated from Korean)",
+      "unknown": "Attack vector and actor; whether any secondary fraud has occurred."
+    },
+    {
+      "bfsi_impact": "Microsoft's own worm mechanics, detections and hunting guidance are directly usable by BFSI defenders with internet-facing IIS or ASP.NET; patching both flaws, rebooting and rotating machine keys where compromise is suspected remain the stated actions, and no new BFSI victim is named.",
+      "headline": "Microsoft confirms NemesIIS Autohunt worm mechanics, publishes new Defender detections and IOCs",
+      "id": "entry-nemesiis-microsoft-worm-update-20261216",
+      "known": "Update to the NemesIIS items already on the wire: Microsoft Threat Intelligence announced on 16 December 2026 at 00:51 UTC (08:51 SGT) a 15 December update to its NemesIIS blog confirming a self-propagating worm exploiting CVE-2026-142748 against internet-facing IIS and ASP.NET on .NET Framework. Microsoft described a loader that installs the worm, creates SYSTEM scheduled tasks including WinDefUpd and WinDefUpdBoot, attempts Defender exclusions, scans country IP ranges for IIS and ASP.NET identifiers, downloads and launches the loader on the next server, and reports hostnames to a command-and-control domain; the update adds Defender detections, indicators and hunting guidance and reiterates patching CVE-2026-142748 and CVE-2026-105519, rebooting, and rotating machine keys if compromise is suspected. No new victim count, BFSI victim or attribution is stated. A public proof of concept for CVE-2026-142748 has been known since 9 December; no new repository is linked here. (Microsoft Security Blog via Microsoft Threat Intelligence announcement, 16 December 2026, https://msft.it/63328xkxmg .)",
+      "severity": "watch",
+      "source_name": "Microsoft Security Blog, 15 December 2026 update announced 16 December",
+      "source_url": "https://msft.it/63328xkxmg",
+      "status": "vendor-confirmed worm mechanics and detection content; no new victim or BFSI victim named; public PoC known since 9 December",
+      "summary": "Microsoft confirmed on 16 December SGT that a self-propagating Autohunt worm is exploiting NemesIIS CVE-2026-142748 server to server, publishing loader mechanics, Defender detections, indicators and hunting guidance; no new BFSI victim is named.",
+      "timestamp_sgt": "2026-12-16T08:51:00+08:00",
+      "type": "Active exploitation update, worm propagation - NemesIIS CVE-2026-142748",
+      "unknown": "Victim count and any BFSI victim in the worm's spread; attribution; how many estates remain unpatched and reachable."
+    },
+    {
+      "bfsi_impact": "Full card numbers with CVV and expiry plus merchant API keys would enable card-not-present fraud and payment manipulation if genuine; the group is new, the entity and jurisdiction are unestablished and nothing is confirmed, so this stays a reported watch item.",
+      "headline": "Sanguis claims Biolab and PayFort databases including 89,918 full cardholder records; claim unverified (late catch)",
+      "id": "entry-biolab-payfort-sanguis-20261216",
+      "known": "Late catch (listed before the 08:00 check and missed by it): the newly surfaced extortion group Sanguis, in the same 15 December batch as the Pintu Fintech claim already on the wire, listed 'BIOLAB / PAYFORT', discovered by Ransomware.live at 23:57 UTC on 15 December 2026 (07:57 SGT 16 December). The group claims complete production databases totalling 358,029 records, including 179,124 patient files and 89,918 full cardholder records with card number, CVV and expiry plus merchant API keys, with a US$250,000 demand; tracker deadline figures conflict between 22 and 23 December. Only the listing's existence is verified: no confirmation from Biolab or PayFort, no regulator statement and no mainstream reporting was found, and whether PayFort here is the payment processor of that name, and in which jurisdiction, is not established. A leak-site listing is the group's claim only and does not establish that systems were accessed or data taken. (Ransomware.live, 15 December 2026, https://www.ransomware.live/id/QklPTEFCIC8gUEFZRk9SVEBTYW5ndWlz .)",
+      "severity": "watch",
+      "source_name": "Ransomware.live, 15 December 2026",
+      "source_url": "https://www.ransomware.live/id/QklPTEFCIC8gUEFZRk9SVEBTYW5ndWlz",
+      "status": "reported/unconfirmed leak-site claim by new group; entity and jurisdiction unestablished; no victim confirmation",
+      "summary": "Sanguis claimed Biolab and PayFort databases including 89,918 full cardholder records and merchant API keys, discovered at 07:57 SGT on 16 December; the claim is unverified, the entity is unestablished and no victim has confirmed.",
+      "timestamp_sgt": "2026-12-16T07:57:00+08:00",
+      "type": "Ransomware leak-site claim, payments/card data (late catch)",
+      "unknown": "Whether PayFort is the payment processor of that name and which entity or jurisdiction; authenticity of card data; victim or regulator confirmation; exact deadline."
+    },
+    {
+      "bfsi_impact": "Small in scale, but a state-backed Japanese lender seeing credential stuffing across three customer systems, with loan and identity documents possibly viewable, is a useful pattern item for BFSI portal defences.",
+      "headline": "Japan Finance Corporation discloses credential stuffing against 13 accounts, loan and ID documents possibly viewed (translated from Japanese; late catch)",
+      "id": "entry-japan-finance-corporation-20261216",
+      "known": "Late catch: Japan Finance Corporation disclosed on 15 December 2026 (time not stated) unauthorised logins to 13 accounts across three customer systems on 11 December, presumed to be a list-type credential-stuffing attack using IDs and passwords obtained externally, Japanese security-press reporting of the company's notice said. Loan amounts, contract documents and identity documents may have been viewable in some cases; the Japanese wording states a possibility, so actual viewing is not established. Systems were suspended on 14 December and progressively restored on 15 December, source addresses were blocked, customers were asked to change passwords, and no secondary misuse was confirmed at disclosure. No leak of the corporation's own credential store is claimed. (Rocket Boys security measures lab, 16 December 2026, translated from Japanese, https://rocket-boys.co.jp/security-measures-lab/jfc-credential-stuffing-13-accounts-20261215/ .)",
+      "severity": "watch",
+      "source_name": "Rocket Boys, 16 December 2026 (translated from Japanese)",
+      "source_url": "https://rocket-boys.co.jp/security-measures-lab/jfc-credential-stuffing-13-accounts-20261215/",
+      "status": "company disclosure reported by Japanese security press; credential stuffing presumed; data viewing possible, not established; no secondary misuse confirmed",
+      "summary": "Japan Finance Corporation disclosed on 15 December that credential stuffing reached 13 accounts across three customer systems on 11 December, with loan and identity documents possibly viewable; systems were restored and no secondary misuse was confirmed.",
+      "timestamp_sgt": "2026-12-15T12:00:00+08:00",
+      "type": "Credential stuffing disclosure - Japanese state lender (translated from Japanese; late catch)",
+      "unknown": "Exact disclosure time; whether data was actually viewed or only viewable; any secondary misuse since disclosure."
+    },
     {
       "bfsi_impact": "The claimed ACH files, lockbox and bank data would create payment-fraud and business-email-compromise risk for the associations and their banks if genuine; the listed firm itself is a property manager, not a BFSI institution, and its exact identity is not established from the listing.",
       "headline": "INC Ransom claims pmp inc, alleging ACH, lockbox and bank data for 146 associations; claim unverified",
@@ -7227,8 +7339,8 @@
       "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
     }
   ],
-  "last_checked_sgt": "2026-12-16T08:00:00+08:00",
-  "next_check_sgt": "2026-12-16T12:00:00+08:00",
-  "updated_sgt": "2026-12-16T08:00:00+08:00",
+  "last_checked_sgt": "2026-12-16T12:00:00+08:00",
+  "next_check_sgt": "2026-12-16T16:00:00+08:00",
+  "updated_sgt": "2026-12-16T12:00:00+08:00",
   "version": 1
 }
