@@ -1,6 +1,34 @@
 {
   "breaking": [
     {
+      "bfsi_impact": "A named South Korean electronic-payment agency has lost card, transaction and merchant settlement records at scale, so other payment firms should treat abnormal system-call login paths as a live fraud and phishing risk. Masking, encryption and uncompromised keys, as the company states them, reduce direct card misuse but leave transaction metadata and approval details exposed.",
+      "headline": "T-money Mobility confirms payment-gateway breach exposing 86,734 payment records and 256 merchant records (translated from Korean)",
+      "id": "breaking-tmoney-mobility-20261217",
+      "known": "T-money Mobility, a South Korean electronic-payment agency, said in a notice on 17 December 2026 that external unauthorised access to its payment-gateway (PG) payment service leaked customer payment histories and merchant information, Yonhap reported at 15:29 KST (14:29 SGT), translated from Korean. The company detected the leak at about 19:00 KST on 14 December and says the incident involved illegal login through abnormal external system calls. Leaked material comprised 86,734 masked or encrypted payment-history records (62,659 after deduplication) and 256 merchant-information records (141 after deduplication); these are record counts, not necessarily individual victims. Payment records included masked orderer names, card numbers and mobile numbers, payment amounts, product names, card-company names, approval dates and approval numbers; of 62,645 card numbers, 7,468 were encrypted real card numbers and 55,177 encrypted virtual card numbers. Merchant settlement data included 11 settlement-contact email addresses and 26 encrypted account numbers and account-holder names. The company says masked and encrypted information cannot identify a person or transaction, the decryption keys were not leaked, virtual card numbers cannot be used outside its own system, and it blocked and deleted the attack IP addresses on detection. It reported the leak to the Korea Internet and Security Agency and the Personal Information Protection Commission and is notifying affected customers individually. No fraudulent payments or monetary losses are reported in the Yonhap account. (Yonhap, 17 December 2026, translated from Korean, https://www.yna.co.kr/view/AKR20261217138200017 .)",
+      "severity": "high",
+      "source_name": "Yonhap, 17 December 2026, translated from Korean",
+      "source_url": "https://www.yna.co.kr/view/AKR20261217138200017",
+      "status": "confirmed by T-money Mobility notice on 17 December 2026, reported by Yonhap, translated from Korean; company says data was masked or encrypted and keys were not leaked",
+      "summary": "T-money Mobility confirmed on 17 December 2026 that unauthorised access to its payment-gateway service, detected on 14 December, leaked 86,734 masked or encrypted payment-history records and 256 merchant-information records.",
+      "timestamp_sgt": "2026-12-17T14:29:00+08:00",
+      "type": "Named BFSI victim, payments breach",
+      "unknown": "Actor identity; how the abnormal system calls bypassed login controls; number of individual customers affected; whether any data has been misused; masking pattern and encryption method; regulator findings."
+    },
+    {
+      "bfsi_impact": "Woori is the fourth of South Korea's major commercial banks with a confirmed hack-related data leak in three months, after KB Kookmin, Shinhan and Hana, and the pattern is auxiliary or externally facing systems rather than core banking. Employee and applicant contact and ID data enable targeted phishing, while SC Bank Korea's exposed internet-banking user numbers and account numbers enable fraud attempts despite no confirmed misuse.",
+      "headline": "Woori Bank and SC Bank Korea confirm separate breaches; 14,175 Woori records and 236 SC customer account records exposed (translated from Korean)",
+      "id": "breaking-woori-sc-bank-korea-20261217",
+      "known": "Woori Bank said on 17 December 2026 that hackers breached its external partner-service application system, not its core banking system, exposing 14,175 personal-information records: 13,437 bank-employee records and 738 partner-service applicant records, Korean reporting translated from Korean shows. Exposed fields were names, user IDs, phone numbers and email addresses; the bank said no resident registration numbers or financial information had been exposed so far and no retail customers were affected. Woori shut down the system and began urgent inspections of other externally accessible systems. Attack IP addresses reportedly spanned 15 countries including Brazil, Colombia, the United Kingdom and Kuwait, and Korean reports say artificial-intelligence technology is believed to have been used, but no technical evidence or attribution is published, so AI involvement is reported, not established. Separately, SC Bank Korea (SC First Bank) disclosed on its website on 17 December that abnormal lookup attempts in an internet-banking add-on service on the evening of 13 December exposed internet-banking user numbers and deposit and withdrawal account numbers for 236 customers; it discovered the incident on 14 December, suspended the service, blocked suspicious IP addresses and notified affected customers. The bank said there was so far no indication the information was misused externally or used in financial transactions, and it would compensate confirmed losses in full. Yonhap sent its combined report at 14:13 KST (13:13 SGT) on 17 December. (Yonhap, 17 December 2026, translated from Korean, https://www.yna.co.kr/view/AKR20261217100152002 ; Maeil Business Newspaper English edition, 17 December 2026, https://www.mk.co.kr/en/economy/12236638 .)",
+      "severity": "high",
+      "source_name": "Yonhap, 17 December 2026, translated from Korean; Maeil Business Newspaper, 17 December 2026",
+      "source_url": "https://www.yna.co.kr/view/AKR20261217100152002",
+      "status": "confirmed by Woori Bank and SC Bank Korea statements reported 17 December 2026, translated from Korean; AI involvement reported but not established; no misuse or unauthorised transfers confirmed",
+      "summary": "Woori Bank confirmed on 17 December 2026 that its external partner-service application system was breached, exposing 14,175 employee and partner-applicant records, while SC Bank Korea disclosed that abnormal lookups exposed internet-banking user numbers and account numbers for 236 customers.",
+      "timestamp_sgt": "2026-12-17T13:13:00+08:00",
+      "type": "Named BFSI victims, South Korean bank breaches",
+      "unknown": "Intrusion dates and entry vectors at either bank; actor identity; whether AI tooling was in fact used and how; whether Woori data has been misused; whether further SC customers are affected; regulator findings."
+    },
+    {
       "bfsi_impact": "Customer account and transfer data plus live access tokens at a shared banking-app vendor raise account-takeover and impersonation risk for Ehime Bank customers, and the shared-vendor angle is the key follow-up for other Japanese regional banks using SBI Neobanking Systems.",
       "headline": "Ehime Bank suspends app after unauthorised access at vendor SBI Neobanking Systems leaks customer data including access tokens (translated from Japanese)",
       "id": "breaking-ehime-bank-sbi-neobanking-20261217",
@@ -2228,6 +2256,34 @@
     }
   ],
   "entries": [
+    {
+      "bfsi_impact": "Any BFSI public, marketing or portal site running Drupal with the JSON:API module enabled risks unauthenticated disclosure of restricted content, which can include customer or internal material depending on site configuration. Patching or uninstalling JSON:API is the immediate control; no code execution or data modification is established.",
+      "headline": "Drupal core JSON:API flaw CVE-2026-154269 actively exploited to expose restricted data; no public PoC reported",
+      "id": "entry-drupal-cve-2026-154269-20261217",
+      "known": "The Drupal security team published advisory SA-CORE-2026-020 on 16 December 2026 for CVE-2026-154269, a critical flaw (17 of 25 on Drupal's scale) in the core JSON:API module, stating the issue is being exploited in the wild; The Hacker News reported it on 17 December. Insufficient access checks let an unauthenticated attacker obtain restricted data and values that should not be public; the advisory classifies it as information disclosure, with no ability to change data and no code execution established. Only sites with the JSON:API module installed are affected. Fixed releases are Drupal 12.0.1, 11.5.1 and 11.4.15, plus a one-off 10.6.24 for end-of-life Drupal 10; uninstalling JSON:API is the workaround where patching must wait. Drupal has not said when attacks began, how many sites were hit or what data was taken, and has published no indicators of compromise. The flaw was not in CISA's Known Exploited Vulnerabilities catalogue as of the 16 December batch, and no public proof of concept is reported in the sources read. (The Hacker News, 17 December 2026, http://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html .)",
+      "severity": "watch",
+      "source_name": "The Hacker News, 17 December 2026, reporting Drupal SA-CORE-2026-020 of 16 December 2026",
+      "source_url": "http://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html",
+      "status": "active exploitation confirmed by the Drupal security team; not in CISA KEV as of 16 December 2026; no public PoC reported",
+      "summary": "Drupal's core JSON:API module flaw CVE-2026-154269, rated critical and confirmed exploited in the wild, lets unauthenticated attackers read restricted data on sites with JSON:API installed; fixed releases are available.",
+      "timestamp_sgt": "2026-12-17T15:14:00+08:00",
+      "type": "Actively exploited vulnerability, Drupal core",
+      "unknown": "Attack start date, scale and victims; what data has been taken; indicators of compromise; whether a public PoC exists beyond the exploitation Drupal reports; CISA KEV status after 16 December."
+    },
+    {
+      "bfsi_impact": "If genuine, unmasked ultra-high-net-worth client records, account balances and staff sessions at a fiduciary adviser would enable highly targeted fraud and impersonation. The victim identity is opaque, the group is emerging and nothing is confirmed, so this is a watch item for private-banking and fiduciary teams, not an established breach.",
+      "headline": "Sanguis claims FTI ultra-high-net-worth fiduciary, alleging 192,632 files and 4,614 named clients; claim unverified",
+      "id": "entry-sanguis-fti-uhnw-fiduciary-20261217",
+      "known": "The Sanguis extortion group listed a victim named only as FTI, described as an ultra-high-net-worth fiduciary, discovered by Ransomware.live on 17 December 2026 at 06:27 UTC (14:27 SGT), with an estimated attack date of 16 December. The group alleges 192,632 files (about 3.1 GB plus 3.0 GB adjacent), 4,614 named ultra-high-net-worth clients with unmasked records of 19 fields each including client, fiduciary and custodian IDs, 334 accounts with visible balances of about US$289.4 million, 11 portfolios or holdings valued at US$105.7 million, and named relationship managers, trusts and live staff sessions. Ransomware.live flags Sanguis as an emerging group whose claims should be treated with caution, the victim's full identity and country are not resolved in the listing, and no company or regulator statement was found. A leak-site listing is the group's claim only. (Ransomware.live, 17 December 2026, https://www.ransomware.live/id/RlRJIMK3IFVITlcgRklEVUNJQVJZQFNhbmd1aXM .)",
+      "severity": "watch",
+      "source_name": "Ransomware.live, 17 December 2026",
+      "source_url": "https://www.ransomware.live/id/RlRJIMK3IFVITlcgRklEVUNJQVJZQFNhbmd1aXM",
+      "status": "reported / unconfirmed leak-site claim by an emerging group; victim identity unresolved; no company confirmation",
+      "summary": "Sanguis listed an opaque victim named FTI, an ultra-high-net-worth fiduciary, on 17 December 2026, alleging 192,632 files and 4,614 named clients; the claim is unverified.",
+      "timestamp_sgt": "2026-12-17T14:27:00+08:00",
+      "type": "Ransomware leak-site claim, wealth and fiduciary",
+      "unknown": "Which organisation FTI is; whether any system was accessed or data taken; whether the alleged client records are genuine; any ransom demand or deadline."
+    },
     {
       "bfsi_impact": "Sector-alert context for Australia and New Zealand BFSI over the holiday period, with offensive-AI tooling and NemesIIS named as drivers; no BFSI victim is confirmed by this alert.",
       "headline": "CyberCX raises Australia and New Zealand threat level to SEVERE for the first time; ANZ says no impact identified to date",
@@ -8123,8 +8179,8 @@
       "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
     }
   ],
-  "last_checked_sgt": "2026-12-17T12:00:00+08:00",
-  "next_check_sgt": "2026-12-17T16:00:00+08:00",
-  "updated_sgt": "2026-12-17T12:00:00+08:00",
+  "last_checked_sgt": "2026-12-17T16:00:00+08:00",
+  "next_check_sgt": "2026-12-17T20:00:00+08:00",
+  "updated_sgt": "2026-12-17T16:00:00+08:00",
   "version": 1
 }
