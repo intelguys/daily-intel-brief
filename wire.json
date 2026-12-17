@@ -1,6 +1,20 @@
 {
   "breaking": [
     {
+      "bfsi_impact": "Customer account and transfer data plus live access tokens at a shared banking-app vendor raise account-takeover and impersonation risk for Ehime Bank customers, and the shared-vendor angle is the key follow-up for other Japanese regional banks using SBI Neobanking Systems.",
+      "headline": "Ehime Bank suspends app after unauthorised access at vendor SBI Neobanking Systems leaks customer data including access tokens (translated from Japanese)",
+      "id": "breaking-ehime-bank-sbi-neobanking-20261217",
+      "known": "Ehime Bank, a Japanese regional bank headquartered in Matsuyama, announced on 17 December 2026 that unauthorised access at its app-development vendor SBI Neobanking Systems leaked customer personal information, Japanese reporting translated from Japanese shows; the vendor notified the bank in the early hours of 17 December Japan time and FNN published at 11:52 JST (10:52 SGT). Leaked data is app users' email addresses, payee bank, branch and account numbers, transfer amounts, transaction memos registered in the app, and access tokens (authentication credentials). The bank suspended use of the Himegin app on notification; FinTech Journal adds suspension of the Himegin Business Portal and external-service links with 10 firms including Money Forward, Yayoi, TKC and freee. The app had about 220,000 downloads over six years as of end-March 2026; that is a download count, not a victim count, and the bank has not published how many customers are affected while it checks with the vendor. The bank apologised and warned customers about impersonation emails exploiting the incident. No actor is named and no unauthorised transfers are reported. (FNN Prime Online / TV Ehime, 17 December 2026, https://www.fnn.jp/articles/-/1173226 ; FinTech Journal, 17 December 2026, https://img.sbbit.jp/article/fj/189368 .)",
+      "severity": "high",
+      "source_name": "FNN Prime Online (TV Ehime), 17 December 2026, translated from Japanese",
+      "source_url": "https://www.fnn.jp/articles/-/1173226",
+      "status": "confirmed by Ehime Bank announcement on 17 December 2026, reported in Japanese by FNN (TV Ehime) and FinTech Journal, translated; affected-customer count not published",
+      "summary": "Ehime Bank, a Japanese regional bank headquartered in Matsuyama, announced on 17 December 2026 that unauthorised access at its app-development vendor SBI Neobanking Systems leaked customer personal information, Japanese reporting translated from Japanese shows; the vendor notified the bank in the early hours of 17 December Japan time and FNN published at 11:52 JST (10:52 SGT).",
+      "timestamp_sgt": "2026-12-17T10:52:00+08:00",
+      "type": "Named BFSI victim, banking-app vendor breach",
+      "unknown": "Number of affected customers and records; intrusion date and vector at the vendor; whether other banks using SBI Neobanking Systems are affected; whether access tokens were used; any unauthorised transfers; restart date."
+    },
+    {
       "bfsi_impact": "An open-banking aggregator holding balances and transactions across banks gives attackers material for credible fake-adviser fraud against customers of many institutions, even though credentials and funds movement were said not to be affected.",
       "headline": "Linxo (Crédit Agricole) confirms theft of IBANs, balances and transactions; about 400,000 users potentially concerned (translated from French)",
       "id": "breaking-linxo-credit-agricole-20261217",
@@ -2215,6 +2229,104 @@
   ],
   "entries": [
     {
+      "bfsi_impact": "Sector-alert context for Australia and New Zealand BFSI over the holiday period, with offensive-AI tooling and NemesIIS named as drivers; no BFSI victim is confirmed by this alert.",
+      "headline": "CyberCX raises Australia and New Zealand threat level to SEVERE for the first time; ANZ says no impact identified to date",
+      "id": "entry-cybercx-severe-aunz-anz-20261217",
+      "known": "CyberCX raised its Australia and New Zealand cyber threat level to SEVERE for the first time on 16 December 2026, citing a significant increase in malicious activity targeting organisations in both countries since late November across multiple sectors, with data breaches, compromised systems and disrupted services, naming autonomous offensive frameworks including ARTEX, Cairn, PentAGI and CyberStrikeAI, widespread NemesIIS and IIS targeting, and Teams help-desk impersonation. CI-ISAC Australia separately raised its level from guarded to elevated on 16 December. ANZ's chief executive told its Perth annual general meeting on 17 December, reported by AAP at 09:48 SGT, that no impact to ANZ services or customers had been identified to date; this is not an ANZ breach, and aggregator headlines labelling it an ANZ incident are mislabels. CyberCX is a private vendor, not a government rating, and no new BFSI victim is named. (CyberCX, 16 December 2026, https://cybercx.co.nz/blog/cyber-threat-level-raised-to-severe-as-australian-and-new-zealand-organisations-confront-new-era-of-cyber-risk/ ; AAP, 17 December 2026, https://aapnews.aap.com.au/news/big-bank-vigilant-on-cyber-threat-hitting-aussie-firms .)",
+      "severity": "watch",
+      "source_name": "CyberCX, 16 December 2026; AAP, 17 December 2026",
+      "source_url": "https://cybercx.co.nz/blog/cyber-threat-level-raised-to-severe-as-australian-and-new-zealand-organisations-confront-new-era-of-cyber-risk/",
+      "status": "CyberCX primary post of 16 December 2026 and ANZ statement via AAP on 17 December; private vendor rating, not a government rating, and ANZ explicitly reports no impact",
+      "summary": "CyberCX raised its Australia and New Zealand cyber threat level to SEVERE for the first time on 16 December 2026, citing a significant increase in malicious activity targeting organisations in both countries since late November across multiple sectors, with data breaches, compromised systems and disrupted services, naming autonomous offensive frameworks including ARTEX, Cairn, PentAGI and CyberStrikeAI, widespread NemesIIS and IIS targeting, and Teams help-desk impersonation.",
+      "timestamp_sgt": "2026-12-17T09:48:00+08:00",
+      "type": "Sector threat-level alert, Australia and New Zealand",
+      "unknown": "Any new named BFSI victim in Australia or New Zealand; what scale SEVERE denotes in incident counts."
+    },
+    {
+      "bfsi_impact": "Insurance-broker client data would be at risk if the claim is genuine; it is unverified and no data claim is stated.",
+      "headline": "Genesis claims InterCity Agency, a US insurance brokerage; no data detail stated, claim unverified (late catch)",
+      "id": "entry-genesis-intercity-agency-20261217",
+      "known": "Genesis listed InterCity Agency (intercity-agency.com), a US insurance brokerage and risk-management firm, re-indexed by ransomware.live at 01:47 UTC on 17 December 2026 (09:47 SGT); the group added it on 15 December in the same batch as Softlogic Life, which is already on this wire, so this is a late catch with an estimated attack date of 9 December. No data detail, leak size or deadline is stated. No company confirmation was found. (Ransomware.live, 17 December 2026, https://www.ransomware.live/id/SW50ZXJDaXR5IEFnZW5jeUBnZW5lc2lz .)",
+      "severity": "watch",
+      "source_name": "Ransomware.live, 17 December 2026",
+      "source_url": "https://www.ransomware.live/id/SW50ZXJDaXR5IEFnZW5jeUBnZW5lc2lz",
+      "status": "reported/unconfirmed leak-site claim; no victim confirmation found",
+      "summary": "Genesis listed InterCity Agency (intercity-agency.com), a US insurance brokerage and risk-management firm, re-indexed by ransomware.live at 01:47 UTC on 17 December 2026 (09:47 SGT); the group added it on 15 December in the same batch as Softlogic Life, which is already on this wire, so this is a late catch with an estimated attack date of 9 December.",
+      "timestamp_sgt": "2026-12-17T09:47:00+08:00",
+      "type": "Ransomware leak-site claim, US insurance brokerage (late catch)",
+      "unknown": "Whether any compromise occurred; what client data, if any, was taken; notification status."
+    },
+    {
+      "bfsi_impact": "Notification and replacement expectations for Spanish card issuers are now explicit, with cost and customer-contact consequences even absent confirmed fraud.",
+      "headline": "Bank of Spain imposes six measures on banks over Redsys card breach, says no detected fraud does not justify silence (translated from Spanish)",
+      "id": "entry-redsys-bank-of-spain-measures-20261217",
+      "known": "The Bank of Spain issued a statement on Wednesday 16 December 2026 imposing six measures on banks over the Redsys card-data breach already carried on this wire, El País reported in Spanish, translated from Spanish, with English coverage published at 09:40 SGT on 17 December, so this is a late catch. Banks must identify affected cards and holders, the exposed data and fraud risk in coordination with Redsys, prioritise individual notification where exposure may pose significant financial risk, and assess blocking or preventive replacement, alongside fraud surveillance, incident recording and review, and a review of their conduct in recent days. The supervisor stated that not having detected fraud is not enough to rule out notification, and recalled the DORA serious-incident notification duty, without prejudging the final scale or any legal breaches. Redsys's chief operating officer apologised and said no linked fraud has been detected and cards remain usable; banks are responding unevenly, with Kutxabank replacing potentially affected cards while CaixaBank and Santander are not blocking. The scope dispute is unchanged: about 500,000 cards on Redsys's account against 2 to 3 million in banking sources, and no confirmed fraud. (El País, 16 December 2026, https://elpais.com/economia/2026-12-16/el-banco-de-espana-exige-seis-medidas-al-sector-ante-el-ciberataque-a-las-tarjetas.html ; Länderblick Spain in English, 17 December 2026, https://spain.laenderblick.news/spaniens-zentralbank-fordert-banken-nach-cyberangriff-zur-ueberpruefung-auf/ .)",
+      "severity": "watch",
+      "source_name": "El País, 16 December 2026, translated from Spanish",
+      "source_url": "https://elpais.com/economia/2026-12-16/el-banco-de-espana-exige-seis-medidas-al-sector-ante-el-ciberataque-a-las-tarjetas.html",
+      "status": "regulator statement of 16 December 2026 reported by El País in Spanish, translated, and corroborated in English coverage on 17 December; card-count dispute unchanged",
+      "summary": "The Bank of Spain issued a statement on Wednesday 16 December 2026 imposing six measures on banks over the Redsys card-data breach already carried on this wire, El País reported in Spanish, translated from Spanish, with English coverage published at 09:40 SGT on 17 December, so this is a late catch.",
+      "timestamp_sgt": "2026-12-17T09:40:00+08:00",
+      "type": "Regulator escalation, Spanish card breach (late catch)",
+      "unknown": "Final affected-card count; any confirmed fraud; how many issuers will block or replace cards."
+    },
+    {
+      "bfsi_impact": "Policyholder data would be at risk if the claim is genuine; it is unverified and no data claim is stated.",
+      "headline": "The Gentlemen claims Philippine British Assurance, a Philippine insurer; no data volume stated, claim unverified",
+      "id": "entry-gentlemen-philippine-british-assurance-20261217",
+      "known": "The Gentlemen listed Philippine British Assurance (philbritish.com), a Philippine non-life insurer based in Makati with 31 branches and agencies, discovered 00:43 UTC on 17 December 2026 (08:43 SGT) with an estimated attack date of 16 December. The post excerpt states no data volume, record count or deadline and is a company profile only; trackers cite exposure signals including 58 leaked passwords and FortiBleed CVE-2022-40684 credential exposure, which are signals, not confirmation of a breach. No company confirmation or denial and no press coverage were found. (QPulse summary of the listing, 17 December 2026, https://qpulse.quasarcybertech.com/news/11004/thegentlemen-ransomware-group-claims-attack-on-philippine-british-assurance .)",
+      "severity": "watch",
+      "source_name": "QPulse, 17 December 2026",
+      "source_url": "https://qpulse.quasarcybertech.com/news/11004/thegentlemen-ransomware-group-claims-attack-on-philippine-british-assurance",
+      "status": "reported/unconfirmed leak-site claim; no victim confirmation found",
+      "summary": "The Gentlemen listed Philippine British Assurance (philbritish.com), a Philippine non-life insurer based in Makati with 31 branches and agencies, discovered 00:43 UTC on 17 December 2026 (08:43 SGT) with an estimated attack date of 16 December.",
+      "timestamp_sgt": "2026-12-17T08:43:00+08:00",
+      "type": "Ransomware leak-site claim, Philippine insurer",
+      "unknown": "Whether any compromise occurred; what data, if any, was taken; policyholder and regulator notification."
+    },
+    {
+      "bfsi_impact": "Client and financing data would be at risk if the claim is genuine; it is unverified and no data claim is stated.",
+      "headline": "The Gentlemen claims Tokyo Century, Japanese leasing and finance group; profile-only post, claim unverified (late catch)",
+      "id": "entry-gentlemen-tokyo-century-20261217",
+      "known": "The Gentlemen listed Tokyo Century (tokyocentury.co.jp), a Japanese listed financial and leasing company, re-indexed by ransomware.live at 00:36 UTC on 17 December 2026 (08:36 SGT); trackers derived from RansomLook date the claim's first posting to 11 December 2026 at 21:36 UTC (05:36 SGT 12 December) with an estimated attack date of 11 December, so this is a late catch and the tracker discovery time overstates its newness. The post states no data volume, sample, ransom or deadline and is a company profile only. No company statement and no Japanese or English mainstream coverage were found. (Ransomware.live, 17 December 2026, https://www.ransomware.live/id/VG9reW8gQ2VudHVyeUB0aGVnZW50bGVtZW4 .)",
+      "severity": "watch",
+      "source_name": "Ransomware.live, 17 December 2026",
+      "source_url": "https://www.ransomware.live/id/VG9reW8gQ2VudHVyeUB0aGVnZW50bGVtZW4",
+      "status": "reported/unconfirmed leak-site claim; no victim confirmation found",
+      "summary": "The Gentlemen listed Tokyo Century (tokyocentury.co.jp), a Japanese listed financial and leasing company, re-indexed by ransomware.live at 00:36 UTC on 17 December 2026 (08:36 SGT); trackers derived from RansomLook date the claim's first posting to 11 December 2026 at 21:36 UTC (05:36 SGT 12 December) with an estimated attack date of 11 December, so this is a late catch and the tracker discovery time overstates its newness.",
+      "timestamp_sgt": "2026-12-17T08:36:00+08:00",
+      "type": "Ransomware leak-site claim, Japanese finance group (late catch)",
+      "unknown": "Whether any compromise occurred; what data, if any, was taken; customer and regulator notification."
+    },
+    {
+      "bfsi_impact": "Fund, investor and banking-history data for a listed asset manager would support targeted investor fraud if genuine; the claim is unverified.",
+      "headline": "2027 Dataleaks claims Patria Investments, alleging fund and investor records and 111,613 banking histories; claim unverified (late catch)",
+      "id": "entry-2027dataleaks-patria-investments-20261217",
+      "known": "2027 Dataleaks listed patria.com, the Brazilian alternative asset manager Patria Investments, on 16 December 2026 at 23:14 UTC (07:14 SGT 17 December), in the same batch as the Metro Finance and Nayax listings already on this wire but not itself carried until this check, so this is a late catch. The claim alleges 3,597 fund and investor-account records covering 1,502 fund names and more than 370 investor accounts with commitments, capital calls, valuations and fees, 111,613 monthly banking histories with account numbers and balances, compensation data for 334 employees, and passport and identity scans, with a countdown of about 238 hours. No Patria statement and no mainstream coverage were found. (Skylance Security briefing on the listing, 16 December 2026, https://skylancesecurity.com/briefings/br-2026-12-16-patria-investments-data-leak .)",
+      "severity": "watch",
+      "source_name": "Skylance Security, 16 December 2026",
+      "source_url": "https://skylancesecurity.com/briefings/br-2026-12-16-patria-investments-data-leak",
+      "status": "reported/unconfirmed leak-site claim; no victim confirmation found",
+      "summary": "2027 Dataleaks listed patria.com, the Brazilian alternative asset manager Patria Investments, on 16 December 2026 at 23:14 UTC (07:14 SGT 17 December), in the same batch as the Metro Finance and Nayax listings already on this wire but not itself carried until this check, so this is a late catch.",
+      "timestamp_sgt": "2026-12-17T07:14:00+08:00",
+      "type": "Ransomware leak-site claim, Brazilian asset manager (late catch)",
+      "unknown": "Whether any compromise occurred; genuineness of the fund, investor and banking-history material; investor and regulator notification."
+    },
+    {
+      "bfsi_impact": "Small DeFi sum, but a live stale-approval risk for remaining wallet holders and a deployer-key compromise pattern relevant to crypto custody.",
+      "headline": "PoolTogether legacy Pod drain of about US$165,000; co-founder warns about 1,460 stale approvals still at risk (late catch)",
+      "id": "entry-pooltogether-pod-drain-20261217",
+      "known": "An exploit of PoolTogether's legacy Pod contracts on 15 December 2026 at 12:55 UTC drained about US$165,000, and a co-founder warned users to revoke approvals at 22:55 UTC on 16 December (06:55 SGT 17 December), so this is a late catch. An old deployer key signed an EIP-7702 delegation to Multicall3 and the Pods were upgraded, taking about 142,388 USDC from 55 wallets, 14,655 DAI from 441 wallets and about US$8,000 of Pod funds; about 1,460 approvals across 1,345 wallets remain active and at risk, and an unknown address now controls the admin contracts. (Revoke.cash exploit record, December 2026, https://revoke.cash/exploits/pooltogether .)",
+      "severity": "watch",
+      "source_name": "Revoke.cash, December 2026",
+      "source_url": "https://revoke.cash/exploits/pooltogether",
+      "status": "documented by Revoke.cash and a co-founder warning on X at 06:55 SGT 17 December corroborating it; attacker unknown",
+      "summary": "An exploit of PoolTogether's legacy Pod contracts on 15 December 2026 at 12:55 UTC drained about US$165,000, and a co-founder warned users to revoke approvals at 22:55 UTC on 16 December (06:55 SGT 17 December), so this is a late catch.",
+      "timestamp_sgt": "2026-12-17T06:55:00+08:00",
+      "type": "DeFi exploit, stale approvals (late catch)",
+      "unknown": "Attacker identity; whether remaining approvals will be drained; recovery."
+    },
+    {
       "bfsi_impact": "If genuine, loan, bank-account, credit-score and hardship data for tens of thousands of borrowers would support targeted fraud and hardship-themed social engineering; the claim is unverified.",
       "headline": "2027 Dataleaks claims Metro Finance (Australia), alleging 81,483 loan accounts and bank-account fields on 63,844 rows; claim unverified",
       "id": "entry-2027dataleaks-metro-finance-20261217",
@@ -3044,7 +3156,7 @@
       "bfsi_impact": "BioCatch sells behavioural-biometrics fraud prevention to banks and fintechs, so a genuine compromise there could expose client and payment-related records and undermine a control banks rely on; the claim is unverified, no client is named, and the vendor has not confirmed anything.",
       "headline": "The Gentlemen claim BioCatch, bank fraud-prevention vendor; claim unverified (late catch)",
       "id": "entry-biocatch-gentlemen-20261215",
-      "known": "Late catch (dated 15 December 2026 only, hour not established; caught at this check): the Gentlemen ransomware group listed BioCatch, a behavioural-biometrics and digital fraud-prevention vendor serving banks and fintechs, on its leak site on 15 December, trackers recorded. The listing reportedly references financial or payment information and customer or client records, according to HackNotice's summary of the listing, which is unverified; no data volume is stated, no BFSI client is named and BioCatch has not confirmed an incident or commented in the sources found. A leak-site listing is the group's claim only and does not establish that systems were accessed or data taken. (HackNotice, 15 December 2026, https://hacknotice.com/2026/12/15/gentleman-ransomware-group-claims-alleged-attack-on-biocatch/ ; Breach House, indexed 15 December 2026, https://www.breach.house/ransomware-victim/thegentlemen-biocatch-xh6bFOdbG4Hu .)",
+      "known": "Late catch (dated 15 December 2026 only, hour not established; caught at this check): the Gentlemen ransomware group listed BioCatch, a behavioural-biometrics and digital fraud-prevention vendor serving banks and fintechs, on its leak site on 15 December, trackers recorded. The listing reportedly references financial or payment information and customer or client records, according to HackNotice's summary of the listing, which is unverified; no data volume is stated, no BFSI client is named and BioCatch has not confirmed an incident or commented in the sources found. A leak-site listing is the group's claim only and does not establish that systems were accessed or data taken. (HackNotice, 15 December 2026, https://hacknotice.com/2026/12/15/gentleman-ransomware-group-claims-alleged-attack-on-biocatch/ ; Breach House, indexed 15 December 2026, https://www.breach.house/ransomware-victim/thegentlemen-biocatch-xh6bFOdbG4Hu .) Update at the 12:00 SGT 17 December check: tracker reporting dated 17 December puts the group's claim at 1.3 million critical files exfiltrated with an estimated attack date of 15 December, and notes BioCatch is now Visa-owned, the acquisition having completed on 1 December 2026, serving more than 400 financial institutions; ransomware.live re-indexed the listing at 08:42 SGT on 17 December, so the file count may be new detail on the 15 December claim rather than a new claim, and no Visa or BioCatch confirmation or denial was found. (QPulse summary, 17 December 2026, https://qpulse.quasarcybertech.com/news/11009/thegentlemen-ransomware-group-claims-data-theft-from-biocatch .)",
       "severity": "watch",
       "source_name": "HackNotice, 15 December 2026",
       "source_url": "https://hacknotice.com/2026/12/15/gentleman-ransomware-group-claims-alleged-attack-on-biocatch/",
@@ -8011,8 +8123,8 @@
       "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
     }
   ],
-  "last_checked_sgt": "2026-12-17T08:00:00+08:00",
-  "next_check_sgt": "2026-12-17T12:00:00+08:00",
-  "updated_sgt": "2026-12-17T08:00:00+08:00",
+  "last_checked_sgt": "2026-12-17T12:00:00+08:00",
+  "next_check_sgt": "2026-12-17T16:00:00+08:00",
+  "updated_sgt": "2026-12-17T12:00:00+08:00",
   "version": 1
 }
