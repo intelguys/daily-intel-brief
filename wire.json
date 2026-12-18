@@ -1,6 +1,34 @@
 {
   "breaking": [
     {
+      "bfsi_impact": "Account numbers with four-digit passbook passwords, names and user IDs are direct inputs to impersonation and social-engineering fraud, and customers have been told to change passwords. The bank says the leaked data alone cannot withdraw deposits and no loss is confirmed so far. A repeat leak within a month, after an assurance that account passwords had not leaked, is the wider concern for Korean savings-bank controls.",
+      "headline": "Sangsangin Plus Savings Bank confirms leak of account numbers and four-digit passbook passwords, scale undisclosed; second disclosure in a month (translated from Korean)",
+      "id": "breaking-sangsangin-plus-savings-bank-20261218",
+      "known": "South Korea's Sangsangin Plus Savings Bank said on 18 December 2026 that it confirmed on 16 December that customer personal credit information had leaked in an external attack, Yonhap reported at 15:15 KST (14:15 SGT), translated from Korean, with first Korean reports from about 12:04 SGT. Leaked items are names, user IDs, account numbers and four-digit passbook passwords. The bank blocked the external intrusion route, replaced related server access credentials, strengthened abnormal-transaction monitoring, notified affected customers individually and asked them to change their passbook passwords. It says the leaked information alone cannot be used to withdraw deposits, no damage case has been confirmed so far, and the exact route and scale are still being investigated with an external specialist; no affected count is given. Yonhap counts it as the seventh Korean savings bank with a confirmed hacking leak, after Hana, Yegaram, OK, Welcome, DB and Korea Investment savings banks. The bank previously disclosed on 30 November 2026 that its mobile electronic-approval system was hacked and names, resident registration numbers, mobile numbers and dates of birth leaked, and said then that account passwords, certificates and OTPs had not leaked. Reporting conflicts on whether this is a distinct second intrusion targeting its own app, as Yonhap reports, or an expanded finding from the November incident, as some Korean reports suggest; that point is not settled. (Yonhap, 18 December 2026, translated from Korean, https://www.yna.co.kr/view/AKR20261218119000002 ; Seoul Economic Daily, 18 December 2026, translated from Korean, https://www.sedaily.com/article/20128419 .)",
+      "severity": "high",
+      "source_name": "Yonhap, 18 December 2026, translated from Korean",
+      "source_url": "https://www.yna.co.kr/view/AKR20261218119000002",
+      "status": "confirmed by Sangsangin Plus Savings Bank statement reported 18 December 2026, translated from Korean; affected count undisclosed, no confirmed loss so far; whether a distinct second intrusion is disputed in reporting",
+      "summary": "Sangsangin Plus Savings Bank confirmed on 18 December 2026 that an external attack leaked customer names, user IDs, account numbers and four-digit passbook passwords; the scale is undisclosed and no loss is confirmed so far.",
+      "timestamp_sgt": "2026-12-18T14:15:00+08:00",
+      "type": "Named BFSI victim, account credential data leak (translated from Korean)",
+      "unknown": "Affected customer count; intrusion route and dates; whether this is a separate intrusion or part of the November incident; actor; whether data has been misused."
+    },
+    {
+      "bfsi_impact": "Identity documents with mortgage application records are raw material for identity fraud and account-opening fraud. The case is a third-party concentration risk: one mortgage platform held home-loan data for a bank, and platform suspension can disrupt broker settlements. AMP says savings and transaction accounts are unaffected.",
+      "headline": "AMP Bank confirms Simpology mortgage-platform breach accessed identity documents and loan records of about 4,950 people (late catch)",
+      "id": "breaking-amp-bank-simpology-20261218",
+      "known": "Late catch: disclosure began on the morning of 18 December 2026 SGT and Reuters reported it at 04:13 UTC (12:13 SGT). AMP Bank confirmed in its own statement that a cyber security breach at Simpology, a third-party technology provider supporting its mortgage lending operations, resulted in unauthorised access to a subset of AMP Bank home loan customer information, including identity documents, personal details and mortgage application records. Simpology's preliminary investigation indicates information relating to approximately 4,950 individuals was accessed, with investigations continuing; AMP says there is no impact to savings and transaction accounts or account information, and affected individuals are being identified and contacted directly. Broker Daily reported Simpology identified unauthorised activity on its Loanapp platform on 17 December, closed the access route by late morning that day, suspended platform access for all users as a precaution, and said data relating to one lender customer was retrieved; identity documents are reported to include driver licences, passports and Medicare card information. The 4,950 figure is preliminary. (AMP Bank statement, 18 December 2026, https://www.amp.com.au/about-amp/news/2026/december/AMP-Bank-home-loan-customer-security-update ; Reuters, 18 December 2026, https://www.reuters.com/legal/litigation/amp-says-third-party-breach-exposed-data-nearly-4950-individuals-2026-12-18/ ; Broker Daily, 18 December 2026, https://www.brokerdaily.au/technology/22394-cyber-breach-compromises-almost-5-000-peoples-data-as-loan-platform-shut-down .)",
+      "severity": "high",
+      "source_name": "AMP Bank statement, 18 December 2026",
+      "source_url": "https://www.amp.com.au/about-amp/news/2026/december/AMP-Bank-home-loan-customer-security-update",
+      "status": "confirmed by AMP Bank statement on 18 December 2026; about 4,950 is a preliminary figure, investigation continuing",
+      "summary": "AMP Bank confirmed on 18 December 2026 that a breach at mortgage technology provider Simpology accessed identity documents, personal details and mortgage records of about 4,950 people; savings and transaction accounts are said to be unaffected.",
+      "timestamp_sgt": "2026-12-18T12:13:00+08:00",
+      "type": "Named BFSI victim, third-party mortgage platform breach (late catch)",
+      "unknown": "Attacker and entry route; whether data was copied out or only accessed; final affected count; whether any other Simpology lender customer is affected."
+    },
+    {
       "bfsi_impact": "Mobile card numbers with expiry dates and CVCs are directly usable for card-not-present fraud until replaced; MartPay says all affected mobile cards have been replaced and old details no longer work, so residual risk is phishing and credential reuse from the personal data, plus any use before replacement.",
       "headline": "MartPay confirms 12 December unauthorised access leaked members' data and mobile card numbers, expiry dates and CVCs; cards replaced, no fraudulent payments found",
       "id": "breaking-martpay-card-leak-20261218",
@@ -2411,6 +2439,48 @@
   ],
   "entries": [
     {
+      "bfsi_impact": "Claimed equity-trading and mortgage document archives could contain client financial records usable for fraud if genuine, but no victim organisation is named for either listing, so no BFSI firm can act on them beyond noting the pattern.",
+      "headline": "MedusaLocker lists unnamed BSP equity-trade and Hawaii real-estate loan document archives; source organisations unknown, claims unverified",
+      "id": "entry-medusalocker-financial-archives-20261218",
+      "known": "MedusaLocker listed two financial document archives on 18 December 2026: BSP Equity Trade Documents, discovered by ransomware.live at 07:42 UTC (15:42 SGT), claiming equity-trading material including BSP settlement account statements, NSE cash-market BhavCopy files, approved securities lists, deal histories and interest-rate records by client name and date; and a Hawaii Real Estate Loan Document Archive, discovered at 07:43 UTC (15:43 SGT), claiming mortgage and real-estate lending documents including lease agreements, bank statements, tax returns, appraisals and loan correspondence for Hawaii properties and borrowers. No victim organisation is named in either listing and no confirmation was found. The listings follow a run of generic document-archive claims by the same group on 17-18 December. (ransomware.live listings, 18 December 2026, https://www.ransomware.live/id/QlNQIEVxdWl0eSBUcmFkZSBEb2N1bWVudHNAbWVkdXNhbG9ja2Vy and https://www.ransomware.live/id/SGF3YWlpIFJlYWwgRXN0YXRlIExvYW4gRG9jdW1lbnQgQXJjaGl2ZUBtZWR1c2Fsb2NrZXI .)",
+      "severity": "watch",
+      "source_name": "ransomware.live listings, 18 December 2026",
+      "source_url": "https://www.ransomware.live/id/QlNQIEVxdWl0eSBUcmFkZSBEb2N1bWVudHNAbWVkdXNhbG9ja2Vy",
+      "status": "reported / unconfirmed leak-site claims; no named victim organisation, no confirmation found",
+      "summary": "MedusaLocker listed unnamed BSP equity-trade and Hawaii loan document archives on 18 December 2026; the source organisations are unknown and the claims are unverified.",
+      "timestamp_sgt": "2026-12-18T15:43:00+08:00",
+      "type": "Ransomware leak-site claims, unnamed financial document archives",
+      "unknown": "Source organisations; authenticity, age and contents of the claimed archives; whether any client data is genuine."
+    },
+    {
+      "bfsi_impact": "If genuine, bank transfers and financial statements from a named Spanish retail bank would support targeted fraud, but the claimed archive is dated May 2017 and nothing is confirmed, so this is a watch item and should not be read as a current breach.",
+      "headline": "MedusaLocker lists Spanish bank Ibercaja Banco, claiming May 2017 archive with transfers and statements; claim unverified",
+      "id": "entry-ibercaja-medusalocker-20261218",
+      "known": "The MedusaLocker group listed Ibercaja Banco S.A of Spain, with ransomware.live discovering the listing at 07:30 UTC on 18 December 2026 (15:30 SGT). The group claims a May 2017 archive including bank transfers, financial statements and administrative communications. No data volume or deadline is stated in the listing excerpt checked, and no Ibercaja confirmation was found. Listing date is not an attack date, and the claimed material is dated 2017. (ransomware.live listing, 18 December 2026, https://www.ransomware.live/id/SWJlcmNhamEgQmFuY28gUy5BQG1lZHVzYWxvY2tlcg .)",
+      "severity": "watch",
+      "source_name": "ransomware.live listing, 18 December 2026",
+      "source_url": "https://www.ransomware.live/id/SWJlcmNhamEgQmFuY28gUy5BQG1lZHVzYWxvY2tlcg",
+      "status": "reported / unconfirmed leak-site claim; no Ibercaja confirmation found; claimed archive dated May 2017",
+      "summary": "MedusaLocker listed Ibercaja Banco on 18 December 2026 claiming a May 2017 archive of transfers and statements; the claim is unverified.",
+      "timestamp_sgt": "2026-12-18T15:30:00+08:00",
+      "type": "Ransomware leak-site claim, named bank, apparently old archive",
+      "unknown": "Whether any system was accessed; authenticity and provenance of the claimed archive; whether customer data is involved."
+    },
+    {
+      "bfsi_impact": "HKICL operates Hong Kong interbank clearing and settlement including the Faster Payment System, so any intrusion would be systemic; on current statements only public websites were suspended and payment systems were unaffected. This is a watch item unless HKMA or HKAB confirms unauthorised access or data exposure.",
+      "headline": "Hong Kong Association of Banks and HK Interbank Clearing briefly suspend public websites over cybersecurity concerns; payments unaffected, attack not confirmed",
+      "id": "entry-hkab-hkicl-websites-20261218",
+      "known": "The Hong Kong Monetary Authority said on 18 December 2026, issued at 12:40 Hong Kong time (12:40 SGT), that Hong Kong Interbank Clearing Limited had temporarily suspended its public website as a precautionary arrangement due to cybersecurity considerations, that the website has resumed, and that normal operations of other services including interbank clearing and settlement systems are not affected. Separately, the Hong Kong Association of Banks said it detected unusual activity on its website, took it temporarily unavailable and added security measures, directing the public to the Treasury Markets Association for HIBOR; its site was inaccessible from about noon and working again at about 14:00, South China Morning Post reported. An HKMA spokeswoman said the HKICL suspension was not related to cyberattacks, payment systems run separately and were not affected, and HKICL has been required to review its system. No data leak has been announced. (HKMA, 18 December 2026, https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261218-4/ ; South China Morning Post, 18 December 2026, https://www.scmp.com/business/banking-finance/article/3378593/hong-kong-banking-body-clearing-agency-briefly-suspend-websites-amid-cybersecurity-worries .)",
+      "severity": "watch",
+      "source_name": "Hong Kong Monetary Authority, 18 December 2026",
+      "source_url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261218-4/",
+      "status": "confirmed website suspensions on 18 December 2026; HKMA says HKICL suspension not related to cyberattacks; HKAB unusual activity unexplained, no leak announced",
+      "summary": "Hong Kong's banking association and interbank clearing operator briefly suspended their public websites on 18 December 2026 over cybersecurity concerns; HKMA says payment systems were unaffected and the clearing suspension was not related to cyberattacks.",
+      "timestamp_sgt": "2026-12-18T12:40:00+08:00",
+      "type": "Shared banking infrastructure website suspension, cause unconfirmed",
+      "unknown": "Nature of the HKAB unusual activity; whether the two suspensions share a cause; whether any system was accessed or data exposed."
+    },
+    {
       "bfsi_impact": "If the internal assessments are right, US megabanks face state-linked, AI-accelerated intrusion attempts aimed at intelligence collection or future disruption, with ARTEX already tracked against financial services. No bank is named as breached and no loss is confirmed, so this is a watch item, not an established incident.",
       "headline": "WSJ: several US megabanks assess China and other state actors behind significant share of AI-fuelled attacks; no bank named breached, attribution unconfirmed",
       "id": "entry-wsj-megabanks-ai-china-20261218",
@@ -2593,6 +2663,48 @@
       "unknown": "Whether the title refers to GSTN India; whether any system was accessed or data taken; any demand or deadline."
     },
     {
+      "bfsi_impact": "A named bank on a ransomware leak site warrants monitoring for a data publication, but with no confirmation, data detail or precise listing time, and ambiguity over which Banco Santa Cruz is meant, this is a watch item only.",
+      "headline": "TheGentlemen lists Banco Santa Cruz; claim unverified, country and listing time unclear",
+      "id": "entry-banco-santa-cruz-gentlemen-20261218",
+      "known": "Dark Eye indexed a TheGentlemen leak-site listing for Banco Santa Cruz as discovered on 18 December 2026, with leak status pending and no time of day given; it did not appear in the ransomware.live latest list checked for this window, so whether it was listed before or after 12:00 SGT is not established. Dark Eye describes the victim as a Bolivian bank at bancosantacruz.com; an Argentine Banco Santa Cruz in Grupo Petersen also exists, and TheGentlemen listed sister bank Banco de San Juan on 4 December 2026, so the country identification is not settled here. No bank confirmation, data volume or deadline was found. Listing date is not an attack date. (Dark Eye listing record, 18 December 2026, https://crawler.darkeye.io/ransomware-victim/thegentlemen-banco-santa-cruz-3KiXYsg6XlTR .)",
+      "severity": "watch",
+      "source_name": "Dark Eye listing record, 18 December 2026",
+      "source_url": "https://crawler.darkeye.io/ransomware-victim/thegentlemen-banco-santa-cruz-3KiXYsg6XlTR",
+      "status": "reported / unconfirmed leak-site claim indexed 18 December 2026, no time given; country identification ambiguous; no bank confirmation found",
+      "summary": "TheGentlemen listed a Banco Santa Cruz on 18 December 2026 with no data detail stated; which country's bank is meant is unclear and the claim is unverified.",
+      "timestamp_sgt": "2026-12-18T00:00:00+08:00",
+      "type": "Ransomware leak-site claim, named bank, timing imprecise",
+      "unknown": "Which Banco Santa Cruz; listing time; whether any system was accessed or data taken; any demand or deadline."
+    },
+    {
+      "bfsi_impact": "A second Grupo Petersen bank named by the same group after Banco de San Juan would suggest sequential targeting of the group if genuine, but nothing is confirmed and no data detail is stated, so this is a watch item.",
+      "headline": "TheGentlemen lists Argentina's Banco Entre Rios; claim unverified, listing time unclear",
+      "id": "entry-banco-entre-rios-gentlemen-20261218",
+      "known": "Dark Eye indexed a TheGentlemen leak-site listing for Banco Entre Rios, the Argentine regional bank at bancoentrerios.com.ar, as discovered on 18 December 2026, with leak status pending and no time of day given; it did not appear in the ransomware.live latest list checked for this window, so whether it was listed before or after 12:00 SGT is not established. Banco Entre Rios is a Grupo Petersen bank, as is Banco de San Juan, which TheGentlemen listed on 4 December 2026. No bank confirmation, data volume or deadline was found. Listing date is not an attack date. (Dark Eye listing record, 18 December 2026, https://crawler.darkeye.io/ransomware-victim/thegentlemen-banco-entre-rios-cyT3HTxfmmhL .)",
+      "severity": "watch",
+      "source_name": "Dark Eye listing record, 18 December 2026",
+      "source_url": "https://crawler.darkeye.io/ransomware-victim/thegentlemen-banco-entre-rios-cyT3HTxfmmhL",
+      "status": "reported / unconfirmed leak-site claim indexed 18 December 2026, no time given; no bank confirmation found",
+      "summary": "TheGentlemen listed Banco Entre Rios on 18 December 2026 with no data detail stated; the claim is unverified.",
+      "timestamp_sgt": "2026-12-18T00:00:00+08:00",
+      "type": "Ransomware leak-site claim, named bank, timing imprecise",
+      "unknown": "Listing time; whether any system was accessed or data taken; any demand or deadline; link to the Banco de San Juan listing."
+    },
+    {
+      "bfsi_impact": "Cisco ASA and FTD devices are common BFSI perimeter and VPN gateways; root compromise of an edge device is a direct route into internal networks. The flaw and its exploitation were already on the wire from 16-17 December; the CSA alert is the Singapore prompt to patch immediately, and patching alone may not remove an existing intruder.",
+      "headline": "CSA Singapore alert AL-2026-184: Cisco ASA/FTD CVE-2026-131524 actively exploited, CVSS 10.0; update immediately, no public PoC known",
+      "id": "entry-csa-cisco-asa-ftd-20261218",
+      "known": "Singapore's Cyber Security Agency issued alert AL-2026-184 dated 18 December 2026, with no time shown on the alert page, warning that Cisco Adaptive Security Appliance Software and Secure Firewall Threat Defense vulnerability CVE-2026-131524, CVSS 10.0, is being actively exploited according to Cisco. Successful exploitation of the heap-based buffer overflow could allow an unauthenticated remote attacker to cause denial of service or execute arbitrary code with root privileges, potentially completely compromising the device. Devices are vulnerable where IKEv2 remote-access VPN with client services or SSL VPN is enabled, across ASA branches 9.16 to 9.24 and FTD branches 7.0 to 10.0 as listed. CSA advises updating to the latest versions immediately. The vulnerability, its KEV listing and exploitation since November were already reported on the wire on 17 December. No verified public proof of concept is known; an unverified claim of a private exploit for sale was seen and is not linked. (CSA Singapore alert AL-2026-184, 18 December 2026, https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-184/ .)",
+      "severity": "watch",
+      "source_name": "CSA Singapore alert AL-2026-184, 18 December 2026",
+      "source_url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-184/",
+      "status": "confirmed active exploitation per Cisco via CSA Singapore, 18 December 2026; underlying flaw already on the wire; no verified public PoC known",
+      "summary": "CSA Singapore warned on 18 December 2026 that Cisco ASA/FTD flaw CVE-2026-131524, CVSS 10.0, is being actively exploited for root code execution on VPN-enabled devices, and advised immediate updates.",
+      "timestamp_sgt": "2026-12-18T00:00:00+08:00",
+      "type": "Sector alert, actively exploited perimeter vulnerability",
+      "unknown": "Attacker and victim count; indicators of compromise, none published in the CSA alert; whether any Singapore BFSI device is compromised."
+    },
+    {
       "bfsi_impact": "If genuine, an Italian direct insurer's customer and policy data could be exposed to extortion and fraud. The claim is unverified, with no data volume or sample detail in the sources checked, so it is a watch item, not an established breach.",
       "headline": "n0n lists Italian direct insurer Prima Assicurazioni; claim unverified, no data detail stated (late catch)",
       "id": "entry-prima-assicurazioni-n0n-20261217",
@@ -2633,6 +2745,20 @@
       "timestamp_sgt": "2026-12-17T20:10:00+08:00",
       "type": "Ransomware leak-site claim, stockbroker and wealth management",
       "unknown": "Whether any system was accessed or data taken; what data, if any, is held; any ransom demand or deadline."
+    },
+    {
+      "bfsi_impact": "National ID numbers with names, dates of birth, addresses and phone numbers for 545,329 people is a large identity-fraud exposure, and the regulator's mechanism findings point to basic application flaws at two insurers. Both incidents were already on the wire; this update fixes the scale and route.",
+      "headline": "Taiwan FSC update: Taiwan Life leak put at 545,329 people via proposal-system flaw and malware; Shin Kong Life 546 e-policies (late catch, translated from Chinese)",
+      "id": "entry-taiwan-life-shinkong-fsc-update-20261218",
+      "known": "Late catch update to incidents already on the wire: Taiwan's Financial Supervisory Commission said at a briefing on 17 December 2026, reported by CNA at 20:01 Taipei time (20:01 SGT), translated from Chinese, that Taiwan Life's leak affected 545,329 people, refining the earlier figure of about 540,000 records. Attackers exploited a flaw in mobile insurance proposal PDF generation, planted malware and connected to a back-end database, leaking national ID numbers, names, dates of birth, addresses and phone numbers, including people who only enquired or received a proposal and did not buy. In the same briefing the FSC put Shin Kong Life at 546 people whose encrypted e-policies were downloaded through a design flaw that failed to re-check SMS one-time-password verification, refining the earlier figure of about 500. The two figures are separate and are not added together. Both attacks came from overseas IP addresses, with the country unknown. (CNA, 17 December 2026, translated from Chinese, https://www.cna.com.tw/news/afe/202612170337.aspx .)",
+      "severity": "watch",
+      "source_name": "CNA, 17 December 2026, translated from Chinese, reporting Taiwan FSC",
+      "source_url": "https://www.cna.com.tw/news/afe/202612170337.aspx",
+      "status": "confirmed by Taiwan FSC briefing on 17 December 2026, translated from Chinese; update to incidents already on the wire, figures kept separate",
+      "summary": "Taiwan's FSC said on 17 December 2026 that Taiwan Life's leak affected 545,329 people through a proposal-system flaw and malware, and Shin Kong Life's e-policy downloads affected 546 people; both attacks used overseas IP addresses.",
+      "timestamp_sgt": "2026-12-17T20:01:00+08:00",
+      "type": "Regulator update to named insurer breaches (late catch, translated from Chinese)",
+      "unknown": "Attacker identity and country; exact intrusion dates; whether data has been misused; final compensation or penalties."
     },
     {
       "bfsi_impact": "Supervisory escalation after all four major South Korean commercial banks confirmed breaches in the current wave. Whether the meeting produces new measures or sanctions is the point to watch, alongside any further intrusion signs at the five groups.",
@@ -8725,8 +8851,8 @@
       "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
     }
   ],
-  "last_checked_sgt": "2026-12-18T12:00:00+08:00",
-  "next_check_sgt": "2026-12-18T16:00:00+08:00",
-  "updated_sgt": "2026-12-18T12:00:00+08:00",
+  "last_checked_sgt": "2026-12-18T16:00:00+08:00",
+  "next_check_sgt": "2026-12-18T20:00:00+08:00",
+  "updated_sgt": "2026-12-18T16:00:00+08:00",
   "version": 1
 }
