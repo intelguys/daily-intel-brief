@@ -1,18 +1,46 @@
 {
   "breaking": [
     {
-      "bfsi_impact": "The incident is now a multi-bank vendor breach, not a single-bank app leak: SBI Neobanking Systems serves 13 financial institutions and says fixes to a vulnerable program have been under way since October, with institutions not yet patched hit. Other client banks may disclose, and customer names, birthdates, account numbers and access tokens raise impersonation and account-takeover risk even though no fund outflow is confirmed.",
-      "headline": "Miyazaki Bank confirmed as second victim in SBI Neobanking Systems breach; app serves 13 institutions, patching incomplete since October (translated from Japanese)",
-      "id": "breaking-miyazaki-bank-sbi-neobanking-20261217",
-      "known": "Update to the Ehime Bank item earlier today: Jiji reported at 19:00 JST (18:00 SGT) on 17 December 2026, translated from Japanese, that SBI Neobanking Systems announced unauthorised access to its banking-app system for financial institutions, detected on 16 December, with a third party confirmed to have improperly obtained data including names, email addresses and account numbers, and no external outflow of funds confirmed. Ehime Bank and Miyazaki Bank have both publicly confirmed customer-information leaks and suspended app use; as of the evening of 17 December they were the two institutions publicly confirmed. The app is provided to 13 financial institutions; SBI said fixes to a vulnerable program have been under way since October and some institutions whose patching was not in time were affected. For Miyazaki Bank, Japanese reporting translated from Japanese lists leaked fields as name, date of birth, phone number, email address, customer number, account number and access tokens, with tokens invalidated; its Miyagin App has about 300,000 users, which is the user base, not an affected count, and per-bank affected counts remain undisclosed. (Jiji via Yahoo Finance, 17 December 2026, translated from Japanese, https://finance.yahoo.co.jp/news/detail/b79bc936af5b89132c6087ef9af6a5da1d0e662d ; FNN, 17 December 2026, https://www.fnn.jp/articles/-/1173631 .)",
+      "bfsi_impact": "Any BFSI public, marketing or portal site running Drupal with the JSON:API module enabled risks unauthenticated disclosure of restricted content, which can include customer or internal material depending on site configuration. Patching or uninstalling JSON:API is the immediate control; no code execution or data modification is established.",
+      "headline": "CISA adds Drupal JSON:API flaw CVE-2026-154269 to KEV; unauthenticated restricted-data disclosure, public PoC reported unverified",
+      "id": "breaking-drupal-cve-2026-154269-kev-20261218",
+      "known": "The Drupal security team published advisory SA-CORE-2026-020 on 16 December 2026 for CVE-2026-154269, a critical flaw (17 of 25 on Drupal's scale) in the core JSON:API module, stating the issue is being exploited in the wild; The Hacker News reported it on 17 December. Insufficient access checks let an unauthenticated attacker obtain restricted data and values that should not be public; the advisory classifies it as information disclosure, with no ability to change data and no code execution established. Only sites with the JSON:API module installed are affected. Fixed releases are Drupal 12.0.1, 11.5.1 and 11.4.15, plus a one-off 10.6.24 for end-of-life Drupal 10; uninstalling JSON:API is the workaround where patching must wait. Drupal has not said when attacks began, how many sites were hit or what data was taken, and has published no indicators of compromise. The flaw was not in CISA's Known Exploited Vulnerabilities catalogue as of the 16 December batch, and no public proof of concept is reported in the sources read. (The Hacker News, 17 December 2026, http://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html .) Update at the 00:00 SGT 18 December check: a public reproduction or proof of concept was reported on 17 December, with reporting at 13:15 UTC (21:15 SGT) citing a repository created earlier that day and a separate lab reproduction recovering unpublished content and an admin password hash character by character. Neither repository has been independently verified here, so neither is linked. The flaw remained outside the CISA KEV catalogue (2026.12.16) in 17 December reporting. (ForeThreat, 17 December 2026, https://forethreat.com/news/drupal-core-jsonapi-cve-2026-154269-sa-core-2026-020-information-disclosure-exploited/ ; Corgea, 17 December 2026, https://corgea.com/research/drupal-jsonapi-cve-2026-154269-access-bypass-exploited-december-2026 .) Update at the 04:00 SGT 18 December check: CISA added CVE-2026-154269 to the KEV catalogue on 17 December 2026, reported at 13:48 EST (02:48 SGT on 18 December), describing a missing-authorisation flaw in the JSON:API component that an unauthenticated remote attacker could use to access restricted information, with ransomware use listed as Unknown in KEV reporting. The same KEV update added the Barracuda Email Security Gateway flaw CVE-2026-151754 already on the wire. PoC repositories reported on 17 December remain unverified and are not linked. (ForeThreat update, 17 December 2026 19:06 UTC, https://forethreat.com/news/drupal-core-jsonapi-cve-2026-154269-sa-core-2026-020-information-disclosure-exploited/ .)",
       "severity": "high",
-      "source_name": "Jiji via Yahoo Finance, 17 December 2026, translated from Japanese",
-      "source_url": "https://finance.yahoo.co.jp/news/detail/b79bc936af5b89132c6087ef9af6a5da1d0e662d",
-      "status": "confirmed by SBI Neobanking Systems announcement and Ehime Bank and Miyazaki Bank disclosures reported 17 December 2026, translated from Japanese; affected counts undisclosed; no fund outflow confirmed",
-      "summary": "Miyazaki Bank is a second confirmed victim of the SBI Neobanking Systems banking-app breach; the platform serves 13 financial institutions, vulnerable-program fixes have been under way since October, and institutions not yet patched were hit, with no fund outflow confirmed.",
-      "timestamp_sgt": "2026-12-17T18:00:00+08:00",
+      "source_name": "ForeThreat, 17 December 2026, reporting CISA KEV addition; Drupal SA-CORE-2026-020",
+      "source_url": "https://forethreat.com/news/drupal-core-jsonapi-cve-2026-154269-sa-core-2026-020-information-disclosure-exploited/",
+      "status": "active exploitation confirmed by Drupal security team and CISA KEV addition on 17 December 2026; ransomware use Unknown in KEV reporting; public PoC reported, unverified and not linked",
+      "summary": "CISA added Drupal core JSON:API flaw CVE-2026-154269 to its Known Exploited Vulnerabilities catalogue on 17 December 2026; the unauthenticated flaw exposes restricted data on sites with JSON:API installed and a public proof of concept is reported but unverified.",
+      "timestamp_sgt": "2026-12-18T02:48:00+08:00",
+      "type": "New KEV entry, active exploitation",
+      "unknown": "Attack start date, scale and victims; what data has been taken; indicators of compromise; whether a public PoC exists beyond the exploitation Drupal reports; CISA KEV status after 16 December."
+    },
+    {
+      "bfsi_impact": "A large private-markets manager has confirmed a major incident and taken its investor platform offline. If the claimed investor contacts, KYC files and fund commitments are genuine, institutional investors face impersonation and fraud risk, which Ardian itself is warning about; the data-theft scale is not confirmed.",
+      "headline": "Ardian confirms major cybersecurity incident, Trustview investor platform unavailable; WhiteArmor 581 GB claim unconfirmed (translated from French)",
+      "id": "breaking-ardian-confirmed-incident-20261217",
+      "known": "Ardian, the Paris private-markets manager that manages or advises about US$200 billion on Reuters' figure, confirmed on 17 December 2026 a major cybersecurity incident involving some of its internal systems, French reporting translated from French shows, with an update at 13:19 CET (20:19 SGT) and Reuters reporting its statement at 14:43 UTC (22:43 SGT). Ardian said immediate steps were taken, it is in contact with the relevant authorities, its Trustview investor platform is unavailable until further notice, and it warned against fraudulent messages impersonating Ardian. This follows the WhiteArmor leak-site claim already on the wire, in which the group alleges 581 GB taken from Microsoft Dynamics 365 investor-relationship and CRM systems across 13 environments, including 135,934 investor contact records, 232,518 emails, KYC files, fund commitments and co-investment and due-diligence documents, demanding US$10 million in bitcoin with publication threatened on 5 January 2027. Ardian has not confirmed the volume or contents claimed, and samples reported sent to FrenchBreaches on 17 December have not been independently verified. (FrenchBreaches, 17 December 2026, translated from French, https://frenchbreaches.com/alertes/ardian-cyberattaque-fuite-donnees-investisseurs-mxql73wpjrqwcvic9d ; Reuters, 17 December 2026, https://www.reuters.com/technology/french-investment-manager-ardian-hit-by-major-cybersecurity-incident-2026-12-17/ .)",
+      "severity": "high",
+      "source_name": "FrenchBreaches, 17 December 2026, translated from French; Reuters, 17 December 2026",
+      "source_url": "https://www.reuters.com/technology/french-investment-manager-ardian-hit-by-major-cybersecurity-incident-2026-12-17/",
+      "status": "incident confirmed by Ardian statement reported 17 December 2026; WhiteArmor data-theft volume, contents and ransom demand unconfirmed by Ardian",
+      "summary": "Ardian confirmed on 17 December 2026 a major cybersecurity incident affecting some internal systems, with its Trustview investor platform unavailable and an impersonation warning issued; WhiteArmor's claim of 581 GB of investor and KYC data remains unconfirmed.",
+      "timestamp_sgt": "2026-12-17T20:19:00+08:00",
+      "type": "Named BFSI victim, confirmed major incident, extortion claim unconfirmed",
+      "unknown": "Intrusion date and vector; whether encryption occurred; what data was actually taken; which investors are affected; regulatory notifications."
+    },
+    {
+      "bfsi_impact": "The incident is a multi-bank vendor breach across five regional banks on a shared white-label banking-app platform serving 13 institutions, where fixes to a vulnerable program begun in October were incomplete at the five affected banks. Access tokens with transfer-recipient details and transaction memos raise account-takeover and phishing risk beyond simple personal data, even though no fund outflow is confirmed.",
+      "headline": "SBI Neobanking Systems breach affects five regional banks — Ehime, Miyazaki, Yamaguchi, Momiji and Kitakyushu; fixes incomplete since October (translated from Japanese)",
+      "id": "breaking-miyazaki-bank-sbi-neobanking-20261217",
+      "known": "Update to the Ehime Bank item earlier today: Jiji reported at 19:00 JST (18:00 SGT) on 17 December 2026, translated from Japanese, that SBI Neobanking Systems announced unauthorised access to its banking-app system for financial institutions, detected on 16 December, with a third party confirmed to have improperly obtained data including names, email addresses and account numbers, and no external outflow of funds confirmed. Ehime Bank and Miyazaki Bank have both publicly confirmed customer-information leaks and suspended app use; as of the evening of 17 December they were the two institutions publicly confirmed. The app is provided to 13 financial institutions; SBI said fixes to a vulnerable program have been under way since October and some institutions whose patching was not in time were affected. For Miyazaki Bank, Japanese reporting translated from Japanese lists leaked fields as name, date of birth, phone number, email address, customer number, account number and access tokens, with tokens invalidated; its Miyagin App has about 300,000 users, which is the user base, not an affected count, and per-bank affected counts remain undisclosed. (Jiji via Yahoo Finance, 17 December 2026, translated from Japanese, https://finance.yahoo.co.jp/news/detail/b79bc936af5b89132c6087ef9af6a5da1d0e662d ; FNN, 17 December 2026, https://www.fnn.jp/articles/-/1173631 .) Update at the 00:00 SGT 18 December check: Nikkei reported at 20:43 JST on 17 December (19:43 SGT), translated from Japanese, that the five institutions where fixing was incomplete are Ehime Bank, Miyazaki Bank, Yamaguchi Bank, Momiji Bank and Kitakyushu Bank, the latter three under Yamaguchi Financial Group, and that each announced leakage on 17 December and stopped app provision; Kyodo corroborated the Yamaguchi-group disclosure at 21:44 JST (20:44 SGT). Leaked or possibly leaked fields across the five include names, gender, dates of birth, email addresses, account numbers, transfer recipients' bank, branch, account number and amounts, transaction memos and access tokens. Affected counts remain undisclosed and no restart time was reported. (Nikkei, 17 December 2026, translated from Japanese, https://www.nikkei.com/article/DGXZQOUB17A7N0X11C26A2000000/ ; Kyodo via OANDA, 17 December 2026, translated from Japanese, https://www.oanda.jp/lab-education/market_news/kn_2026121701002201/ .)",
+      "severity": "high",
+      "source_name": "Nikkei, 17 December 2026, translated from Japanese",
+      "source_url": "https://www.nikkei.com/article/DGXZQOUB17A7N0X11C26A2000000/",
+      "status": "confirmed by SBI Neobanking Systems and five bank announcements reported 17 December 2026, translated from Japanese; affected counts undisclosed; no fund outflow confirmed",
+      "summary": "The SBI Neobanking Systems banking-app breach affects five of the 13 institutions it serves — Ehime, Miyazaki, Yamaguchi, Momiji and Kitakyushu banks — where vulnerable-program fixes begun in October were incomplete, with access tokens and transfer-recipient details among the data leaked and no fund outflow confirmed.",
+      "timestamp_sgt": "2026-12-17T19:43:00+08:00",
       "type": "Named BFSI victims, banking-app vendor breach update",
-      "unknown": "Affected counts at Miyazaki, Ehime and any other of the 13 institutions; the vulnerability and whether it has a CVE; actor identity; whether access tokens were used before invalidation; restart dates."
+      "unknown": "Affected counts at each of the five banks; whether the other eight institutions had any access; the vulnerability and whether it has a CVE; actor identity; whether access tokens were used before invalidation; restart dates."
     },
     {
       "bfsi_impact": "A named Japanese bank has confirmed account numbers with names and addresses leaked through its own website, which enables targeted phishing and impersonation despite the small count and no passwords or card numbers being involved. It is a separate incident from the SBI Neobanking Systems vendor breach disclosed the same day; no link is stated.",
@@ -27,6 +55,20 @@
       "timestamp_sgt": "2026-12-17T17:39:00+08:00",
       "type": "Named BFSI victim, bank website breach",
       "unknown": "Entry vector and vulnerability; actor identity; exact access dates beyond detection on 15 December; whether the affected count will rise; any misuse."
+    },
+    {
+      "bfsi_impact": "Card numbers and expiry dates with names, addresses and phone numbers, including children's cards, create phishing and card-fraud risk even without CVVs or PINs. The unnamed processor means other firms cannot tell from this disclosure whether the same supplier sits behind their own cards.",
+      "headline": "HyperJar confirms processor breach exposing adult and children's card numbers and expiry dates; count undisclosed (late catch)",
+      "id": "breaking-hyperjar-processor-20261217",
+      "known": "Late catch: HyperJar, the UK prepaid card provider offering cards for under-16s linked to a parent's account, confirmed a breach at its unnamed third-party card processor, reported on 17 December 2026 at 09:30 UTC (17:30 SGT). The processor told HyperJar on 12 December that an unauthorised party had accessed customer data; HyperJar paused card payments and transfers, then emailed all customers on 14 December, notifying parents whose children's data was accessed. Exposed fields are names, home and email addresses, phone numbers, and card numbers and expiry dates for some adults and children. HyperJar says CVVs, PINs, passcodes, balances, transactions and children's dates of birth were not accessed, its own systems were not breached, and it found no evidence of account access or fraudulent payments. The affected count and the processor's identity are undisclosed. Transfers, chip-and-PIN and in-store Apple Pay and Google Pay have been re-enabled. (HyperJar customer notice, 14 December 2026, https://community.hyperjar.com/hc/en-us/articles/58563246763667-Am-I-affected .)",
+      "severity": "high",
+      "source_name": "HyperJar customer notice, 14 December 2026, reported 17 December 2026",
+      "source_url": "https://community.hyperjar.com/hc/en-us/articles/58563246763667-Am-I-affected",
+      "status": "confirmed by HyperJar customer notice of 14 December 2026; affected count and processor identity undisclosed",
+      "summary": "HyperJar confirmed a breach at its unnamed card processor exposing names, contact details, card numbers and expiry dates for some adults and children, with no CVVs or PINs accessed and the affected count undisclosed.",
+      "timestamp_sgt": "2026-12-17T17:30:00+08:00",
+      "type": "Named BFSI victim, confirmed third-party processor breach (late catch)",
+      "unknown": "Affected count; processor identity; intrusion date and vector; whether data has been misused."
     },
     {
       "bfsi_impact": "A named Australian payments and card firm has disclosed a potential breach at a third-party provider, a further shared-provider case for card programmes. Contact details and card tokens only, with tokens replaced and no card numbers, PINs, passwords or identity documents stated, limit direct card fraud risk but leave targeted-phishing risk.",
@@ -57,6 +99,20 @@
       "unknown": "Actor identity; how the abnormal system calls bypassed login controls; number of individual customers affected; whether any data has been misused; masking pattern and encryption method; regulator findings."
     },
     {
+      "bfsi_impact": "A named wealth and asset-management group has confirmed client personal information was accessed through its client-facing digital services. The subset is described as limited and no fraudulent transactions were completed, but the targeted-access pattern against a client portal is the relevant read-across for BFSI digital channels.",
+      "headline": "PSG Financial Services confirms limited subset of client personal information accessed; websites restored, no fraudulent transactions (late catch)",
+      "id": "breaking-psg-financial-services-20261217",
+      "known": "Late catch from earlier on 17 December 2026: PSG Financial Services, the South African wealth, asset-management and insurance group, said in a shareholder update at 08:00 SAST (14:00 SGT) on 17 December that its websites and digital services, taken offline on 15 December after unusual activity, had been restored after testing with cybersecurity partners and insurers. The incident involved attempts to gain unauthorised access to client information through client-facing digital services, escalating to a targeted initiative; the method was identified and restricted but not disclosed. PSG confirmed certain personal information relating to a limited subset of local investment platform clients was accessed, affected clients are being notified in writing, client assets are protected and no fraudulent transaction was executed or completed. The Information Regulator, the Financial Sector Conduct Authority and the Prudential Authority were informed. A secondary report puts the affected count at 34 customers; that figure is not in PSG's statement and is unconfirmed. (PSG Financial Services, 17 December 2026, https://www.psg.co.za/investor-relations/sens-and-share-data/570127 ; TechCentral, 17 December 2026, https://techcentral.co.za/psg-back-online-client-data-accessed/289692/ .)",
+      "severity": "high",
+      "source_name": "PSG Financial Services shareholder update, 17 December 2026",
+      "source_url": "https://www.psg.co.za/investor-relations/sens-and-share-data/570127",
+      "status": "confirmed by PSG statement on 17 December 2026; affected count and data categories undisclosed in primary statement; no fraudulent transactions",
+      "summary": "PSG Financial Services confirmed on 17 December 2026 that personal information of a limited subset of investment-platform clients was accessed in a targeted incident; services are restored and no fraudulent transactions were completed.",
+      "timestamp_sgt": "2026-12-17T14:00:00+08:00",
+      "type": "Named BFSI victim, confirmed client-data access (late catch)",
+      "unknown": "Number of clients affected; data categories; access period and method; actor identity; whether data was published or sold."
+    },
+    {
       "bfsi_impact": "Woori is the fourth of South Korea's major commercial banks with a confirmed hack-related data leak in three months, after KB Kookmin, Shinhan and Hana, and the pattern is auxiliary or externally facing systems rather than core banking. Employee and applicant contact and ID data enable targeted phishing, while SC Bank Korea's exposed internet-banking user numbers and account numbers enable fraud attempts despite no confirmed misuse.",
       "headline": "Woori Bank and SC Bank Korea confirm separate breaches; 14,175 Woori records and 236 SC customer account records exposed (translated from Korean)",
       "id": "breaking-woori-sc-bank-korea-20261217",
@@ -83,6 +139,20 @@
       "timestamp_sgt": "2026-12-17T10:52:00+08:00",
       "type": "Named BFSI victim, banking-app vendor breach",
       "unknown": "Number of affected customers and records; intrusion date and vector at the vendor; whether other banks using SBI Neobanking Systems are affected; whether access tokens were used; any unauthorised transfers; restart date."
+    },
+    {
+      "bfsi_impact": "Email security gateways sit in front of BFSI mail flow. Root access with persistent files and log removal risks mail and credential interception and undermines appliance-log forensics; internet-reachable web interfaces and end-of-patch 9.1.x estates are the priority.",
+      "headline": "Barracuda Email Security Gateway flaw CVE-2026-151754 exploited for root access, persistence and log removal; patch BNSF-40690 (late catch)",
+      "id": "breaking-barracuda-esg-cve-2026-151754-20261217",
+      "known": "Late catch: Barracuda and Mandiant published advisories on 16 December 2026 for CVE-2026-151754, a CVSS 9.2 unauthenticated operating-system command injection in the Email Security Gateway web interface's mail-log component, with the Mandiant disclosure committed at 19:23 UTC on 16 December (03:23 SGT on 17 December). Barracuda says it identified exploitation activity affecting a limited number of ESG appliances, in which the attacker obtained root access, installed persistent malicious files and removed log entries. All firmware before 9.4.0.033 is affected: patch BNSF-40690 covers 9.4.x, 9.3.x and 9.2.x and is auto-pushed only where automatic patching is enabled, so the patch itself, not just the version, must be checked; 9.1.x and earlier will receive no patch and must upgrade to 9.4.0.033. The patch does not remove files or configuration changes an attacker may already have made. The flaw is separate from the November ESG flaws and those patches do not fix it. No public proof of concept is reported, and the CVE was not in the CISA KEV catalogue (2026.12.16) as of 17 December reporting; a CISA assessment in the CVE record listing exploitation as none does not override Barracuda's own exploitation statement. (Barracuda, 16 December 2026, https://trust.barracuda.com/security/cve-2026-151754 ; Mandiant MNDT-2026-0059, 16 December 2026, https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0059.md .) Update at the 04:00 SGT 18 December check: CISA added CVE-2026-151754 to the KEV catalogue on 17 December 2026, in the same update as the Drupal JSON:API flaw, confirming exploitation in the wild.",
+      "severity": "high",
+      "source_name": "Barracuda security advisory, 16 December 2026",
+      "source_url": "https://trust.barracuda.com/security/cve-2026-151754",
+      "status": "exploitation confirmed by Barracuda on a limited number of appliances; not in CISA KEV as of 17 December 2026; no public proof of concept reported",
+      "summary": "Barracuda confirmed exploitation of CVE-2026-151754, a CVSS 9.2 unauthenticated command injection in its Email Security Gateway, giving root access, persistence and log removal on a limited number of appliances; patch BNSF-40690 or firmware 9.4.0.033 fixes it.",
+      "timestamp_sgt": "2026-12-17T03:23:00+08:00",
+      "type": "Active exploitation, email security gateway (late catch)",
+      "unknown": "When attacks began; how many appliances or customers are affected; actor identity; whether email or credentials were accessed; any BFSI victim."
     },
     {
       "bfsi_impact": "An open-banking aggregator holding balances and transactions across banks gives attackers material for credible fake-adviser fraud against customers of many institutions, even though credentials and funds movement were said not to be affected.",
@@ -2299,6 +2369,76 @@
   ],
   "entries": [
     {
+      "bfsi_impact": "Hypothetical only: taxpayer and invoice data, if genuinely held, could aid fraud against businesses and their banks. No confirmed impact, and the listing's credibility is weak.",
+      "headline": "Bavacai lists India's Goods and Services Tax Network (GSTN); claim unverified, group credibility weak",
+      "id": "entry-gstn-bavacai-20261218",
+      "known": "A Bavacai leak-site listing titled Goods And Services Network Gstn was first observed by RansomLook at about 17:10 to 18:10 UTC on 17 December 2026 (01:10 to 02:10 SGT on 18 December; tracker times conflict by about an hour). GSTN is the IT backbone for India's goods and services tax, handling taxpayer and invoice data. No source checked confirms any incident, data, volume or deadline, and the same Bavacai batch contains dozens of gibberish titles alongside named firms, so the listing alone is weak evidence. Listing date is not an attack date. (RansomLook recent listings, https://www.ransomlook.io/recent?window=30 .)",
+      "severity": "watch",
+      "source_name": "RansomLook listing record, 18 December 2026 SGT",
+      "source_url": "https://www.ransomlook.io/recent?window=30",
+      "status": "reported / unconfirmed leak-site claim, low confidence; no GSTN or regulator confirmation found",
+      "summary": "Bavacai listed a title naming India's Goods and Services Tax Network on 18 December 2026 SGT with no detail; the claim is unverified and the group's batch includes many gibberish titles.",
+      "timestamp_sgt": "2026-12-18T01:10:00+08:00",
+      "type": "Ransomware leak-site claim, tax infrastructure with possible BFSI angle",
+      "unknown": "Whether the title refers to GSTN India; whether any system was accessed or data taken; any demand or deadline."
+    },
+    {
+      "bfsi_impact": "If genuine, an Italian direct insurer's customer and policy data could be exposed to extortion and fraud. The claim is unverified, with no data volume or sample detail in the sources checked, so it is a watch item, not an established breach.",
+      "headline": "n0n lists Italian direct insurer Prima Assicurazioni; claim unverified, no data detail stated (late catch)",
+      "id": "entry-prima-assicurazioni-n0n-20261217",
+      "known": "Late catch from the 20:00 to 00:00 SGT band: the n0n extortion group listed Prima Assicurazioni, described by the group as a direct insurer in Italy, with ransomware.live recording discovery at 15:56 UTC on 17 December 2026 (23:56 SGT); RansomLook first observed it at 17:15 UTC (01:15 SGT on 18 December), a tracker timing conflict consistent with crawl lag. Trackers record it as a claimed financial-services listing on 17 December. No victim or regulator confirmation, data volume, sample detail or deadline was found in the sources checked. A tracker field reading leaked 1970-01-06 is a placeholder artefact and is not a leak date or a leak flip. (ransomware.live, 17 December 2026, https://www.ransomware.live/id/UHJpbWEgQXNzaWN1cmF6aW9uaUBOMG4 ; HackRadar financial services, https://hackradar.eu/en/sector/financial-services/ .)",
+      "severity": "watch",
+      "source_name": "ransomware.live listing, 17 December 2026",
+      "source_url": "https://www.ransomware.live/id/UHJpbWEgQXNzaWN1cmF6aW9uaUBOMG4",
+      "status": "reported / unconfirmed leak-site claim; no Prima Assicurazioni or regulator confirmation found",
+      "summary": "n0n listed Italian direct insurer Prima Assicurazioni on 17 December 2026 with no data detail stated; the claim is unverified.",
+      "timestamp_sgt": "2026-12-17T23:56:00+08:00",
+      "type": "Ransomware leak-site claim, insurance (late catch)",
+      "unknown": "Whether any system was accessed or data taken; what data, if any, is held; any ransom demand or deadline."
+    },
+    {
+      "bfsi_impact": "Relevant where BFSI or vendor PHP estates run mod_php, legacy-charset locales such as GBK, Big5 or Shift_JIS, gb18030 MySQL connections, or the OPcache JIT. Default PHP-FPM UTF-8 estates are much less exposed, so this is inventory by configuration rather than a blanket emergency.",
+      "headline": "PHP security releases fix 15 flaws including five critical; no exploitation or public PoC reported",
+      "id": "entry-php-security-release-20261217",
+      "known": "PHP released security updates for all supported branches on 17 December 2026 in its pre-announced 14:00 to 14:30 UTC window (22:00 to 22:30 SGT): 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1, fixing 15 vulnerabilities, five rated critical at CVSS 4.0 9.2 to 9.3. The critical flaws are CVE-2026-151070, a MySQL native-driver gb18030 escaping bypass leading to SQL injection, including through PDO emulated prepared statements; CVE-2026-151113, a mod_php use-after-free during Apache internal redirects; CVE-2026-150630, mod_php memory corruption after an aborted virtual() or SSI include; CVE-2026-128988, a shell-escaping bypass with legacy multibyte charsets leading to command injection; and CVE-2026-150691, OPcache JIT memory corruption. PHP says the critical flaws require non-default configuration or uncommon setups, and PHP-FPM and PHP-CGI are not affected by the two mod_php flaws. No in-the-wild exploitation and no public proof of concept were reported in sources checked on 17 December, and none of the CVEs was in the CISA KEV catalogue; the advisories describe command execution demonstrated in test conditions for the mod_php flaws. PHP 8.2 security support ends on 31 December 2026. (PHP, 17 December 2026, https://www.php.net/archive/2026.php ; Dynatrace, 17 December 2026, https://www.dynatrace.com/news/security-alert/critical-vulnerabilities-in-php-cve-2026-151113-cve-2026-151070-and-others/ .)",
+      "severity": "watch",
+      "source_name": "PHP, 17 December 2026",
+      "source_url": "https://www.php.net/archive/2026.php",
+      "status": "confirmed security release on 17 December 2026; no exploitation or public proof of concept reported; not in CISA KEV",
+      "summary": "PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1 fix 15 flaws including five critical rated 9.2 to 9.3, each needing a specific setup such as mod_php, legacy charsets, gb18030 MySQL or the JIT; no exploitation is reported.",
+      "timestamp_sgt": "2026-12-17T22:00:00+08:00",
+      "type": "Critical vulnerabilities, web platform",
+      "unknown": "Any exploitation after release; distribution and container rebuild timing."
+    },
+    {
+      "bfsi_impact": "A named Indian stockbroker and wealth firm has been listed with no data detail stated, as one of about 80 entries posted in a bulk batch, most with coded titles. It is a watch item only unless the firm or a regulator confirms, or verifiable client data is released.",
+      "headline": "Medusalocker claims Zebu Share and Wealth Managements, Indian stockbroker; no data detail stated, claim unverified",
+      "id": "entry-zebu-medusalocker-20261217",
+      "known": "A leak site listed Zebu Share and Wealth Managements, a Chennai-based SEBI-registered stockbroker and wealth firm, discovered by ransomware.live on 17 December 2026 at 12:10 UTC (20:10 SGT). Trackers label the group Medusalocker, while RansomLook and Ransomnews label the same batch Bavacai, reported as a MedusaLocker-family variant, so both names are carried for one listing. No data type, volume, record count, sample, deadline or ransom amount is stated; the listing says data is being prepared for publication and has not been released. Zebu was one of about 80 entries posted in about 84 seconds, 57 of them seven-letter coded titles, a bulk pattern that warrants extra caution. No Zebu statement, SEBI or exchange notice, or press confirmation was found. A leak-site listing is the group's claim only. (QPulse summary of ransomware.live listing, 17 December 2026, https://qpulse.quasarcybertech.com/news/11070/medusalocker-ransomware-group-claims-attack-on-zebu-share-and-wealth-managements .)",
+      "severity": "watch",
+      "source_name": "QPulse summary of ransomware.live listing, 17 December 2026",
+      "source_url": "https://qpulse.quasarcybertech.com/news/11070/medusalocker-ransomware-group-claims-attack-on-zebu-share-and-wealth-managements",
+      "status": "reported / unconfirmed leak-site claim; no company or regulator confirmation; group labelled Medusalocker or Bavacai by trackers",
+      "summary": "A Medusalocker-labelled leak site, also tracked as Bavacai, named Indian stockbroker Zebu Share and Wealth Managements on 17 December 2026 with no data detail stated; the claim is unverified.",
+      "timestamp_sgt": "2026-12-17T20:10:00+08:00",
+      "type": "Ransomware leak-site claim, stockbroker and wealth management",
+      "unknown": "Whether any system was accessed or data taken; what data, if any, is held; any ransom demand or deadline."
+    },
+    {
+      "bfsi_impact": "Supervisory escalation after all four major South Korean commercial banks confirmed breaches in the current wave. Whether the meeting produces new measures or sanctions is the point to watch, alongside any further intrusion signs at the five groups.",
+      "headline": "South Korea FSC to summon five financial groups on 22 December over bank hack wave (late catch, translated from Korean)",
+      "id": "entry-korea-fsc-summon-20261217",
+      "known": "Late catch from earlier on 17 December 2026: South Korea's Financial Services Commission will hold a closed-door meeting on 22 December at Government Complex Seoul with five financial holding groups, KB, Shinhan, Hana, Woori and NH Nonghyup, and their affiliated banks, Korean reporting translated from Korean shows, reported at 19:57 KST (18:57 SGT) on 17 December. The meeting is to check for additional intrusion signs, hear difficulties in the field, review security measures and supplement countermeasures if needed, following the Woori Bank and SC Bank Korea breaches already on the wire and a wave in which ten banks have reported leaks on Korean reporting. No FSC primary release was located, so this rests on multiple Korean outlets citing financial authorities and industry sources. (Herald Business, 17 December 2026, translated from Korean, https://biz.heraldcorp.com/article/10973252 ; News1 via Naver, 17 December 2026, translated from Korean, https://n.news.naver.com/article/421/0009351838 .)",
+      "severity": "watch",
+      "source_name": "Herald Business, 17 December 2026, translated from Korean",
+      "source_url": "https://biz.heraldcorp.com/article/10973252",
+      "status": "reported by multiple Korean outlets on 17 December 2026, translated from Korean; no FSC primary release located",
+      "summary": "South Korea's Financial Services Commission will summon KB, Shinhan, Hana, Woori and NH Nonghyup groups and their banks on 22 December 2026 to check for further intrusions and review security measures after the bank hack wave.",
+      "timestamp_sgt": "2026-12-17T18:57:00+08:00",
+      "type": "Regulator measure, bank hack wave (late catch)",
+      "unknown": "Whether new measures or sanctions follow; any additional intrusion signs found."
+    },
+    {
       "bfsi_impact": "Retail-investor and crypto fraud risk rather than bank-infrastructure risk: victims are pushed to sideload apps and hand over identity documents, and the iOS variant targets keychain data and more than 150 crypto wallet apps. Relevant to bank scam and fraud teams; no named BFSI victim and detections are limited.",
       "headline": "ESET: GhostBroker and DarkSwordBroker mobile malware spread via fake AuroraEx investment platform; Android root exploits, iOS wallet theft",
       "id": "entry-ghostbroker-darkswordbroker-eset-20261217",
@@ -2367,20 +2507,6 @@
       "timestamp_sgt": "2026-12-17T17:14:00+08:00",
       "type": "Ransomware leak-site claim, financial-services practice",
       "unknown": "Whether any system was accessed or data taken; whether the alleged records are genuine; which clients are involved; any ransom demand."
-    },
-    {
-      "bfsi_impact": "Any BFSI public, marketing or portal site running Drupal with the JSON:API module enabled risks unauthenticated disclosure of restricted content, which can include customer or internal material depending on site configuration. Patching or uninstalling JSON:API is the immediate control; no code execution or data modification is established.",
-      "headline": "Drupal core JSON:API flaw CVE-2026-154269 actively exploited to expose restricted data; no public PoC reported",
-      "id": "entry-drupal-cve-2026-154269-20261217",
-      "known": "The Drupal security team published advisory SA-CORE-2026-020 on 16 December 2026 for CVE-2026-154269, a critical flaw (17 of 25 on Drupal's scale) in the core JSON:API module, stating the issue is being exploited in the wild; The Hacker News reported it on 17 December. Insufficient access checks let an unauthenticated attacker obtain restricted data and values that should not be public; the advisory classifies it as information disclosure, with no ability to change data and no code execution established. Only sites with the JSON:API module installed are affected. Fixed releases are Drupal 12.0.1, 11.5.1 and 11.4.15, plus a one-off 10.6.24 for end-of-life Drupal 10; uninstalling JSON:API is the workaround where patching must wait. Drupal has not said when attacks began, how many sites were hit or what data was taken, and has published no indicators of compromise. The flaw was not in CISA's Known Exploited Vulnerabilities catalogue as of the 16 December batch, and no public proof of concept is reported in the sources read. (The Hacker News, 17 December 2026, http://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html .)",
-      "severity": "watch",
-      "source_name": "The Hacker News, 17 December 2026, reporting Drupal SA-CORE-2026-020 of 16 December 2026",
-      "source_url": "http://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html",
-      "status": "active exploitation confirmed by the Drupal security team; not in CISA KEV as of 16 December 2026; no public PoC reported",
-      "summary": "Drupal's core JSON:API module flaw CVE-2026-154269, rated critical and confirmed exploited in the wild, lets unauthenticated attackers read restricted data on sites with JSON:API installed; fixed releases are available.",
-      "timestamp_sgt": "2026-12-17T15:14:00+08:00",
-      "type": "Actively exploited vulnerability, Drupal core",
-      "unknown": "Attack start date, scale and victims; what data has been taken; indicators of compromise; whether a public PoC exists beyond the exploitation Drupal reports; CISA KEV status after 16 December."
     },
     {
       "bfsi_impact": "If genuine, unmasked ultra-high-net-worth client records, account balances and staff sessions at a fiduciary adviser would enable highly targeted fraud and impersonation. The victim identity is opaque, the group is emerging and nothing is confirmed, so this is a watch item for private-banking and fiduciary teams, not an established breach.",
@@ -2593,6 +2719,20 @@
       "unknown": "Whether any compromise occurred; whether data is already published or held to the deadline; seller and regulator notification."
     },
     {
+      "bfsi_impact": "A local privilege escalation matters most on multi-tenant, CI runner, jump-host and container estates, and as a chain step after any low-privilege foothold. It is not an internet-facing remote flaw by itself and no in-the-wild use is reported.",
+      "headline": "Linux kernel Dirty Wrap CVE-2026-145930: public local-root exploit, no in-the-wild use reported (late catch)",
+      "id": "entry-dirty-wrap-cve-2026-145930-20261217",
+      "known": "Late catch: the Linux kernel kTLS flaw CVE-2026-145930, dubbed Dirty Wrap, was disclosed by the researcher on 16 December 2026 at 12:22 EST (01:22 SGT on 17 December) with a public working exploit. The page-cache write flaw in the kTLS code, present since kernel 4.20 including some backports, lets an unprivileged local user overwrite the cached copy of a setuid binary and gain root, claimed in under a second and tested on default Ubuntu, Debian, RHEL, Fedora, SUSE and Amazon Linux, with SELinux enforcing reportedly not stopping it; it needs the tls module, loadable through a user namespace by default. CVSS is 7.8. Upstream fixes landed on 14 December in 6.1.195, 6.6.165, 6.12.122, 6.18.68, 7.3.9 and mainline 7.4-rc6, with distribution packages partial on 17 December. No in-the-wild exploitation was reported and the CVE was not in the CISA KEV catalogue (2026.12.16). The genuine public proof of concept is the researcher's own write-up. (AlmaLinux, 17 December 2026, https://almalinux.org/blog/2026-12-17-dirtywrap-cve-2026-145930/ ; researcher write-up and proof of concept, https://agus.red/DirtyWrap .)",
+      "severity": "watch",
+      "source_name": "AlmaLinux, 17 December 2026",
+      "source_url": "https://almalinux.org/blog/2026-12-17-dirtywrap-cve-2026-145930/",
+      "status": "confirmed vulnerability with public working exploit disclosed 17 December 2026 SGT; no in-the-wild use reported; not in CISA KEV",
+      "summary": "Dirty Wrap, CVE-2026-145930 in the Linux kTLS code, lets an unprivileged local user gain root and has a public working exploit; upstream fixes are out, distribution packages are partial, and no in-the-wild use is reported.",
+      "timestamp_sgt": "2026-12-17T01:22:00+08:00",
+      "type": "Local privilege escalation, public proof of concept (late catch)",
+      "unknown": "Any in-the-wild use; distribution fix completeness; container-escape preconditions by distribution."
+    },
+    {
       "bfsi_impact": "Private-client payment instructions with beneficiary banking fields would support payment-diversion fraud if genuine; the claim is unverified.",
       "headline": "2027 Dataleaks claims Farrer & Co, alleging client-payment instructions with beneficiary banking fields; claim unverified (late catch)",
       "id": "entry-2027dataleaks-farrer-20261217",
@@ -2624,7 +2764,7 @@
       "bfsi_impact": "Investor KYC, contacts and fund commitments would be high-sensitivity BFSI data if genuine, with impersonation risk to limited partners, but nothing is confirmed, keeping this at watch level.",
       "headline": "Whitearmor claims Ardian, alleging 581 GB of CRM and KYC data and demanding US$10 million; claim unverified",
       "id": "entry-whitearmor-ardian-20261217",
-      "known": "Whitearmor listed Ardian, a French private investment house described in the claim as managing about US$160 billion, discovered by Ransomware.live on 16 December 2026 at 19:36 UTC (03:36 SGT 17 December), with an estimated attack date of 16 December. The group claims Ardian full Dynamics 365 CRM, 135,934 investor contacts, 232,518 emails, KYC records, fund commitments, co-investment offers and portfolio-company data across 13 environments, totalling 581 GB, and demands US$10,000,000 in Bitcoin with a deadline of 5 January 2027 18:27 UTC (6 January 02:27 SGT). No Ardian confirmation was found. Whitearmor is a data-extortion group first seen in October 2026 with a history of very large demands and some questioned claims, so all figures are attacker-asserted. A leak-site listing is the group claim only. (Ransomware.live, 16 December 2026, https://www.ransomware.live/id/QXJkaWFuQFdoaXRlYXJtb3I .)",
+      "known": "Whitearmor listed Ardian, a French private investment house described in the claim as managing about US$160 billion, discovered by Ransomware.live on 16 December 2026 at 19:36 UTC (03:36 SGT 17 December), with an estimated attack date of 16 December. The group claims Ardian full Dynamics 365 CRM, 135,934 investor contacts, 232,518 emails, KYC records, fund commitments, co-investment offers and portfolio-company data across 13 environments, totalling 581 GB, and demands US$10,000,000 in Bitcoin with a deadline of 5 January 2027 18:27 UTC (6 January 02:27 SGT). No Ardian confirmation was found. Whitearmor is a data-extortion group first seen in October 2026 with a history of very large demands and some questioned claims, so all figures are attacker-asserted. A leak-site listing is the group claim only. (Ransomware.live, 16 December 2026, https://www.ransomware.live/id/QXJkaWFuQFdoaXRlYXJtb3I .) Update at the 00:00 SGT 18 December check: Ardian confirmed on 17 December a major cybersecurity incident affecting some internal systems, with its Trustview investor platform unavailable, as carried in the breaking item of 17 December 20:19 SGT; Ardian has not confirmed the volume or contents claimed here.",
       "severity": "watch",
       "source_name": "Ransomware.live, 16 December 2026",
       "source_url": "https://www.ransomware.live/id/QXJkaWFuQFdoaXRlYXJtb3I",
@@ -2705,6 +2845,34 @@
       "unknown": "Contents of the two files; which bank or insurer clients, if any, are affected; victim statement."
     },
     {
+      "bfsi_impact": "If genuine, a sale of insurer customer, contract, claims and medical-declaration records at this scale would be a major breach. The claim is unverified and sample entries reportedly match older datasets, so it is a watch item, not an established breach; records are not affected individuals.",
+      "headline": "Actor claims sale of 7.1 million Generali France records; claim unverified, sample matches older datasets",
+      "id": "entry-generali-france-sale-claim-20261217",
+      "known": "An actor claim surfaced on 17 December 2026, exact time not established, offering for exclusive sale a claimed 7,144,612 records described as a Generali France Salesforce CRM dump, including 743,885 insurance leads with email, phone and full postal address, plus contacts, accounts, contracts and claims with names, dates of birth, vehicle details, contract numbers and medical declarations, with a 1,000-record sample advertised and public release promised later. Generali France has not publicly confirmed any breach, and no French regulator or CERT confirmation was found. One tracker notes six visible sample entries had historical matches in older datasets and a historical broker dataset referencing Generali, so authenticity and attribution are not established. (DarknetSearch, 17 December 2026, https://darknetsearch.com/knowledge/news/en/generali-france-data-leak-claim/ ; Hify, 17 December 2026, https://hify.ai/radar/en/actor-claims-sale-of-7-1-million-generali-france-customer .)",
+      "severity": "watch",
+      "source_name": "DarknetSearch, 17 December 2026",
+      "source_url": "https://darknetsearch.com/knowledge/news/en/generali-france-data-leak-claim/",
+      "status": "reported / unconfirmed actor sale claim; no Generali confirmation; sample authenticity disputed",
+      "summary": "An actor claimed on 17 December 2026 to be selling 7,144,612 Generali France records including insurance leads, contracts and claims; the claim is unverified and sample entries reportedly match older datasets.",
+      "timestamp_sgt": "2026-12-17T00:00:00+08:00",
+      "type": "Data-sale claim, insurance",
+      "unknown": "Whether the data exists or came from Generali; provenance, method and timeline; any affected count."
+    },
+    {
+      "bfsi_impact": "Attack volume against the already mass-exploited NemesIIS flaw was still rising a week after patching began. For BFSI IIS and classic ASP.NET estates, patching alone is insufficient: hunt web shells and w3wp child processes and rotate MachineKeys and secrets where exposure was possible. AhnLab figures are its own collection, not global victim counts.",
+      "headline": "AhnLab ASEC: 7,366 NemesIIS web shells collected 9–16 December, 3,551 on 16 December alone (translated from Korean)",
+      "id": "entry-ahnlab-nemesiis-telemetry-20261217",
+      "known": "AhnLab ASEC reported on 17 December 2026, exact publication time not shown, translated from Korean, that it collected 7,366 web-shell files from NemesIIS exploitation between 9 and 16 December, rising from 11 on 9 December to 3,551 on 16 December alone, with 76 per cent collected from 14 December onward. Descendant processes from w3wp.exe to PowerShell rose from 167 before 10 December to 11,232 after, and to cmd from 4,487 to 26,457; AhnLab's headline increase of up to 31 times refers to reg.exe child processes specifically. Its honeypot recorded 3,451 requests from 77 IP addresses between 10 and 16 December, 93.7 per cent scanning and 219 command-execution attempts, with user-agents naming public NemesIIS tools. Cases described include credential and MachineKey theft, cloud, AI and SSH key collection, AdaptixC2 beacon and IIS backdoor module, coinminers and the WinHost campaign, with real-server compromises unnamed. These are AhnLab's own Smart Defense and honeypot figures and should not be merged with ESET, Huntress or Wiz counts. (AhnLab ASEC, 17 December 2026, translated from Korean, https://asec.ahnlab.com/ko/97157/ .)",
+      "severity": "watch",
+      "source_name": "AhnLab ASEC, 17 December 2026, translated from Korean",
+      "source_url": "https://asec.ahnlab.com/ko/97157/",
+      "status": "confirmed vendor telemetry published 17 December 2026, translated from Korean; exact publication time not shown; no named BFSI victim",
+      "summary": "AhnLab ASEC collected 7,366 NemesIIS web shells between 9 and 16 December 2026, with 3,551 on 16 December alone and w3wp-to-PowerShell activity sharply higher after 10 December.",
+      "timestamp_sgt": "2026-12-17T00:00:00+08:00",
+      "type": "Exploitation telemetry, NemesIIS CVE-2026-142748",
+      "unknown": "Geography and sector split of the collection; any BFSI victims; exact publication time."
+    },
+    {
       "bfsi_impact": "Client financial workbooks plus VPN instructions would combine financial exposure with access material if genuine, but the claim is unverified.",
       "headline": "2027 Dataleaks claims Accountor.fi, alleging 8,655 client financial files and VPN instructions; claim unverified (late catch)",
       "id": "entry-2027dataleaks-accountor-20261216",
@@ -2731,6 +2899,20 @@
       "timestamp_sgt": "2026-12-16T20:15:00+08:00",
       "type": "Critical vulnerability, self-managed GitLab (late catch)",
       "unknown": "Whether exploitation emerges; CVSS score; standalone ExifTool exposure in BFSI estates beyond GitLab."
+    },
+    {
+      "bfsi_impact": "No BFSI victim is named, but the control lesson is direct for BFSI GitHub Actions estates: restrict self-hosted runners and never allow them on public repositories, alert on runner registration, scope secrets by environment, narrow OIDC trust, require review of workflow changes and signed commits.",
+      "headline": "SafeDep: ARTEX agent pushed malicious GitHub Actions workflows to copy readable secrets to attacker runner (late catch)",
+      "id": "entry-safedep-artex-github-actions-20261216",
+      "known": "Late catch: SafeDep reported, in a post dated 16 to 17 December 2026 with the exact publication time unconfirmed, that the ARTEX offensive AI agent was used in an attack between 11:57 and 12:08 UTC on 16 December (19:57 to 20:08 SGT) in which six unsigned commits were pushed to the PKU-Alignment/safe-rlhf repository main branch under a past contributor's identity, adding workflows that ran on an attacker self-hosted runner and wrote readable Actions secrets, the GITHUB_TOKEN and an OIDC token to files without printing them to logs; the same workflows were then pushed to Sakura-Path/leiyu under another developer's identity, with that run's outcome unseen. No package or release was published or altered and no BFSI victim is named. SafeDep attributes the activity to ARTEX from the workspace path and runner label and found no flaw in ARTEX itself, the agent having assembled the attack from general tools. A secondary check narrows the impact: the run log reportedly shows the secrets context expanded to a single read-only github_token that expired at job end, suggesting safe-rlhf may have had no reachable Actions secrets, which conflicts with SafeDep's framing that every readable secret reached the attacker's host; both accounts are carried without merging. (SafeDep, December 2026, https://safedep.io/blog/artex-in-the-wild ; Corgea, 17 December 2026, https://corgea.com/research/artex-ai-agent-safe-rlhf-github-actions-secrets-december-2026 .)",
+      "severity": "watch",
+      "source_name": "SafeDep, December 2026",
+      "source_url": "https://safedep.io/blog/artex-in-the-wild",
+      "status": "confirmed research by SafeDep; ARTEX attribution is SafeDep's inference; actual secret values taken disputed; no BFSI victim",
+      "summary": "SafeDep reported that an ARTEX agent pushed malicious GitHub Actions workflows under two developers' identities on 16 December 2026 to copy readable secrets to an attacker self-hosted runner in about ten minutes; whether any real secrets were reachable is disputed.",
+      "timestamp_sgt": "2026-12-16T20:08:00+08:00",
+      "type": "Offensive AI tooling, CI supply-chain attack (late catch)",
+      "unknown": "How pushing-account and runner-registration access was obtained; what secret values, if any, were taken; the second repository's run outcome; operator identity."
     },
     {
       "bfsi_impact": "Immediate breach reporting is now the stated expectation for Hong Kong securities and virtual-asset firms, including vendor-caused incidents, which changes incident-response timelines for BFSI firms licensed there.",
@@ -2918,7 +3100,7 @@
       "bfsi_impact": "Oracle Database is core banking and insurance infrastructure, so a pre-authentication RCE reachable through the Oracle Net listener or XDB HTTP path is a high-priority patch and exposure-review item even without known exploitation; listener reachability, not web exposure alone, decides risk.",
       "headline": "Oracle24Shell CVE-2026-127507: CVSS 9.8 pre-auth Oracle Database RCE patched 15 December; unverified exploit repos claimed, no known exploitation",
       "id": "entry-oracle24shell-cve-2026-127507-20261216",
-      "known": "Tenable's FAQ dated 16 December 2026 (date only) covers Oracle24Shell, CVE-2026-127507, a CVSS 9.8 memory-corruption flaw in how Oracle XML DB reads authentication details before any login check, fixed in Oracle's December 2026 Critical Security Patch Update released 15 December. Xint demonstrated operating-system command execution as the database owner on Oracle Database Free 23.26.3, and affected supported releases are 19.3 to 19.32, 21.3 to 21.24 and 23.4.0 to 23.26.3, fixed in 19.33 and 23.26.4 or later and through the December update for 21c. Xint says it does not know whether the flaw has been used in real attacks and it is not in CISA KEV. A third-party GitHub repository claiming exploit code appeared after the patch and Tenable has not verified it; separate reporting put unverified exploit repositories online by 18:39 SGT on 16 December. No repository is linked because none was verified for author, date and contents in this check. (Tenable, 16 December 2026, https://www.tenable.com/blog/oracle24shell-cve-2026-127507-frequently-asked-questions-about-remote-code-execution .)",
+      "known": "Tenable's FAQ dated 16 December 2026 (date only) covers Oracle24Shell, CVE-2026-127507, a CVSS 9.8 memory-corruption flaw in how Oracle XML DB reads authentication details before any login check, fixed in Oracle's December 2026 Critical Security Patch Update released 15 December. Xint demonstrated operating-system command execution as the database owner on Oracle Database Free 23.26.3, and affected supported releases are 19.3 to 19.32, 21.3 to 21.24 and 23.4.0 to 23.26.3, fixed in 19.33 and 23.26.4 or later and through the December update for 21c. Xint says it does not know whether the flaw has been used in real attacks and it is not in CISA KEV. A third-party GitHub repository claiming exploit code appeared after the patch and Tenable has not verified it; separate reporting put unverified exploit repositories online by 18:39 SGT on 16 December. No repository is linked because none was verified for author, date and contents in this check. (Tenable, 16 December 2026, https://www.tenable.com/blog/oracle24shell-cve-2026-127507-frequently-asked-questions-about-remote-code-execution .) Update at the 04:00 SGT 18 December check: CSA Singapore issued alert AL-2026-183 on 17 December 2026 for this flaw, stating a proof-of-concept exploit is publicly available, with no exploitation reported; affected Oracle Database versions 19.3 to 19.32, 21.3 to 21.24 and 23.4.0 to 23.26.3. The PoC repository has not been verified here and is not linked. (CSA Singapore, 17 December 2026, https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-183/ .)",
       "severity": "watch",
       "source_name": "Tenable, 16 December 2026",
       "source_url": "https://www.tenable.com/blog/oracle24shell-cve-2026-127507-frequently-asked-questions-about-remote-code-execution",
@@ -8305,8 +8487,8 @@
       "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
     }
   ],
-  "last_checked_sgt": "2026-12-17T20:00:00+08:00",
-  "next_check_sgt": "2026-12-18T00:00:00+08:00",
-  "updated_sgt": "2026-12-17T20:00:00+08:00",
+  "last_checked_sgt": "2026-12-18T04:00:00+08:00",
+  "next_check_sgt": "2026-12-18T08:00:00+08:00",
+  "updated_sgt": "2026-12-18T04:00:00+08:00",
   "version": 1
 }
