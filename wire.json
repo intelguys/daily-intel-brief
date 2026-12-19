@@ -1,6 +1,20 @@
 {
   "breaking": [
     {
+      "id": "breaking-seedly-singapore-20261219",
+      "timestamp_sgt": "2026-12-19T15:01:00+08:00",
+      "severity": "high",
+      "type": "Named Singapore BFSI victim, personal-finance platform breach, linked bank/insurer data",
+      "headline": "Seedly confirms breach exposed users' personal data and, for some, linked bank and insurer account details and transaction records; count undisclosed",
+      "summary": "Singapore personal-finance platform Seedly confirmed on 18 December 2026 that unauthorised access discovered on 15 December exposed names, emails and phone numbers, and for some former expense-tracking users linked bank and insurer account details and transaction records; the number affected is undisclosed.",
+      "status": "confirmed by Seedly statement of 18 December 2026 reported by CNA at 15:01 SGT 19 December; CSA Singapore said on 19 December it sent remediation advice; no evidence passwords were accessed",
+      "known": "CNA reported at 15:01 SGT on 19 December 2026 that Seedly head William Seow said in a statement on its website on 18 December that unauthorised access to user data was discovered on 15 December and contained the same day. Personal information accessed included names, email addresses and phone numbers. For some users of the former expense-tracking feature, which allowed linking accounts with banks and insurers and was discontinued on 31 December 2025, additional financial information was accessed: account names, types, balances and currencies; transaction records including dates, amounts and descriptions; and, where included in data Seedly received, account numbers, masked card numbers, expiry dates and account-holder names. Seedly said investigations found no evidence passwords were accessed, it disabled connections with banks and insurers, notified the Personal Data Protection Commission and is working with the relevant banks and insurers. The Straits Times reported CSA Singapore said on 19 December it sent remediation advice to Seedly. CNA noted Seedly had stated in February that expense-tracking data would be permanently and securely deleted after 31 March; why the data remained is unresolved in reporting. (CNA, 19 December 2026, https://www.channelnewsasia.com/singapore/seedly-data-breach-cyberattack-banking-finance-6726886 ; The Straits Times, 19 December 2026, https://www.straitstimes.com/singapore/seedly-hit-by-data-breach-some-users-financial-account-details-personal-information-exposed .)",
+      "unknown": "Number of users affected; attacker and entry method; whether data was exfiltrated or misused; why former expense-tracking data remained after the stated deletion date.",
+      "bfsi_impact": "A Singapore aggregator holding linked bank and insurer account details, balances and transaction records gives scammers material for convincing impersonation of banks, insurers and Seedly itself, quoting real balances and transactions. Relevant banks and insurers are working with Seedly to protect affected users; passwords are said to show no evidence of access.",
+      "source_name": "CNA, 19 December 2026",
+      "source_url": "https://www.channelnewsasia.com/singapore/seedly-data-breach-cyberattack-banking-finance-6726886"
+    },
+    {
       "bfsi_impact": "Identity-verification records at a major crypto exchange are high-value for account-opening and impersonation fraud, and AU10TIX is a shared KYC vendor already linked to Saxo Bank and Booking.com disclosures, so other BFSI users should confirm whether their verification data was in scope. Coinbase says funds, SSNs, bank/payment data and login credentials were not accessed.",
       "headline": "Coinbase confirms AU10TIX KYC-vendor breach hit a small group of customers; vendor cut, no SSNs, bank data or logins accessed",
       "id": "breaking-coinbase-au10tix-20261219",
@@ -2537,6 +2551,20 @@
   ],
   "entries": [
     {
+      "id": "entry-gala-peckshield-update-20261219",
+      "timestamp_sgt": "2026-12-19T12:42:00+08:00",
+      "severity": "watch",
+      "type": "Update, suspected Gala bridge exploit, loss figures conflict",
+      "headline": "Gala bridge exploit update: PeckShield puts total at about US$5.8 million with 2,974 ETH to Tornado Cash; token mint totals still conflict",
+      "summary": "PeckShield reported at 12:42 SGT on 19 December 2026 that the suspected Gala bridge exploit totalled about US$5.8 million, with 2,974 ETH sent to Tornado Cash; mint totals in reporting still conflict and Gala had not explained the cause.",
+      "status": "on-chain observer update to the suspected exploit already on this wire; no Gala confirmation of cause found in reporting checked",
+      "known": "PeckShield reporting at 04:42 UTC on 19 December 2026 (12:42 SGT) put the total at about US$5.8 million, including about US$1.82 million in other tokens and 2,974 ETH (about US$4.63 million) deposited to Tornado Cash. On-chain analyses put unauthorised minting at 3.5 billion GALA, while a circulating figure of 187.88 billion GALA conflicts with those analyses and with the token supply cited in reporting, so the figures are not merged. The bridge was paused; Gala had not explained the cause in sources checked. (OnchainBeat, 19 December 2026, https://onchainbeat.com/news/2026/12/gala-games-bridge-exploit-mints-3-5-billion-gala/ .)",
+      "unknown": "Entry method; realised proceeds; Gala response and recovery; settled mint total.",
+      "bfsi_impact": "Gaming-token bridge rather than bank or exchange custody. Watch level for crypto exposure and fake-recovery phishing; the conflicting mint figures should not be quoted as settled.",
+      "source_name": "OnchainBeat reporting PeckShield, 19 December 2026",
+      "source_url": "https://onchainbeat.com/news/2026/12/gala-games-bridge-exploit-mints-3-5-billion-gala/"
+    },
+    {
       "id": "entry-greeks-live-api-keys-20261219",
       "timestamp_sgt": "2026-12-19T11:52:00+08:00",
       "severity": "watch",
@@ -2605,6 +2633,20 @@
       "bfsi_impact": "Fake-recruitment and developer-targeting tradecraft directly relevant to banks, exchanges and custodians, with a Singapore front-company angle. An attribution update, not a new loss; watch level.",
       "source_name": "Business Standard reporting Bloomberg, 19 December 2026",
       "source_url": "https://www.business-standard.com/markets/cryptocurrency/fake-startup-cita-lab-linked-to-record-6-3-billion-binance-crypto-heist-126121900091_1.html"
+    },
+    {
+      "id": "entry-fitamin-card-numbers-20261219",
+      "timestamp_sgt": "2026-12-19T08:08:00+08:00",
+      "severity": "watch",
+      "type": "Non-BFSI merchant breach, full payment card numbers exposed (late catch)",
+      "headline": "Korea's Fitamin discloses breach exposing full 16-digit payment card numbers of recurring-payment users; count undisclosed (late catch)",
+      "summary": "Korean health platform Fitamin disclosed on 19 December 2026 that a breach exposed full 16-digit payment card numbers and issuers for recurring-payment users; the number affected is undisclosed.",
+      "status": "company disclosure reported 08:08 SGT 19 December 2026 (late catch, pre-window reporting); expiry, CVC and PIN said not leaked",
+      "known": "Reporting published at 00:08 UTC on 19 December 2026 (08:08 SGT) said operator Kick the Hurdle disclosed data was taken between 3 and 8 December, access continued until 14 December and was discovered that evening, and authorities including KISA were notified. Exposed data reportedly included full 16-digit payment card numbers and card issuer for recurring-payment users in readable form, plus IDs, password hashes, names, birth dates and contacts for some users; the company said expiry dates, CVCs, PINs, resident registration numbers and bank account numbers were not leaked, and reissue advice was issued. (NBN TV, 19 December 2026, https://www.nbntv.co.kr/en/news/articleView.html?idxno=4029381 .)",
+      "unknown": "Number affected; whether card data has been misused; entry method.",
+      "bfsi_impact": "A non-BFSI merchant, but full card numbers with issuer names are issuer and card-fraud relevant even without expiry or CVC. Watch level.",
+      "source_name": "NBN TV, 19 December 2026",
+      "source_url": "https://www.nbntv.co.kr/en/news/articleView.html?idxno=4029381"
     },
     {
       "id": "entry-nubank-alleged-120m-records-denied-20261219",
@@ -2745,6 +2787,48 @@
       "bfsi_impact": "A preparedness signal for EU BFSI firms under NIS2 and DORA rather than a sector alert with indicators; watch level.",
       "source_name": "ENISA, 18 December 2026",
       "source_url": "https://www.enisa.europa.eu/news/joint-statement-on-the-increased-level-of-cyber-threat-activities-across-the-union"
+    },
+    {
+      "id": "entry-redsys-ocu-aepd-20261218",
+      "timestamp_sgt": "2026-12-18T12:00:00+08:00",
+      "severity": "watch",
+      "type": "Regulatory escalation, Spanish card processor breach (late catch, translated from Spanish)",
+      "headline": "Spain's OCU asks data-protection agency to investigate Redsys 14-day disclosure delay; card count still disputed (late catch, translated from Spanish)",
+      "summary": "Spain's consumer association OCU asked the AEPD on 18 December 2026 to investigate Redsys's 14-day delay in communicating its card-data breach, already on this wire; the affected-card count remains disputed.",
+      "status": "OCU request reported 18 December 2026, translated from Spanish (late catch); Redsys says no associated fraud identified, card-count dispute unchanged",
+      "known": "EFE reporting carried by Infobae on 18 December 2026, translated from Spanish, said OCU asked the Spanish data-protection agency AEPD to investigate and sanction the 14-day delay in communicating the Redsys incident, which occurred on 30 November and was publicly confirmed on 14 December. Potentially exposed data was manually entered online card data: full card number, expiry and CVV/CVC; in-store chip and contactless, Bizum and stored cards were said to be out of scope. The scope dispute is unchanged and the figures are not added together: about 500,000 cards on Redsys's account against 2 to 3 million in banking sources. (Infobae carrying EFE, 18 December 2026, translated from Spanish, https://www.infobae.com/espana/agencias/2026/12/18/la-ocu-pide-a-proteccion-de-datos-investigar-a-redsys-por-el-retraso-en-avisar-del-ataque/?outputType=amp-type .)",
+      "unknown": "Final affected-card count; whether the AEPD will sanction; any confirmed fraud; entry vector and actor.",
+      "bfsi_impact": "Disclosure-delay scrutiny on Spain's main card processor raises notification and replacement expectations for issuing banks, on top of card-not-present fraud risk from exposed number, expiry and CVV data.",
+      "source_name": "Infobae carrying EFE, 18 December 2026, translated from Spanish",
+      "source_url": "https://www.infobae.com/espana/agencias/2026/12/18/la-ocu-pide-a-proteccion-de-datos-investigar-a-redsys-por-el-retraso-en-avisar-del-ataque/?outputType=amp-type"
+    },
+    {
+      "id": "entry-vmware-vmsa-2026-0012-20261218",
+      "timestamp_sgt": "2026-12-18T12:00:00+08:00",
+      "severity": "watch",
+      "type": "Critical virtualisation flaws, VM escape, no exploitation reported (late catch)",
+      "headline": "Broadcom VMware advisory VMSA-2026-0012 covers 13 flaws including 9.3 VM escape; no exploitation reported (late catch)",
+      "summary": "Broadcom issued VMware advisory VMSA-2026-0012 on 17 December 2026, updated 18 December, covering 13 flaws including CVSS 9.3 guest-to-host escapes; no exploitation has been reported.",
+      "status": "vendor-confirmed vulnerabilities, privately reported; no exploitation reported by Broadcom or secondary reporting checked; no public proof of concept verified",
+      "known": "VMSA-2026-0012, issued 17 December 2026 and updated 18 December, covers ESX, vCenter, Workstation, Fusion and Remote Console flaws, including three critical CVSS 9.3 guest-to-host issues: CVE-2026-149556 in SVGA, requiring local admin in the virtual machine with 3D acceleration, and CVE-2026-149557 and CVE-2026-149558 in Workstation and Fusion. There are no workarounds; disabling 3D acceleration reduces CVE-2026-149556 exposure, ESX fixes share builds with VMSA-2026-0011 and vCenter needs a new patch. (Broadcom support advisory, December 2026, https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937 ; The Hacker News, 19 December 2026, https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html .)",
+      "unknown": "Whether any flaw is exploited or has a public proof of concept; BFSI estate exposure.",
+      "bfsi_impact": "VMware runs core BFSI virtualisation; a guest-to-host escape turns a compromised guest admin account into host compromise. Patch priority despite no reported exploitation; watch level.",
+      "source_name": "Broadcom VMSA-2026-0012, December 2026",
+      "source_url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937"
+    },
+    {
+      "id": "entry-drift-v1-refund-vault-20261217",
+      "timestamp_sgt": "2026-12-18T03:50:00+08:00",
+      "severity": "watch",
+      "type": "DeFi legacy refund vault drain, on-chain analysed (late catch)",
+      "headline": "Drift v1 legacy refund vault drained of about 540,096 USDC; no Drift statement found (late catch)",
+      "summary": "The legacy Drift v1 refund vault on Solana was drained of about 540,096 USDC on 17 December 2026, disclosed on X and analysed on-chain; no Drift or Velocity statement was found by 19 December.",
+      "status": "reported and on-chain analysed, disclosed on X at 03:50 SGT 18 December 2026 (late catch); not company-confirmed, no repayment plan found",
+      "known": "Analysis published and checked on 19 December 2026 said the Drift v1 refund vault, holding unclaimed refunds from the exchange version closed in May 2022, was emptied on 17 December from about 540,258 USDC to near zero, a loss of about 540,096 USDC, through repeated roughly US$10 claim cycles exploiting account and refund logic, with no key theft or admin access needed on the analyst account. Disclosure was on X at 19:50 UTC on 17 December (03:50 SGT 18 December). Sources dispute whether the program has upgrade authority. (SeedCrypt analysis, 19 December 2026, https://seedcrypt.app/blog/drift-v1-refund-vault-drained-540000-usdc-2022-program .)",
+      "unknown": "Actor; recovery or repayment; official Drift response; whether upgrade authority exists.",
+      "bfsi_impact": "A modest legacy DeFi loss; the relevance is dormant contract and refund-vault risk for crypto firms, not systemic BFSI exposure. Watch level.",
+      "source_name": "SeedCrypt analysis, 19 December 2026",
+      "source_url": "https://seedcrypt.app/blog/drift-v1-refund-vault-drained-540000-usdc-2022-program"
     },
     {
       "bfsi_impact": "Node.js 26 JSON APIs in BFSI digital channels could be crashed, and in narrow conditions remotely code-executed, by attacker-controlled JSON reaching JSON.parse(). Node 22 and 24 are not affected, so exposure turns on the deployed major version.",
@@ -9369,8 +9453,8 @@
       "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
     }
   ],
-  "last_checked_sgt": "2026-12-19T12:00:00+08:00",
-  "next_check_sgt": "2026-12-19T16:00:00+08:00",
-  "updated_sgt": "2026-12-19T12:00:00+08:00",
+  "last_checked_sgt": "2026-12-19T16:00:00+08:00",
+  "next_check_sgt": "2026-12-19T20:00:00+08:00",
+  "updated_sgt": "2026-12-19T16:00:00+08:00",
   "version": 1
 }
