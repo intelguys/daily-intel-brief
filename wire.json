@@ -2663,6 +2663,20 @@
       "source_url": "https://www.ransomware.live/id/QklPTEFCIC8gUEFZRk9SVCArMTAlIHNhbXBsZUBTYW5ndWlz"
     },
     {
+      "id": "entry-bank-of-india-kenya-app-attempt-20261219",
+      "timestamp_sgt": "2026-12-20T00:42:00+08:00",
+      "severity": "watch",
+      "type": "Named bank, bank-confirmed unauthorised-access attempt on overseas mobile app, local core banking suspended as precaution (late catch)",
+      "headline": "Bank of India suspends Kenya mobile app and Kenya Centre core banking after unauthorised-access attempt on third-party cloud (late catch)",
+      "summary": "Bank of India disclosed on 19 December 2026 an unauthorised-access attempt on its Kenya mobile banking app, hosted on third-party cloud infrastructure, and temporarily suspended the app and core banking system operations at its Kenya Centre as a precaution; the bank said domestic operations were not materially affected and did not state whether customer or financial data was compromised.",
+      "status": "confirmed attempt by the bank's regulatory filing of 19 December 2026, reported 22:12 IST 19 December (00:42 SGT 20 December); attempt only on the bank's account, data compromise neither confirmed nor denied; caught late at the 12:00 SGT 20 December check",
+      "known": "Late catch: Bank of India said in a regulatory filing on Saturday 19 December 2026 that an unauthorised-access attempt was detected on its mobile application in Kenya, which is hosted on third-party cloud infrastructure in Kenya and connected to the bank's dedicated and separate IT infrastructure. The app's operation was temporarily suspended and an investigation initiated, and core banking system (CBS) operations at the Kenya Centre were temporarily suspended while the bank assessed the incident and took security measures. The bank said the incident had no material impact on its domestic operations, financial performance or business continuity on the information available, and core business functions continued normally. It did not disclose the nature or extent of the attempted access, whether customer information or financial data was compromised, or a timeline for restoring Kenya services. This is a separate disclosure from the Bank of Maharashtra incident already on this wire; no link between the two has been established and they are not merged here. (NDTV Profit, 19 December 2026, https://www.ndtvprofit.com/business/two-psu-banks-one-day-bank-of-india-reports-cyber-incident-hours-after-bank-of-maharashtra-12488268/amp/1 ; PSU Connect, 19 December 2026, https://www.psuconnect.in/bank-news/bank-of-india-suspends-kenya-mobile-app-after-unauthorized-access-attempt/69733 .)",
+      "unknown": "Whether the attempt succeeded in reaching any system or data; actor and vector; whether customer or financial data was compromised; restoration timeline for Kenya app and CBS services.",
+      "bfsi_impact": "Watch only: an attempt on a segregated, third-party-cloud overseas channel, contained by suspension, with no confirmed compromise or loss. The pattern point is two Indian public-sector banks disclosing incidents on the same day, both involving digital channels outside core domestic systems, which puts third-party cloud hosting of overseas banking apps and the segregation claim under scrutiny.",
+      "source_name": "NDTV Profit reporting Bank of India regulatory filing, 19 December 2026",
+      "source_url": "https://www.ndtvprofit.com/business/two-psu-banks-one-day-bank-of-india-reports-cyber-incident-hours-after-bank-of-maharashtra-12488268/amp/1"
+    },
+    {
       "id": "entry-southwest-recovery-disclosed-20261220",
       "timestamp_sgt": "2026-12-20T00:20:00+08:00",
       "severity": "watch",
@@ -9761,8 +9775,8 @@
       "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
     }
   ],
-  "last_checked_sgt": "2026-12-20T08:00:00+08:00",
-  "next_check_sgt": "2026-12-20T12:00:00+08:00",
-  "updated_sgt": "2026-12-20T08:00:00+08:00",
+  "last_checked_sgt": "2026-12-20T12:00:00+08:00",
+  "next_check_sgt": "2026-12-20T16:00:00+08:00",
+  "updated_sgt": "2026-12-20T12:00:00+08:00",
   "version": 1
 }
