@@ -1,6 +1,20 @@
 {
   "breaking": [
     {
+      "id": "breaking-bangladesh-28-banks-digital-suspension-update-20261221",
+      "timestamp_sgt": "2026-12-21T14:48:00+08:00",
+      "severity": "high",
+      "type": "Material escalation, sector-wide precautionary digital suspension, Bangladesh banking",
+      "headline": "Bangladesh update: at least 25 banks, reported up to 28, suspend or restrict digital services; partial resumption expected in 2-3 days after patching",
+      "summary": "New Age reported at 14:48 SGT on 21 December 2026 that at least 28 banks in Bangladesh have temporarily suspended or restricted mobile and internet banking as a precaution against potential cyberattacks, with ATM and POS transactions kept operational. The Daily Star reported at least 25 banks at 13:16 SGT and another outlet reported 27, so counts conflict and are not added together; this widens the at-least-17-banks position already on this wire. The Business Standard reported banks expect partial resumption within 2-3 days after patching and testing, some with lower limits.",
+      "status": "confirmed suspensions from bank notices reported by multiple Bangladeshi outlets 13:16-14:56 SGT 21 December 2026; bank count conflicting (at least 25, reported up to 28, lists inconsistent); intrusion or losses at most banks not confirmed; no new Bangladesh Bank formal statement found beyond a spokesperson calling the measures precautionary",
+      "known": "Material update to the Bangladesh multi-bank incident already on this wire. New Age listed 28 banks including Sonali, Agrani, Rupali, BDBL, City, UCB, Prime, Dutch-Bangla, BRAC and NRB, said UCB suspended all digital banking and e-commerce until further notice, and said Islami Bank Bangladesh has restored internet banking. The Association of Bankers, Bangladesh chairman was reported at 14:44 SGT saying banks would assess risk and reopen, with no bank-by-bank timetable, and Upay mobile financial services was reportedly suspended. The Business Standard reported more than a dozen banks expect partial resumption in 2-3 days after patching and testing, some with lower transaction limits, and PHP vulnerabilities requiring 40-100 patches were cited by a bank digital chief. No new loss figure was reported in this window; earlier BDBL loss figures of about Tk 9-10 lakh conflict and are kept apart. (New Age, 21 December 2026, https://www.newagebd.net/post/banking/327853/28-banks-suspend-digital-services-amid-cyberattack-fears ; The Daily Star, 21 December 2026, https://www.thedailystar.net/business/news/customers-lose-digital-access-25-banks-curb-services-precaution-4365911 ; The Business Standard, 21 December 2026, https://www.tbsnews.net/economy/banking/banks-expect-resume-limited-digital-services-within-2-3-days-amid-ai-cyberattack .)",
+      "unknown": "Exact number and list of affected banks; whether any bank beyond those already reported suffered intrusion or unauthorised transfers; the vulnerability or actor behind the precautionary suspensions; bank-by-bank restoration times and limits.",
+      "bfsi_impact": "A sector-wide digital outage now spanning at least 25 banks is a payments, remittance and customer-access problem for Bangladesh banking, with impersonation and phishing risk while channels are down. Peers with Bangladesh exposure should expect degraded digital and possibly interbank processing for 2-3 days and watch for a Bangladesh Bank statement or confirmed losses, which would change the assessment.",
+      "source_name": "New Age, The Daily Star and The Business Standard, 21 December 2026",
+      "source_url": "https://www.newagebd.net/post/banking/327853/28-banks-suspend-digital-services-amid-cyberattack-fears"
+    },
+    {
       "id": "breaking-bangladesh-17-banks-digital-suspension-update-20261221",
       "timestamp_sgt": "2026-12-21T03:53:00+08:00",
       "severity": "high",
@@ -2704,6 +2718,62 @@
     }
   ],
   "entries": [
+    {
+      "id": "entry-hong-kong-broker-unauthorised-trades-20261221",
+      "timestamp_sgt": "2026-12-21T15:14:00+08:00",
+      "severity": "watch",
+      "type": "Named Hong Kong broker, trading-system intrusion and unauthorised trades, scale undisclosed (translated from Chinese)",
+      "headline": "Hong Kong broker confirms trading system intruded on 17 December with unauthorised trades in some accounts; electronic trading suspended, count and loss undisclosed (translated from Chinese)",
+      "summary": "Bastille Post reported at 15:14 SGT on 21 December 2026, translated from Chinese, that Hong Kong broker 鴻昇證券 confirmed its trading system was intruded on 17 December, some accounts had unauthorised trades, and it voluntarily suspended business and electronic trading from 18 December, taking phone orders only. The affected account count and any loss were not disclosed; the Securities and Futures Commission said it had contacted the broker.",
+      "status": "confirmed by the broker as reported 15:14 SGT 21 December 2026, translated from Chinese; broker name given in Chinese characters as romanisation is uncertain; scale and loss unconfirmed; market rumours of other unnamed brokers are unconfirmed and not asserted here",
+      "known": "Bastille Post, translated from Chinese, reported the broker confirmed the 17 December intrusion and unauthorised trades in some accounts, suspended electronic trading from 18 December with phone orders only, and had not disclosed how many accounts were affected or any loss. An SFC spokesperson said the regulator had contacted the broker and asked it to review and report suspicious trades. The same report recapped two other local brokers that disclosed data leaks this month. (Bastille Post, 21 December 2026, translated from Chinese, https://www.bastillepost.com/hongkong/article/17439986/ .)",
+      "unknown": "Number of accounts and trades affected; loss amount and whether trades were reversed; entry vector; whether client assets or personal data were taken; restoration of electronic trading.",
+      "bfsi_impact": "Unauthorised trades through a broker trading system are a client-asset and market-integrity risk even at undisclosed scale. Hong Kong brokers should review dormant-account trading alerts and electronic-trading session controls; upgrade if a material loss or account count emerges.",
+      "source_name": "Bastille Post, 21 December 2026 (translated from Chinese)",
+      "source_url": "https://www.bastillepost.com/hongkong/article/17439986/"
+    },
+    {
+      "id": "entry-malaysia-banks-disruptions-bnm-warning-20261221",
+      "timestamp_sgt": "2026-12-21T12:46:00+08:00",
+      "severity": "watch",
+      "type": "Material update, multi-bank digital disruptions, Malaysia, central-bank warning, no attack confirmed",
+      "headline": "Malaysia update: Bank Negara warns some banks digital services may be unavailable as security measures are implemented; Bank Islam down a second day, no cyberattack officially confirmed",
+      "summary": "Bank Negara Malaysia announced at 12:46 SGT on 21 December 2026 that some banks digital services might be temporarily unavailable as additional cybersecurity measures are implemented, and urged vigilance ahead of the national cyber threat level rising to Waspada (Caution) on 24 December. The Vibes reported disruptions at Bank Islam (BIMB Web and Mobile unavailable a second consecutive day), Maybank/MAE, Standard Chartered, RHB Reflex and Alliance Bank, with no cyberattack officially confirmed.",
+      "status": "confirmed disruptions and central-bank warning, 12:46 SGT 21 December 2026; cause per bank and any intrusion unconfirmed; incidents described as technical disruptions or security-related upgrades",
+      "known": "Material update to the Malaysia disruption entries already on this wire. The Vibes reported Bank Islam extended branch hours while BIMB Web and Mobile remained unavailable for a second day, with ATMs and cards stated operational and savings and personal information stated safe; Maybank users reported unavailability, failed QR payments and declined cards while the bank said MAE was functioning on its end and kept a precautionary RM10,000 limit on selected services; Standard Chartered partially restored online banking but SC Mobile remained unavailable apart from Mobile Key; RHB Reflex remained unavailable and Alliance BizSmart and allianceonline were disrupted; Boost Wallet has been suspended since 15 December. No cyberattack targeting the affected institutions has been officially confirmed. (The Vibes, 21 December 2026, https://www.thevibes.com/articles/news/131022/banking-outages-spread-as-cyber-alert-puts-financial-sector-on-guard .)",
+      "unknown": "Cause of each bank disruption; whether any institution was intruded upon; restoration times; whether the precautionary RM10,000 limit changes.",
+      "bfsi_impact": "Multi-bank retail and corporate payments disruption in Malaysia with scam and OTP risk while customers seek alternative channels. Treat as a sector resilience and fraud-risk event, not a confirmed coordinated attack, unless a bank or Bank Negara confirms an intrusion.",
+      "source_name": "The Vibes reporting Bank Negara Malaysia announcement, 21 December 2026",
+      "source_url": "https://www.thevibes.com/articles/news/131022/banking-outages-spread-as-cyber-alert-puts-financial-sector-on-guard"
+    },
+    {
+      "id": "entry-daiwa-securities-fund-wrap-243-accounts-20261221",
+      "timestamp_sgt": "2026-12-21T12:30:00+08:00",
+      "severity": "watch",
+      "type": "Named Japanese securities firm, confirmed unauthorised access and account-data leak, service restored (translated from Japanese)",
+      "headline": "Daiwa Securities discloses unauthorised access to Fund Wrap Online affecting 243 accounts; names, branch codes and account numbers exposed, no passwords or PINs, service restored (translated from Japanese)",
+      "summary": "Nikkei reported at 12:30 SGT on 21 December 2026, translated from Japanese, that Daiwa Securities disclosed unauthorised access to Daiwa Fund Wrap Online affecting 243 accounts, exposing names, branch codes, account numbers, representative names and renewal dates, with no passwords or PINs and no unauthorised trades confirmed. Access was detected on 18 December, the portal was suspended, and service was restored on the morning of 21 December.",
+      "status": "confirmed by the company disclosure reported by Nikkei and NHK 12:30-13:16 SGT 21 December 2026, translated from Japanese; account count may change",
+      "known": "Nikkei, translated from Japanese, reported 243 head-office online accounts were affected, with names, branch codes, account numbers, representative names, renewal dates and some application amounts exposed, and no passwords, PINs, addresses or phone numbers. No unauthorised trades were confirmed, partner-institution customers were not confirmed affected, and individual notification was planned. (Nikkei, 21 December 2026, translated from Japanese, https://www.nikkei.com/article/DGXZQOUB212DH0R21C26A2000000/ .)",
+      "unknown": "Entry vector, dwell time and actor; whether the account count changes; regulatory filing.",
+      "bfsi_impact": "A bounded brokerage data leak: representative names plus branch and account metadata enable convincing impersonation phishing, even without passwords. Peers should watch for advisor-impersonation approaches using contract details.",
+      "source_name": "Nikkei, 21 December 2026 (translated from Japanese)",
+      "source_url": "https://www.nikkei.com/article/DGXZQOUB212DH0R21C26A2000000/"
+    },
+    {
+      "id": "entry-keycloak-cve-2026-127227-suspected-exploitation-20261221",
+      "timestamp_sgt": "2026-12-21T11:53:00+08:00",
+      "severity": "watch",
+      "type": "Late catch, material update, critical identity-brokering flaw, suspected exploitation unconfirmed",
+      "headline": "Keycloak CVE-2026-127227 update: responders investigating suspected initial access via CVSS 9.6 identity-brokering bypass; exploitation not confirmed, no named victim, not in KEV",
+      "summary": "BleepingComputer reported at 11:53 SGT on 21 December 2026 that incident responders are investigating suspected initial access through Keycloak CVE-2026-127227, a CVSS 9.6 identity-brokering authentication bypass with a public proof of concept. Exploitation is suspected, not confirmed, logging limits prevent conclusive attribution, no victim was named, and the flaw was not in the CISA KEV catalogue checked in this window. Late catch: this delta from the no-exploitation-reported position already on this wire was not in earlier checks.",
+      "status": "reported / suspected exploitation, unconfirmed, 11:53 SGT 21 December 2026; no named victim; not in KEV as checked this window",
+      "known": "Material update to the Keycloak entry already on this wire. The flaw lets an attacker with a valid external identity-provider account log in as any local user, including a realm administrator, without password or MFA. A public proof of concept exists and the fix is in upstream 26.8.3. An earlier active-exploitation claim had no evidence behind it. (BleepingComputer reporting summarised 21 December 2026, https://www.rescana.com/post/keycloak-cve-2026-127227-identity-brokering-account-takeover-upgrade-now .)",
+      "unknown": "Whether exploitation actually occurred and at what scale; any BFSI victim; KEV addition.",
+      "bfsi_impact": "Keycloak SSO is widely used in BFSI portals, so suspected exploitation raises patch and audit urgency: upgrade, and review administrator logins via identity brokering. Upgrade severity only if exploitation is confirmed, a BFSI victim is named, or CISA adds it to KEV.",
+      "source_name": "BleepingComputer via Rescana summary, 21 December 2026",
+      "source_url": "https://www.rescana.com/post/keycloak-cve-2026-127227-identity-brokering-account-takeover-upgrade-now"
+    },
     {
       "id": "entry-hkma-banks-cyber-checks-reported-20261221",
       "timestamp_sgt": "2026-12-21T11:33:00+08:00",
@@ -10097,8 +10167,8 @@
       "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
     }
   ],
-  "last_checked_sgt": "2026-12-21T12:00:00+08:00",
-  "next_check_sgt": "2026-12-21T16:00:00+08:00",
-  "updated_sgt": "2026-12-21T12:00:00+08:00",
+  "last_checked_sgt": "2026-12-21T16:00:00+08:00",
+  "next_check_sgt": "2026-12-21T20:00:00+08:00",
+  "updated_sgt": "2026-12-21T16:00:00+08:00",
   "version": 1
 }
