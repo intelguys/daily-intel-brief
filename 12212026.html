@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Monday BFSI Cyber Threat Intelligence Briefing — 21 December 2026</title>
+<style>
+:root{
+  --bg:#f4f2ec; --surface:#fffdf8; --surface2:#eceadf; --ink:#1c1e22; --muted:#5c6068;
+  --line:#d8d3c4; --accent:#8a3324; --accent2:#1f4e5f; --warn:#9a6a12; --ok:#2e6b4f;
+  --chip:#efe9db; --crit:#8a3324; --high:#b35c1e; --med:#9a6a12;
+  --shadow:0 1px 3px rgba(28,30,34,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14161a; --surface:#1d2025; --surface2:#262a31; --ink:#ece9e2; --muted:#a7abb3;
+    --line:#3a3e46; --accent:#e08a76; --accent2:#7fb8c9; --warn:#d9b45c; --ok:#7fc79e;
+    --chip:#2b2f36; --crit:#f0927f; --high:#eda26a; --med:#d9b45c;
+    --shadow:0 1px 3px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:16px;line-height:1.55;}
+.wrap{max-width:min(1180px,94vw);margin:0 auto;padding:0 18px 64px}
+h1,h2,h3{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;line-height:1.15;margin:0}
+h2{font-size:1.55rem;margin:0 0 6px}
+h3{font-size:1.12rem}
+a{color:var(--accent2);text-decoration:underline;text-underline-offset:2px}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+section{margin-top:44px}
+.sec-head{border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:18px}
+.sec-head p{margin:4px 0 0;color:var(--muted);max-width:72ch}
+
+/* Masthead */
+.mast{padding:34px 0 8px}
+.kicker{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.mast h1{font-size:2.35rem;margin:10px 0 8px;max-width:20ch}
+.mast .sub{color:var(--muted);max-width:68ch;font-size:1.02rem}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.meta{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:7px 12px;font-size:.83rem;box-shadow:var(--shadow)}
+.meta b{font-weight:700}
+
+/* Follow-up tracker */
+.tracker{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.track{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:14px;box-shadow:var(--shadow)}
+.track .t-label{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.track .t-status{font-family:Georgia,serif;font-size:1.15rem;margin:5px 0 4px}
+.track p{margin:0;font-size:.86rem;color:var(--muted)}
+.st-passed{color:var(--crit)} .st-due{color:var(--high)} .st-pending{color:var(--warn)} .st-done{color:var(--ok)}
+
+/* Executive summary */
+.exec{display:grid;gap:12px}
+.exec-card{display:flex;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;box-shadow:var(--shadow)}
+.exec-num{font-family:Georgia,serif;font-size:2rem;line-height:1;color:var(--accent);flex:0 0 auto}
+.exec-card p{margin:0}
+.exec-card b{font-weight:700}
+
+/* Badges */
+.badge{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  border-radius:999px;padding:3px 9px;background:var(--chip);color:var(--ink);vertical-align:middle}
+.badge.red{background:var(--crit);color:#fff}
+.badge.amber{background:var(--warn);color:#fff}
+.badge.teal{background:var(--accent2);color:#fff}
+.badge.grey{background:var(--chip);color:var(--muted)}
+.badge.green{background:var(--ok);color:#fff}
+@media (prefers-color-scheme: dark){.badge.red,.badge.amber,.badge.teal,.badge.green{color:#14161a}}
+
+/* Actor cards */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.filters button{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--surface);
+  color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.actor-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.actor{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;box-shadow:var(--shadow)}
+.actor .badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.actor h3{margin-bottom:4px}
+.actor .target{color:var(--accent2);font-weight:600;font-size:.92rem;margin:0 0 10px}
+.actor dl{margin:0;display:grid;gap:8px}
+.actor dt{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.actor dd{margin:2px 0 0;font-size:.93rem}
+.actor .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem;background:var(--surface2);border-radius:4px;padding:1px 5px}
+.none-card{border:1px dashed var(--line);border-radius:8px;padding:16px 18px;color:var(--muted);background:transparent;margin-top:14px}
+.none-card b{color:var(--ink)}
+
+/* Vuln table */
+.vuln-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.vuln-tools input{font:inherit;font-size:.9rem;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);min-width:220px;flex:1}
+.vuln-tools input:focus-visible{outline:3px solid var(--accent2);outline-offset:1px}
+table{width:100%;table-layout:fixed;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:var(--shadow)}
+th,td{text-align:left;padding:11px 12px;vertical-align:top;font-size:.9rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:var(--surface2);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase}
+tbody tr:last-child td{border-bottom:none}
+td.cve{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.84rem;font-weight:700;white-space:normal}
+.score{font-weight:700}
+.score.crit{color:var(--crit)} .score.high{color:var(--high)} .score.med{color:var(--med)}
+.status{font-size:.78rem;font-weight:700}
+.status.wild{color:var(--crit)} .status.none{color:var(--ok)} .status.verify{color:var(--warn)}
+.count-note{font-size:.85rem;color:var(--muted);margin-top:8px}
+
+.table-scroll{overflow-x:auto}
+/* Two-col panels */
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;box-shadow:var(--shadow)}
+.panel h3{margin-bottom:8px}
+.panel p,.panel li{font-size:.94rem}
+.panel ul{margin:6px 0 0;padding-left:20px}
+.panel li{margin-bottom:7px}
+
+/* IOC + actions */
+.ioc{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
+.ioc h3{margin-bottom:8px}
+.ioc ul{margin:6px 0 0;padding-left:20px}
+.ioc li{margin-bottom:8px;font-size:.94rem}
+.ioc .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.84rem;background:var(--surface2);border-radius:4px;padding:1px 5px}
+ol.actions{counter-reset:step;list-style:none;margin:0;padding:0;display:grid;gap:10px}
+ol.actions li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px 14px 52px;position:relative;box-shadow:var(--shadow);font-size:.95rem}
+ol.actions li::before{counter-increment:step;content:counter(step);position:absolute;left:14px;top:13px;
+  width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:.85rem;
+  display:flex;align-items:center;justify-content:center}
+@media (prefers-color-scheme: dark){ol.actions li::before{color:#14161a}}
+
+/* Unverified */
+.unverified{border:1px solid var(--warn);border-radius:8px;padding:18px;background:var(--surface)}
+.unverified ul{margin:8px 0 0;padding-left:20px}
+.unverified li{margin-bottom:8px;font-size:.94rem}
+
+/* Sources */
+.sources{font-size:.88rem}
+.sources li{margin-bottom:6px;overflow-wrap:anywhere}
+footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:.85rem}
+
+@media (max-width:820px){
+  .tracker{grid-template-columns:1fr 1fr}
+  .actor-grid,.panels{grid-template-columns:1fr}
+  .mast h1{font-size:1.9rem}
+  table,thead,tbody,tr,td{display:block}
+  thead{display:none}
+  tbody tr{border-bottom:2px solid var(--line);padding:8px 0}
+  td{border-bottom:none;padding:5px 12px}
+  td.cve{white-space:normal;font-size:.95rem}
+  td::before{content:attr(data-l);display:block;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:1px}
+}
+@media (max-width:460px){.tracker{grid-template-columns:1fr}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style></head>
+<body>
+<div class="wrap">
+<header class="mast"><div class="kicker">BFSI Cyber Threat Intelligence Briefing</div>
+<h1>Monday 21 December 2026</h1>
+<p class="sub">Window: 20 December 09:00 SGT to 21 December 09:00 SGT, deduplicated against the 19 and 20 December editions that covered the weekend. New developments are shown first, previously covered items appear only as status updates, and late catches are labelled.</p>
+<div class="meta-row"><span class="meta"><b>Bangladesh</b> 17 banks restrict digital services</span><span class="meta"><b>Taiwan / Malaysia</b> login attempts; RM10,000 cap</span><span class="meta"><b>India</b> Maharashtra funds restored</span><span class="meta"><b>KEV</b> no new additions; Mitel PoC published</span></div>
+<div class="tracker">
+<div class="track"><div class="t-label">Sector shutdown</div><div class="t-status st-passed">Bangladesh: 17 banks restrict digital services</div><p>At least 17 Bangladeshi banks suspended or restricted digital services on Sunday night, 12 citing cyber threats or precaution and five citing upgrades. Sonali suspended SWIFT and internet banking as a precaution and says it was not itself attacked. Unauthorised transfers at BDBL are reported with conflicting figures, kept apart below.</p></div>
+<div class="track"><div class="t-label">APAC authentication pressure</div><div class="t-status st-due">Cathay logins blocked; Malaysia caps transfers</div><p>Cathay United Bank in Taiwan says abnormal external login attempts on Sunday morning all failed, with some verification functions closed. Malaysia's RM10,000 per-transaction cap stays in force; its minister says no savings have been stolen, and the national threat level rises only on 24 December.</p></div>
+<div class="track"><div class="t-label">Portal fraud recovery</div><div class="t-status st-pending">Maharashtra: about ₹90 crore restored</div><p>Bank of Maharashtra restored ₹86.14 crore to a state scheme account and ₹3.92 crore to BCCI, whose holders say they suffered no loss. Police put the diverted total at ₹92.54 crore across 1,113 transactions; the gap is unexplained and the bank still has not confirmed amount or vector.</p></div>
+<div class="track"><div class="t-label">Vulnerabilities</div><div class="t-status st-pending">No new KEV; Mitel PoC now public</div><p>CISA's catalogue remains the 18 December version, 1,861 entries, verified in the raw feed. The one material development is a verified public proof of concept for the already-exploited Mitel MiCollab flaw CVE-2026-146888. No new Tier 1 or Tier 2 BFSI advisory was found.</p></div>
+</div></header>
+
+<section aria-labelledby="exec-h"><div class="sec-head"><h2 id="exec-h">Executive summary</h2></div>
+<ol>
+<li><strong>Bangladesh moved to a sector-wide precautionary shutdown.</strong> At least 17 banks suspended or restricted digital services on Sunday night after an alert, 12 citing cyber threats and five citing upgrades, so not all 17 are confirmed attacks. Sonali, the largest state lender, suspended SWIFT and internet banking and had already suspended RTGS, BACH, BEFTN, RPS and SPG since 17 December, with remittance data to the central bank stopped since 15 December; its managing director says Sonali itself was not attacked. Reported unauthorised BDBL transfers carry conflicting figures — Tk 9 lakh for one customer, nearly Tk 1.3 million across three customers, or Tk 12–13 lakh across at least six accounts — which are not added together. No actor or link to earlier state-system intrusions is established, and AI use in the bank events is not established.</li>
+<li><strong>Authentication and payment controls tightened elsewhere in APAC, while India's portal case moved to recovery.</strong> Cathay United Bank says abnormal external login attempts on Sunday morning all failed, though customers received unsolicited verification SMS and some identity-verification functions were closed; no leak or loss is disclosed. Malaysia kept its RM10,000 per-transaction cap on DuitNow and shared-ATM instant transfers, with the minister stating no savings had been stolen. Bank of Maharashtra restored about ₹90 crore to the two institutional holders against a police total of ₹92.54 crore. Five ransomware leak-site claims name BFSI or BFSI-adjacent victims — First Community Credit Union, Singapore insurtech Bolttech, Catalyst Investors, Zalutsky &amp; Pinski and Procurement Processing — all unconfirmed.</li>
+<li><strong>No new CISA KEV additions and no new AI-scaled phishing, vishing or deepfake campaign was found.</strong> A verified public proof of concept appeared for the exploited Mitel MiCollab flaw CVE-2026-146888 (9.0); its 9.9 sibling has no known PoC. Metis confirmed an unauthorised mint and reversed its earlier no-loss position, with the bridge still suspended. Hudson Rock's new feed counts 2,990 active offensive-AI-framework hosts in seven days — exposure, not compromise. FreshBooks resolved; CSG Forte remained degraded with its AI-assisted claim still unverified.</li>
+</ol>
+</section>
+
+<section aria-labelledby="actors-h"><div class="sec-head"><h2 id="actors-h">Threat actor activity</h2><p>Group name | target sub-sector/geography | TTPs | impact. Confirmed, reported and unconfirmed items are labelled. No MITRE mapping is shown where the source published none.</p></div>
+<div class="filters"><button type="button" data-filter="all">All</button><button type="button" data-filter="confirmed">Confirmed</button><button type="button" data-filter="reported">Reported / unconfirmed</button></div>
+<div class="actor-grid" id="actorGrid">
+
+<div class="actor" data-status="confirmed"><div class="badges"><span class="badge red">New</span><span class="badge green">Suspensions confirmed</span></div>
+<h3>Unknown actor — Bangladesh banks suspend digital services</h3>
+<p class="target">Banking sector, Bangladesh — bank notices and local press, 20–21 Dec</p>
+<dl><dt>TTPs</dt><dd>No MITRE mapping published and no actor named. At least 17 banks suspended, restricted or warned of disruption to digital services on Sunday night, 12 citing cyber threats or precaution after an alert and five citing upgrades or service quality. Sonali suspended SWIFT and internet banking as a precaution, with RTGS, BACH, BEFTN, RPS and SPG suspended since 17 December on verbal instructions; core banking kept running and its managing director said Sonali itself had not been attacked. Islami Bank restored online banking after checks and said staff repelled a website hack attempt on Sunday. Earlier state-system intrusions confirmed by BGD e-GOV CIRT on 9 December, and the Caspian Raven Microsoft 365 enumeration campaign warned of on 17 December, are context only: no link to the bank events is established.</dd>
+<dt>Impact</dt><dd><strong>Sector-wide digital-channel and remittance disruption.</strong> Sonali remittance data had not reached Bangladesh Bank since 15 December, and limited restoration was to begin on Monday starting with BEFTN; no confirmation that restoration began was found by the cut-off. Reported unauthorised BDBL transfers conflict by source and are kept apart: Tk 9 lakh from one customer's account on Saturday night with no OTP received; nearly Tk 1.3 million across three customers; or Tk 12–13 lakh across at least six accounts. Islami Bank separately disclosed a 3 December loss affecting 76 customers totalling Tk 38 lakh, refunded. Which banks were actually intruded on, rather than acting on precaution, is not separated in the sources. <a href="https://www.thedailystar.net/news/technology/news/cyber-threats-put-banks-alert-4365536" target="_blank" rel="noopener noreferrer">The Daily Star — banks go offline</a> · <a href="https://bdnews24.com/bangladesh/4m4akq9vip" target="_blank" rel="noopener noreferrer">bdnews24 — Sonali restoration</a> · <a href="https://www.tbsnews.net/economy/banking/multiple-banks-suspend-digital-services-address-cyberattack-risks-1638661" target="_blank" rel="noopener noreferrer">The Business Standard</a></dd></dl></div>
+
+<div class="actor" data-status="confirmed"><div class="badges"><span class="badge red">New</span><span class="badge green">Bank-confirmed attempts</span></div>
+<h3>Unknown actor — Cathay United Bank abnormal logins, Taiwan</h3>
+<p class="target">Banking, Taiwan — bank statement via CNA, 20 Dec (translated from Chinese)</p>
+<dl><dt>TTPs</dt><dd>No MITRE mapping published. Abnormal external login attempts hit internet banking and the bank's smart assistant on Sunday morning. Some user IDs and passwords were locked and some customers received verification SMS they had not initiated. The bank says it blocked the attack source, temporarily closed some identity-verification functions, and that all unauthorised attempts failed. Customer screenshots showing overseas-IP failed logins are reported only, with country lists varying by outlet; the method and any credential source are unconfirmed, so this is not labelled definitively as credential stuffing.</dd>
+<dt>Impact</dt><dd><strong>No successful login, transfer, leak or loss is disclosed.</strong> The affected count is undisclosed. The practical risks are lockouts, call-centre surge and customers being primed to approve or share verification codes. <a href="https://www.cna.com.tw/news/afe/202612200152.aspx" target="_blank" rel="noopener noreferrer">CNA (translated from Chinese)</a> · <a href="https://www.taiwannews.com.tw/news/6490916" target="_blank" rel="noopener noreferrer">Taiwan News</a></dd></dl></div>
+
+<div class="actor" data-status="confirmed"><div class="badges"><span class="badge amber">Sector measure</span><span class="badge green">Confirmed</span></div>
+<h3>Unknown threat — Malaysia RM10,000 transfer cap</h3>
+<p class="target">Banking and payments, Malaysia — industry statement and minister, 19–20 Dec (translated from Malay in part)</p>
+<dl><dt>TTPs</dt><dd>No named Malaysian bank intrusion has been disclosed, and none should be inferred from the measures. A temporary RM10,000 per-transaction cap applies to DuitNow Transfer, DuitNow QR and instant transfers through the Shared ATM Network, for retail and corporate customers, until further notice; splitting within daily limits, IBG and RENTAS remain available for larger amounts. The national threat level rises from Moderate to Caution only on 24 December.</dd>
+<dt>Impact</dt><dd>The communications minister said on Sunday, citing near-daily NACSA briefings, that no cyberattack on Malaysian banks had so far resulted in customers' savings being stolen and that viral theft claims were untrue. The cap contains per-transaction fraud loss but splitting limits its account-takeover protection, and standing instructions above RM10,000 may be affected. <a href="https://www.abm.org.my/press-releases/banking-and-payment-services-industry-introduces-temporary-rm10000-per-transaction-limit-as-a-precautionary-step-to-keep-digital-payments-safe/" target="_blank" rel="noopener noreferrer">Association of Banks in Malaysia</a> · <a href="https://www.malaymail.com/news/malaysia/2026/12/20/malaysians-money-is-safe-in-banks-fahmi-says-after-rm10000-transfer-cap-takes-effect/247887" target="_blank" rel="noopener noreferrer">Malay Mail</a> · <a href="https://www.bernama.com/bm/am/news.php?id=2650163" target="_blank" rel="noopener noreferrer">Bernama (translated from Malay)</a></dd></dl></div>
+
+<div class="actor" data-status="confirmed"><div class="badges"><span class="badge amber">Material update</span><span class="badge green">Restoration confirmed</span></div>
+<h3>Unknown actor — Bank of Maharashtra portal diversion, funds restored</h3>
+<p class="target">Banking, India — police and account holders, 20–21 Dec</p>
+<dl><dt>TTPs</dt><dd>No MITRE mapping published. Police allege transfers on 14–17 December through the MahaPay corporate platform with maker-checker controls tampered with and the OTP facility manipulated: 1,113 transactions to about 1,100 beneficiary accounts at 57 banks, totalling ₹92.54 crore. Initial access and the OTP mechanism remain unestablished, and the bank's filing confirms an incident without confirming amount or vector.</dd>
+<dt>Impact</dt><dd><strong>₹86.14 crore was restored to the state scheme account and ₹3.92 crore to BCCI</strong>, and both holders say they suffered no loss. The restored sum is below the police total and the remainder is unexplained; figures are kept apart rather than reconciled by assumption. Monday reporting put ₹9 crore traced or frozen and ₹2.5 crore returned, without confirming overlap, while a tracker figure of about ₹17 crore frozen conflicts with the police figure and is not merged. <a href="https://www.thehindubusinessline.com/money-and-banking/bank-of-maharashtra-cyber-heist-9-crore-frozen-25-crore-returns-to-original-accounts/article71839154.ece" target="_blank" rel="noopener noreferrer">Hindu BusinessLine</a> · <a href="https://www.moneycontrol.com/news/business/bank-of-maharashtra-cyber-fraud-1-113-transactions-across-57-banks-otp-system-tampered-with-14107815.html" target="_blank" rel="noopener noreferrer">Moneycontrol</a> · <a href="https://theprint.in/economy/bank-of-maharashtra-restores-rs-90-crore-to-rural-development-dept-bcci-siphoned-off-in-cyber-fraud/3131995/" target="_blank" rel="noopener noreferrer">ThePrint / PTI</a></dd></dl></div>
+
+<div class="actor" data-status="reported"><div class="badges"><span class="badge red">New claim</span><span class="badge amber">Unconfirmed</span></div>
+<h3>Rhysida claim — First Community Credit Union, United States</h3>
+<p class="target">Credit union, North Dakota — leak-site listing, 20 Dec 22:19 SGT</p>
+<dl><dt>TTPs</dt><dd>No MITRE mapping published. The listing claims a November copy of file, mail and database servers: 73,476 files and 1,176 GB, including member identity, balance, card and online-banking records and supervisory examination reports. It shows a 27 December deadline yet also says the archive was already published after a refusal to pay; both statements are kept as claimed, not resolved.</dd>
+<dt>Impact</dt><dd><strong>Unconfirmed.</strong> No credit-union statement, regulator filing or news confirmation was found. If genuine, the claimed identity, card and online-banking data would create severe account-takeover and fraud risk. <a href="https://www.ransomware.live/id/Rmlyc3QgQ29tbXVuaXR5IENyZWRpdCBVbmlvbkByaHlzaWRh" target="_blank" rel="noopener noreferrer">ransomware.live listing</a></dd></dl></div>
+
+<div class="actor" data-status="reported"><div class="badges"><span class="badge red">New claim</span><span class="badge amber">Unconfirmed</span></div>
+<h3>Syntax claim — Bolttech, Singapore insurtech</h3>
+<p class="target">Embedded insurance, Singapore-headquartered — leak-site listing, 20 Dec 14:30 SGT</p>
+<dl><dt>TTPs</dt><dd>No MITRE mapping published. The claim is 450,000 or more records on one tracker and 34 MB on another, with a publication countdown to 25 December; claimed data categories come from a tracker summary, not from Bolttech. The estimated attack date also conflicts between trackers. An earlier listing by a different group earlier in 2026 is not corroboration.</dd>
+<dt>Impact</dt><dd><strong>Unconfirmed; Bolttech has not confirmed.</strong> If genuine, the risk runs through its embedded-insurance partner ecosystem of banks, telcos and retailers: policyholder-data phishing and synthetic-identity fraud. Watch for a company statement or validated sample before the claimed 25 December publication. <a href="https://www.ransomware.live/id/Qm9sdHRlY2hAU3ludGF4" target="_blank" rel="noopener noreferrer">ransomware.live listing</a> · <a href="https://threatcluster.io/dark-web/victim/bolttech-f7a4fde1f308d6f3" target="_blank" rel="noopener noreferrer">ThreatCluster</a></dd></dl></div>
+
+<div class="actor" data-status="reported"><div class="badges"><span class="badge amber">New claims</span><span class="badge amber">Unconfirmed</span></div>
+<h3>LockBit5, Pear and Eclipse claims — Catalyst, Zalutsky &amp; Pinski, Procurement Processing</h3>
+<p class="target">Private capital, bankruptcy law and tax/vendor billing, United States — listings 20–21 Dec</p>
+<dl><dt>TTPs</dt><dd>No MITRE mapping published for any of the three. Catalyst Investors, a growth-equity firm, was listed by LockBit5 on Sunday evening with no volume, data types or ransom shown. Zalutsky &amp; Pinski, a bankruptcy law firm, was listed by Pear claiming 300 GB including financials, client data and mailboxes, with a unit ambiguity in one field. Procurement Processing, a tax and vendor-billing portal, was listed by Eclipse early on Monday; a 100 GB volume appears on one tracker only and is not adopted.</dd>
+<dt>Impact</dt><dd><strong>All three are unconfirmed leak-site claims</strong> with no victim confirmation found. The plausible risks, if genuine, are investor and deal data, debtor and creditor fraud, and payment fraud respectively. <a href="https://www.ransomware.live/id/Y2F0YWx5c3QuY29tQGxvY2tiaXQ1" target="_blank" rel="noopener noreferrer">Catalyst listing</a> · <a href="https://threatcluster.io/dark-web/victim/zalutsky-pinski-ltd-ccb187ecc86157f2" target="_blank" rel="noopener noreferrer">Zalutsky &amp; Pinski listing</a> · <a href="https://www.ransomware.live/id/UHJvY3VyZW1lbnQgUHJvY2Vzc2luZyBMTENARWNsaXBzZQ" target="_blank" rel="noopener noreferrer">Procurement Processing listing</a></dd></dl></div>
+
+<div class="actor" data-status="confirmed"><div class="badges"><span class="badge amber">Material update</span><span class="badge green">Confirmed by project</span></div>
+<h3>Unknown actor — Metis unauthorised mint, bridge suspended</h3>
+<p class="target">Layer-2 bridge, crypto — Metis update, 20 Dec</p>
+<dl><dt>TTPs</dt><dd>No MITRE mapping published. Six mints on 15 December created 25,975 METIS, and six bridged assets were minted and burned in one block on 16 December. Metis points to node origin and sender verification gaps and sequencer-signature and authorisation issues, with the causal link still under investigation. Its Sunday update reverses the earlier position that there was no user asset loss.</dd>
+<dt>Impact</dt><dd><strong>The bridge remains suspended with no reopening date.</strong> Figures are kept apart: 13,920.86 METIS cleared, about 12,054.14 uncleared, and a 12,025.04 METIS reserve shortfall on a full-redemption basis, which Metis says not to add to the uncleared amount. Fake migration-link phishing is being warned against. <a href="https://www.metis.io/blog/metis-andromeda-security-incident-update" target="_blank" rel="noopener noreferrer">Metis — incident update</a></dd></dl></div>
+
+<div class="actor" data-status="reported"><div class="badges"><span class="badge red">New</span><span class="badge amber">Mostly reported</span></div>
+<h3>Unknown actors — overnight crypto vault and bridge exploits</h3>
+<p class="target">DeFi bridges and vaults — 20–21 Dec</p>
+<dl><dt>TTPs</dt><dd>No MITRE mapping published. A bridged-DOGE minter-signature path was used twice on Sunday night; native Dogecoin was not compromised. Kai Finance on Sui paused five vaults after an attack early on Monday. A MYTH vault was drained through flash-loan pool-price inflation. DexFi vaults on three chains were upgraded through its own 2-of-3 Safe with valid signatures from the same two owners, a signer-compromise pattern whose route is unestablished.</dd>
+<dt>Impact</dt><dd>Loss figures are kept apart by source: about US$2.08 million for the Ethereum bridged-DOGE sale alone against a wider about US$4.9 million account; about US$448,000 preliminary at Kai Finance, confirmed by the project through reporting; 777,349 USDT outflow at MYTH of which only 75,679 USDT stayed with the attacker after repayment; and about US$1.2 million or more of DexFi LP positions. Operator statements were missing for most by the cut-off. <a href="https://www.theblock.co/news/defi/2026-12-20-attacker-mints-two-septillion-fake-doge-on-doge-gay-bridge-walks-off-with-5-million-456245" target="_blank" rel="noopener noreferrer">The Block — bridged DOGE</a> · <a href="https://onchainbeat.com/news/2026/12/kai-finance-exploit-drains-about-448-000-from-sui-vaults/" target="_blank" rel="noopener noreferrer">OnchainBeat — Kai Finance</a> · <a href="https://onchainbeat.com/news/2026/12/dexfi-exploit-drains-more-than-1-2m-from-user-vaults/" target="_blank" rel="noopener noreferrer">OnchainBeat — DexFi</a></dd></dl></div>
+
+<div class="actor" data-status="confirmed"><div class="badges"><span class="badge amber">Second notice</span><span class="badge green">Company-confirmed</span></div>
+<h3>Unknown actor — Tmoney Mobility payment data, South Korea</h3>
+<p class="target">Payment gateway, South Korea — company notice reported 20 Dec (translated from Korean in part)</p>
+<dl><dt>TTPs</dt><dd>No MITRE mapping published. A second leak notice adds a groupware leak recognised on 17 December during investigation of the payment-gateway admin web. Counts are items, not people, with deduplication ongoing: 43,696 mobile numbers, 7,459 resident registration numbers, encrypted and masked card numbers, and 237 bank account numbers. The company says the decryption key did not leak and services are unaffected.</dd>
+<dt>Impact</dt><dd>Resident registration numbers plus card and account items raise identity-fraud risk even with encryption claimed. KISA and the privacy regulator were reported to. <a href="https://www.nbntv.co.kr/en/news/articleView.html?idxno=4029403" target="_blank" rel="noopener noreferrer">NBN TV</a></dd></dl></div>
+
+<div class="actor" data-status="confirmed"><div class="badges"><span class="badge grey">Late catch</span><span class="badge green">Confirmed disclosure</span></div>
+<h3>Unknown actor — Voya Financial Advisors VPro data (late catch)</h3>
+<p class="target">Wealth management, United States — state filings reported 16–18 Dec</p>
+<dl><dt>TTPs</dt><dd>No MITRE mapping published. Unauthorised access on 26–27 October obtained names and Social Security numbers, discovered on 29 October according to Voya's letter, with no operational disruption and no indication of unauthorised financial activity or misuse. A Texas filing gives a conflicting discovery date, kept apart.</dd>
+<dt>Impact</dt><dd>Counts are state filings, not a nationwide total: 1,340 in South Carolina and 6,356 in Texas, with smaller or unestablished counts elsewhere. Twenty-four months of credit monitoring was offered. <a href="https://consumer.sc.gov/node/260" target="_blank" rel="noopener noreferrer">South Carolina consumer notice</a></dd></dl></div>
+
+<div class="actor" data-status="confirmed"><div class="badges"><span class="badge grey">Late catch</span><span class="badge green">Tier 1 research</span></div>
+<h3>The Com extortion clusters — Unit 42 research (late catch, 18 Dec)</h3>
+<p class="target">Financial services among sectors — Palo Alto Networks Unit 42</p>
+<dl><dt>TTPs</dt><dd>Unit 42 published MITRE mappings for six identity-centric extortion clusters: help-desk vishing and IT impersonation, adversary-in-the-middle phishing, SSO and session theft, MFA tampering, cloud and SaaS discovery and bulk exfiltration without encryption. Published technique IDs are in the TTP tracker. Demands routinely reach millions.</dd>
+<dt>Impact</dt><dd>Identity weaknesses featured in 89% of Unit 42's 2025 incident-response cases and identity was the initial access in 65%, caseload figures rather than sector rates. Named BFSI victims and counts were not published. <a href="https://unit42.paloaltonetworks.com/identity-extortion-cloud-lateral-movement/" target="_blank" rel="noopener noreferrer">Unit 42 — identity extortion clusters</a></dd></dl></div>
+
+<div class="actor" data-status="confirmed"><div class="badges"><span class="badge grey">Late catch</span><span class="badge green">Company-confirmed</span></div>
+<h3>Unknown actor — majica e-money, Japan (late catch, 18 Dec)</h3>
+<p class="target">E-money, Japan — operator notice, 18 Dec (translated from Japanese)</p>
+<dl><dt>TTPs</dt><dd>No MITRE mapping published. A server vulnerability is believed to have been exploited; it was detected on 16 December and servers were stopped the same day.</dd>
+<dt>Impact</dt><dd><strong>748,515 customers'</strong> inquiry records were affected, including 547 credit card numbers without security codes or expiry dates and 582 bank account numbers, with overlapping categories that should not be summed. No secondary harm had been confirmed as of 18 December and no newer update was found. <a href="https://ppih.co.jp/pdf/20261218_release.pdf" target="_blank" rel="noopener noreferrer">PPIH notice (translated from Japanese)</a></dd></dl></div>
+
+</div>
+
+<h3>Minor updates in-window</h3>
+<ul>
+<li><strong>Crédit Mutuel Arkéa (status update, translated from French):</strong> the Paris prosecutor clarified on Sunday evening that the about €220 million figure is a preliminary estimate and in no way definitive damage; the bank's November estimate of about €100 million stands as a separate figure. Nine people remain under formal investigation and are presumed innocent. <a href="https://www.lefigaro.fr/economie/le-piratage-du-credit-mutuel-arkea-reevalue-a-220-millions-deuros-20261220" target="_blank" rel="noopener noreferrer">Le Figaro (translated from French)</a> · <a href="https://www.channelnewsasia.com/business/french-prosecutors-say-eur220-million-estimate-credit-mutuel-arkea-cyber-heist-not-final-6727856" target="_blank" rel="noopener noreferrer">Reuters via Channel NewsAsia</a></li>
+<li><strong>FreshBooks (status update):</strong> resolved and core services fully operational by Monday 06:53 SGT, with four minor services still unavailable. No indication of customer account impact to date; the threat's nature remains undisclosed.</li>
+<li><strong>CSG Forte (status update):</strong> still degraded into Monday, with most components impaired on monitor readings of the status page and no restoration estimate. The company's belief that the attack was AI-assisted remains unverified, and no named bank or insurer is confirmed affected. <a href="https://www.csgi.com/csg-service-update" target="_blank" rel="noopener noreferrer">CSG — service update</a></li>
+<li><strong>SBI NeoBanking, Japan (status update, translated from Japanese):</strong> all 13 client-bank apps remained stopped on Monday morning with restart undecided; no fund outflow confirmed and total affected still undisclosed.</li>
+<li><strong>MoneyMax, Singapore (status update, translated from Chinese):</strong> the Ministry of Law and Registry of Pawnbrokers are engaging and advised a PDPC report and SingCERT guidance; whether personal data was accessed remains open. <a href="https://www.8world.com/singapore/minlaw-on-moneymax-cybersecurity-incident-3375526" target="_blank" rel="noopener noreferrer">8world (translated from Chinese)</a></li>
+<li><strong>Belgium FPS Finance (status update, translated from Dutch):</strong> individual eBox notification was due to start on Monday, with one summary saying Tuesday; the date conflict is flagged rather than resolved. About 600,000 people are affected, about 27,000 with addresses and bank account numbers.</li>
+<li><strong>Redsys, Spain (status update, translated from Spanish):</strong> a consumer group asked the data-protection authority to investigate the disclosure delay. Redsys puts potentially compromised cards at about 500,000; banking sources cited in press say 2–3 million. The figures conflict and are not added.</li>
+<li><strong>Nubank, Brazil (status update, translated from Portuguese):</strong> no independent verification of the denied 120-million-record claim was found; the denial stands and the claim should not be presented as a breach. <a href="https://nu.com/pt/sala-de-imprensa/companhia/nubank-informa-que-sao-falsas-as-alegacoes-sobre-um-vazamento-de-clientes" target="_blank" rel="noopener noreferrer">Nubank statement (translated from Portuguese)</a></li>
+<li><strong>South Korea banks (status update, translated from Korean):</strong> no material development over the weekend; the Financial Services Commission meets five financial groups and banks on Tuesday 22 December. The AI-use claim remains bank belief without published technical evidence.</li>
+<li><strong>Ibercaja Banco, Spain (late catch, unconfirmed):</strong> two group claims on 18 December amid a large batch of listings, which lowers credibility, sit apart from a separate confirmed external payment-platform incident exposing some card numbers, expiry dates and CVVs, with replacements automatic and no core-banking access indicated. No link between the claims and the card incident is established.</li>
+<li><strong>Elastic SUOMIRAT (late catch, 19 Dec):</strong> a Rust ClickFix backdoor with signed-binary sideloading, domain generation and SMB worm capability, seen in education, government, telecom and cloud rather than finance. Technique names were published; IDs were not extracted, so none are added. <a href="https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke" target="_blank" rel="noopener noreferrer">Elastic Security Labs</a></li>
+<li><strong>Other late catches, unconfirmed or minor:</strong> Gala bridge mint figures conflict by source and are not added; Thredd processor data exposed some Bybit Card holders' personal data with card numbers, CVCs and passwords stated not compromised; two Argentine bank claims and a UK law-firm claim remain unconfirmed.</li>
+</ul>
+</section>
+
+<section aria-labelledby="vuln-h"><div class="sec-head"><h2 id="vuln-h">Vulnerability watchlist</h2><p>CISA added no new Known Exploited Vulnerabilities in this window; the catalogue remains the 18 December version with 1,861 entries, verified in the raw feed. The row below is a new development on an already-listed flaw. Deadlines alone do not earn a row.</p></div>
+<div class="vuln-tools"><label>Filter watchlist <input id="vulnSearch" type="search" placeholder="CVE, product, status"></label><span class="count-note" id="vulnCount"></span></div>
+<div class="table-scroll"><table id="vulnTable"><colgroup><col style="width:17%"><col style="width:10%"><col style="width:20%"><col style="width:30%"><col style="width:23%"></colgroup>
+<thead><tr><th>CVE ID</th><th>CVSS score</th><th>Affected product</th><th>Exploitation status</th><th>Relevance to finance</th></tr></thead><tbody>
+<tr><td class="cve" data-l="CVE ID"><a href="https://github.com/dinosn/CVE-2026-146888" target="_blank" rel="noopener noreferrer">CVE-2026-146888</a></td><td class="score crit" data-l="CVSS score">9.0</td><td data-l="Affected product">Mitel MiCollab Audio, Web and Video Conferencing, up to 10.3</td><td data-l="Exploitation status"><span class="status wild">Confirmed in the wild; in CISA KEV since 18 Dec; public PoC now known</span><br><small>Unauthenticated operating-system command injection. A verified public proof of concept was published on 20 December: real code, time-based, requiring a valid active conference call ID, which is the high-attack-complexity precondition. Fixed in 10.3 HF1. Its sibling CVE-2026-146868 (9.9, authenticated file upload to remote code execution) is also confirmed exploited and in KEV, with no public proof of concept reported.</small></td><td data-l="Relevance to finance">Unified communications in bank contact centres and branches; an internet-facing conferencing server is a foothold into voice metadata and lateral movement. Patch, restrict exposure and triage forensically.</td></tr>
+</tbody></table></div>
+<h3>Carried-rows status</h3>
+<ul>
+<li><strong>ServiceNow CVE-2026-138442 (9.3):</strong> confirmed limited exploitation before remediation stands; hosted instances were patched by the vendor and self-hosted instances must apply fixed builds. Still not in KEV; no public proof of concept known.</li>
+<li><strong>SonicWall SMA 1000 CVE-2026-152654 (9.8):</strong> suspected exploitation attempts only, with customer compromise unconfirmed by the vendor; aggregator claims of confirmed exploitation are not adopted. No public proof of concept known; not in KEV.</li>
+<li><strong>LiteLLM proxy advisories (9.9 and 9.8, no CVE IDs):</strong> provider and master key theft through parser disagreement remains the risk for BFSI AI gateways. No exploitation or public proof of concept reported.</li>
+<li><strong>IBM Financial Transaction Manager CVE-2026-18088 (9.3):</strong> cross-site scripting in a payment hub, fixed in 4.0.11.3, user interaction required. No exploitation reported and no public exploit known; Monday's database sync was republication, not a new disclosure.</li>
+<li><strong>Linux kernel CVE-2026-98432 (9.8):</strong> Project Zero showed disabling MPTCP is not a mitigation, in a laboratory setting only. No in-the-wild exploitation reported; reopen tickets closed on that setting.</li>
+<li><strong>MIT krb5 CVE-2026-155441 (9.9):</strong> only version 1.22.4, fixed in 1.22.5. No exploitation or public proof of concept reported.</li>
+<li><strong>NemesIIS CVE-2026-142748 (9.8):</strong> no material new development in this window, so it is not carried forward on status alone. The raw KEV feed records known ransomware campaign use as Known.</li>
+<li><strong>Langflow CVE-2026-79724:</strong> a researcher proof-of-concept repository was claimed on 20 December but author and contents were not verified, so it is recorded by name only without a link and exploitation is not confirmed.</li>
+<li>Total watchlist rows tracked: 21.</li>
+</ul>
+</section>
+
+<section aria-labelledby="supply-h"><div class="sec-head"><h2 id="supply-h">Supply chain and third-party risk</h2><p>Vendors, processors and platforms whose compromise reaches many financial firms at once.</p></div>
+<ul>
+<li><strong>Bangladesh payment rails (confirmed precaution):</strong> Sonali's suspension of SWIFT, RTGS, BACH, BEFTN, RPS and SPG is a bank-side precaution, not evidence the SWIFT network or national rails were compromised. Correspondent, remittance and trade partners carry the disruption; stage restoration communications and expect impersonation while channels are down. <a href="https://thefinancialexpress.com.bd/national/cybersecurity-concerns-halt-sonali-banks-digital-banking" target="_blank" rel="noopener noreferrer">Financial Express</a></li>
+<li><strong>Optimizely script injection naming HSBC (warning, translated from Chinese):</strong> China's Ministry of State Security warned on Sunday about a November incident in which a registration flaw let attackers inject malicious script through the official CDN into 178 organisations' sites, HSBC among them, without breaching victim servers. The payload swapped crypto addresses and stole card data from forms; the volume of card or credential theft is unknown and no HSBC-specific loss is disclosed. This is a December warning about a November incident, not a fresh HSBC breach. The 178 organisations and 188 scripts figures are different units and are kept apart. <a href="https://money.udn.com/money/story/5603/9951430" target="_blank" rel="noopener noreferrer">UDN (translated from Chinese)</a> · <a href="https://onchainbeat.com/news/2026/12/china-s-state-security-ministry-warns-of-optimizely-attack/" target="_blank" rel="noopener noreferrer">OnchainBeat analysis</a></li>
+<li><strong>Yotpo and IKEA Singapore (confirmed third-party breach):</strong> IKEA Singapore said on Sunday that an unauthorised party accessed Yotpo systems and downloaded some customer data — names, emails, reviews and order numbers — with no indication payment details or passwords were affected and the count undisclosed. CSA and PDPC are engaged. The same reviews vendor touched other Singapore retailers, which is the concentration lesson; order numbers plus email are phishing fuel. <a href="https://www.channelnewsasia.com/singapore/ikea-singapore-customer-data-exposed-data-breach-yotpo-6727826" target="_blank" rel="noopener noreferrer">Channel NewsAsia</a></li>
+<li><strong>CSG Forte and FreshBooks (status updates):</strong> FreshBooks resolved on Monday morning while CSG Forte stayed degraded, so payment settlement concentration remains the live third-party exposure. Reconcile on restoration and warn customers about fake restoration and settlement notices.</li>
+<li><strong>SBI NeoBanking and Volt MX, Japan (status update, translated from Japanese):</strong> thirteen regional-bank apps on one shared platform remained stopped, showing how one vendor flaw becomes a multi-institution outage with slow public naming.</li>
+<li><strong>Bolttech partner ecosystem (unconfirmed claim):</strong> an embedded-insurance platform's compromise, if genuine, reaches banks, telcos and retailers that distribute its products. Ask the vendor directly whether your customers are in scope rather than waiting for a public statement.</li>
+<li><strong>Group-IB, Sygnia, FS-ISAC, SWIFT and card schemes:</strong> no new public BFSI item was found in this window. FS-ISAC absence is not proof of no alerting, since much of it is member-gated.</li>
+</ul>
+</section>
+
+<section aria-labelledby="fraud-h"><div class="sec-head"><h2 id="fraud-h">Fraud and emerging attack vectors</h2><p>Account takeover, trojans, infostealers, extortion and impersonation campaigns.</p></div>
+<ul>
+<li><strong>Unsolicited verification SMS at Cathay United (bank-confirmed attempts):</strong> customers received codes they had not initiated and some accounts were locked. Treat any code the customer did not request as a stop signal: never enter, reply to or share it, and check login records in the official app.</li>
+<li><strong>OTP-less transfer reports in Bangladesh (reported, under investigation):</strong> the BDBL customer reports describe transfers with no OTP received. The mechanism — device, session, switch or insider — is unestablished, so do not present an OTP bypass as proven.</li>
+<li><strong>Maker-checker and OTP tampering alleged in India (police allegation):</strong> the Maharashtra case is a dual-control failure pattern for corporate portals. Alerting gaps mattered: the case surfaced through a holder's SMS alert, and accounts without alerts are a detection blind spot.</li>
+<li><strong>Jugged vishing kit (late catch, 18 Dec):</strong> a kit impersonating about 40 United States and United Kingdom banks uses operator-approved cloaked pages and harvests credentials, then OTP, then identity and card details. No victim count is published. It is conventional vishing; no AI evidence is attached to it. <a href="https://www.helpnetsecurity.com/2026/12/18/vishing-phishing-kit-us-uk-banks/" target="_blank" rel="noopener noreferrer">Help Net Security</a></li>
+<li><strong>Krungthai impersonation, Thailand (confirmed fake, translated from Thai):</strong> a fake 2,000-baht Christmas giveaway harvested personal and financial data. No victim count is published. <a href="https://www.sanook.com/news/9916142/" target="_blank" rel="noopener noreferrer">Sanook (translated from Thai)</a></li>
+<li><strong>Shipper-impersonation account-takeover ring, Vietnam (reported, translated from Vietnamese):</strong> suspects used old order details and shipper pretexts to guide victims through bank operations and drain accounts. Victim and loss figures in reporting are unquantified estimates only. <a href="https://daidoanket.vn/canh-giac-thu-doan-gia-danh-shipper-giao-hang-de-chiem-doat-tai-san.html" target="_blank" rel="noopener noreferrer">Dai Doan Ket (translated from Vietnamese)</a></li>
+<li><strong>German-speaking vishing recruitment (unconfirmed):</strong> underground advertisements recruiting bank callers were reported by one secondary source without corroboration; recorded as a watch item only.</li>
+<li><strong>Fake Metis migration links (confirmed warning):</strong> bridge suspensions and shutdowns create the lure. Direct customers to official channels typed manually, not links in messages.</li>
+<li>No new DDoS extortion campaign against BFSI, mobile banking trojan family, infostealer campaign or initial-access-broker sale of financial-institution access was found in this window.</li>
+</ul>
+<h3>Phishing watches</h3>
+<ul>
+<li>Bangladeshi bank customers: fake restoration and reactivation notices while digital services are suspended, including on social media, where genuine notices were also posted.</li>
+<li>Cathay United customers: verification-code approval and smart-assistant impersonation following Sunday's unsolicited SMS.</li>
+<li>Malaysian bank customers: cap-exemption and limit-increase lures exploiting the RM10,000 per-transaction rule.</li>
+<li>Belgian account holders: tax-authority impersonation as eBox notifications begin, quoting names, postcodes and, for some, account numbers.</li>
+<li>CSG Forte merchants and FreshBooks customers: fake settlement, payroll and restoration notices.</li>
+<li>Bolttech and First Community Credit Union customers: impersonation exploiting unconfirmed leak claims, whether or not the claims are genuine.</li>
+<li>Nubank customers: phishing exploiting the denied record-leak claim (translated from Portuguese).</li>
+</ul>
+</section>
+
+<section aria-labelledby="ttp-h"><div class="sec-head"><h2 id="ttp-h">TTP tracker</h2><p>Techniques actually published for this edition's actors and key vulnerabilities. No mapping is invented where a source published none, and qualifiers are kept.</p></div>
+<div class="table-scroll"><table><colgroup><col style="width:16%"><col style="width:26%"><col style="width:26%"><col style="width:20%"><col style="width:12%"></colgroup>
+<thead><tr><th>MITRE technique ID</th><th>Technique / behaviour</th><th>Seen in this edition</th><th>BFSI relevance / detection note</th><th>Status</th></tr></thead><tbody>
+<tr><td class="cve" data-l="MITRE technique ID">T1078, T1078.004</td><td data-l="Technique / behaviour">Valid accounts, including cloud accounts</td><td data-l="Seen in this edition">The Com extortion clusters, Unit 42 (late catch)</td><td data-l="BFSI relevance / detection note">Help-desk resets are the entry; verify callers out of band and alert on first-seen cloud sign-ins.</td><td data-l="Status">Confirmed, published mapping</td></tr>
+<tr><td class="cve" data-l="MITRE technique ID">T1550.001, T1550.002, T1550.004</td><td data-l="Technique / behaviour">Use alternate authentication material: application access tokens, pass the hash, web session cookies</td><td data-l="Seen in this edition">The Com extortion clusters, Unit 42 (late catch)</td><td data-l="BFSI relevance / detection note">Session theft survives password resets; revoke sessions and tokens on reset.</td><td data-l="Status">Confirmed, published mapping</td></tr>
+<tr><td class="cve" data-l="MITRE technique ID">T1558.002</td><td data-l="Technique / behaviour">Steal or forge Kerberos tickets: silver ticket</td><td data-l="Seen in this edition">The Com extortion clusters, Unit 42 (late catch)</td><td data-l="BFSI relevance / detection note">Watch service-account ticket anomalies in identity infrastructure.</td><td data-l="Status">Confirmed, published mapping</td></tr>
+<tr><td class="cve" data-l="MITRE technique ID">T1556.006, T1098.003</td><td data-l="Technique / behaviour">Modify authentication process: multi-factor authentication; account manipulation: add office 365 global administrator role</td><td data-l="Seen in this edition">The Com extortion clusters, Unit 42 (late catch)</td><td data-l="BFSI relevance / detection note">Alert on MFA method changes and new global administrators within the same session.</td><td data-l="Status">Confirmed, published mapping</td></tr>
+<tr><td class="cve" data-l="MITRE technique ID">T1534</td><td data-l="Technique / behaviour">Internal spearphishing</td><td data-l="Seen in this edition">The Com extortion clusters, Unit 42 (late catch)</td><td data-l="BFSI relevance / detection note">Compromised internal accounts carry trust; banner and detonate internal links too.</td><td data-l="Status">Confirmed, published mapping</td></tr>
+<tr><td class="cve" data-l="MITRE technique ID">—</td><td data-l="Technique / behaviour">Abnormal external login attempts with unsolicited verification SMS</td><td data-l="Seen in this edition">Cathay United Bank, Taiwan</td><td data-l="BFSI relevance / detection note">Method unconfirmed; monitor OTP issuance without matching login intent and lockout spikes.</td><td data-l="Status">Confirmed attempts, no mapping published</td></tr>
+<tr><td class="cve" data-l="MITRE technique ID">—</td><td data-l="Technique / behaviour">Corporate portal diversion with maker-checker and OTP tampering alleged</td><td data-l="Seen in this edition">Bank of Maharashtra, India</td><td data-l="BFSI relevance / detection note">Reconcile dual-control bypasses and alert on beneficiary-account bursts across banks.</td><td data-l="Status">Reported, no mapping published</td></tr>
+<tr><td class="cve" data-l="MITRE technique ID">—</td><td data-l="Technique / behaviour">Third-party script injection through a vendor CDN into bank web pages</td><td data-l="Seen in this edition">Optimizely warning naming HSBC, November incident</td><td data-l="BFSI relevance / detection note">Inventory third-party scripts on payment and login pages; monitor script hashes.</td><td data-l="Status">Reported, no mapping published</td></tr>
+<tr><td class="cve" data-l="MITRE technique ID">—</td><td data-l="Technique / behaviour">Unauthenticated command injection on a conferencing server, public proof of concept</td><td data-l="Seen in this edition">Mitel MiCollab CVE-2026-146888</td><td data-l="BFSI relevance / detection note">Patch and hunt for web-server command execution on unified-communications hosts.</td><td data-l="Status">Confirmed exploitation, no mapping published</td></tr>
+</tbody></table></div>
+<p><strong>Recurring-TTP watch:</strong> identity is the through-line — help-desk vishing and session theft in the Unit 42 clusters, unsolicited OTP issuance in Taiwan, and alleged OTP and dual-control tampering in India. No other source in this edition published a MITRE technique ID.</p>
+</section>
+
+<section aria-labelledby="ai-h"><div class="sec-head"><h2 id="ai-h">AI in the current threat landscape</h2><p>AI as a target, AI as a weapon or accelerator, and AI as a risk and control problem for BFSI, kept separate.</p></div>
+<h3>AI as a target</h3>
+<ul>
+<li><strong>No new LLMjacking or exposed-endpoint campaign was found in this window.</strong> That is a plain gap, not proof none occurred.</li>
+<li><strong>Fork pull-request secret theft, including a Gemini API key (status update, reported):</strong> secondary reporting on Sunday said another vendor's analysis agreed with SafeDep's mechanism for the 18–19 December campaign; the corroborating primary was not retrieved, so the corroboration is labelled reported. The control stands: no fork code in secret-bearing CI or preview jobs, rotate exposed LLM and cloud keys, and monitor AI spend and invocation. <a href="https://safedep.io/blog/fork-pull-request-secret-theft-gemini-cli-supabase" target="_blank" rel="noopener noreferrer">SafeDep</a></li>
+<li><strong>LiteLLM key theft (carried row):</strong> the 18 December advisories remain the AI-gateway exposure to close, with master and provider key rotation if a proxy was reachable. No exploitation reported.</li>
+</ul>
+<h3>AI as a weapon or accelerator</h3>
+<ul>
+<li><strong>Offensive-AI-framework exposure feed (vendor telemetry, 20 Dec):</strong> Hudson Rock's Cavalier feeds now track exposed ARTEX, CyberStrikeAI, PentAGI and HexStrikeAI consoles, counting 2,990 active framework hosts across 56 countries in the seven days ending 20 December. Hudson Rock's own caveat applies: security teams also run these frameworks for authorised testing, so a match alone does not establish compromise — check WAF decisions and any outbound connection, process or file access. Exposure is not malicious use. <a href="https://www.infostealers.com/article/introducing-cavaliers-new-threat-feeds-deep-dive-into-artex-and-other-offensive-ai-frameworks/" target="_blank" rel="noopener noreferrer">Infostealers.com — Cavalier feeds</a></li>
+<li><strong>Bangladesh AI claim not established for banks:</strong> an official claim that AI agents attacked a national savings server earlier in December rests on official belief without published technical evidence, framework name, logs or indicators. No retrieved reporting establishes AI use in Sunday's bank suspensions or the reported unauthorised transfers, and the bank event should not be labelled an AI attack.</li>
+<li><strong>South Korea AI claim unchanged:</strong> the Woori chief executive's statement that AI technology appears to have been misused remains bank belief; no framework, logs or regulator technical finding has been published. The regulator meeting on Tuesday is the next watch point.</li>
+<li><strong>CSG Forte AI-assisted claim unverified:</strong> company belief without published findings, while the outage continues.</li>
+<li><strong>No new AI-scaled phishing, AI vishing or deepfake campaign against BFSI was found in this window.</strong> The Jugged kit and the Maharashtra and Delhi cases carry no verified AI evidence and are not re-labelled as AI campaigns.</li>
+</ul>
+<h3>AI as a risk and control problem for BFSI</h3>
+<ul>
+<li><strong>Match, then investigate:</strong> an offensive-framework host touching a BFSI estate should trigger WAF and log review, including application sign-ins and not only employee sign-ins, before any compromise is declared.</li>
+<li><strong>Shutdown communications are a control:</strong> Bangladeshi banks announced suspensions largely on Facebook, the same channel impersonators use. Pre-agree regulator and customer communications, staged restoration and a single verification route.</li>
+<li><strong>Partner portals are core banking:</strong> the Korean pattern of peripheral and partner systems being hit argues for the same authentication, logging and patching controls as core platforms.</li>
+<li><strong>Key governance:</strong> inventory LLM and provider keys, isolate CI secrets from fork code, and alert on spend and invocation anomalies that would show LLMjacking early.</li>
+</ul>
+</section>
+
+<section aria-labelledby="indicators-h"><div class="sec-head"><h2 id="indicators-h">Indicators &amp; defensive actions</h2><p>Notable indicators actually published and prioritised steps for SOC and vulnerability-management teams.</p></div>
+<h3>Prioritised actions — top 5 for this edition</h3>
+<ol class="actions">
+<li><strong>Patch and triage Mitel MiCollab now that a PoC is public:</strong> apply 10.3 HF1 for CVE-2026-146888, restrict Audio, Web and Video Conferencing exposure, and hunt for web-server command execution. Treat the 9.9 sibling CVE-2026-146868 as equally urgent despite no known PoC, since exploitation is confirmed.</li>
+<li><strong>Harden help-desk identity proofing against The Com pattern:</strong> out-of-band caller verification, session and token revocation on every reset, and alerts on MFA changes plus new global administrators. Hunt the published indicators below.</li>
+<li><strong>Watch OTP issuance as a signal:</strong> alert on verification codes issued without matching customer intent, lockout spikes and overseas-IP login bursts, following the Cathay pattern; brief customers never to share codes.</li>
+<li><strong>Reconcile corporate-portal dual controls:</strong> review maker-checker bypass paths, OTP facility changes and beneficiary bursts, and close SMS-alert gaps on institutional accounts, following the Maharashtra pattern.</li>
+<li><strong>Prepare shutdown and vendor-outage playbooks:</strong> staged restoration, customer verification routes that impersonators cannot copy, and direct vendor scope questions for embedded-insurance, reviews and payment-platform providers.</li>
+</ol>
+<h3>Published indicators and behavioural signs</h3>
+<div class="ioc"><h3>Unit 42 Com clusters (late catch, published indicators)</h3>
+<ul>
+<li>Addresses: <span class="mono">179.43.185[.]226</span>, <span class="mono">72.128.36[.]36</span>, <span class="mono">213.210.58[.]97</span>; domain <span class="mono">itkeyhelp[.]com</span>; user agent <span class="mono">python-requests/2.28.1</span>.</li>
+<li>Behaviour: help-desk vishing and IT impersonation, adversary-in-the-middle phishing, session theft, MFA tampering, bulk SaaS exfiltration without encryption.</li>
+</ul></div>
+<div class="ioc"><h3>Behavioural signs from this window</h3>
+<ul>
+<li>Verification SMS issued without a customer-initiated login, with lockouts following (Cathay United pattern).</li>
+<li>Transfers reported with no OTP received, mechanism unestablished (BDBL reports) — investigate device, session, switch and insider paths before concluding.</li>
+<li>Third-party script changes on login or payment pages, including crypto-address swapping in forms (Optimizely pattern).</li>
+<li>Fake restoration, migration and cap-exemption notices while genuine channels are suspended or capped.</li>
+</ul></div>
+</section>
+
+<section aria-labelledby="verify-h"><div class="sec-head"><h2 id="verify-h">Could not verify</h2></div>
+<ul>
+<li>Bangladesh: which of the 17 banks were intruded on rather than precautionary; the BDBL transfer total and customer count, where sources conflict; the actor; any link to state-system intrusions or Caspian Raven; and AI use in the bank events.</li>
+<li>Cathay United: affected count, method, credential source, and whether any login succeeded beyond the bank's statement that all attempts failed.</li>
+<li>Malaysia: the trigger for the cap and threat-level rise; no named breach is disclosed.</li>
+<li>Bank of Maharashtra: initial access, OTP mechanism, actor, net loss and the gap between the police total and restored sums.</li>
+<li>First Community Credit Union, Bolttech, Catalyst Investors, Zalutsky &amp; Pinski and Procurement Processing: all leak-site claims without victim confirmation; claimed volumes conflict between trackers.</li>
+<li>Metis and the overnight crypto exploits: user loss, recovery and actor; several operators had published no statement by the cut-off.</li>
+<li>CSG Forte: actor, entry method, data impact and the AI-assisted claim. FreshBooks: threat nature.</li>
+<li>Optimizely: how many card numbers or credentials were taken in November, and any HSBC-specific impact.</li>
+<li>Langflow proof-of-concept repository: author and contents unverified, so it is not linked.</li>
+<li>Social-media coverage is search-index based; absence of an official post in search is not proof none was published. FS-ISAC member-gated alerting is not visible.</li>
+</ul>
+</section>
+
+<section aria-labelledby="sources-h"><div class="sec-head"><h2 id="sources-h">Sources</h2><p>Primary vendor, government and company sources are linked where they exist. Breaking-news re-reporting is used as a lead and labelled. Translated items link to the original-language article.</p></div>
+<ul class="sources">
+<li><a href="https://www.thedailystar.net/news/technology/news/cyber-threats-put-banks-alert-4365536" target="_blank" rel="noopener noreferrer">The Daily Star — banks go offline</a></li>
+<li><a href="https://bdnews24.com/bangladesh/4m4akq9vip" target="_blank" rel="noopener noreferrer">bdnews24 — Sonali restoration</a></li>
+<li><a href="https://www.tbsnews.net/economy/banking/multiple-banks-suspend-digital-services-address-cyberattack-risks-1638661" target="_blank" rel="noopener noreferrer">The Business Standard</a></li>
+<li><a href="https://www.cna.com.tw/news/afe/202612200152.aspx" target="_blank" rel="noopener noreferrer">CNA (translated from Chinese)</a></li>
+<li><a href="https://www.taiwannews.com.tw/news/6490916" target="_blank" rel="noopener noreferrer">Taiwan News</a></li>
+<li><a href="https://www.abm.org.my/press-releases/banking-and-payment-services-industry-introduces-temporary-rm10000-per-transaction-limit-as-a-precautionary-step-to-keep-digital-payments-safe/" target="_blank" rel="noopener noreferrer">Association of Banks in Malaysia</a></li>
+<li><a href="https://www.malaymail.com/news/malaysia/2026/12/20/malaysians-money-is-safe-in-banks-fahmi-says-after-rm10000-transfer-cap-takes-effect/247887" target="_blank" rel="noopener noreferrer">Malay Mail</a></li>
+<li><a href="https://www.bernama.com/bm/am/news.php?id=2650163" target="_blank" rel="noopener noreferrer">Bernama (translated from Malay)</a></li>
+<li><a href="https://www.thehindubusinessline.com/money-and-banking/bank-of-maharashtra-cyber-heist-9-crore-frozen-25-crore-returns-to-original-accounts/article71839154.ece" target="_blank" rel="noopener noreferrer">Hindu BusinessLine</a></li>
+<li><a href="https://www.moneycontrol.com/news/business/bank-of-maharashtra-cyber-fraud-1-113-transactions-across-57-banks-otp-system-tampered-with-14107815.html" target="_blank" rel="noopener noreferrer">Moneycontrol</a></li>
+<li><a href="https://theprint.in/economy/bank-of-maharashtra-restores-rs-90-crore-to-rural-development-dept-bcci-siphoned-off-in-cyber-fraud/3131995/" target="_blank" rel="noopener noreferrer">ThePrint / PTI</a></li>
+<li><a href="https://www.ransomware.live/id/Rmlyc3QgQ29tbXVuaXR5IENyZWRpdCBVbmlvbkByaHlzaWRh" target="_blank" rel="noopener noreferrer">ransomware.live listing</a></li>
+<li><a href="https://www.ransomware.live/id/Qm9sdHRlY2hAU3ludGF4" target="_blank" rel="noopener noreferrer">ransomware.live listing</a></li>
+<li><a href="https://threatcluster.io/dark-web/victim/bolttech-f7a4fde1f308d6f3" target="_blank" rel="noopener noreferrer">ThreatCluster</a></li>
+<li><a href="https://www.ransomware.live/id/Y2F0YWx5c3QuY29tQGxvY2tiaXQ1" target="_blank" rel="noopener noreferrer">Catalyst listing</a></li>
+<li><a href="https://threatcluster.io/dark-web/victim/zalutsky-pinski-ltd-ccb187ecc86157f2" target="_blank" rel="noopener noreferrer">Zalutsky &amp; Pinski listing</a></li>
+<li><a href="https://www.ransomware.live/id/UHJvY3VyZW1lbnQgUHJvY2Vzc2luZyBMTENARWNsaXBzZQ" target="_blank" rel="noopener noreferrer">Procurement Processing listing</a></li>
+<li><a href="https://www.metis.io/blog/metis-andromeda-security-incident-update" target="_blank" rel="noopener noreferrer">Metis — incident update</a></li>
+<li><a href="https://www.theblock.co/news/defi/2026-12-20-attacker-mints-two-septillion-fake-doge-on-doge-gay-bridge-walks-off-with-5-million-456245" target="_blank" rel="noopener noreferrer">The Block — bridged DOGE</a></li>
+<li><a href="https://onchainbeat.com/news/2026/12/kai-finance-exploit-drains-about-448-000-from-sui-vaults/" target="_blank" rel="noopener noreferrer">OnchainBeat — Kai Finance</a></li>
+<li><a href="https://onchainbeat.com/news/2026/12/dexfi-exploit-drains-more-than-1-2m-from-user-vaults/" target="_blank" rel="noopener noreferrer">OnchainBeat — DexFi</a></li>
+<li><a href="https://www.nbntv.co.kr/en/news/articleView.html?idxno=4029403" target="_blank" rel="noopener noreferrer">NBN TV</a></li>
+<li><a href="https://consumer.sc.gov/node/260" target="_blank" rel="noopener noreferrer">South Carolina consumer notice</a></li>
+<li><a href="https://unit42.paloaltonetworks.com/identity-extortion-cloud-lateral-movement/" target="_blank" rel="noopener noreferrer">Unit 42 — identity extortion clusters</a></li>
+<li><a href="https://ppih.co.jp/pdf/20261218_release.pdf" target="_blank" rel="noopener noreferrer">PPIH notice (translated from Japanese)</a></li>
+<li><a href="https://www.lefigaro.fr/economie/le-piratage-du-credit-mutuel-arkea-reevalue-a-220-millions-deuros-20261220" target="_blank" rel="noopener noreferrer">Le Figaro (translated from French)</a></li>
+<li><a href="https://www.channelnewsasia.com/business/french-prosecutors-say-eur220-million-estimate-credit-mutuel-arkea-cyber-heist-not-final-6727856" target="_blank" rel="noopener noreferrer">Reuters via Channel NewsAsia</a></li>
+<li><a href="https://www.csgi.com/csg-service-update" target="_blank" rel="noopener noreferrer">CSG — service update</a></li>
+<li><a href="https://www.8world.com/singapore/minlaw-on-moneymax-cybersecurity-incident-3375526" target="_blank" rel="noopener noreferrer">8world (translated from Chinese)</a></li>
+<li><a href="https://nu.com/pt/sala-de-imprensa/companhia/nubank-informa-que-sao-falsas-as-alegacoes-sobre-um-vazamento-de-clientes" target="_blank" rel="noopener noreferrer">Nubank statement (translated from Portuguese)</a></li>
+<li><a href="https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke" target="_blank" rel="noopener noreferrer">Elastic Security Labs</a></li>
+<li><a href="https://github.com/dinosn/CVE-2026-146888" target="_blank" rel="noopener noreferrer">CVE-2026-146888</a></li>
+<li><a href="https://thefinancialexpress.com.bd/national/cybersecurity-concerns-halt-sonali-banks-digital-banking" target="_blank" rel="noopener noreferrer">Financial Express</a></li>
+<li><a href="https://money.udn.com/money/story/5603/9951430" target="_blank" rel="noopener noreferrer">UDN (translated from Chinese)</a></li>
+<li><a href="https://onchainbeat.com/news/2026/12/china-s-state-security-ministry-warns-of-optimizely-attack/" target="_blank" rel="noopener noreferrer">OnchainBeat analysis</a></li>
+<li><a href="https://www.channelnewsasia.com/singapore/ikea-singapore-customer-data-exposed-data-breach-yotpo-6727826" target="_blank" rel="noopener noreferrer">Channel NewsAsia</a></li>
+<li><a href="https://www.helpnetsecurity.com/2026/12/18/vishing-phishing-kit-us-uk-banks/" target="_blank" rel="noopener noreferrer">Help Net Security</a></li>
+<li><a href="https://www.sanook.com/news/9916142/" target="_blank" rel="noopener noreferrer">Sanook (translated from Thai)</a></li>
+<li><a href="https://daidoanket.vn/canh-giac-thu-doan-gia-danh-shipper-giao-hang-de-chiem-doat-tai-san.html" target="_blank" rel="noopener noreferrer">Dai Doan Ket (translated from Vietnamese)</a></li>
+<li><a href="https://safedep.io/blog/fork-pull-request-secret-theft-gemini-cli-supabase" target="_blank" rel="noopener noreferrer">SafeDep</a></li>
+<li><a href="https://www.infostealers.com/article/introducing-cavaliers-new-threat-feeds-deep-dive-into-artex-and-other-offensive-ai-frameworks/" target="_blank" rel="noopener noreferrer">Infostealers.com — Cavalier feeds</a></li>
+<li><a href="https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json" target="_blank" rel="noopener noreferrer">CISA KEV catalogue — raw feed</a></li>
+<li><a href="https://www.cirt.gov.bd/advisories/caspian-raven-campaign-concerns-for-bd" target="_blank" rel="noopener noreferrer">BGD e-GOV CIRT — Caspian Raven advisory</a></li>
+<li><a href="https://www.channelnewsasia.com/asia/malaysia-banks-duitnow-limit-digital-payment-cyberthreats-6726951" target="_blank" rel="noopener noreferrer">Channel NewsAsia — Malaysia transfer cap</a></li>
+<li><a href="https://intel.rosettalab.dev/threat/2026-12-20" target="_blank" rel="noopener noreferrer">Rosetta Threat Watch — 20 December</a></li>
+<li><a href="https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-79724/" target="_blank" rel="noopener noreferrer">Brandefense — Langflow CVE-2026-79724 claim</a></li>
+</ul>
+</section>
+<footer><p class="muted small">BFSI Cyber Threat Intelligence Briefing — Monday 21 December 2026. Window 20 December 09:00 SGT to 21 December 09:00 SGT, deduplicated against the weekend editions. Sources are linked inline. Prepared for internal use by a financial-sector security team.</p></footer>
+</div>
+<style>.bfsi-back-btn{position:fixed;left:18px;bottom:18px;z-index:9999;display:inline-block;padding:10px 16px;border-radius:999px;background:#1c1e22;color:#fff !important;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.25)} .bfsi-back-btn:hover,.bfsi-back-btn:focus{opacity:.9}</style>
+<a class="bfsi-back-btn" href="index.html" aria-label="Back to main page">← Back to main page</a><script>
+(function(){
+  var actorBtns=document.querySelectorAll('.filters [data-filter]');
+  var cards=document.querySelectorAll('#actorGrid .actor');
+  actorBtns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      actorBtns.forEach(function(b){b.setAttribute('aria-pressed','false');});
+      btn.setAttribute('aria-pressed','true');
+      var f=btn.getAttribute('data-filter');
+      cards.forEach(function(card){
+        card.style.display=(f==='all'||card.getAttribute('data-status')===f)?'':'none';
+      });
+    });
+  });
+  if(actorBtns.length){actorBtns[0].setAttribute('aria-pressed','true');}
+  var search=document.getElementById('vulnSearch');
+  var rows=document.querySelectorAll('#vulnTable tbody tr');
+  var count=document.getElementById('vulnCount');
+  function applyVuln(){
+    var q=(search.value||'').trim().toLowerCase();
+    var shown=0;
+    rows.forEach(function(row){
+      var vis=!q||row.textContent.toLowerCase().indexOf(q)!==-1;
+      row.style.display=vis?'':'none';
+      if(vis)shown++;
+    });
+    if(count){count.textContent=shown===rows.length?'Showing all '+rows.length+' watchlist rows.':'Showing '+shown+' of '+rows.length+' watchlist rows.';}
+  }
+  if(search){search.addEventListener('input',applyVuln);applyVuln();}
+})();
+</script>
+</body>
+</html>
