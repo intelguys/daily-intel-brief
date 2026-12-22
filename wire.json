@@ -1,6 +1,20 @@
 {
  "breaking": [
   {
+   "id": "breaking-belize-bank-digital-banking-unauthorised-20261222",
+   "timestamp_sgt": "2026-12-22T08:04:00+08:00",
+   "severity": "high",
+   "type": "Confirmed unauthorised activity against digital banking, named bank, service kept offline",
+   "headline": "Belize Bank confirms unauthorised activity targeted its Digital Banking platform and keeps the service offline; no data or funds loss stated",
+   "summary": "Belize Bank said in a notice dated 21 December 2026 (Belize time), surfaced in a Facebook repost at 08:04 SGT on 22 December and corroborated on the bank's own site, that its ongoing investigation has confirmed unauthorised activity targeted its Digital Banking platform. As a precaution the bank has kept the service offline while it completes its review, citing rapidly increasing automated attacks on financial institutions. No customer-data breach, funds loss, actor or entry vector is stated, and none should be inferred from the notice.",
+   "status": "confirmed by Belize Bank's own notice; social-media lead corroborated by the bank primary source; scope, data impact and restoration time not stated",
+   "known": "The bank describes taking Digital Banking offline as a deliberate protective decision. A separate bank scam alert warns of fraudulent callers impersonating Belize Bank representatives to obtain password resets and credentials; the notice does not link the two.",
+   "unknown": "When the activity began and how it was detected; whether any customer data or funds were accessed; actor and vector; when Digital Banking will return.",
+   "bfsi_impact": "A confirmed attack forcing a national commercial bank's digital channel offline is a live availability and impersonation risk: customers pushed to phone and branch channels are prime targets for the impersonation scams the bank is already warning about. Peers should watch for any data-impact statement and restoration timeline.",
+   "source_name": "Belize Bank, Digital Banking Service Update, 21 December 2026",
+   "source_url": "https://www.belizebank.com/blog"
+  },
+  {
    "id": "breaking-erie-indemnity-policy-claims-data-20261222",
    "timestamp_sgt": "2026-12-22T05:05:00+08:00",
    "severity": "high",
@@ -2802,6 +2816,104 @@
   }
  ],
  "entries": [
+  {
+   "id": "entry-l-and-co-plt-inc-ransom-claim-20261222",
+   "timestamp_sgt": "2026-12-22T11:13:00+08:00",
+   "severity": "watch",
+   "type": "Ransomware leak-site claim, APAC audit firm holding client KYC and financial data",
+   "headline": "INC Ransom lists L & Co PLT, a Malaysian audit firm, claiming 230 GB including KYC, passport and ID data and clients' financial information; claim unverified",
+   "summary": "Ransomware.live first saw INC Ransom list L & Co PLT at 03:13 UTC on 22 December 2026 (11:13 SGT). The group claims 230 GB across 367,387 files, including audit documents and reports, KYC, passport and ID information for customers, shareholder and beneficiary information, and clients' financial and confidential information, with a publication deadline of 00:05 SGT on 29 December. No company confirmation was found.",
+   "status": "reported / unconfirmed threat-actor claim via ransomware.live; no independent verification of theft, encryption or disruption",
+   "known": "L & Co PLT is a Malaysian audit and accounting firm. The claimed data set is client identity and financial material held by a professional-services firm, not a named BFSI victim.",
+   "unknown": "Whether the claim is genuine; which clients are affected; whether any BFSI client data is included; company response.",
+   "bfsi_impact": "KYC, passport and beneficiary data from an APAC audit firm, if genuine, is directly usable for account-opening fraud and impersonation against BFSI onboarding controls.",
+   "source_name": "Ransomware.live, L & Co PLT victim page, 22 December 2026",
+   "source_url": "https://www.ransomware.live/id/TCAmIENvIFBMVEBpbmNyYW5zb20"
+  },
+  {
+   "id": "entry-crowell-moring-redwire-claim-20261222",
+   "timestamp_sgt": "2026-12-22T11:00:00+08:00",
+   "severity": "watch",
+   "type": "Ransomware leak-site claim, law firm holding insurer claims data",
+   "headline": "Redwire lists Crowell & Moring claiming nearly 100,000 insurance-dispute claim records across Blue Shield, Kaiser and Centene engagements; claim unverified",
+   "summary": "Ransomware.live first saw the emerging group Redwire list Crowell & Moring at 03:00 UTC on 22 December 2026 (11:00 SGT). The group claims nearly 100,000 records from an insurance-dispute resolution claim database maintained for healthcare clients, including more than 95,000 claim records across Blue Shield, Kaiser and Centene engagements with claim numbers, claimant identities, provider and billing details, review decisions and dispute notes. The stated deadline is 09:50 SGT on 24 December. No firm confirmation was found, and ransomware.live flags Redwire as an emerging group to treat with caution.",
+   "status": "reported / unconfirmed threat-actor claim via ransomware.live; emerging group, extra caution; no independent verification",
+   "known": "The named victim is a law firm; the claimed data is insurer and health-plan claims material, which is the BFSI angle.",
+   "unknown": "Whether the claim is genuine; whether the named health plans are affected; data fields and record count; firm and client responses.",
+   "bfsi_impact": "Claims-dispute records with claimant identities and billing detail, if genuine, expose insurer and health-plan customers to targeted fraud and give attackers insight into dispute handling.",
+   "source_name": "Ransomware.live, Crowell & Moring victim page, 22 December 2026",
+   "source_url": "https://www.ransomware.live/id/Q3Jvd2VsbCAmIE1vcmluZ0BSZWR3aXJl"
+  },
+  {
+   "id": "entry-bangladesh-krishi-figure-conflict-20261222",
+   "timestamp_sgt": "2026-12-22T10:36:00+08:00",
+   "severity": "watch",
+   "type": "Conflicting loss and suspension figures, Bangladesh banking sector incident",
+   "headline": "Bangladesh update: Jago News reports over Tk 1 crore and over 3,000 Krishi Bank customers, against about Tk 3 crore and 3,600 accounts in earlier reporting; figures not reconciled",
+   "summary": "Jago News 24, published at 10:36 SGT on 22 December 2026, reported over Tk 1 crore reportedly stolen from over 3,000 Krishi Bank customers on 16 and 17 December, citing an anonymous senior official, with the exact amount to follow verification, and at least 34 banks suspending online services. This conflicts with The Daily Star's 21 December reporting of about Tk 3 crore and 3,600 accounts; the Krishi Bank chairman confirmed the attacks and 3,600 affected accounts but declined to give a loss figure. Suspension counts also conflict, at least 25 banks in Daily Star reporting against 34 in Jago News and in the earlier wire item. The figures are carried as conflicts and are not averaged or added together.",
+   "status": "conflicting press figures attributed to unnamed officials; account count chairman-confirmed at 3,600, loss figure unconfirmed by the bank; Bangladesh Bank's position that no bank officially reported a major loss remains on the wire",
+   "known": "Funds were reported moved to other bank accounts and bKash accounts. Jago News also reported an unsuccessful attempt on six Bangladesh Development Bank accounts on 19 December.",
+   "unknown": "Verified loss total and final account count; how many banks suspended or restricted services and for how long; entry vector.",
+   "bfsi_impact": "The conflict itself matters for BFSI readers: the confirmed floor is 3,600 accounts hit at one state bank, while the money total and sector-wide suspension count remain unverified and should not be quoted as settled.",
+   "source_name": "Jago News 24, 22 December 2026",
+   "source_url": "https://www.jagonews24.com/en/biz-econ/news/99839"
+  },
+  {
+   "id": "entry-microsoft-artex-census-storm3358-20261222",
+   "timestamp_sgt": "2026-12-22T10:00:00+08:00",
+   "severity": "watch",
+   "type": "Vendor research, offensive AI framework census and financial-sector targeting",
+   "headline": "Microsoft counts 12,551 potentially ARTEX-associated hosts across 71 countries and names Storm-3358 as financially motivated, targeting the financial sector",
+   "summary": "Microsoft's security blog post of 21 December 2026 US time, surfaced at about 10:00 SGT on 22 December, reports 12,551 publicly accessible hosts potentially associated with ARTEX between 1 October and 21 December across 71 countries. That is a hosting count, not attacks or victims. Microsoft describes nation-state and criminal use, with Storm-3358 financially motivated and targeting the financial sector through reconnaissance, internet-facing application exploitation, credential attacks and exfiltration, and previews new agentic defences from 22 December. This complements the Unit 42 agentic-framework census already on the wire; the host counts use different methods and are not added together.",
+   "status": "confirmed vendor research, primary source; host association is potential, not confirmed malicious use",
+   "known": "ARTEX, CyberStrikeAI and PentAGI lead the Unit 42 census of 38 agentic offensive platforms already on this wire, with detectable instances up 113% from October to December.",
+   "unknown": "How many of the 12,551 hosts are actively used against BFSI targets; Storm-3358 victim list and success rate.",
+   "bfsi_impact": "A named financially motivated actor using ARTEX against the financial sector, at this hosting scale, supports prioritising internet-facing application patching, credential-attack defences and detection for agentic-framework fingerprints.",
+   "source_name": "Microsoft Security Blog, 21 December 2026",
+   "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/"
+  },
+  {
+   "id": "entry-bank-of-maharashtra-mule-accounts-20261222",
+   "timestamp_sgt": "2026-12-22T09:34:00+08:00",
+   "severity": "watch",
+   "type": "Named Indian bank fraud update, mule-account scale and frozen funds",
+   "headline": "Bank of Maharashtra update: police flag more than 60,000 mule accounts in the Rs 92.54 crore MahaPay fraud, about Rs 15 crore frozen, six detained",
+   "summary": "Reporting published at 09:34 SGT on 22 December 2026 (07:04 IST) on the Bank of Maharashtra MahaPay fraud of 14 to 17 December, disclosed 19 December, says Pune Police have detained six people with no formal arrests yet, frozen about Rs 15 crore, and flagged more than 60,000 mule accounts across about 200 branches in the second layer of transactions, with more than Rs 38.30 crore reported withdrawn. The six detentions were already on this wire from 21 December; the mule-account scale is the new material fact. Frozen and recovered figures conflict across reports, about Rs 9 crore to Rs 17.5 crore under different definitions earlier and about Rs 15 crore now, and are attributed rather than reconciled. Restoration of account-holder balances is not the same as police recovery.",
+   "status": "police figures as reported by IndiaTV and Times of India; incident confirmed, recovery figures conflicting and attributed",
+   "known": "The fraud total is reported as Rs 92.54 crore across 1,113 transactions to 57 banks, with maker-checker and OTP controls tampered with; account-holder balances were reported restored.",
+   "unknown": "Who altered the payment controls; final recovery versus withdrawal; how many of the 60,000 flagged accounts were knowingly operated.",
+   "bfsi_impact": "More than 60,000 mule accounts in one payment-fraud layering chain is the control lesson for BFSI peers: mule detection and interbank freezing speed decide how much of a maker-checker failure is recoverable.",
+   "source_name": "IndiaTV and Times of India, 22 December 2026",
+   "source_url": "https://www.indiatvnews.com/maharashtra/bank-of-maharashtra-cyberattack-six-detained-rs-15-crore-frozen-in-rs-92-crore-fraud-probe-2026-12-22-1062501"
+  },
+  {
+   "id": "entry-seneca-insurance-inc-ransom-claim-20261222",
+   "timestamp_sgt": "2026-12-22T09:10:00+08:00",
+   "severity": "watch",
+   "type": "Ransomware leak-site claim, named US insurer",
+   "headline": "INC Ransom lists Seneca Insurance, a US commercial insurer, with a 30 January 2027 publication deadline; claim unverified, no company confirmation",
+   "summary": "Ransomware.live first saw INC Ransom list Seneca Insurance at 01:10 UTC on 22 December 2026 (09:10 SGT), with an estimated compromise date of 22 November and a publication deadline of 08:25 SGT on 30 January 2027. Seneca is a US commercial property and liability insurer in the Crum & Forster group. No data volume or types are stated, and no company confirmation or independent corroboration was found; there is no verified data theft, encryption or service disruption.",
+   "status": "reported / unconfirmed threat-actor claim via ransomware.live; named BFSI victim, not confirmed, so watch rather than breaking",
+   "known": "The listing follows the recent wave of confirmed US insurer incidents on this wire, including Erie Indemnity, Allstate, MetLife and Athene, but no link to those incidents is established.",
+   "unknown": "Whether the claim is genuine; what data, if any, was taken; company response; any policyholder impact.",
+   "bfsi_impact": "If genuine, commercial policyholder and claims data at a named insurer creates phishing and fraud exposure; until confirmed, treat as an unverified claim and watch for a company statement.",
+   "source_name": "Ransomware.live, Seneca Insurance victim page, 22 December 2026",
+   "source_url": "https://www.ransomware.live/id/U2VuZWNhIEluc3VyYW5jZUBpbmNyYW5zb20"
+  },
+  {
+   "id": "entry-caixa-cgd-restoration-20261222",
+   "timestamp_sgt": "2026-12-22T08:02:00+08:00",
+   "severity": "watch",
+   "type": "Restoration update, Portuguese bank cyberattack (translated from Portuguese)",
+   "headline": "Caixa Geral de Depositos update: website back online, Caixadirecta and app restoring gradually, still no sign customer data or accounts were compromised (translated from Portuguese)",
+   "summary": "Reporting published at 08:02 SGT on 22 December 2026 (00:02 Lisbon), translated from Portuguese, says Caixa Geral de Depositos' institutional website returned on the evening of 21 December and Caixadirecta online banking and the app are being restored gradually after security checks, with no date given. Cards, Multibanco and MB Way are working, and there is still no sign customer data or money was affected. AforroNet is working again; the Finance Ministry told Lusa its outage was a technical fault, now fixed, so on the current official account it is not part of the attack. Portugal's CNCS, notified on 20 December with CERT.PT involved, pointed to gradual restoration over two days to 23 December and called its no-compromise assessment provisional. No material translation uncertainty affects the restoration or no-compromise wording.",
+   "status": "restoration reported from bank and CNCS positions, translated from Portuguese; attack type, vector and actor still undisclosed; no-compromise assessment provisional",
+   "known": "The attack was detected on 20 December and the website and app were suspended as a precaution, already on this wire as breaking; cards continued to work throughout.",
+   "unknown": "Attack type and entry vector; whether any data was accessed; full restoration time for Caixadirecta and the app.",
+   "bfsi_impact": "Gradual, checked restoration with cards unaffected is the de-escalation pattern to watch; the provisional no-compromise line still needs the final forensic position before peers treat customer data as safe.",
+   "source_name": "2portugal.app reporting Lusa and CNCS, 22 December 2026 (translated from Portuguese)",
+   "source_url": "https://2portugal.app/en/news/21-12-2026-11"
+  },
   {
    "id": "entry-bangladesh-bank-kyc-circular-conflict-20261222",
    "timestamp_sgt": "2026-12-22T07:10:00+08:00",
@@ -10671,8 +10783,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2026-12-22T08:00:00+08:00",
- "next_check_sgt": "2026-12-22T12:00:00+08:00",
- "updated_sgt": "2026-12-22T08:00:00+08:00",
+ "last_checked_sgt": "2026-12-22T12:00:00+08:00",
+ "next_check_sgt": "2026-12-22T16:00:00+08:00",
+ "updated_sgt": "2026-12-22T12:00:00+08:00",
  "version": 1
 }
