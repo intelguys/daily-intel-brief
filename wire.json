@@ -1,6 +1,34 @@
 {
  "breaking": [
   {
+   "id": "breaking-bangladesh-12-banks-targeted-20261222",
+   "timestamp_sgt": "2026-12-22T15:50:00+08:00",
+   "severity": "high",
+   "type": "Central-bank escalation, Bangladesh multi-bank cyberattacks",
+   "headline": "Bangladesh update: central bank says 12 banks have been targeted and it will inspect them to assess losses; Krishi loss estimates range from about Tk 3 crore to nearly Tk 5 crore",
+   "summary": "Bangladesh Bank Executive Director and spokesperson Arief Hossain Khan said on 22 December, reported by The Business Standard at 15:50 SGT, that 12 banks in Bangladesh have been targeted in cyberattacks and the central bank will visit the affected banks to assess the financial damage; he did not name the 12 or give a loss total. At least 25 banks had suspended or restricted digital services as a precaution after the 29 November alert, on that account, while other reporting in the same window puts suspensions or restrictions at 34 banks; the counts conflict and are not added together. Earlier in the window New Age reported Krishi Bank chairman Mohammed Nurul Amin confirming about 3,600 compromised accounts, with the loss possibly about Tk 3 crore and some estimates nearly Tk 5 crore, still being assessed. bKash denied its own system was breached, saying the breach was in Krishi Bank's system and customer details were manipulated or duplicated to divert funds.",
+   "status": "confirmed central-bank statement via The Business Standard; Krishi account count chairman-confirmed, loss figure an attributed estimate range, not settled; suspension counts conflicting across reports",
+   "known": "Krishi Bank's app and internet remittance services remain suspended on the New Age account, and a Finance Ministry meeting was scheduled for 22 December. The Observer's Tk 3.48 crore figure is an aggregate across Krishi, Islami and BDBL and must not be added to the Krishi-only estimates.",
+   "unknown": "Which 12 banks were targeted; verified loss total per bank; entry vector; when suspended digital services will resume.",
+   "bfsi_impact": "An official targeted-bank count of 12, with central-bank loss inspections, moves this from a single-bank theft to a sector incident. Peers with Bangladesh exposure should treat remittance and mobile-money diversion controls, and incomplete-KYC account freezes, as live issues until the inspection findings land.",
+   "source_name": "The Business Standard, 22 December 2026; New Age, 22 December 2026",
+   "source_url": "https://publisher.tbsnews.net/economy/banking/12-banks-targeted-cyberattacks-bangladesh-bank-assess-financial-losses-spokesperson"
+  },
+  {
+   "id": "breaking-ivanti-cloud-itsm-storm3429-20261222",
+   "timestamp_sgt": "2026-12-22T10:28:00+08:00",
+   "severity": "high",
+   "type": "Confirmed supplier credential theft and active abuse, cloud ITSM (late catch)",
+   "headline": "Ivanti suspends all cloud ITSM after AI-assisted credential theft; Microsoft tracks harvested-credential abuse as Storm-3429, credentials already used in limited customer environments (late catch)",
+   "summary": "Ivanti said all its ITSM cloud environments have been suspended to contain a security incident, with first suspicious activity recorded on 17 December in its WAZ environment and activity in additional environments from 20 December, including suspicious logins initially from Hong Kong, China and Singapore. Ivanti describes an automated attack from AI tooling, including at least ARTEX, abusing legitimate functionality, with no zero-day believed in use, and says credentials harvested during the attack have been used on a limited number of customers' environments, urging immediate rotation starting with email and collaboration and identity and access management secrets. Microsoft, disclosed on Monday 21 December US time and reported at 10:28 SGT on 22 December, tracks the downstream abuse as Storm-3429, targeting Ivanti service principals and Entra ID application integrations since 19 December to access Microsoft Graph, conduct reconnaissance, search mailboxes and establish persistent access. No named BFSI victim is established. This is a late catch: the Ivanti suspension was announced on 21 December and was not on this wire.",
+   "status": "confirmed by Ivanti's own advisory and Microsoft disclosure as reported; customer-impact count inconsistent in Ivanti material (a handful in the main text, one in a later FAQ on the same page, as noted in reporting) and is not resolved here; no named BFSI victim",
+   "known": "Harvested integration credentials span Exchange, Gmail, Microsoft Graph, Entra ID, ADFS/SAML, Salesforce, GitHub and other ITSM integrations. Application-credential abuse needs no interactive sign-in or MFA prompt.",
+   "unknown": "How the credential store was reached; how many customers and whether any BFSI customer data was taken; restoration time for cloud ITSM.",
+   "bfsi_impact": "Any BFSI firm running Ivanti cloud ITSM should rotate email and identity integration secrets first and hunt Entra ID application sign-ins and Graph mailbox searches since 19 December, whether or not Ivanti has contacted it. Supplier-held integration secrets are the exposure, not the ITSM tickets alone.",
+   "source_name": "Ivanti, IT Service Management Security Incident advisory, December 2026; Microsoft Storm-3429 disclosure via The Hacker News, 22 December 2026",
+   "source_url": "https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident"
+  },
+  {
    "id": "breaking-belize-bank-digital-banking-unauthorised-20261222",
    "timestamp_sgt": "2026-12-22T08:04:00+08:00",
    "severity": "high",
@@ -2816,6 +2844,48 @@
   }
  ],
  "entries": [
+  {
+   "id": "entry-korea-fss-repeat-incident-sanctions-20261222",
+   "timestamp_sgt": "2026-12-22T14:02:00+08:00",
+   "severity": "watch",
+   "type": "Regulator escalation, South Korea financial sector (translated from Korean)",
+   "headline": "South Korea update: FSS reviewing sanctions for financial firms with repeat incidents after AI-era breach wave; no new victim named (translated from Korean)",
+   "summary": "Reporting published at 14:02 SGT on 22 December 2026, translated from Korean, says South Korea's Financial Supervisory Service is expanding IT inspection staff, checking security budgets and staffing, and reviewing sanctions where basic controls were neglected and incidents repeat, following the governor's remarks on 21 December and the creation of a Digital Financial Security Bureau on 16 December. The eight-bank personal-data leak figures in the piece are a recap of September to 17 December incidents, not a new breach. No material translation uncertainty affects the sanctions-review wording.",
+   "status": "reported regulator policy follow-up, translated from Korean; no new named victim or incident in this item",
+   "known": "The recap names KB Kookmin, Shinhan, Hana and Woori among eight banks with personal-data leaks this year; those incidents are already known and are not re-counted here.",
+   "unknown": "Whether sanctions will follow, and for which firms; inspection findings on security budgets and staffing.",
+   "bfsi_impact": "Repeat-incident sanctions would raise the cost of basic-control failures for Korean BFSI firms and their add-on service providers; APAC peers should watch whether the FSS model spreads to other regulators.",
+   "source_name": "GoodKyung, 22 December 2026 (translated from Korean)",
+   "source_url": "https://www.goodkyung.com/news/articleView.html?idxno=294732"
+  },
+  {
+   "id": "entry-signal-iduna-precautionary-shutdown-20261222",
+   "timestamp_sgt": "2026-12-22T12:50:00+08:00",
+   "severity": "watch",
+   "type": "Precautionary digital shutdown, named German insurer, no incident stated (translated from German)",
+   "headline": "Signal Iduna reported to take customer portal, app and online services offline 22 December to 4 January as a precaution, explicitly no incident (translated from German)",
+   "summary": "Reporting timestamped 12:50 SGT on 22 December 2026, translated from German and based on a customer email posted on Reddit, says Signal Iduna will take its customer portal, Meine SI app and other online services offline from 22 December 2026 to 4 January 2027, returning 5 January, affecting about one million registered portal customers. The email as reported says there was no incident at Signal Iduna, customer data is safe, and the shutdown is a precaution amid a heightened sector threat situation over the holidays. No primary Signal Iduna public statement was found, so this remains reported and unconfirmed; it is not an attack or breach. Translation uncertainty is low: the German wording describes a heightened threat situation in the sector, not a specific threat to Signal Iduna.",
+   "status": "reported / unconfirmed, translated from German; customer-email lead, no primary insurer statement found; no incident claimed by the insurer in the reported email",
+   "known": "A 14-day precautionary shutdown over Christmas and New Year is itself the material fact for customers, if confirmed.",
+   "unknown": "Whether Signal Iduna confirms the shutdown publicly; which services exactly are affected; any specific threat behind the precaution.",
+   "bfsi_impact": "A named insurer going dark for two weeks, even as a precaution, creates impersonation and phishing risk against its customers and signals how seriously European insurers rate the holiday threat. Watch for a primary statement before treating dates as settled.",
+   "source_name": "Wortfilter, 22 December 2026 (translated from German)",
+   "source_url": "https://wortfilter.de/signal-iduna-kundenportal/"
+  },
+  {
+   "id": "entry-medicard-aia-spirals-claim-20261222",
+   "timestamp_sgt": "2026-12-22T12:19:00+08:00",
+   "severity": "watch",
+   "type": "Ransomware leak-site claim, APAC insurer-group HMO",
+   "headline": "Spirals lists MediCard | AIA, AIA Group's Philippine HMO arm; claim unverified, no data or deadline disclosed, no company confirmation",
+   "summary": "Ransomware.live first saw the group Spirals list MediCard | AIA at about 12:00 SGT on 22 December 2026, with RansomLook recording discovery at 12:19 SGT. MediCard Philippines is a leading Philippine HMO wholly acquired by AIA Group, completed 1 March 2023, and described by AIA as its healthcare arm in the Philippines. The listing names the HMO arm only; it does not establish compromise of AIA Philippines life-insurance or AIA Group systems. No data types, volume, sample, ransom or encryption claim is disclosed in accessible summaries, no publication deadline date was found, and no MediCard, AIA or regulator confirmation was found. Spirals is a small, emerging group in trackers, so extra caution applies.",
+   "status": "reported / unconfirmed threat-actor claim via ransomware.live and RansomLook; no independent verification of theft, encryption or disruption",
+   "known": "MediCard held more than 920,000 members on 2022 figures at acquisition; that is context for sensitivity, not a claimed record count.",
+   "unknown": "Whether the claim is genuine; what data, if any, was taken; any deadline; company response; any spillover beyond the HMO arm.",
+   "bfsi_impact": "Member health, identity and corporate-client data at an APAC insurer-group HMO would be sensitive if the claim is genuine, with phishing and medical-fraud exposure. Until confirmed, treat as an unverified claim against the HMO arm only and watch for an AIA or MediCard statement.",
+   "source_name": "Ransomware.live via QPulse and RansomLook via Securlabs, 22 December 2026",
+   "source_url": "https://qpulse.quasarcybertech.com/news/11466/ransomware-group-spirals-claims-breach-of-medicard-aia"
+  },
   {
    "id": "entry-l-and-co-plt-inc-ransom-claim-20261222",
    "timestamp_sgt": "2026-12-22T11:13:00+08:00",
@@ -10783,8 +10853,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2026-12-22T12:00:00+08:00",
- "next_check_sgt": "2026-12-22T16:00:00+08:00",
- "updated_sgt": "2026-12-22T12:00:00+08:00",
+ "last_checked_sgt": "2026-12-22T16:00:00+08:00",
+ "next_check_sgt": "2026-12-22T20:00:00+08:00",
+ "updated_sgt": "2026-12-22T16:00:00+08:00",
  "version": 1
 }
