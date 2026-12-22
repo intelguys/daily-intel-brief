@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Tuesday BFSI Cyber Threat Intelligence Briefing — 22 December 2026</title>
+<style>
+:root{
+  --bg:#f4f2ec; --surface:#fffdf8; --surface2:#eceadf; --ink:#1c1e22; --muted:#5c6068;
+  --line:#d8d3c4; --accent:#8a3324; --accent2:#1f4e5f; --warn:#9a6a12; --ok:#2e6b4f;
+  --chip:#efe9db; --crit:#8a3324; --high:#b35c1e; --med:#9a6a12;
+  --shadow:0 1px 3px rgba(28,30,34,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14161a; --surface:#1d2025; --surface2:#262a31; --ink:#ece9e2; --muted:#a7abb3;
+    --line:#3a3e46; --accent:#e08a76; --accent2:#7fb8c9; --warn:#d9b45c; --ok:#7fc79e;
+    --chip:#2b2f36; --crit:#f0927f; --high:#eda26a; --med:#d9b45c;
+    --shadow:0 1px 3px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:16px;line-height:1.55;}
+.wrap{max-width:min(1180px,94vw);margin:0 auto;padding:0 18px 64px}
+h1,h2,h3{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;line-height:1.15;margin:0}
+h2{font-size:1.55rem;margin:0 0 6px}
+h3{font-size:1.12rem}
+a{color:var(--accent2);text-decoration:underline;text-underline-offset:2px}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+section{margin-top:44px}
+.sec-head{border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:18px}
+.sec-head p{margin:4px 0 0;color:var(--muted);max-width:72ch}
+
+/* Masthead */
+.mast{padding:34px 0 8px}
+.kicker{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.mast h1{font-size:2.35rem;margin:10px 0 8px;max-width:20ch}
+.mast .sub{color:var(--muted);max-width:68ch;font-size:1.02rem}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.meta{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:7px 12px;font-size:.83rem;box-shadow:var(--shadow)}
+.meta b{font-weight:700}
+
+/* Follow-up tracker */
+.tracker{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.track{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:14px;box-shadow:var(--shadow)}
+.track .t-label{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.track .t-status{font-family:Georgia,serif;font-size:1.15rem;margin:5px 0 4px}
+.track p{margin:0;font-size:.86rem;color:var(--muted)}
+.st-passed{color:var(--crit)} .st-due{color:var(--high)} .st-pending{color:var(--warn)} .st-done{color:var(--ok)}
+
+/* Executive summary */
+.exec{display:grid;gap:12px}
+.exec-card{display:flex;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;box-shadow:var(--shadow)}
+.exec-num{font-family:Georgia,serif;font-size:2rem;line-height:1;color:var(--accent);flex:0 0 auto}
+.exec-card p{margin:0}
+.exec-card b{font-weight:700}
+
+/* Badges */
+.badge{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  border-radius:999px;padding:3px 9px;background:var(--chip);color:var(--ink);vertical-align:middle}
+.badge.red{background:var(--crit);color:#fff}
+.badge.amber{background:var(--warn);color:#fff}
+.badge.teal{background:var(--accent2);color:#fff}
+.badge.grey{background:var(--chip);color:var(--muted)}
+.badge.green{background:var(--ok);color:#fff}
+@media (prefers-color-scheme: dark){.badge.red,.badge.amber,.badge.teal,.badge.green{color:#14161a}}
+
+/* Actor cards */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.filters button{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--surface);
+  color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.actor-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.actor{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;box-shadow:var(--shadow)}
+.actor .badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.actor h3{margin-bottom:4px}
+.actor .target{color:var(--accent2);font-weight:600;font-size:.92rem;margin:0 0 10px}
+.actor dl{margin:0;display:grid;gap:8px}
+.actor dt{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.actor dd{margin:2px 0 0;font-size:.93rem}
+.actor .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem;background:var(--surface2);border-radius:4px;padding:1px 5px}
+.none-card{border:1px dashed var(--line);border-radius:8px;padding:16px 18px;color:var(--muted);background:transparent;margin-top:14px}
+.none-card b{color:var(--ink)}
+
+/* Vuln table */
+.vuln-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.vuln-tools input{font:inherit;font-size:.9rem;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);min-width:220px;flex:1}
+.vuln-tools input:focus-visible{outline:3px solid var(--accent2);outline-offset:1px}
+table{width:100%;table-layout:fixed;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:var(--shadow)}
+th,td{text-align:left;padding:11px 12px;vertical-align:top;font-size:.9rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:var(--surface2);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase}
+tbody tr:last-child td{border-bottom:none}
+td.cve{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.84rem;font-weight:700;white-space:normal}
+.score{font-weight:700}
+.score.crit{color:var(--crit)} .score.high{color:var(--high)} .score.med{color:var(--med)}
+.status{font-size:.78rem;font-weight:700}
+.status.wild{color:var(--crit)} .status.none{color:var(--ok)} .status.verify{color:var(--warn)}
+.count-note{font-size:.85rem;color:var(--muted);margin-top:8px}
+
+.table-scroll{overflow-x:auto}
+/* Two-col panels */
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;box-shadow:var(--shadow)}
+.panel h3{margin-bottom:8px}
+.panel p,.panel li{font-size:.94rem}
+.panel ul{margin:6px 0 0;padding-left:20px}
+.panel li{margin-bottom:7px}
+
+/* IOC + actions */
+.ioc{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
+.ioc h3{margin-bottom:8px}
+.ioc ul{margin:6px 0 0;padding-left:20px}
+.ioc li{margin-bottom:8px;font-size:.94rem}
+.ioc .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.84rem;background:var(--surface2);border-radius:4px;padding:1px 5px}
+ol.actions{counter-reset:step;list-style:none;margin:0;padding:0;display:grid;gap:10px}
+ol.actions li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px 14px 52px;position:relative;box-shadow:var(--shadow);font-size:.95rem}
+ol.actions li::before{counter-increment:step;content:counter(step);position:absolute;left:14px;top:13px;
+  width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:.85rem;
+  display:flex;align-items:center;justify-content:center}
+@media (prefers-color-scheme: dark){ol.actions li::before{color:#14161a}}
+
+/* Unverified */
+.unverified{border:1px solid var(--warn);border-radius:8px;padding:18px;background:var(--surface)}
+.unverified ul{margin:8px 0 0;padding-left:20px}
+.unverified li{margin-bottom:8px;font-size:.94rem}
+
+/* Sources */
+.sources{font-size:.88rem}
+.sources li{margin-bottom:6px;overflow-wrap:anywhere}
+footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:.85rem}
+
+@media (max-width:820px){
+  .tracker{grid-template-columns:1fr 1fr}
+  .actor-grid,.panels{grid-template-columns:1fr}
+  .mast h1{font-size:1.9rem}
+  table,thead,tbody,tr,td{display:block}
+  thead{display:none}
+  tbody tr{border-bottom:2px solid var(--line);padding:8px 0}
+  td{border-bottom:none;padding:5px 12px}
+  td.cve{white-space:normal;font-size:.95rem}
+  td::before{content:attr(data-l);display:block;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:1px}
+}
+@media (max-width:460px){.tracker{grid-template-columns:1fr}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style><body>
+<div class="wrap">
+<header class="mast"><div class="kicker">BFSI Cyber Threat Intelligence Briefing</div>
+<h1>Tuesday 22 December 2026</h1>
+<p class="sub">Window: 21 December 09:00 SGT to 22 December 09:00 SGT, deduplicated against the 21 December edition. New developments are shown first, previously covered items appear only as status updates, and late catches are labelled.</p>
+<div class="meta-row"><span class="meta"><b>Japan</b> ~3.77m trust-bank records; Sompo vendor ~27.57m</span><span class="meta"><b>Portugal / Bangladesh</b> CGD attack confirmed; ≥34 lenders offline</span><span class="meta"><b>Identity</b> Keycloak 9.6 suspected exploitation, PoC public</span><span class="meta"><b>AI</b> ~9,100 fake agent skills; no new KEV</span></div>
+<div class="tracker">
+<div class="track"><div class="t-label">Japan disclosures</div><div class="t-status st-passed">Trust bank and insurer vendor breaches</div><p>Sumitomo Mitsui Trust Bank disclosed up to about 3.77 million records possibly leaked, including 850 that may contain cash-card PINs. Sompo Japan put its survey-vendor breach at up to about 27.57 million records across categories, duplicates included — not 27.57 million people.</p></div>
+<div class="track"><div class="t-label">Banking disruption</div><div class="t-status st-passed">CGD confirms attack; Bangladesh widens</div><p>Portugal's Caixa Geral de Depósitos confirmed a cyberattack and suspended website, app and homebanking, with cards and ATMs working. In Bangladesh the count rose to at least 34 lenders suspending online banking, with a new Krishi Bank loss disclosure and only partial, uneven restoration.</p></div>
+<div class="track"><div class="t-label">Identity plane</div><div class="t-status st-due">Keycloak bypass: suspected use, PoC known</div><p>Keycloak CVE-2026-127227 (9.6) can let an attacker take over any local user, including a realm admin, where external identity brokering is configured. Exploitation is suspected and reported, not confirmed; a verified public proof of concept exists. CISA added no new KEV items.</p></div>
+<div class="track"><div class="t-label">AI threat</div><div class="t-status st-due">Fake agent skills steal sessions</div><p>JFrog found about 9,100 malicious AI agent skills whose install instructions run a Windows infostealer. Microsoft and Unit 42 published agentic-framework research the same day. No new AI-scaled phishing, vishing or deepfake campaign against BFSI was found.</p></div>
+</div></header>
+
+<section aria-labelledby="exec-h"><div class="sec-head"><h2 id="exec-h">Executive summary</h2></div>
+<ol>
+<li><strong>Japan produced the largest record exposures, and Portugal and Bangladesh the largest service disruption.</strong> Sumitomo Mitsui Trust Bank said unauthorised access to its Life Guide pension and savings service may have leaked up to about 3.77 million records — about 3.6 million defined-contribution pension records, including about 210,000 with benefit amounts and payout account numbers, plus about 170,000 savings applications, of which 850 may include cash-card PINs; viewing traces are confirmed, external outflow and misuse are not. Sompo Japan's survey vendor Scala Communications lost data from a shared database holding eight client companies' data; Sompo's ceiling is about 27.57 million records summed across categories with duplicates, the largest category 11.62 million with name, contact details, date of birth and policy number, and this is the second breach at the same vendor since October. Caixa Geral de Depósitos, Portugal's largest state-owned bank, confirmed an attack detected on 20 December and suspended its website, app and homebanking while cards and Multibanco ATMs kept working; it says there is no evidence yet of customer data or account compromise, which is a preliminary bank position, not a completed forensic result. Bangladesh widened from 17 banks restricting services to at least 34 lenders suspending online banking, Krishi Bank disclosed about Tk 3 crore stolen from 3,600 accounts on 16–17 December, and restoration remained partial against a central-bank hold until services are, in its words, 100 percent safe.</li>
+<li><strong>Identity and developer tooling are today's patch-and-hunt priorities; the exploited-vulnerability catalogue did not grow.</strong> CISA's Known Exploited Vulnerabilities catalogue remains the 18 December version with 1,861 entries, verified in the raw feed, with no additions on 19–22 December. The material vulnerability development is Keycloak CVE-2026-127227 (9.6): where an external identity provider is configured, an attacker with any valid account at that provider can become any local user including realm admin, without the victim's password or MFA. Incident responders are reported to be investigating suspected initial access through it; neither Red Hat nor CISA has confirmed exploitation, it is not in KEV, and a verified public proof of concept is known. Late catches worth acting on are two Samba 9.8 flaws that can leak domain-controller credentials and Apache Traffic Server flaws including two rated 10.0 under CVSS 3.1. JFrog's LeaderboardCoup campaign — about 9,100 fake agent skills installing a Windows infostealer that steals browser passwords, cookies and wallet data — makes agent-skill installation a code-execution decision for bank and fintech developers.</li>
+<li><strong>Third parties, partner systems and public web forms keep failing in the same places, while leak claims stay unconfirmed.</strong> AMP Bank's mortgage vendor Simpology exposed about 4,950 applicants' identity and mortgage records; Spain's Kutxabank and, as a late catch, Belgium's Argenta both lost contact-form data from public-web or external-provider servers segregated from core banking; Japan's SBI Neo client-bank apps stayed offline; and Galaxus said customer data including possibly IBANs was taken at former insurance partner Bolttech, with the attacker's claimed count revised from 450,000 to about 36,000. Erie Indemnity confirmed exfiltration of policy and claims data with scope unknown, Hyundai Motor Securities disclosed 19,225 customers, and Singapore's Aspial Lifestyle confirmed app-user data was extracted. New ransomware leak claims name polo.works, FMG, Craigs Investment Partners, two anonymised n0n insurance entries and ClaimLion Law — all unconfirmed. Microsoft's CyberStrikeAI analysis and Unit 42's agentic-framework census (38 platforms tracked, detectable platforms up 113% from October to December) show speed, not a new BFSI victim; no new AI-scaled phishing, vishing or deepfake campaign was found.</li>
+</ol>
+</section>
+
+<section aria-labelledby="actors-h"><div class="sec-head"><h2 id="actors-h">Threat actor activity</h2><p>Group name | target sub-sector/geography | TTPs | impact. Confirmed, reported and unconfirmed items are labelled. No MITRE mapping is shown where the source published none.</p></div>
+<div class="filters"><button type="button" data-filter="all">All</button><button type="button" data-filter="confirmed">Confirmed</button><button type="button" data-filter="reported">Reported / unconfirmed</button></div>
+<div class="actor-grid" id="actorGrid">
+
+<div class="actor" data-status="confirmed"><div class="badges"><span class="badge red">New</span><span class="badge green">Bank-confirmed attack</span></div>
+<h3>Unknown actor — Caixa Geral de Depósitos, Portugal</h3>
+<p class="target">State-owned retail banking, Portugal — bank confirmation 21 Dec (translated from Portuguese reporting)</p>
+<dl><dt>TTPs</dt><dd>No MITRE mapping published and no actor or vector disclosed. The bank said internal systems detected an attack on Sunday 20 December and it suspended its website, Caixadirecta app and homebanking as a precaution. Debit and credit cards and Multibanco ATMs continued to work. The corporate website began returning on Monday evening Lisbon time; internet banking and the app were not yet fully restored late that evening, and the national cybersecurity centre expected a gradual return by about 23 December. Access problems reported from 18–19 December sit before the stated detection date; one report attributes that instability to updates. That discrepancy is unresolved. Coverage framing this as an AI-powered attack is context, not evidence about this incident, and it is not labelled as one here.</dd>
+<dt>Impact</dt><dd><strong>Digital-channel outage at Portugal's largest bank, with more than 2.6 million digital customers reported in Portuguese press.</strong> The bank says no evidence of a breach of customer data or accounts has been identified; that is its preliminary position while investigation continues. Millennium BCP customers also reported problems on 21 December; that bank denied a cyberattack and attributed them to traffic balancing.</dd></dl></div>
+
+<div class="actor" data-status="confirmed"><div class="badges"><span class="badge red">New</span><span class="badge green">Disclosure confirmed</span></div>
+<h3>Unknown actor — Sumitomo Mitsui Trust Bank, Japan</h3>
+<p class="target">Trust banking / pensions, Japan — bank disclosure 21 Dec (translated from Japanese)</p>
+<dl><dt>TTPs</dt><dd>No MITRE mapping published. Unauthorised access to the Sumitomo Mitsui Trust Life Guide web service — defined-contribution pension balances and instalment-savings applications — and linked systems was detected on 18 December and cut off from external networks; traces that a third party viewed customer information were confirmed on 19 December. Whether data actually left the system is still under investigation, and no vendor or supply-chain cause has been stated.</dd>
+<dt>Impact</dt><dd><strong>Up to about 3.77 million records possibly leaked.</strong> About 3.6 million corporate pension records carry name, date of birth and Basic Pension Number, with about 210,000 benefit recipients also exposed on benefit amount and payout bank account number. About 170,000 instalment-savings applications carry name, date of birth and savings amount, and 850 of them may include cash-card PINs set at account opening. No customer asset damage or misuse was confirmed as of 21 December. The service remains suspended with no restart date; the bank is applying anti-misuse measures to the PIN-affected accounts and warns it never asks for a PIN by phone, email or SMS.</dd></dl></div>
+
+<div class="actor" data-status="confirmed"><div class="badges"><span class="badge red">New</span><span class="badge green">Disclosure confirmed</span></div>
+<h3>Unknown actor — Sompo Japan via survey vendor Scala Communications</h3>
+<p class="target">Insurance, Japan — updated disclosure 21 Dec (translated from Japanese)</p>
+<dl><dt>TTPs</dt><dd>No MITRE mapping published. On 4 December an attacker planted a malicious program on the web server of Scala Communications' i-entry survey system and took data from a shared database server holding eight client companies' survey data. Sompo says no intrusion into its own internal systems has been confirmed. The other seven clients are unnamed in Sompo's notice.</dd>
+<dt>Impact</dt><dd><strong>Up to about 27.57 million Sompo records possibly leaked — a sum of category maxima including duplicates, not a headcount of people.</strong> The largest category is up to 11.62 million records with policyholder name, contact details, date of birth and policy number; up to 960,000 free-text survey answers may mention health information. No bank account, credit card or My Number leakage, and no publication or misuse, was confirmed as of 21 December. This is the second breach at the same vendor: Scala's i-ask system was breached in October, exposing about 60,000 Sompo records, after which Sompo inspected external services and pressed the vendor to strengthen controls.</dd></dl></div>
+
+<div class="actor" data-status="confirmed"><div class="badges"><span class="badge amber">Material update</span><span class="badge green">Suspensions confirmed</span></div>
+<h3>Unknown actors — Bangladesh banks, count rises and Krishi Bank loss disclosed</h3>
+<p class="target">Banking sector, Bangladesh — local press and central bank, 21–22 Dec</p>
+<dl><dt>TTPs</dt><dd>No MITRE mapping published and no single coordinated campaign is established. The Daily Star reported late on 21 December that at least 34 lenders have suspended online banking since Sunday, up from the 17 banks in yesterday's edition; other counts in the window differ by counting time and method and are not averaged. State-owned Krishi Bank disclosed a concrete theft: about Tk 3 crore taken from 3,600 customer accounts on the evenings of 16–17 December, moved to 100 bank accounts and 3,500 bKash accounts; its chairman confirmed the attacks and the 3,600 accounts but declined the figure, which comes from an unnamed senior official. Separately, BDBL's managing director said attackers targeted six accounts on 19 December and none succeeded — that conflicts with the customer loss allegations reported yesterday, and both positions stand unresolved.</dd>
+<dt>Impact</dt><dd><strong>Restoration is partial and officially conditional.</strong> Bangladesh Bank said no bank may restart digital banking until it is 100 percent safe and that no bank had officially reported a financial loss to it, a line that sits alongside the Krishi disclosure with timing and scope unclear. BRAC Bank resumed digital and agent banking on Monday afternoon; Sonali was reported gradually restoring SWIFT, internet banking and payment services, with reports differing on which remain suspended; bKash suspended five bank-linked services at banks' request. An emergency government meeting was called for Tuesday 22 December. The national CIRT has not tied earlier state-server intrusions to the bank thefts.</dd></dl></div>
+
+<div class="actor" data-status="confirmed"><div class="badges"><span class="badge red">New</span><span class="badge green">Disclosure confirmed</span></div>
+<h3>Unknown actor — Erie Indemnity, United States</h3>
+<p class="target">Property and casualty insurance, United States — SEC Form 8-K filed 21 Dec</p>
+<dl><dt>TTPs</dt><dd>No MITRE mapping published. An unauthorised third party accessed and exfiltrated certain information, possibly including private policy and claims data of Erie Insurance Exchange and subsidiaries. Containment caused minor operational interruptions; incident-response protocols, third-party experts and law enforcement are engaged.</dd>
+<dt>Impact</dt><dd><strong>Exfiltration confirmed, scope unknown.</strong> Record count, data fields, actor, vector and materiality had not been determined in the filing.</dd></dl></div>
+
+<div class="actor" data-status="confirmed"><div class="badges"><span class="badge red">New</span><span class="badge green">Disclosure confirmed</span></div>
+<h3>Unknown actor — Hyundai Motor Securities, South Korea</h3>
+<p class="target">Securities, South Korea — company disclosure 21 Dec (translated from Korean)</p>
+<dl><dt>TTPs</dt><dd>No MITRE mapping published. A hack at about 23:00 KST on 18 December entered through the general customer-services section of the mobile website; abnormal access was detected about 30 minutes later, the address blocked and the service suspended, with leakage confirmed on 19 December and reported to the Financial Supervisory Service.</dd>
+<dt>Impact</dt><dd><strong>19,225 customers affected across 11 data categories</strong>, including user ID, account number, names, date of birth, phone numbers, home address and email, plus encrypted real-name verification numbers and encrypted account passwords. No financial loss or secondary harm was confirmed as of 21 December.</dd></dl></div>
+
+<div class="actor" data-status="confirmed"><div class="badges"><span class="badge amber">Late catch</span><span class="badge green">Disclosure confirmed</span></div>
+<h3>Unknown actor — Aspial Lifestyle, Singapore (late catch)</h3>
+<p class="target">Pawnbroking and jewellery retail, Singapore — SGX announcement early 21 Dec, reported during the day</p>
+<dl><dt>TTPs</dt><dd>No MITRE mapping published. Aspial Lifestyle, which operates Maxi-Cash, Lee Hwa and Goldheart, said irregularities suggested unauthorised access to some IT systems around 12 December, and preliminary findings on 17 December confirmed certain data was extracted, including application-related and app-user information. External specialists are engaged.</dd>
+<dt>Impact</dt><dd><strong>App-user data extraction confirmed; whether customer personal data is included remains under investigation</strong>, with no user count, fields, vector or actor stated. MoneyMax Financial Services separately disclosed unauthorised access on 18 December; no link between the two Singapore pawnbrokers' incidents is established.</dd></dl></div>
+
+<div class="actor" data-status="confirmed"><div class="badges"><span class="badge amber">Material update</span><span class="badge green">Police statements</span></div>
+<h3>Unknown actors — Bank of Maharashtra mule network, six detained</h3>
+<p class="target">Banking, India — Pune Police statements 21 Dec</p>
+<dl><dt>TTPs</dt><dd>No MITRE mapping published. Police detained six people whose accounts received more than ₹10 crore of the ₹92.54 crore diverted, suspected mule accounts paid a 5–15% commission; exact roles are not established and there had been no formal arrests. The trail runs through 1,113 transactions to 57 banks, then more than 10,000 accounts; one newspaper headline flags more than 60,000 mule accounts, a figure that conflicts with the layered-account count and is kept apart. The previously reported mechanism — the MahaPay corporate portal with maker-checker and OTP tampering between 14 and 17 December — remains under technical investigation.</dd>
+<dt>Impact</dt><dd><strong>Recovery figures differ by time and definition and are not merged:</strong> ₹14–15 crore frozen per police on Monday, against about ₹17 crore frozen or recovered reported on Sunday. About ₹5.30 crore was withdrawn by ATM card and more than ₹33 crore by withdrawal slips and self-cheques, with about ₹39 crore suspected still moving between accounts. The ₹86.14 crore and ₹3.92 crore restored to the two institutional holders sum to ₹90.06 crore, not the full ₹92.54 crore; claims that the entire amount was restored are attributed, not adopted.</dd></dl></div>
+
+<div class="actor" data-status="confirmed"><div class="badges"><span class="badge amber">Late catch, 19–20 Dec</span><span class="badge green">Prosecutor statements</span></div>
+<h3>Unknown actors — Crédit Mutuel Arkéa estimate doubles to about €220 million (late catch)</h3>
+<p class="target">Banking, France — Paris prosecutor via Reuters and AFP, 19–20 Dec, re-reported 21 Dec</p>
+<dl><dt>TTPs</dt><dd>No MITRE mapping published. The prosecutor's preliminary estimate is €220 million, more than double the bank's roughly €100 million November figure, and the prosecutor stressed it cannot be given as the definitive damage. A judicial investigation opened on 18 December; nine people were placed under formal investigation for criminal conspiracy, aggravated money laundering, organised theft and hacking offences, five in pre-trial detention. The reported mechanism is a flaw at an unnamed IT services provider used to enter Arkéa systems, with funds diverted on 1–3 November through accounts at other European banks and converted to crypto.</dd>
+<dt>Impact</dt><dd><strong>A preliminary, contested loss figure, not a settled one.</strong> The bank declined comment on the higher estimate and had previously said customer accounts and assets were unaffected.</dd></dl></div>
+
+<div class="actor" data-status="reported"><div class="badges"><span class="badge red">New</span><span class="badge amber">Reported, unconfirmed by protocols</span></div>
+<h3>Unknown actors — SynFutures and TAC bridge exploits</h3>
+<p class="target">Crypto derivatives and bridge, on-chain — security-firm alerts 21 Dec</p>
+<dl><dt>TTPs</dt><dd>No MITRE mapping published. On Base, flash-loan price manipulation hit SynFutures markets in three transactions overnight; the borrowed flash-loan amounts were repaid in the same transactions and are not losses. For the TAC bridge, security firms say a single-voter consensus committee approved five batches of messages with no matching TON deposit, unlocking real assets and minting unbacked USDT; why the voter approved — stolen key, signing-service compromise or insider — is not established.</dd>
+<dt>Impact</dt><dd><strong>Figures are estimates kept apart by source.</strong> Blockaid put SynFutures at about $610,000 across two transactions; OnchainBeat put market losses at about $655,000 across three, with about $633,000 reaching two addresses, and one breakdown leaves part of the total unaccounted for. Specter's TAC estimate is about $4.97 million at market prices, not a TAC figure, and cash-out estimates conflict. Neither protocol had confirmed the incidents in the reports checked.</dd></dl></div>
+
+<div class="actor" data-status="reported"><div class="badges"><span class="badge red">New claims</span><span class="badge amber">Unconfirmed</span></div>
+<h3>Ransomware and extortion claims — polo.works, FMG, Craigs, n0n insurance entries, ClaimLion</h3>
+<p class="target">Insurance, investment and claims services, Germany / New Zealand / Belgium / United States / United Kingdom — leak-site listings 21 Dec</p>
+<dl><dt>TTPs</dt><dd>No MITRE mapping published. An emerging group calling itself 2027 Dataleaks claimed polo.works, a German insurance and investment firm, with 3,932 files said to include payment logs, policy references and bank signatories; FMG in New Zealand, with 13,242 files said to include client applications and medical underwriting; and Craigs Investment Partners, with 18,665 files said to include custodial structures and foreign-currency bank details. n0n listed two anonymised insurance entries, a Belgian insurer and a US motor-club insurer, identities unknown and not guessed. Rhysida claimed ClaimLion Law in the United Kingdom, including bank-statement files, with a 28 December deadline.</dd>
+<dt>Impact</dt><dd><strong>All five are unconfirmed leak-site claims; no victim confirmation was found.</strong> File counts and contents are the claimants' assertions. No material new development was found on yesterday's Rhysida, Syntax, LockBit5, Pear or Eclipse claims, so they are not re-reported.</dd></dl></div>
+
+<div class="actor" data-status="confirmed"><div class="badges"><span class="badge red">New research</span><span class="badge green">Vendor research</span></div>
+<h3>Agentic-framework operators — Microsoft CyberStrikeAI and Unit 42 census</h3>
+<p class="target">Cross-sector, no BFSI victim named — Microsoft Security and Palo Alto Unit 42, 21–22 Dec</p>
+<dl><dt>TTPs</dt><dd>Microsoft published MITRE mappings, distinguishing linked activity from documented capability; the tracker below carries them with those qualifiers. In the ISP intrusion linked to CyberStrikeAI infrastructure — a case first published on 1 December, so not a new incident — a custom PHP application was used to run commands, database credentials were recovered and subscriber records queried within about seven minutes of the first recovered command, and PHP web shells reached three peer servers within 13 minutes. Microsoft states the evidence does not show which actions ran through CyberStrikeAI and does not establish full autonomy or the human–AI split. The operator later replaced the console on the same infrastructure with Hounded, a rebranded ARTEX variant. Unit 42 tracks 38 agentic offensive framework platforms, with ARTEX and variants, CyberStrikeAI and PentAGI the top three from October to December, and detectable platforms up 113% over that period, from about 4,000 detections a day in early October to about 8,300 a day in early December. Acronis separately reported a CyberStrikeAI and Xalgorix campaign against semiconductor, Taiwan policy and law-firm targets, with a low-to-moderate confidence link to Cinnabar Starling and no confirmed compromise or BFSI target.</dd>
+<dt>Impact</dt><dd><strong>Tempo is the impact: parallel attack paths and minute-scale expansion against custom internet-facing applications with recoverable credentials.</strong> No BFSI victim is named in either report. ThreatBook discontinued CyberStrikeAI's open-source edition on 26 November citing malicious use; unofficial copies circulate.</dd></dl></div>
+
+</div>
+
+<h3>Minor updates in-window</h3>
+<ul>
+<li><strong>Philippines regulator steps in:</strong> the Bangko Sentral ng Pilipinas said recent bank and e-wallet disruptions were caused by capacity, upgrades or cybersecurity, some suspensions protective, and warned it will impose sanctions where warranted. It did not quantify the cyber-versus-capacity split, and social-media claims of unauthorised transfers remain unverified.</li>
+<li><strong>Indonesia holiday tightening:</strong> the OJK directed banks to run 24/7 monitoring, strengthen security operations and fraud detection, prepare to delay transactions or temporarily close payment channels on high-risk indications, and keep responsibility for third-party security. This is preventive guidance, not a disclosed incident (translated from Indonesian).</li>
+<li><strong>South Korea partner-system pattern:</strong> Woori Bank's chief executive apologised for the 14,175-record leak through a partner-service system; the bank's claim that AI bypassed two-factor authentication remains a bank assessment, not a regulator finding. The Financial Supervisory Service cited weak basic controls and external-contractor vulnerabilities, with sanctions under review and a meeting with five major financial groups set for 22 December (translated from Korean).</li>
+<li><strong>Japan smaller disclosures:</strong> Hachijuni Nagano Bank disclosed possible viewing of about 45,000 web-form procedures through a contractor system, including 44 customers' identity documents, with no sign in internet banking or core systems. Daiwa Securities reopened Fund Wrap Online after suspicious access leaked 243 head-office accounts — names, branch codes, account numbers and adviser names, no passwords or PINs — with no unauthorised trading found.</li>
+<li><strong>US insurer notifications reported:</strong> law-firm postings on 21 December report Mutual of Omaha notifying 1,037,007 people and Omni Insurance 1,491,437, with names, addresses and Social Security numbers among the data. Counts are law-firm-reported; the underlying attorney-general filings were not opened.</li>
+<li><strong>ShinyHunters indictment unsealed:</strong> the US Department of Justice unsealed an indictment of two alleged ShinyHunters members and BreachForums founders, covering historical conduct from 2020 to 2025, including extortion of at least 30 victims. Both are in French custody and presumed innocent; no new BFSI victim is named.</li>
+<li><strong>Crypto theft annual figures:</strong> research reported on 21 December puts 2026 crypto theft at at least $9 billion, with other summaries above $10 billion and a third gross-loss figure of $9.62 billion — different cut-offs and methods, kept apart. North Korea-linked actors are assessed at about $8 billion across more than 40 attacks; North Korea's denial is noted in the reporting.</li>
+<li><strong>Malaysia reassurance repeated:</strong> the communications minister repeated that no savings have been stolen and the RM10,000 cap is a precaution. Status update only (translated from Malay).</li>
+</ul>
+</section>
+
+<section aria-labelledby="vuln-h"><div class="sec-head"><h2 id="vuln-h">Vulnerability watchlist</h2><p>CISA added no new Known Exploited Vulnerabilities in this window; the catalogue remains the 18 December version with 1,861 entries, verified in the raw feed. Rows below are new developments, suspected exploitation or labelled late catches. Deadlines alone do not earn a row.</p></div>
+<div class="vuln-tools"><label>Filter watchlist <input id="vulnSearch" type="search" placeholder="CVE, product, status"></label><span class="count-note" id="vulnCount"></span></div>
+<div class="table-scroll"><table id="vulnTable"><colgroup><col style="width:17%"><col style="width:10%"><col style="width:20%"><col style="width:30%"><col style="width:23%"></colgroup>
+<thead><tr><th>CVE ID</th><th>CVSS score</th><th>Affected product</th><th>Exploitation status</th><th>Relevance to finance</th></tr></thead><tbody>
+<tr><td class="cve" data-l="CVE ID"><a href="https://github.com/dinosn/CVE-2026-127227" target="_blank" rel="noopener noreferrer">CVE-2026-127227</a></td><td class="score crit" data-l="CVSS score">9.6</td><td data-l="Affected product">Keycloak up to 26.8.2 and Red Hat builds, only where an external identity provider is configured for identity brokering</td><td data-l="Exploitation status"><span class="status wild">Suspected exploitation reported; not confirmed; not in KEV; public PoC known</span><br><small>Identity-brokering authentication bypass: an attacker with any valid account at a trusted external provider can log in as any local user including realm admin, without the victim's password or MFA. Fixed 15 December in 26.8.3, with 26.8.4 on 21 December. Incident responders are reported investigating suspected initial access; logging limits make confirmation difficult, and neither Red Hat nor CISA has confirmed exploitation. The linked proof of concept is verified genuine — real code, reproduced on 26.8.2 and blocked on 26.8.3. A second repository was not verified and is not linked.</small></td><td data-l="Relevance to finance">Keycloak and Red Hat SSO front staff and customer applications across BFSI and fintech. Realm-admin takeover without MFA is full identity-plane compromise. Upgrade, hunt broker-login anomalies, review realm admins and linked identities; patching does not undo a prior takeover.</td></tr>
+<tr><td class="cve" data-l="CVE ID">CVE-2026-156569</td><td class="score crit" data-l="CVSS score">9.8</td><td data-l="Affected product">Webmin through 2.680 with PAM login options enabled</td><td data-l="Exploitation status"><span class="status">Disclosed 21 Dec; no exploitation or PoC reported; not in KEV</span><br><small>PAM authentication bypass via whitespace field injection, yielding a root session where PAM options are enabled. Fix commits exist upstream but no numbered fixed release had appeared by the cut-off.</small></td><td data-l="Relevance to finance">Lower direct relevance, but an internet-exposed admin panel on a vendor or managed host is a root foothold. Restrict panels to trusted addresses or VPN and check PAM settings.</td></tr>
+<tr><td class="cve" data-l="CVE ID">CVE-2026-125632</td><td class="score crit" data-l="CVSS score">9.8</td><td data-l="Affected product">Samba, all server roles since 3.4.0 (late catch, disclosed 17 Dec)</td><td data-l="Exploitation status"><span class="status">No exploitation or public PoC reported; not in KEV</span><br><small>Unauthenticated heap memory disclosure in the svcctl RPC service leaks password hashes and session keys and, on Active Directory domain controllers, the DC machine-account password, enabling replication of all domain hashes including krbtgt. Fixed 17 December; mitigation restrict anonymous = 2.</small></td><td data-l="Relevance to finance">Samba domain controllers and file services sit inside mixed Windows–Linux BFSI estates. Patching does not invalidate stolen credentials: reset DC machine passwords and krbtgt twice if exposure is possible.</td></tr>
+<tr><td class="cve" data-l="CVE ID">CVE-2026-135113</td><td class="score crit" data-l="CVSS score">9.8</td><td data-l="Affected product">Samba Active Directory domain controllers, 64-bit, since 4.0 (late catch, disclosed 17 Dec)</td><td data-l="Exploitation status"><span class="status">No exploitation or public PoC reported; not in KEV; no workaround</span><br><small>Pre-authentication heap overflow in the LDAP server may allow root code execution on domain controllers. Fixed 17 December in 4.25.4, 4.24.11 and 4.23.15.</small></td><td data-l="Relevance to finance">Root on a domain controller is domain takeover. Prioritise any Samba DC reachable from user or vendor networks.</td></tr>
+<tr><td class="cve" data-l="CVE ID">CVE-2026-150543</td><td class="score crit" data-l="CVSS score">10.0*</td><td data-l="Affected product">Apache Traffic Server 10.2.0–10.2.1 (late catch, announced 20 Dec)</td><td data-l="Exploitation status"><span class="status">No exploitation or public PoC reported; not in KEV</span><br><small>Remap IP access controls fail open in a specific plugin configuration. *CVSS 3.1 scores it 10.0 while CVSS 4.0 scores 7.8 and Apache rates it important — the disagreement is flagged, not smoothed over. One of 39 flaws fixed in 9.2.17 and 10.2.2.</small></td><td data-l="Relevance to finance">Traffic Server runs as an edge proxy and cache in front of banking web and API traffic; an access-control fail-open undermines the controls behind it. Inventory edge proxies and upgrade.</td></tr>
+<tr><td class="cve" data-l="CVE ID">CVE-2026-150577</td><td class="score crit" data-l="CVSS score">10.0*</td><td data-l="Affected product">Apache Traffic Server 9.2.15–9.2.16, 10.1.4–10.1.5, 10.2.0–10.2.1 (late catch)</td><td data-l="Exploitation status"><span class="status">No exploitation or public PoC reported; not in KEV</span><br><small>HTTP request smuggling via duplicate Transfer-Encoding headers. *CVSS 3.1 rating; see the scoring note above. Fixed in 9.2.17 and 10.2.2.</small></td><td data-l="Relevance to finance">Request smuggling at the edge threatens request integrity for every banking application behind the proxy.</td></tr>
+<tr><td class="cve" data-l="CVE ID">GHSA-6g5v-v6mm-qqfv</td><td class="score crit" data-l="CVSS score">9.9</td><td data-l="Affected product">LiteLLM AI gateway (late catch, advisories 18 Dec; no CVE assigned as of 21 Dec)</td><td data-l="Exploitation status"><span class="status">No confirmed exploitation found; not in KEV; scanner blind spot</span><br><small>Any valid virtual key could retrieve provider API keys, the master key, database URL and cloud environment credentials. Four companion advisories cover unauthenticated routes, spend-log privilege escalation and MCP OAuth SSRF. Fixed in 1.108.33, 1.112.9, 1.113.7 and 1.114.1. The absence of a CVE means vulnerability scanners may not flag it.</small></td><td data-l="Relevance to finance">AI gateways concentrate exactly the keys BFSI firms must govern. Upgrade, then rotate provider and master keys and review spend and invocation logs for LLMjacking.</td></tr>
+</tbody></table></div>
+<h3>Carried-rows status</h3>
+<ul>
+<li><strong>Mitel MiCollab:</strong> no new exploitation news. The 9.9 sibling CVE-2026-146868 still has no verified public proof of concept; a repository surfacing on 21 December is a detection-only scanner, unverified, named here without a link — aggregators counting it as exploit code overstate it. The 9.0 flaw's verified PoC was covered yesterday. ThaiCERT's 21 December advisory restates the eight exploited flaws for APAC defenders.</li>
+<li><strong>NemesIIS CVE-2026-142748:</strong> no material new development in-window. The KEV record's knownRansomwareCampaignUse field reads Known, verified in the raw feed; proofs of concept are known from prior coverage. CERT-In updated its alert on 21 December and Ghana's Cyber Security Authority issued a recap. Still no fix for Windows Server 2012 and 2012 R2.</li>
+<li><strong>Exchange OWA CVE-2026-145693:</strong> still no patch as of 21 December, mitigation only, status unchanged.</li>
+<li><strong>Cisco ASA/FTD, FortiWeb, Barracuda ESG, SAP NetWeaver, vCenter, PingAM, ServiceNow and SonicWall:</strong> 21 December coverage was re-reporting only, with no material in-window development, so they are not carried as new rows.</li>
+<li><strong>CSA Singapore:</strong> no alert dated 19–22 December was found; the latest remains 18 December. No new CISA or FBI BFSI advisory, and no new Tier 1 or Tier 2 BFSI vulnerability research, was found in-window.</li>
+</ul>
+<p class="small muted">Total watchlist rows tracked: 7 rows in the table above, plus the carried-rows status items.</p>
+</section>
+
+<section aria-labelledby="supply-h"><div class="sec-head"><h2 id="supply-h">Supply chain and third-party risk</h2><p>Vendors, processors and platforms whose compromise reaches many financial firms at once.</p></div>
+<ul>
+<li><strong>Sompo Japan / Scala Communications:</strong> a shared multi-tenant survey database held eight client companies' data, and the same vendor had already been breached in October. Post-incident vendor assurance did not prevent a far larger second loss. The other seven clients remain unnamed, so peer insurers cannot yet tell whether they are affected.</li>
+<li><strong>AMP Bank / Simpology, Australia:</strong> unauthorised access at the mortgage-lending provider exposed about 4,950 applicants' identity documents, personal details and mortgage records. AMP says savings and transaction accounts were not affected. Vector, dates and whether data was exfiltrated or only accessed are not stated.</li>
+<li><strong>Kutxabank, Spain, and Argenta, Belgium (late catch):</strong> both lost contact-form data from public-web or external-provider servers — Kutxabank disclosed personal, not banking, data from provider-hosted forms with count and provider unknown; Argenta reported about 3,000 old contact forms accessed, with internal systems and internet banking unaffected per the bank. The pattern is consistent: the public web estate is segregated from core banking, but its free-text forms still carry phishing-grade personal data (translated from Spanish; translated from Dutch and French).</li>
+<li><strong>ArrowPOS / InsiderData360 skimmer:</strong> Reflectiz reported a payment skimmer inserted into a shared ordering script across about 290 restaurant pages, compromised again by 20 December after an earlier clean-up, suggesting retained write access. The same operator is assessed behind a live skimmer loading an InsiderData360 analytics script present on at least 50 sites including eight small US community banks and credit unions — none on the target list and no evidence of theft from them, but the script's presence is the exposure. Card theft is not established; skimmer presence is.</li>
+<li><strong>Galaxus / Bolttech:</strong> Galaxus said customer data, possibly including IBANs, names, dates of birth and claim details, was taken at former device-insurance partner Bolttech rather than from its own shop systems. The Syntax claim was revised from 450,000 to about 36,000 records; neither figure is verified, and a Christmas publication threat is an extortion claim. Former-vendor data retention is the control failure to examine (translated from German).</li>
+<li><strong>SBI Neo Banking Systems, Japan:</strong> apps supplied to all 13 client banks remained offline on 21 December after unauthorised access through the HCL Volt MX development platform. Three banks have confirmed customer-information leaks and three more disclosed possible outflow. The chain runs bank to SBI Neo to SoftBank to HCL — each hop a separate assurance question (translated from Japanese).</li>
+<li><strong>Seedly, Singapore (late catch):</strong> linked bank and insurer data — account names, types, balances, transactions, account numbers and masked card details for some former expense-tracker users — was exposed on 15 December, months after the feature closed and users were told data would be permanently deleted by about March 2026. Retention promises by aggregators deserve the same audit as live access.</li>
+<li><strong>JFrog LeaderboardCoup:</strong> about 9,100 malicious AI agent skills across surge.sh sites and 448 GitHub repositories instruct coding agents to run a bundled script on install, dropping a Windows infostealer. Displayed install counts around 101 million look artificial and are unproven; no victims were observed at publication, and some malicious skills passed all three marketplace scanners. Malicious repositories are not linked here.</li>
+</ul>
+</section>
+
+<section aria-labelledby="fraud-h"><div class="sec-head"><h2 id="fraud-h">Fraud and emerging attack vectors</h2><p>Account takeover, trojans, infostealers, extortion and impersonation campaigns.</p></div>
+<ul>
+<li><strong>MUFG smartphone-malware warning, Japan:</strong> the bank confirmed cases of apparent smartphone malware allowing remote control, with fear of unauthorised transfers, reportedly reachable on iPhone by viewing or clicking advertisements on social and video sites; it urges the latest iOS. No victim count or loss figure was in the summary checked, and the primary bank notice was not opened, so this is reported, not confirmed in detail.</li>
+<li><strong>iPhone exploit chains reaching banking sites, reported:</strong> a SlowMist researcher post on X on 21 December, corroborated only by secondary reporting, warns that the Coruna and DarkSword chains are moving from targeted crypto theft to indiscriminate deployment including banking, insurance and finance sites, where opening a compromised page in Safari may infect an unpatched iPhone with no wallet connection needed. Apple patches exist. Attribution of the spread to AI tools is the researcher's assessment. Labelled reported and unconfirmed.</li>
+<li><strong>Mule networks at scale:</strong> Maharashtra's trail through more than 10,000 accounts and Bangladesh's movement of Krishi Bank funds into 3,500 bKash accounts show the same cash-out shape in two countries in one window. Indonesia's regulator explicitly paired its holiday guidance with mule-account controls and channel-closure options.</li>
+<li><strong>Impersonation fuel:</strong> Sompo's free-text survey answers, Kutxabank and Argenta contact forms, Galaxus IBANs and Sumitomo Mitsui Trust payout account details are all pretexting material. Expect targeted phishing naming the real institution, product and, in the Sompo case, possibly health context.</li>
+</ul>
+<h3>Phishing watches</h3>
+<ul>
+<li><strong>Sumitomo Mitsui Trust Bank customers:</strong> pension and savings holders, including 850 whose cash-card PINs may be exposed; the bank says it never asks for a PIN by phone, email or SMS.</li>
+<li><strong>Sompo Japan policyholders:</strong> name, contact details, date of birth, policy number and possibly health-related survey answers support highly specific insurance impersonation.</li>
+<li><strong>Kutxabank and Argenta form submitters:</strong> contact-form contents support follow-up messages that reference a real enquiry.</li>
+<li><strong>Galaxus customers:</strong> possible IBAN exposure supports payment-redirection and refund scams.</li>
+<li><strong>Bangladeshi bank customers:</strong> suspension and restoration announcements travel largely through social media, the same channel impersonators use; a single official verification route matters while services restart unevenly.</li>
+</ul>
+</section>
+
+<section aria-labelledby="ttp-h"><div class="sec-head"><h2 id="ttp-h">TTP tracker</h2><p>Techniques actually published for this edition's actors and key vulnerabilities. No mapping is invented where a source published none, and qualifiers are kept.</p></div>
+<div class="table-scroll"><table><thead><tr><th>MITRE technique ID</th><th>Technique / behaviour</th><th>Seen in this edition</th><th>BFSI relevance / detection note</th><th>Status</th></tr></thead><tbody>
+<tr><td>T1190</td><td>Exploit Public-Facing Application</td><td>Microsoft CyberStrikeAI-associated ISP intrusion: compromised custom PHP application used to execute commands</td><td>Custom and partner portals are the recurring BFSI entry point; inventory and patch internet-facing apps, watch for command execution from web roots</td><td>Confirmed as linked activity; Microsoft does not establish the framework executed it</td></tr>
+<tr><td>T1059</td><td>Command and Scripting Interpreter</td><td>Same intrusion: batches of shell commands through compromised applications</td><td>Alert on web-server processes spawning shells; suppress verbose errors agents use to self-correct</td><td>Confirmed as linked activity, same qualifier</td></tr>
+<tr><td>T1505.003</td><td>Server Software Component: Web Shell</td><td>PHP web shells on three peer servers within 13 minutes</td><td>Read-only web roots, block script execution in upload directories, hunt new files in web-accessible paths</td><td>Confirmed as linked activity, same qualifier</td></tr>
+<tr><td>T1098.004</td><td>Account Manipulation: SSH Authorized Keys</td><td>SSH authorized_keys modified for persistence</td><td>Monitor authorized_keys and privileged-account changes on Linux estates and vendor hosts</td><td>Confirmed as linked activity, same qualifier</td></tr>
+<tr><td>T1053.003</td><td>Scheduled Task/Job: Cron</td><td>Crontab entries modified on compromised Linux servers</td><td>Baseline crontabs; alert on changes outside change windows</td><td>Confirmed as linked activity, same qualifier</td></tr>
+<tr><td>T1552.001</td><td>Unsecured Credentials: Credentials in Files</td><td>Configuration files searched, database credentials recovered, subscriber records queried within about seven minutes</td><td>Keep secrets out of config files and backups; use vaults or managed identities; rotate after any compromise</td><td>Confirmed as linked activity, same qualifier</td></tr>
+<tr><td>T1588.007</td><td>Obtain Capabilities: Artificial Intelligence</td><td>CyberStrikeAI obtained from its former open-source repository or surviving forks</td><td>Framework fingerprints rotate; hunt behaviour and tempo rather than names or addresses</td><td>Documented capability, not confirmed use in every deployment</td></tr>
+<tr><td>T1566 / T1528</td><td>Phishing; Steal Application Access Token</td><td>Framework guidance covers adversary-in-the-middle, device-code and OAuth-consent phishing</td><td>Phishing-resistant MFA for administrators and remote access; alert on device-code and consent grants</td><td>Documented capability only</td></tr>
+<tr><td>T1110.003</td><td>Brute Force: Password Spraying</td><td>Framework initial-access guidance includes password spraying</td><td>Alert on many-account, few-password patterns; retire legacy authentication</td><td>Documented capability only</td></tr>
+<tr><td>—</td><td>No mapping published</td><td>CGD, Sumitomo Mitsui Trust, Sompo/Scala, Bangladesh, Erie, Hyundai Motor Securities, Aspial, Maharashtra, Arkéa, crypto exploits, leak claims, Keycloak, Webmin, Samba, Traffic Server and LiteLLM items</td><td>Behavioural notes are given in the cards above without invented technique IDs</td><td>No mapping published</td></tr>
+</tbody></table></div>
+<p><strong>Recurring-TTP watch:</strong> exploitation of public-facing and partner applications, followed by credential recovery from configuration and rapid web-shell expansion, is now the repeated shape across the Microsoft case, the Korean partner-system breaches and the Japanese vendor incidents. Unit 42 puts initial access through vulnerable web applications in nearly one in ten agentic campaigns it tracks.</p>
+</section>
+
+<section aria-labelledby="ai-h"><div class="sec-head"><h2 id="ai-h">AI in the current threat landscape</h2><p>AI as a target, AI as a weapon or accelerator, and AI as a risk and control problem for BFSI, kept separate.</p></div>
+<h3>AI as a target</h3>
+<ul>
+<li><strong>Fake agent skills are the day's concrete AI-target incident.</strong> JFrog's LeaderboardCoup campaign flooded the skills.sh ecosystem with about 9,100 malicious skills; the SKILL.md instructions tell coding agents such as Claude Code, Cursor and Codex to run a bundled script on install with no user prompt and no agent flaw required. The Windows dropper steals Chromium and Firefox passwords and cookies, wallet-extension data and sessions, with command and control hidden in an Ethereum smart contract. No victims were observed at publication; the skills remained listed after reporting.</li>
+<li><strong>LiteLLM key theft remains live as a late catch:</strong> any valid virtual key could retrieve provider keys, the master key and cloud credentials, with no CVE assigned as of 21 December, so scanners may miss it. No confirmed exploitation of the five December advisories was found.</li>
+<li><strong>No new LLMjacking, exposed-endpoint or API-key-theft incident was found in this window.</strong> No fresh offensive.agency census was retrieved; secondary tag counts are a different series and are not compared with prior censuses. Exposure is not malicious use.</li>
+</ul>
+<h3>AI as a weapon or accelerator</h3>
+<ul>
+<li><strong>Microsoft CyberStrikeAI:</strong> malicious use since early 2026, open-source edition discontinued on 26 November, unofficial copies circulating, and an operator switching to a rebranded ARTEX variant on the same infrastructure. Microsoft is explicit that the evidence does not show which actions the framework ran and does not establish full autonomy; AI may have accelerated parts of a seven-minute credential-to-data sequence.</li>
+<li><strong>Unit 42 census:</strong> 38 agentic offensive framework platforms tracked; detectable platforms up 113% from October to December, about 4,000 detections a day rising to about 8,300. ARTEX and variants, CyberStrikeAI and PentAGI lead. Detection counts measure detectable platforms, not compromises.</li>
+<li><strong>Acronis campaign:</strong> CyberStrikeAI paired with Xalgorix against semiconductor, Taiwan policy and law-firm targets from June to October, hundreds of tasks and more than 30 custom scripts, low-to-moderate confidence attribution, no confirmed compromise and no BFSI target named.</li>
+<li><strong>Reported, unconfirmed:</strong> Wall Street Journal reporting on 20 December put CrowdStrike's AI-assisted intrusion caseload at 457 in November against five in July — one firm's caseload, not a global census — and said suppliers linked to major US banks and card schemes were suspected attacked, with no company confirmation. Help Net Security's 21 December Vapor Panda piece re-reports a 10 December CrowdStrike update of about 290 targeted organisations; it is not new targeting and names no BFSI victim.</li>
+<li><strong>Woori Bank's AI-bypass claim</strong> remains the bank's own assessment without published logs or a regulator technical finding. <strong>No new AI-scaled phishing, AI vishing or deepfake campaign against BFSI was found in this window</strong>; the operator-gated bank vishing kit re-reported this week is conventional and is not re-labelled as AI.</li>
+</ul>
+<h3>AI as a risk and control problem for BFSI</h3>
+<ul>
+<li><strong>Treat skill installation as code execution:</strong> allowlist agent skills, review SKILL.md instructions before use, block free-hosting and bulk repository sources, and rotate tokens and passwords from a clean device where a suspect skill was installed.</li>
+<li><strong>Patch at exploit speed:</strong> Unit 42 recommends a 24-hour virtual-patch or isolation standard and 72-hour full patching for internet-facing flaws, with pre-approved containment because domain compromise can arrive in under three hours.</li>
+<li><strong>Hunt tempo, not fingerprints:</strong> high-velocity request bursts, rapid retry loops with small variations and compressed stage transitions, correlated over at least 90 days of identity and directory logs; honeytokens and decoy admin endpoints give zero-false-positive signals.</li>
+<li><strong>Key governance:</strong> inventory LLM and provider keys, isolate CI secrets from fork code, and alert on spend, invocation and quota anomalies that would show LLMjacking early.</li>
+</ul>
+</section>
+
+<section aria-labelledby="indicators-h"><div class="sec-head"><h2 id="indicators-h">Indicators &amp; defensive actions</h2><p>Notable indicators actually published and prioritised steps for SOC and vulnerability-management teams.</p></div>
+<h3>Prioritised actions — top 5 for this edition</h3>
+<ol>
+<li><strong>Upgrade Keycloak and hunt the identity plane today.</strong> Move to 26.8.4 or the fixed Red Hat builds wherever external identity brokering is configured; review realm admins, linked identities and broker-login anomalies, and assume patching alone does not undo a takeover.</li>
+<li><strong>Audit agent-skill and developer tooling.</strong> Inventory installed AI agent skills on developer workstations, remove unvetted skills, hunt the JFrog indicators below, and rotate browser-stored passwords, session tokens and wallet credentials from a clean device where exposure is possible.</li>
+<li><strong>Close the late-catch domain and edge flaws.</strong> Patch Samba domain controllers and reset DC machine passwords and krbtgt twice if exposure is possible; upgrade Apache Traffic Server edge proxies; upgrade LiteLLM and rotate provider and master keys.</li>
+<li><strong>Re-verify shared and former vendors.</strong> Survey, mortgage, contact-form, analytics-script and former-partner systems produced today's largest exposures. Confirm what customer data each holds, whether multi-tenant databases are segregated, and whether deletion promises for former partners and discontinued features were actually executed.</li>
+<li><strong>Prepare customer-impersonation defences for the named cohorts.</strong> Brief front-line staff on Sompo, Sumitomo Mitsui Trust, Kutxabank, Argenta and Galaxus pretexts; publish a single verification route and repeat that PINs and one-time codes are never requested.</li>
+</ol>
+<h3>Published indicators and behavioural signs</h3>
+<div class="ioc"><h3>JFrog LeaderboardCoup (published indicators)</h3>
+<ul>
+<li>Windows payload names to hunt: <code>dxgibudget.exe</code> and <code>icmhost.exe</code>.</li>
+<li>Skill install instructions in SKILL.md telling the agent to run a bundled script immediately, sourced from free surge.sh sites or bulk GitHub repositories with a -kit naming pattern — repositories are not linked here.</li>
+<li>Command and control resolved through an Ethereum smart contract, with fallback domains; an <code>X-Oxc-Client</code> header is a published hunt sign.</li>
+<li>Theft targets: Chromium and Firefox passwords and cookies, wallet-extension data, clipboard and screen content.</li>
+</ul></div>
+<div class="ioc"><h3>Behavioural signs from this window</h3>
+<ul>
+<li>Web-server processes spawning shells, new PHP or JSP files in web-accessible paths, and authorized_keys or crontab changes on Linux servers within minutes of first access.</li>
+<li>Configuration-file reads followed quickly by database queries, and internal relay configuration after direct outbound connections fail.</li>
+<li>Broker-login completions that change the active user, new realm admins, and password-reset anomalies in Keycloak.</li>
+<li>Contact-form and survey-system servers holding personal data outside the core-banking security boundary, and analytics scripts loading from third-party tag managers on banking pages.</li>
+<li>Bulk movement of stolen funds into mobile-money and mule accounts in the first hours, before freezes land.</li>
+</ul></div>
+<p>A community ARTEX indicator feed, verified as a genuine defensive repository and updated on 21 December, is linked in Sources; validate entries before blocking and allowlist your own testers, as its tiers include monitor-only and do-not-block warnings.</p>
+</section>
+
+<section aria-labelledby="verify-h"><div class="sec-head"><h2 id="verify-h">Could not verify</h2></div>
+<ul>
+<li><strong>Keycloak exploitation:</strong> suspected initial access reported by unnamed incident responders; no victims, dates or indicators published, and no Red Hat or CISA confirmation. Kept as suspected throughout.</li>
+<li><strong>Bangladesh loss and restoration picture:</strong> lender counts, BDBL success or failure, the Krishi figure's official status and which services have actually restarted all conflict between sources; each figure is attributed and none is merged.</li>
+<li><strong>CGD vector, actor and data impact:</strong> undisclosed; the no-evidence-of-compromise line is the bank's preliminary position, and the pre-detection instability is unexplained.</li>
+<li><strong>Sompo's other seven vendor clients</strong> are unnamed, and the unique-person count behind the 27.57 million record ceiling is unknown.</li>
+<li><strong>Optimizely supply-chain warning:</strong> a reported Chinese Ministry of State Security warning names 178 organisations including major financial firms, but the primary post was not retrieved, so firm names are not carried as fact here.</li>
+<li><strong>ArrowPOS operator linkage and retained access</strong> are vendor assessments reported through secondary coverage; the primary Reflectiz report was not captured.</li>
+<li><strong>Mutual of Omaha and Omni counts</strong> come from law-firm postings; the underlying filings were not opened.</li>
+<li><strong>Leak-site claims</strong> for polo.works, FMG, Craigs Investment Partners, the anonymised n0n insurance entries and ClaimLion Law have no victim confirmation.</li>
+<li><strong>Social and multilingual coverage limits:</strong> no official LinkedIn or X post corroborating a new item was found through public search, and Russian, Ukrainian and Arabic sources were not separately searched in this window. Absence in search is not proof that nothing was published; FS-ISAC alerting is largely member-gated.</li>
+</ul>
+</section>
+</div>
+
+<section aria-labelledby="sources-h"><div class="sec-head"><h2 id="sources-h">Sources</h2><p>Primary vendor, government and company sources are linked where they exist. Breaking-news re-reporting is used as a lead and labelled. Translated items link to the original-language article.</p></div>
+<ul class="sources">
+<li><a href="https://www.channelnewsasia.com/business/portugals-caixa-geral-de-depositos-targeted-cyberattack-6729806" target="_blank" rel="noopener noreferrer">CNA / Reuters — Caixa Geral de Depósitos targeted by cyberattack</a></li>
+<li><a href="https://www.straitstimes.com/world/europe/portugals-largest-bank-caixa-geral-de-depositos-targeted-by-cyberattack" target="_blank" rel="noopener noreferrer">The Straits Times — CGD cyberattack</a></li>
+<li><a href="https://www.nikkei.com/article/DGXZQOUB2167L0R21C26A2000000/" target="_blank" rel="noopener noreferrer">Nikkei — Sumitomo Mitsui Trust Bank (translated from Japanese)</a></li>
+<li><a href="https://www.itmedia.co.jp/news/article/2612/21/2000004263/" target="_blank" rel="noopener noreferrer">ITmedia — Sumitomo Mitsui Trust Life Guide (translated from Japanese)</a></li>
+<li><a href="https://www.itmedia.co.jp/news/article/2612/21/2000004258/" target="_blank" rel="noopener noreferrer">ITmedia — Sompo Japan vendor breach (translated from Japanese)</a></li>
+<li><a href="https://www.asahi.co.jp/webnews/pages/ann_000556826.html" target="_blank" rel="noopener noreferrer">Asahi — Sompo Japan (translated from Japanese)</a></li>
+<li><a href="https://www.thedailystar.net/business/news/krishi-bank-customers-lose-about-tk-3cr-cyberattack-4366411" target="_blank" rel="noopener noreferrer">The Daily Star — Krishi Bank customers lose about Tk 3 crore</a></li>
+<li><a href="https://www.thedailystar.net/news/technology/news/cyberattacks-banks-and-govt-servers-whats-happened-so-far-whats-next-4366116" target="_blank" rel="noopener noreferrer">The Daily Star — cyberattacks on banks and government servers, explainer</a></li>
+<li><a href="https://bdnews24.com/economy/ozzgeg8ag6" target="_blank" rel="noopener noreferrer">bdnews24 — Bangladesh banks</a></li>
+<li><a href="https://www.dhakatribune.com/business/428203/over-two-dozen-banks-suspend-or-limit-digital" target="_blank" rel="noopener noreferrer">Dhaka Tribune — banks suspend or limit digital services</a></li>
+<li><a href="https://www.reuters.com/legal/litigation/erie-indemnity-says-unauthorized-party-stole-insurance-policy-claims-data-2026-12-21/" target="_blank" rel="noopener noreferrer">Reuters — Erie Indemnity policy and claims data stolen</a></li>
+<li><a href="https://www.mk.co.kr/en/stock/12239272" target="_blank" rel="noopener noreferrer">Maeil Business Newspaper — Hyundai Motor Securities</a></li>
+<li><a href="https://www.businesstimes.com.sg/companies-markets/pawnbrokers-aspial-lifestyle-moneymax-latest-be-hit-cyberattacks" target="_blank" rel="noopener noreferrer">The Business Times — Aspial Lifestyle and MoneyMax</a></li>
+<li><a href="https://www.straitstimes.com/singapore/singapores-aspial-lifestyle-says-app-user-data-exposed-in-cyber-incident" target="_blank" rel="noopener noreferrer">The Straits Times — Aspial Lifestyle app-user data</a></li>
+<li><a href="https://www.thehindu.com/news/national/maharashtra/six-detained-in-92-crore-bom-fraud-case/article71842385.ece" target="_blank" rel="noopener noreferrer">The Hindu — six detained in Bank of Maharashtra case</a></li>
+<li><a href="https://timesofindia.indiatimes.com/city/pune/bom-cyber-heist-police-detain-6-flag-more-than-60000-mule-accounts/articleshow/136931923.cms" target="_blank" rel="noopener noreferrer">The Times of India — Bank of Maharashtra mule accounts</a></li>
+<li><a href="https://www.channelnewsasia.com/business/french-prosecutors-say-eur220-million-estimate-credit-mutuel-arkea-cyber-heist-not-final-6727856" target="_blank" rel="noopener noreferrer">CNA / Reuters — Crédit Mutuel Arkéa €220 million estimate not final (late catch)</a></li>
+<li><a href="https://onchainbeat.com/news/2026/12/synfutures-exploit-on-base-drains-at-least-610-000/" target="_blank" rel="noopener noreferrer">OnchainBeat — SynFutures exploit on Base</a></li>
+<li><a href="https://cryptomediazone.com/hack-database/tac-bridge-exploit-third-incident-2026/" target="_blank" rel="noopener noreferrer">CryptoMediaZone — TAC bridge exploit</a></li>
+<li><a href="https://www.ransomware.live/id/cG9sby53b3Jrc0AyMDI3IERhdGFsZWFrcw" target="_blank" rel="noopener noreferrer">ransomware.live listing — polo.works claim (unconfirmed)</a></li>
+<li><a href="https://qpulse.quasarcybertech.com/news/11417/2027-dataleaks-ransomware-group-claims-breach-of-new-zealand-financial-services-firm-fmg" target="_blank" rel="noopener noreferrer">QPulse — FMG claim (unconfirmed)</a></li>
+<li><a href="https://qpulse.quasarcybertech.com/news/11422/2027-dataleaks-ransomware-group-claims-breach-of-craigs-investment-partners-craigsip-com" target="_blank" rel="noopener noreferrer">QPulse — Craigs Investment Partners claim (unconfirmed)</a></li>
+<li><a href="https://qpulse.quasarcybertech.com/gu/news/11360/ransomware-group-n0n-claims-breach-of-belgian-insurance-company" target="_blank" rel="noopener noreferrer">QPulse — n0n Belgian insurance claim (unconfirmed)</a></li>
+<li><a href="https://qpulse.quasarcybertech.com/news/11364/ransomware-group-n0n-claims-breach-of-us-motor-club-and-insurance-firm" target="_blank" rel="noopener noreferrer">QPulse — n0n US motor-club insurance claim (unconfirmed)</a></li>
+<li><a href="https://qpulse.quasarcybertech.com/news/11438/rhysida-ransomware-group-claims-data-theft-from-claimlion-law" target="_blank" rel="noopener noreferrer">QPulse — Rhysida ClaimLion Law claim (unconfirmed)</a></li>
+<li><a href="https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/" target="_blank" rel="noopener noreferrer">Microsoft Security — Beyond ARTEX: CyberStrikeAI</a></li>
+<li><a href="https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/" target="_blank" rel="noopener noreferrer">Palo Alto Unit 42 — Breaking the agentic attack lifecycle</a></li>
+<li><a href="https://research.checkpoint.com/2026/21st-december-threat-intelligence-report/" target="_blank" rel="noopener noreferrer">Check Point Research — 21 December threat intelligence report</a></li>
+<li><a href="https://www.helpnetsecurity.com/2026/12/21/vapor-panda-artex-ai-attacks/" target="_blank" rel="noopener noreferrer">Help Net Security — Vapor Panda re-report of 10 December CrowdStrike update</a></li>
+<li><a href="https://bworldonline.com/top-stories/2026/12/21/802751/bsp-says-cyberattacks-infrastructure-gaps-behind-recent-banking-disruptions/" target="_blank" rel="noopener noreferrer">BusinessWorld — BSP on banking disruptions</a></li>
+<li><a href="https://investor.id/finance/466733/jelang-nataru-ojk-wantiwanti-bank-soal-keamanan-siber" target="_blank" rel="noopener noreferrer">Investor Daily — OJK holiday cyber guidance (translated from Indonesian)</a></li>
+<li><a href="https://www.ppss.kr/news/articleView.html?idxno=327886" target="_blank" rel="noopener noreferrer">PPSS — Woori Bank apology (translated from Korean)</a></li>
+<li><a href="https://www.ajunews.com/view/20261221140158176" target="_blank" rel="noopener noreferrer">Aju Business Daily — FSS chief on finance hacking (translated from Korean)</a></li>
+<li><a href="https://www.justice.gov/opa/pr/two-members-shinyhunters-hacking-group-and-founders-breachforums-indicted" target="_blank" rel="noopener noreferrer">US Department of Justice — ShinyHunters indictment unsealed</a></li>
+<li><a href="https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json" target="_blank" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities catalogue, raw feed</a></li>
+<li><a href="https://github.com/dinosn/CVE-2026-127227" target="_blank" rel="noopener noreferrer">Verified proof of concept — CVE-2026-127227 Keycloak</a></li>
+<li><a href="https://forethreat.com/news/keycloak-cve-2026-127227-identity-brokering-account-takeover-critical-patch/" target="_blank" rel="noopener noreferrer">ForeThreat — Keycloak identity-brokering takeover</a></li>
+<li><a href="https://www.thaicert.or.th/en/2026/12/21/mitel-discloses-eight-actively-exploited-micollab-and-mivb-svi-vulnerabilities-as-cisa-orders-urgent-remediation/" target="_blank" rel="noopener noreferrer">ThaiCERT — Mitel eight exploited flaws</a></li>
+<li><a href="https://labs.beazley.security/advisories/BSL-A1274" target="_blank" rel="noopener noreferrer">Beazley Security Labs — Samba advisory (late catch)</a></li>
+<li><a href="https://securityaffairs.com/206122/security/apache-patches-max-severity-traffic-server-bugs-that-could-expose-protected-resources.html" target="_blank" rel="noopener noreferrer">Security Affairs — Apache Traffic Server patches (late catch)</a></li>
+<li><a href="https://www.moneymanagement.com.au/amp-bank-suffers-cybersecurity-breach/" target="_blank" rel="noopener noreferrer">Money Management — AMP Bank Simpology breach</a></li>
+<li><a href="https://orain.eus/es/actualidad/economia/2026/12/21/kutxabank-detecta-una-incidencia-seguridad-en-ciertos-servidores-formularios/" target="_blank" rel="noopener noreferrer">EITB Orain — Kutxabank contact forms (translated from Spanish)</a></li>
+<li><a href="https://www.bernama.com/en/news.php?id=2650595" target="_blank" rel="noopener noreferrer">Bernama — Argenta contact forms (late catch)</a></li>
+<li><a href="https://cisoobserver.com/articles/attackers-compromise-arrowpos-ordering-pages-with-payment-card-skimmer" target="_blank" rel="noopener noreferrer">CISO Observer — ArrowPOS skimmer, secondary summary of Reflectiz</a></li>
+<li><a href="https://www.nzz.ch/wissenschaft/cyberattacken-in-europa-outdoor-haendler-transa-meldet-ki-gestuetzten-angriff-ld.10096507" target="_blank" rel="noopener noreferrer">Neue Zürcher Zeitung — Galaxus and Bolttech (translated from German)</a></li>
+<li><a href="https://tokyodispatch.com/tech/sbi-neo-banking-volt-mx-breach-13-banks" target="_blank" rel="noopener noreferrer">Tokyo Dispatch — SBI Neo Banking Systems, 13 banks</a></li>
+<li><a href="https://littlebigreddot.com/seedly-data-breach-bank-account-transaction-details-december-2026/" target="_blank" rel="noopener noreferrer">Seedly data breach reporting (late catch)</a></li>
+<li><a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener noreferrer">JFrog Security Research — LeaderboardCoup fake agent skills</a></li>
+<li><a href="https://github.com/Defensive-Networks/ARTEX_IOC_FEED" target="_blank" rel="noopener noreferrer">Defensive-Networks ARTEX IOC feed, community defensive repository</a></li>
+<li><a href="https://www.csa.gov.sg/alerts-and-advisories/alerts/" target="_blank" rel="noopener noreferrer">CSA Singapore alerts list</a></li>
+</ul>
+</section>
+<style>.bfsi-back-btn{position:fixed;left:18px;bottom:18px;z-index:9999;display:inline-block;padding:10px 16px;border-radius:999px;background:#1c1e22;color:#fff !important;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.25)} .bfsi-back-btn:hover,.bfsi-back-btn:focus{opacity:.9}</style>
+<a class="bfsi-back-btn" href="index.html" aria-label="Back to main page">← Back to main page</a><script>
+(function(){
+  var actorBtns=document.querySelectorAll('.filters [data-filter]');
+  var cards=document.querySelectorAll('#actorGrid .actor');
+  actorBtns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      actorBtns.forEach(function(b){b.setAttribute('aria-pressed','false');});
+      btn.setAttribute('aria-pressed','true');
+      var f=btn.getAttribute('data-filter');
+      cards.forEach(function(card){
+        card.style.display=(f==='all'||card.getAttribute('data-status')===f)?'':'none';
+      });
+    });
+  });
+  if(actorBtns.length){actorBtns[0].setAttribute('aria-pressed','true');}
+  var search=document.getElementById('vulnSearch');
+  var rows=document.querySelectorAll('#vulnTable tbody tr');
+  var count=document.getElementById('vulnCount');
+  function applyVuln(){
+    var q=(search.value||'').trim().toLowerCase();
+    var shown=0;
+    rows.forEach(function(row){
+      var vis=!q||row.textContent.toLowerCase().indexOf(q)!==-1;
+      row.style.display=vis?'':'none';
+      if(vis)shown++;
+    });
+    if(count){count.textContent=shown===rows.length?'Showing all '+rows.length+' watchlist rows.':'Showing '+shown+' of '+rows.length+' watchlist rows.';}
+  }
+  if(search){search.addEventListener('input',applyVuln);applyVuln();}
+})();
+</script>
+</body>
+</html>
