@@ -1,6 +1,48 @@
 {
  "breaking": [
   {
+   "id": "breaking-bangladesh-named-entities-20261222",
+   "timestamp_sgt": "2026-12-22T20:15:00+08:00",
+   "severity": "high",
+   "type": "Official named-victim update, Bangladesh multi-bank cyberattacks",
+   "headline": "Bangladesh update: central bank names 12 banks plus Meridian Finance and Nagad; loss figures conflict and Citizens Bank denies an attack",
+   "summary": "The Business Standard reported at 20:15 SGT on 22 December 2026 that Bangladesh Bank spokesperson Arief Hossain Khan named 12 banks targeted in the recent cyberattacks - Citizens, Janata Bank's United Arab Emirates branch (not Janata Bank as a whole), Padma, Agrani, NRB Bank, Islami Bank Bangladesh, Bangladesh Development Bank, ONE Bank, Dutch-Bangla, Sonali, Prime and Bangladesh Krishi Bank - plus Meridian Finance and Investment Limited and mobile financial service provider Nagad, 14 entities in total. Twelve investigation teams are assessing losses and the amount lost is yet to be determined on the central bank's account. The figures in official statements conflict and are not added together here: the Posts, Telecom and ICT Division minister was reported as saying a total of Tk 48 lakh was stolen from three banks, which conflicts with earlier reporting on this wire of about Tk 3 crore, with some estimates near Tk 5 crore, from Krishi Bank alone; neither figure is settled. Citizens Bank's managing director told The Business Standard the bank had not experienced a cyberattack or unauthorised access and no money was stolen, saying two accounts received OTP requests to generate PIN codes and an automated system blocked the attempt after five messages with no PIN generated, so inclusion in the list is not, for Citizens, confirmation of a successful intrusion or loss. Later, at 23:15 SGT, the prime minister's ICT adviser was reported as claiming no money was transferred out of Bangladesh, money moved account-to-account within the same bank, the highest transfer detected so far was Tk 12 lakh, and the attack was global and AI-assisted; these are official claims as reported, not independently verified, and the Tk 12 lakh and Tk 48 lakh figures conflict in scope with the Krishi estimates.",
+   "status": "confirmed central-bank naming as reported; per-institution damage not established; loss figures conflicting and unsettled; Citizens Bank denies attack or loss",
+   "known": "The named list, the 12 investigation teams, and that at least 25 banks suspended or restricted digital services as a precaution after the 29 November alert, with some resuming to some extent from the afternoon of 21 December.",
+   "unknown": "Per-bank entry vectors and verified losses; any customer data or funds impact at Nagad or Meridian Finance; why Citizens Bank was listed given its denial; which loss figure, if any, is correct.",
+   "bfsi_impact": "The named list lets peers with Bangladesh correspondent, remittance or mobile-money exposure scope precisely, including the Janata UAE-branch angle. The Citizens OTP and PIN-generation attempt is a concrete fraud pattern to hunt even where no loss occurred. Do not use any single loss figure until inspections conclude.",
+   "source_name": "The Business Standard, 22 December 2026; The Daily Star, 22 December 2026; Dhaka Tribune, 22 December 2026",
+   "source_url": "https://www.tbsnews.net/economy/banking/bb-shares-names-14-entities-including-banks-and-nagad-hit-cyberattacks-1640201"
+  },
+  {
+   "id": "breaking-vaudoise-ai-agent-data-theft-20261222",
+   "timestamp_sgt": "2026-12-22T22:00:00+08:00",
+   "severity": "high",
+   "type": "Confirmed insurer data theft via AI agents and connected application (translated from French/German)",
+   "headline": "Swiss insurer Vaudoise confirms AI agents stole customer and claimant data through a connected application; count undisclosed (translated from French/German)",
+   "summary": "Vaudoise Assurances said in a company release at 22:00 SGT on 22 December 2026, translated from French and German, that cybercriminals using AI agents extracted personal data through an application connected to its systems. The incident was discovered on 10 December; the affected access was secured and disabled, the competent authorities were notified, and the company says all systems were quickly restored. Most of the stolen data is contact data - first name, surname, address, email, telephone number, date of birth and policyholder number - and a limited amount of data from claims declarations was also stolen; people in that group will be informed personally by post in the coming days. No customer-portal passwords were among the stolen data. The number of people affected was not disclosed and the scope investigation is ongoing. The company's wording is that AI agents were used; that is not upgraded here to a claim of a fully autonomous attack, and no link is established to the earlier Maerki Baumann, Avaloq and Abacus incidents cited in the same Swiss reporting.",
+   "status": "confirmed by company release, translated from French/German, corroborated by finews and bluewin/Keystone; affected count undisclosed",
+   "known": "Discovery date, data categories, no portal passwords stolen, and the connected-application route as stated by the company.",
+   "unknown": "Number affected; which application or supplier; initial access; actor; whether financial-account or payment data was involved; any publication or use of the data.",
+   "bfsi_impact": "A named Swiss insurer confirming data theft, with dates of birth, policyholder numbers and limited claims data, is strong impersonation and targeted-phishing material. The connected-application route puts insurer third-party and API access controls, and what an AI agent operating through them can reach, in scope.",
+   "source_name": "Vaudoise Assurances company release via finanzwire.fr, 22 December 2026 (translated from French); finews, 22 December 2026",
+   "source_url": "https://finanzwire.fr/press-release/vaudoise-assurances-etr-la-vaudoise-assurances-confrontee-a-un-vol-de-donnees-gxDwG1VDlAS"
+  },
+  {
+   "id": "breaking-uob-kay-hian-95000-update-20261222",
+   "timestamp_sgt": "2026-12-22T21:03:00+08:00",
+   "severity": "high",
+   "type": "Named Singapore brokerage breach update, affected count revised up",
+   "headline": "UOB Kay Hian update: 30 November breach now potentially affects about 95,000 people, up from about 85,000; no evidence login IDs, passwords or OTPs compromised",
+   "summary": "Reporting at 21:03 SGT on 22 December 2026 on an evening bourse filing by UOB Kay Hian (the exact SGX filing time was not verified in sources read) says preliminary investigations found additional affected clients linked to its account-opening service, raising the number potentially affected in the 30 November breach to around 95,000, from around 85,000 in the 3 December disclosure already tracked on this wire - about 10,000 more people. Newly identified clients were contacted directly. The company says there is no evidence login IDs, passwords or one-time passwords were compromised, and no evidence of unauthorised trading or movement of client assets; the systems managing client accounts, holdings and trading remain separate and operating normally. The earlier disclosure split about 82,600 e-Statement clients, possibly including trading account numbers, trust and margin balances, holdings and transaction details, and about 2,400 applicants with names, NRIC/FIN or passport numbers and contact details; that field list is not assumed to apply unchanged to the additional clients.",
+   "status": "confirmed by company bourse filing as reported by Business Times, Straits Times and Bangkok Post; exact filing timestamp unverified; count is 'potentially affected', not confirmed misuse",
+   "known": "Revised total of about 95,000, the account-opening link for the additional clients, and the unchanged no-credential and no-asset-movement position.",
+   "unknown": "Entry vector and dwell time; exact data fields for the additional about 10,000 clients; final count; any regulator action on the revised figure.",
+   "bfsi_impact": "A Singapore brokerage with a larger exposed population holding account, holdings and identity data raises phishing and impersonation risk for those clients, while the credential and asset position is unchanged on the company's account.",
+   "source_name": "Business Times, 22 December 2026; Straits Times, 22 December 2026; Bangkok Post, 22 December 2026",
+   "source_url": "https://www.businesstimes.com.sg/companies-markets/uob-kay-hian-says-around-10000-more-clients-affected-nov-30-data-breach"
+  },
+  {
    "id": "breaking-bangladesh-cyber-agency-findings-20261222",
    "timestamp_sgt": "2026-12-22T18:51:00+08:00",
    "severity": "high",
@@ -2872,6 +2914,104 @@
   }
  ],
  "entries": [
+  {
+   "id": "entry-occident-policyholder-access-20261222",
+   "timestamp_sgt": "2026-12-22T19:08:00+08:00",
+   "severity": "watch",
+   "type": "Named Spanish insurer unauthorised access, limited fields (translated from Spanish, late catch)",
+   "headline": "Spanish insurer Occident confirms unauthorised access to some policyholders' names and policy types; no bank, card, password or contact data accessed (translated from Spanish, late catch)",
+   "summary": "Spanish reporting from 19:08 SGT on 22 December 2026, translated from Spanish, says insurer Occident detected unauthorised access to certain basic data of some policyholders, specifically name, surnames and the type of policies contracted. The company said checks found no access to bank account data, cards, passwords, contact data or other policy identifying data. It activated security protocols, says it corrected the detected vulnerability and reinforced controls, and notified Spain's data protection agency, the AEPD. Access is what the company states; theft or exfiltration is not confirmed. This is a late catch from just before the 20:00 SGT check.",
+   "status": "confirmed by company statement via EFE and Spanish press, translated from Spanish; number affected undisclosed",
+   "known": "Fields accessed and fields stated not accessed, AEPD notification, and the vulnerability corrected on the company's account.",
+   "unknown": "Number affected; dates and dwell time; entry vector; actor; whether data was taken or only accessed.",
+   "bfsi_impact": "Limited fields reduce direct fraud risk, but name plus policy type enables insurer-impersonation phishing. It adds to the Spanish finance wave already tracked on this wire.",
+   "source_name": "EFE via lado.mx, 22 December 2026 (translated from Spanish); Democrata, 22 December 2026 (translated from Spanish)",
+   "source_url": "https://lado.mx/noticia/22620145/"
+  },
+  {
+   "id": "entry-clickdimensions-secret-abuse-20261222",
+   "timestamp_sgt": "2026-12-22T19:41:00+08:00",
+   "severity": "watch",
+   "type": "SaaS application-secret abuse across tenants, platform taken offline (late catch)",
+   "headline": "ClickDimensions customer app secrets abused across 18 monitored tenants to reach Dataverse, Azure and Microsoft Graph; platform taken offline (late catch)",
+   "summary": "Huntress reported abuse from 18 December 2026 of ClickDimensions (Click) customer application secrets across 18 monitored Microsoft 365 and Google Workspace tenants, with secrets used to obtain tokens for Dataverse, Azure Resource Manager and Microsoft Graph; in one tenant an app-owner password-only identity was taken over, and six new secrets were added across three applications. Click said at 19:41 SGT on 22 December that online customers should remove the Click client secret in Entra ID and not enter a replacement, and on-premises customers should change the service-account password, with the platform taken offline. Indicators reported include 38.179.74[.]0/24, 149.126.93[.]0/24 and 154.64.155[.]0/24, and user agents Python-urllib/3.12 and python-requests/2.34.2. No BFSI victim is named. This is a late catch from just before the 20:00 SGT check.",
+   "status": "confirmed secret abuse by Huntress; confirmed platform suspension by Click; no BFSI victim named",
+   "known": "Secret abuse gives application-level CRM, Graph and Azure access without a user login, and attacker-added secrets may survive removal of the Click secret alone.",
+   "unknown": "How the secrets were obtained; total affected beyond the Huntress-monitored base; data accessed or exfiltrated; actor; restoration timing.",
+   "bfsi_impact": "Banks, insurers and wealth firms using Click with Dynamics 365 and Entra ID should remove the Click secret as directed and hunt for attacker-added secrets and token use from the reported ranges, not only rotate the known secret.",
+   "source_name": "The Hacker News, 22 December 2026, reporting Huntress and Click; eSentire advisory, 22 December 2026",
+   "source_url": "https://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html"
+  },
+  {
+   "id": "entry-ps-insurance-contractor-server-20261222",
+   "timestamp_sgt": "2026-12-22T15:59:00+08:00",
+   "severity": "watch",
+   "type": "Named Japanese insurer, contractor server access, possible record leak (translated from Japanese, late catch)",
+   "headline": "Japan's PS Insurance: contractor web-application server accessed 10 December, up to 195,086 application records may have leaked; suspected Microsoft flaw, product and CVE unnamed (translated from Japanese, late catch)",
+   "summary": "Pet Medical Support, operator of pet insurer PS Insurance, said in a company notice dated 22 December 2026, translated from Japanese (exact publication time not stated in the notice; secondary reporting updated 15:59 SGT), that unauthorised access was recorded on 10 December on a contractor-managed server related to web applications, before a fix Microsoft published on 9 December for a serious vulnerability in software used on that server was applied; the company believes that flaw was exploited. The notice does not name the Microsoft product or CVE, and the flaw is not labelled here as any specific tracked vulnerability on timing alone. Data that may have leaked covers web insurance applications from 28 December 2016 to 10 December 2026 - name, postcode, address, sex, email, telephone number and date of birth - up to 195,086 records, possibly including duplicates, with the actual scope still under investigation. No policy numbers, card or bank details, or identity-document information were in that data on reporting of the notice. New web applications and credit-card re-registration are suspended with no restart date, and no misuse was confirmed as of 22 December. A separate possible leak was disclosed on 24 November; the two counts are not added together. This is a late catch from earlier on 22 December.",
+   "status": "confirmed by company notice, translated from Japanese; leak possible, not confirmed exfiltration; exploitation of the unnamed Microsoft flaw is the company's belief, not proven",
+   "known": "Access date, contractor-managed server, data fields, maximum record count, and suspensions.",
+   "unknown": "Microsoft product and CVE; contractor identity; actual leaked scope and unique people; actor; any misuse.",
+   "bfsi_impact": "An insurer application-data exposure and a second disclosure within about a month, with suspected exploitation one day after a vendor fix on a contractor-hosted server. The wider lesson is patch lag on supplier-managed application servers; no financial credentials are stated to be involved.",
+   "source_name": "Pet Medical Support / PS Insurance company notice, 22 December 2026 (translated from Japanese)",
+   "source_url": "https://pshoken.co.jp/imp/261222.html"
+  },
+  {
+   "id": "entry-pymilvus-supply-chain-stealer-20261222",
+   "timestamp_sgt": "2026-12-22T15:24:00+08:00",
+   "severity": "watch",
+   "type": "Open-source supply-chain credential stealer, payload reportedly crashed (late catch)",
+   "headline": "PyMilvus 3.0.6 supply-chain release carried a credential stealer; analyses found bugs crashing the payload before exfiltration (late catch)",
+   "summary": "A malicious pymilvus 3.0.6 release on PyPI (and 3.1.0rc122 on TestPyPI) was published at 15:24 SGT on 22 December 2026 and delisted about 15:50-15:59 SGT; the last clean release was 3.0.5 and the package has about 3.3 million monthly downloads on Upwind's account. Reporting says the project's sre-ci-robot account pushed the malicious code and triggered Trusted Publishing, and the stealer ran on import targeting environment variables, cloud and Kubernetes credentials, Git tokens, shell history, Vault and AI-tool configuration. Multiple analyses found bugs that crashed the payload before network exfiltration, and no successful exfiltration is established. The malicious package is live malware, not a defensive proof of concept, and no download link is given. This is a late catch from earlier on 22 December.",
+   "status": "confirmed malicious release by multiple security firms; no successful exfiltration established",
+   "known": "Malicious versions, clean version, publication and delisting times, and the credential targets as analysed.",
+   "unknown": "How the automation account was compromised; install count; any successful exfiltration; cached or mirrored copies still circulating.",
+   "bfsi_impact": "BFSI AI, data-science and vector-search environments should inventory for pymilvus 3.0.6, remove it, and check egress and credential exposure despite the payload bug, since a fixed variant would face the same install base.",
+   "source_name": "Socket, 22 December 2026; Upwind, 22 December 2026",
+   "source_url": "https://socket.dev/blog/pymilvus-compromise"
+  },
+  {
+   "id": "entry-dexfi-admin-signers-20261222",
+   "timestamp_sgt": "2026-12-22T14:47:00+08:00",
+   "severity": "watch",
+   "type": "Crypto protocol admin-signer compromise (late catch)",
+   "headline": "DexFi confirms two admin signers compromised and 856.97 ETH moved to 10 addresses; final loss not stated (late catch)",
+   "summary": "Reporting at 14:47 SGT on 22 December 2026 on a DexFi post-mortem says two admin signers were compromised, approximately 856.97 ETH was transferred to 10 addresses, and malicious contract upgrades were made across eight blockchains. About US$1.62 million of pre-attack total value locked sat in the affected infrastructure, most of it affected; that is not a confirmed loss figure and is not stated as one here. Signers were replaced, protocols paused, and a 10 per cent bounty for return of 90 per cent of funds within 72 hours was reported. This is a late catch from earlier on 22 December.",
+   "status": "confirmed by DexFi as reported; final loss not stated",
+   "known": "Two signers compromised, ETH amount and destination count, contract upgrades, pause and signer replacement.",
+   "unknown": "Final loss; how the signers were compromised; recovery.",
+   "bfsi_impact": "The admin-key compromise pattern remains the live risk for crypto desks and custodians: signer isolation and upgrade controls matter more than contract audits alone.",
+   "source_name": "Odaily, 22 December 2026, reporting DexFi post-mortem",
+   "source_url": "https://www.odaily.com.cn/en/newsflash/549798"
+  },
+  {
+   "id": "entry-synfutures-loss-update-20261222",
+   "timestamp_sgt": "2026-12-22T11:50:00+08:00",
+   "severity": "watch",
+   "type": "Crypto protocol loss update, reimbursement pledged (late catch)",
+   "headline": "SynFutures update: company puts loss below US$650,000 and pledges full reimbursement; no contract, oracle or key compromise found (late catch)",
+   "summary": "Reporting at 11:50 SGT on 22 December 2026 says SynFutures put its loss from the Base market manipulation first tracked on this wire earlier that day below US$650,000 and pledged full reimbursement. The earlier on-chain estimates of about US$610,000 to US$655,000 remain estimates and are not added to the company figure. The company said contracts were paused and no smart-contract exploit, oracle manipulation or private-key compromise was found, with funds outside the two affected markets said to be safe. This closes the earlier wire entry's gap that the protocol had not commented. This is a late catch from earlier on 22 December.",
+   "status": "confirmed by SynFutures as reported; company loss figure is a ceiling, not an exact total",
+   "known": "Loss ceiling, reimbursement pledge, pause, and the company's no-contract-or-key-compromise position.",
+   "unknown": "Exact loss; attacker identity; reimbursement timing.",
+   "bfsi_impact": "A contained, reimbursed market-manipulation loss rather than a custody or key failure; the residual risk is liquidity and oracle design in thin on-chain markets.",
+   "source_name": "PANews via MaxBit, 22 December 2026, reporting SynFutures",
+   "source_url": "https://maxbit.cc/news/synfutures-base-markets-lose-655000-usdc-flash-loan-attack"
+  },
+  {
+   "id": "entry-lastpass-limolane-phishing-20261222",
+   "timestamp_sgt": "2026-12-22T00:01:00+08:00",
+   "severity": "watch",
+   "type": "Password-manager phishing campaign, real-time credential and MFA relay (late catch)",
+   "headline": "LastPass warns of LimoLane phishing relaying master passwords and one-time codes in real time; successful compromise not confirmed (late catch)",
+   "summary": "LastPass reported on 18 December 2026, with press reporting at 00:01 SGT on 22 December, a phishing campaign it calls LimoLane, running from about 16 December. Fake security alerts - password change, account recovery, disabled two-step verification, regenerated keys, Emergency Access - are sent from compromised mailboxes using aged domains, lead through a fake Cloudflare check to a login clone with the email pre-filled, and relay the master password and one-time codes in real time. No victim count is given and successful compromise is not confirmed. This is a late catch; the campaign predates this window.",
+   "status": "confirmed phishing campaign by LastPass; successful compromise and victim count not confirmed",
+   "known": "Lure themes, compromised-mailbox sending, fake Cloudflare check, and real-time relay of password and one-time codes.",
+   "unknown": "Victim count; any successful vault compromise; actor.",
+   "bfsi_impact": "A password-manager compromise exposes banking, brokerage, crypto and corporate credentials together, and real-time relay defeats one-time-code MFA. Staff and client warnings should stress reaching LastPass only through the app or a typed address, never an email link.",
+   "source_name": "LastPass, 18 December 2026; BleepingComputer, 22 December 2026",
+   "source_url": "https://blog.lastpass.com/posts/limolane-phishing-campaign"
+  },
   {
    "id": "entry-sumeria-balance-data-update-20261222",
    "timestamp_sgt": "2026-12-22T18:47:00+08:00",
@@ -10951,8 +11091,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2026-12-22T20:00:00+08:00",
- "next_check_sgt": "2026-12-23T00:00:00+08:00",
- "updated_sgt": "2026-12-22T20:00:00+08:00",
+ "last_checked_sgt": "2026-12-23T00:00:00+08:00",
+ "next_check_sgt": "2026-12-23T04:00:00+08:00",
+ "updated_sgt": "2026-12-23T00:00:00+08:00",
  "version": 1
 }
