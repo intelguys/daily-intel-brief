@@ -1,6 +1,34 @@
 {
  "breaking": [
   {
+   "id": "breaking-bangladesh-cyber-agency-findings-20261222",
+   "timestamp_sgt": "2026-12-22T18:51:00+08:00",
+   "severity": "high",
+   "type": "Official root-cause update, Bangladesh multi-bank cyberattacks",
+   "headline": "Bangladesh update: cyber agency cites stolen logins, infostealer malware and software flaws across banks; no clear evidence of ransomware or large-scale data extraction",
+   "summary": "bdnews24 reported at 18:51 SGT on 22 December 2026 that a report dated 21 December by the National Cyber Security Agency, Bangladesh Computer Council and BGD e-GOV CIRT identifies stolen internet-banking, merchant, email and administrator credentials, information-stealing malware on staff computers, website and application flaws, fraudulent transfers through compromised accounts, phishing, incomplete technology inventories and unsupported software as the banking sector's risks. Sonali Bank and Bangladesh Krishi Bank sought the response team's help. Attackers also exploited flaws in government servers and applications to try to enter interconnected systems; at the National Data Centre, signs of possible compromise were found at 428 IP addresses, 68 servers were disconnected, 72 cleaned and rebuilt and 5,721 attack-linked addresses blocked, but the report says no bank server is housed there and no clear evidence has emerged of ransomware, theft of financial or personal data, or large-scale database extraction. The same reporting restates about Tk 3 crore moved from some 3,600 Krishi accounts over two days, to about 100 bank accounts and around 3,500 bKash accounts; that figure remains an attributed estimate, with some estimates near Tk 5 crore in earlier reporting, and is not settled.",
+   "status": "confirmed official agency report as reported by bdnews24; loss figure still an attributed estimate range; no-ransomware-evidence statement is the agency's, scoped to evidence found so far",
+   "known": "Most banks have suspended or limited online, internet and mobile banking services; ATM and branch transactions continued at some. Bangladesh Bank separately assured depositors on 22 December that deposits are safe and systems are operating, with possible temporary delays from heightened measures.",
+   "unknown": "Per-bank entry vectors and verified loss totals; which 12 targeted banks the central bank will inspect; when suspended digital services resume.",
+   "bfsi_impact": "The official picture is credential theft, infostealers and application flaws driving fraudulent transfers, not ransomware or mass data theft. Peers should prioritise admin and merchant credential rotation, infostealer hunts on staff endpoints, and fraud controls on bank-to-mobile-money transfers until inspections conclude.",
+   "source_name": "bdnews24, 22 December 2026; The Business Standard, 22 December 2026",
+   "source_url": "https://bdnews24.com/business/3tx32yzu7j"
+  },
+  {
+   "id": "breaking-nib-group-two-incidents-20261222",
+   "timestamp_sgt": "2026-12-22T14:41:00+08:00",
+   "severity": "high",
+   "type": "Confirmed insurer disclosure, two incidents (late catch)",
+   "headline": "Australian insurer nib confirms two contained incidents: about 60,000 policyholders' 2020-21 data accessed in document store, and fewer than 50 GU Health records via supplier ticketing, some possibly claims or banking data (late catch)",
+   "summary": "nib Group disclosed on 22 December 2026, reported by Reuters at 14:41 SGT, two discrete and isolated cyber incidents. Unauthorised access to an internal document storage system exposed names, dates of birth, customer numbers and contact details for about 60,000 policyholders from 2020-2021, plus limited corporate records. Separately, a third-party technology provider's legacy support ticketing system used for GU Health, nib's corporate private health insurance business, was breached, affecting fewer than 50 GU Health policyholders from 2017-2022; for a limited number, claims or banking information may have been accessed. nib says both incidents are contained, there is no evidence of broader systemic issues in its operating environment, it remains fully operational and does not expect a material impact on operations or financial performance, and it is notifying policyholders. This is a late catch: the disclosure surfaced before the 16:00 SGT check and was not on this wire. It follows a separate World Nomads travel-insurance incident nib confirmed about a week earlier, already tracked on this wire.",
+   "status": "confirmed by nib's ASX disclosure as reported by Reuters and iTnews; access established, exfiltration not stated",
+   "known": "Data fields and ceilings are as disclosed; the GU Health exposure is through a supplier's legacy ticketing system, not nib core systems on the company's account.",
+   "unknown": "Intrusion dates and vectors for either incident; whether data was taken or only accessed; actor; any link between the two incidents or the earlier World Nomads incident.",
+   "bfsi_impact": "A second and third nib incident in quick succession, one through supplier legacy ticketing holding possible claims and banking data, is the pattern APAC insurers should note: legacy supplier systems and old document stores carry live impersonation and scam risk even when core systems are unaffected.",
+   "source_name": "Reuters, 22 December 2026; iTnews, 22 December 2026",
+   "source_url": "https://www.reuters.com/legal/litigation/australian-insurer-nib-probes-unauthorised-access-member-data-2026-12-22/"
+  },
+  {
    "id": "breaking-bangladesh-12-banks-targeted-20261222",
    "timestamp_sgt": "2026-12-22T15:50:00+08:00",
    "severity": "high",
@@ -2844,6 +2872,76 @@
   }
  ],
  "entries": [
+  {
+   "id": "entry-sumeria-balance-data-update-20261222",
+   "timestamp_sgt": "2026-12-22T18:47:00+08:00",
+   "severity": "watch",
+   "type": "Named French online bank update, client balance data (translated from French)",
+   "headline": "Sumeria update: name, email and account balance of fewer than 300 clients were recorded in the Lydia Solutions attack; no financial impact identified (translated from French)",
+   "summary": "French reporting at 18:47 SGT on 22 December 2026, translated from French, on Sumeria's updated company notice (first posted 03:18 SGT) says personal data for fewer than 300 clients - first name, surname, email and account balance - was recorded during the attack on several Lydia Solutions services first tracked on this wire on 21 December. The company's French wording is that the data were 'enregistrees' (recorded or captured), which is weaker than the 'stolen' wording in some press reporting, and is not upgraded here to confirmed exfiltration. Sumeria says first investigations found no financial impact, affected clients were individually notified, the CNIL was informed and a criminal complaint filed; services were suspended in rotation as a precaution while in-store card payments kept working.",
+   "status": "confirmed by company notice as reported, translated from French; data-recording wording is the company's, exfiltration not expressly confirmed",
+   "known": "Fewer than 300 is a ceiling, not a count of 300. No data compromise had been announced when this wire first tracked the attack on 21 December; this update supersedes that position.",
+   "unknown": "Actor, vector and access duration; whether IBAN, card or password data was involved, which reporting neither states nor expressly excludes.",
+   "bfsi_impact": "Exact account balances paired with names and emails are high-trust material for fake-adviser and phishing scams against affected clients, even at small scale. Watch for any widening of the affected count.",
+   "source_name": "Tom's Guide France, 22 December 2026, reporting Sumeria company notice (translated from French)",
+   "source_url": "https://www.tomsguide.fr/piratage-de-sumeria-les-donnees-personnelles-de-certains-clients-ont-ete-derobees/"
+  },
+  {
+   "id": "entry-apple-mobilebackup-cve-20261222",
+   "timestamp_sgt": "2026-12-22T18:05:00+08:00",
+   "severity": "watch",
+   "type": "Reported targeted exploitation, Apple MobileBackup vulnerability",
+   "headline": "Apple fixes MobileBackup flaw CVE-2026-145459 in iOS 27.3.1; Apple says it may have been exploited against specific targeted individuals, no public PoC known, not in KEV",
+   "summary": "Reporting at 18:05 SGT on 22 December 2026 on Apple's 21 December iOS and iPadOS 27.3.1 release says CVE-2026-145459 in MobileBackup, where processing a crafted SQLite database may lead to arbitrary code execution, was fixed by restricting the folders where SQLite databases are processed during backup. Apple says it is aware of a report that the issue may have been exploited in an extremely sophisticated attack against specific targeted individuals on iOS versions before 27.3; that conditional wording is not confirmation of widespread exploitation. The flaw was credited to Maddie Stone of OpenAI and Bill Marczak of Citizen Lab. It is not in the CISA KEV catalogue (version 2026.12.18, 1,861 entries, checked this window), and no public proof of concept for this CVE was found in reporting checked; a reported PoC in the same update cycle concerns a separate boringssl flaw, CVE-2026-114015.",
+   "status": "reported possible targeted exploitation in Apple's own conditional wording; no BFSI victim named; not in KEV",
+   "known": "Fixed in iOS and iPadOS 27.3.1 only, on reporting checked. No indicators of compromise published by Apple.",
+   "unknown": "Who was targeted, the exploit chain, and whether any BFSI executive or client device was affected.",
+   "bfsi_impact": "Targeted-device risk for executives and wealth clients rather than mass exploitation: push managed iPhone and iPad fleets to 27.3.1 and treat pre-27.3 devices of high-risk staff as the priority cohort.",
+   "source_name": "BleepingComputer, 22 December 2026, reporting Apple security release of 21 December 2026",
+   "source_url": "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/"
+  },
+  {
+   "id": "entry-casa-subscription-breach-20261222",
+   "timestamp_sgt": "2026-12-22T17:35:00+08:00",
+   "severity": "watch",
+   "type": "Confirmed crypto self-custody provider breach, customer contact data (late catch)",
+   "headline": "Casa confirms subscription-system breach exposed a subset of customer emails, tiers and account dates; no keys, balances or vault data (late catch)",
+   "summary": "Casa, a Bitcoin self-custody provider, confirmed in a company post at 01:22 SGT on 22 December 2026 (@CasaHODL on X), with press reporting in this window at 17:35 SGT, unauthorised access on 13 December to its subscription management system. A subset of customers had email addresses, subscription tier and account creation and expiry dates exposed, with a retired optional name field for some. Casa says no vault data, keys, balances, KYC, addresses, phone numbers or identity documents were involved, affected customers were notified by email, and it warned of phishing and fake-support scams. This is a late catch from a social lead corroborated by the company and press; the social post alone is not the confirmation.",
+   "status": "confirmed by company post and press reporting; affected count not disclosed",
+   "known": "Tier data can signal likely holdings value even without balances, which is what makes the email list useful for targeting.",
+   "unknown": "How many customers; intrusion vector; whether the subscription system was vendor-run.",
+   "bfsi_impact": "Targeted phishing risk against identifiable crypto holders, including fake-support approaches. No funds or keys are reported at risk; the exposure is contact and tier data only.",
+   "source_name": "CoinCentral, 22 December 2026, reporting Casa company disclosure",
+   "source_url": "https://coincentral.com/casa-warns-bitcoin-users-of-phishing-risks-after-customer-data-breach/"
+  },
+  {
+   "id": "entry-shinyhunters-indictment-20261222",
+   "timestamp_sgt": "2026-12-22T17:01:00+08:00",
+   "severity": "watch",
+   "type": "Law-enforcement indictment, data-theft extortion brand",
+   "headline": "US unseals ShinyHunters and BreachForums indictment over 60-plus company data thefts; no BFSI victim named and the brand is reportedly still extorting",
+   "summary": "Reporting at 17:01 SGT on 22 December 2026 on a US Department of Justice announcement of 21 December says two French nationals were charged with conspiracy and conspiracy to commit wire fraud over ShinyHunters data theft from more than 60 companies in 2020-2021 and operating BreachForums in 2023-2025, with one also facing aggravated identity theft and wire fraud charges. The DOJ alleges more than US$30 million was demanded from at least 30 victims between July 2023 and June 2025 and more than US$6.9 million collected. No victim companies are named, the defendants have been in French custody since 2025, and criminals are reportedly still extorting under the ShinyHunters name since the arrests. Charges are allegations.",
+   "status": "confirmed indictment as reported; allegations only, defendants presumed innocent; no named BFSI victim",
+   "known": "Historic conduct, 2020-2025, with defendants already in custody; this is not a disruption of current ShinyHunters-branded campaigns on reporting checked.",
+   "unknown": "Victim identities; any link between current ShinyHunters-branded extortion and the defendants; extradition outcome.",
+   "bfsi_impact": "Do not treat the indictment as the end of ShinyHunters-branded SaaS and cloud data-theft extortion, which BFSI firms have faced in recent campaigns; keep SaaS token and third-party access controls at the same posture.",
+   "source_name": "BleepingComputer, 22 December 2026, reporting US DOJ announcement",
+   "source_url": "https://www.bleepingcomputer.com/news/security/us-charges-shinyhunters-members-over-breachforums-operation/"
+  },
+  {
+   "id": "entry-sc-first-bank-withdrawal-attempt-20261222",
+   "timestamp_sgt": "2026-12-22T15:36:00+08:00",
+   "severity": "watch",
+   "type": "Named Korean bank update, attempted withdrawal blocked (translated from Korean, late catch)",
+   "headline": "SC First Bank update: hacker who obtained 236 customers' IDs and account numbers attempted a withdrawal, blocked by the core system; no money moved (translated from Korean, late catch)",
+   "summary": "Seoul Economic Daily reported at 15:36 SGT on 22 December 2026, translated from Korean and sourced to a National Assembly member's office citing material submitted by financial authorities, that the attacker in the SC First Bank incident first tracked on this wire on 21 December went on to attempt a withdrawal or transfer after obtaining internet-banking IDs and withdrawal account numbers for 236 customers, and was blocked at core-system verification. The attacker had abused a withdrawal-account information lookup add-on service with no separate identity verification, using previously leaked resident registration numbers that were not leaked by SC First itself. The bank detected the leak on 14 December, suspended the service and blocked the IPs, and disclosed the 236 customers on 17 December without mentioning the transfer attempt; the Financial Supervisory Service is examining the case. The bank notes the lookup service itself cannot process transfers, so the attempt may have been a probe of whether a transfer was possible rather than a near-successful withdrawal. This is a late catch from just before the 16:00 SGT check.",
+   "status": "reported, translated from Korean, sourced to legislator's office and financial-authority material; bank confirms the attempt failed; no money moved and no external misuse confirmed to date on the bank's account",
+   "known": "Mechanism and failure point are established in reporting: previously leaked national-ID numbers plus a no-step-up-auth lookup service, stopped at the core system.",
+   "unknown": "Actor; amount attempted, if any was specified; whether the 236 customers' data will be used for phishing or secondary fraud.",
+   "bfsi_impact": "A personal-data leak escalating to attempted asset theft through an add-on lookup service without step-up authentication is the control gap to hunt: unauthenticated account-lookup and reset add-ons across APAC retail banking.",
+   "source_name": "Seoul Economic Daily, 22 December 2026 (translated from Korean)",
+   "source_url": "https://www.sedaily.com/article/20129826"
+  },
   {
    "id": "entry-korea-fss-repeat-incident-sanctions-20261222",
    "timestamp_sgt": "2026-12-22T14:02:00+08:00",
@@ -10853,8 +10951,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2026-12-22T16:00:00+08:00",
- "next_check_sgt": "2026-12-22T20:00:00+08:00",
- "updated_sgt": "2026-12-22T16:00:00+08:00",
+ "last_checked_sgt": "2026-12-22T20:00:00+08:00",
+ "next_check_sgt": "2026-12-23T00:00:00+08:00",
+ "updated_sgt": "2026-12-22T20:00:00+08:00",
  "version": 1
 }
