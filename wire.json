@@ -1,6 +1,20 @@
 {
   "breaking": [
     {
+      "id": "breaking-spf-csa-artex-aof-singapore-breaches-20261227",
+      "timestamp_sgt": "2026-12-27T12:48:00+08:00",
+      "severity": "high",
+      "type": "Authoritative sector advisory: SPF and CSA Singapore confirm agentic offensive frameworks, particularly ARTEX, used in recent Singapore data breaches",
+      "headline": "SPF and CSA Singapore say recent Singapore data breaches involved AI-enabled tools including agentic offensive frameworks, particularly ARTEX, believed deployed by overseas threat actors; police have established the identities of individuals who may be linked to certain attacks",
+      "summary": "The Singapore Police Force and the Cyber Security Agency of Singapore said in a joint advisory on Sunday 27 December 2026, reported by CNA at 12:48 SGT and updated at 15:55 SGT, that the recent spate of data breaches affecting organisations in Singapore involved artificial intelligence-enabled tools including agentic offensive frameworks (AOFs), with ARTEX, CyberStrikeAI and Cairn named as examples. Investigations found cybercriminals used AOFs, particularly ARTEX, to discover and exploit credentials or secrets exposed in publicly accessible assets, misconfigured systems, and inadequately secured internet-facing applications and APIs. The tools are believed to have been deployed by threat actors based overseas; police have established the identities of individuals who may have been linked to certain attacks and have sought assistance from foreign law enforcement counterparts. No organisation or BFSI victim is named in the advisory as reported, and no indicators were published in the CNA report. The authorities urged organisations to enforce multi-factor authentication on remote access and administrator accounts, add CAPTCHA or rate limiting, remove internet access from admin panels, databases and cloud storage, keep offline backups, assess vulnerabilities and misconfigurations, deploy EDR, NDR and SIEM monitoring, patch actively exploited critical vulnerabilities first, and revoke exposed passwords, API keys and access tokens.",
+      "status": "confirmed as a joint SPF and CSA advisory, as reported by CNA; primary CSA advisory text not retrieved in this check",
+      "known": "AOF use, particularly ARTEX, in recent Singapore breaches; overseas actors believed; some linked individuals identified; entry weaknesses as above.",
+      "unknown": "Which breaches or victims are attributed to ARTEX, whether BFSI organisations are among them, the identities established, and any indicators of compromise.",
+      "bfsi_impact": "Directly relevant to Singapore BFSI under the heightened National Cyber Threat Alert Level: an authoritative confirmation that agentic offensive frameworks are being used against Singapore organisations through exposed credentials and secrets, misconfigurations and weak internet-facing applications and APIs, at greater speed and scale.",
+      "source_name": "CNA, 27 December 2026: Recent data breaches in Singapore involved use of AI-enabled tools including agentic offensive frameworks: SPF, CSA",
+      "source_url": "https://www.channelnewsasia.com/singapore/data-breaches-singapore-involved-ai-enabled-tools-including-aofs-spf-csa-6738081"
+    },
+    {
       "id": "breaking-china-payment-direct-connection-caixin-20261226",
       "timestamp_sgt": "2026-12-26T22:34:00+08:00",
       "severity": "high",
@@ -3614,6 +3628,20 @@
     }
   ],
   "entries": [
+    {
+      "id": "entry-baac-thailand-bank-statement-investigating-20261227",
+      "timestamp_sgt": "2026-12-27T12:47:00+08:00",
+      "severity": "watch",
+      "type": "Thai state bank statement on the underground data-sale claim already on this wire; bank investigating, claim still unconfirmed (update)",
+      "headline": "BAAC says it is urgently investigating the claimed dark-web sale of its customer data and verifying the facts, source, scope and accuracy with expert agencies; Thailand's state agricultural bank neither confirms a breach nor the claimed 112 million records (update)",
+      "summary": "BAAC, the Bank for Agriculture and Agricultural Cooperatives, issued a clarification on 27 December 2026, reported by Money & Banking Magazine at 04:47 UTC, 12:47 SGT, with Thai-language reporting at 14:34 and 14:48 SGT, on the underground-forum sale claim added to this wire at the 12:00 check. The bank says it is not ignoring the incident, is conducting a thorough investigation into the facts and the security of the relevant systems, is coordinating with expert agencies and relevant organisations to verify the facts, source, scope and accuracy of the alleged information, and is implementing preventive measures and enhancing system security. It warned customers against impersonators and asked them not to disclose passwords, one-time passcodes or personal information or click untrusted links. The statement does not confirm that any BAAC system was accessed, that the advertised data is genuine, or the seller's figure of 112 million records, which remains a seller claim about records or rows, not customers. No Bank of Thailand statement was found in this check.",
+      "status": "confirmed that the bank issued a statement and is investigating, as reported in Thai and English-language Thai press; underlying leak claim remains reported and unconfirmed",
+      "known": "Bank investigation and customer warning as above; no confirmation or denial of the data claim.",
+      "unknown": "Whether any intrusion or data theft occurred, whether the data is genuine BAAC data, the affected count, and any intrusion method.",
+      "bfsi_impact": "A named Thai state policy bank is now publicly investigating, which raises the credibility of an incident inquiry but not of the seller's figures; KYC data pairing national ID with account numbers would be strong impersonation and loan-fraud material if genuine, and impersonation risk exists now regardless of authenticity.",
+      "source_name": "Money & Banking Magazine, 27 December 2026: BAAC urgently investigating claimed dark-web sale of customer data",
+      "source_url": "https://en.moneyandbanking.co.th/2026/296896/"
+    },
     {
       "id": "entry-baac-thailand-112m-records-sale-claim-20261227",
       "timestamp_sgt": "2026-12-27T12:00:00+08:00",
@@ -13765,8 +13793,8 @@
       "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
     }
   ],
-  "last_checked_sgt": "2026-12-27T12:00:00+08:00",
-  "next_check_sgt": "2026-12-27T16:00:00+08:00",
-  "updated_sgt": "2026-12-27T12:00:00+08:00",
+  "last_checked_sgt": "2026-12-27T16:00:00+08:00",
+  "next_check_sgt": "2026-12-27T20:00:00+08:00",
+  "updated_sgt": "2026-12-27T16:00:00+08:00",
   "version": 1
 }
