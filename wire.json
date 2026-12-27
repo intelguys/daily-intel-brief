@@ -3615,6 +3615,20 @@
   ],
   "entries": [
     {
+      "id": "entry-baac-thailand-112m-records-sale-claim-20261227",
+      "timestamp_sgt": "2026-12-27T12:00:00+08:00",
+      "severity": "watch",
+      "type": "Underground data-sale claim against a named Thai state bank; reported and unconfirmed (translated from Thai)",
+      "headline": "Seller offers a claimed 112 million BAAC deposit and account records on an underground forum; Thailand's state agricultural bank has not confirmed any incident and the claim is unconfirmed (translated from Thai)",
+      "summary": "Thai reporting dated 27 December 2026, translated here, with the exact publication time not retrieved, relays a DailyDarkWeb post on X on 26 December about an underground-forum listing by a newly created account with no posting history. The seller claims 112 million deposit and account records from BAAC, the Bank for Agriculture and Agricultural Cooperatives, plus more than 100,000 KYC rows with name, 13-digit Thai national ID, account number, date of birth and address, lending and employee records and internal risk-platform tables, taken from production systems through database and SSH access. The 112 million figure is records or rows, not customers, and is the seller's claim, not a verified count. No BAAC statement, independent verification or confirmed deposit loss was found, so this remains reported and unconfirmed.",
+      "status": "reported and unconfirmed; underground sale claim only, no bank statement found",
+      "known": "Listing and claimed inventory as above; new seller account; no public confirmation found.",
+      "unknown": "Whether any intrusion or data theft occurred, whether the data is genuine or from BAAC, the affected count, and any intrusion method.",
+      "bfsi_impact": "KYC rows pairing national ID with account numbers would be strong identity- and loan-fraud material if genuine; a state policy bank makes this an APAC watch until BAAC or the Bank of Thailand confirms or denies.",
+      "source_name": "Vihok News, 27 December 2026: BAAC dark-web claim of 112 million records for sale (translated from Thai)",
+      "source_url": "https://www.vihoknews.com/baac-darkweb-claims-112m-records-sale-26_666-901-2225/"
+    },
+    {
       "id": "entry-orix-asia-capital-team13-claim-20261227",
       "timestamp_sgt": "2026-12-27T06:33:00+08:00",
       "severity": "watch",
@@ -3809,6 +3823,20 @@
       "bfsi_impact": "Payroll providers hold salary, bank-account and identity data for client staff; exposure would be fraud and impersonation material, but no BFSI link is established.",
       "source_name": "Ransomware.live, 26 December 2026: DKM Online listing by LockBit5",
       "source_url": "https://www.ransomware.live/id/ZWRrbW9ubGluZS5jb21AbG9ja2JpdDU"
+    },
+    {
+      "id": "entry-paribu-root-cause-report-update-20261226",
+      "timestamp_sgt": "2026-12-26T17:00:00+08:00",
+      "severity": "watch",
+      "type": "Crypto exchange publishes preliminary root-cause report on the 22 December hot-wallet theft already on this wire (update, late catch)",
+      "headline": "Paribu says a SQL injection flaw in an unnamed third-party security product exposed an employee GitHub session cookie in its logs, leading to deployment keys and 39 hot-wallet withdrawals of about $13.58 million; custody private keys were not taken (update, late catch)",
+      "summary": "Paribu published preliminary findings on 26 December 2026, shared at 09:00 UTC, 17:00 SGT, on the 22 December theft already on this wire. The exchange says the attacker found a SQL injection flaw in an unnamed third-party security product, whose filtered-request logs contained an employee's GitHub session cookie; through the hijacked session the attacker reached code repositories, bypassed code signing through GitHub's web interface and obtained cloud deployment keys, not wallet private keys, then created withdrawal records in the live environment. Thirty-nine withdrawals totalling about $13.58 million were sent and further requests were blocked by the custody policy engine; containment took about 37 minutes from detection. Paribu says user accounts and custody private keys were not compromised, the funds sit in 17 addresses, and more than half the shortfall had been replenished from company funds. AI-assisted reconnaissance is Paribu's characterisation and is suspected, not proven. This update was not on the wire and is added as a late catch.",
+      "status": "confirmed as the exchange's own preliminary findings; not an independent audit",
+      "known": "Attack chain, loss and containment as above; third-party product not named.",
+      "unknown": "Attacker identity, whether AI tools were used, and recovery of the funds.",
+      "bfsi_impact": "A reusable chain for any BFSI firm: session cookies in a security product's logs, repository access, deployment keys and withdrawal creation, stopped only by a custody policy engine.",
+      "source_name": "StalkChain, 26 December 2026: Paribu preliminary hack report, third-party SQL injection to $13.58 million in hot-wallet withdrawals",
+      "source_url": "https://sta.stalkchain.com/news/paribu-hot-wallet-breach-deposits-halted"
     },
     {
       "id": "entry-karur-vysya-bank-dlite-suspicious-ips-20261226",
@@ -13737,8 +13765,8 @@
       "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
     }
   ],
-  "last_checked_sgt": "2026-12-27T08:00:00+08:00",
-  "next_check_sgt": "2026-12-27T12:00:00+08:00",
-  "updated_sgt": "2026-12-27T08:00:00+08:00",
+  "last_checked_sgt": "2026-12-27T12:00:00+08:00",
+  "next_check_sgt": "2026-12-27T16:00:00+08:00",
+  "updated_sgt": "2026-12-27T12:00:00+08:00",
   "version": 1
 }
