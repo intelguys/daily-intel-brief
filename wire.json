@@ -1,6 +1,48 @@
 {
   "breaking": [
     {
+      "id": "breaking-boad-ransomware-confirmed-20261227",
+      "timestamp_sgt": "2026-12-27T17:25:00+08:00",
+      "severity": "high",
+      "type": "Confirmed ransomware at a development bank: BOAD confirms ransomware attack with unauthorised data disclosure, upgrading the 24 December LockBit5 claim already on this wire (update)",
+      "headline": "BOAD, the West African Development Bank, confirms a ransomware attack accompanied by unauthorised disclosure of data, in a 26 December Lomé communiqué reported on 27 December; the LockBit5 claim of 257 GB remains unconfirmed by the bank",
+      "summary": "Financial Afrik reported on 27 December 2026 at 09:25 UTC, 17:25 SGT (translated from French), that BOAD, Banque Ouest Africaine de Développement, confirmed in a communiqué dated 26 December in Lomé that it had suffered a ransomware-type cyberattack accompanied by unauthorised disclosure of data, with the disclosure observed on external sources. The bank said it had taken precautionary measures, reinforced monitoring of critical systems, mobilised experts, engaged the competent authorities and warned partners to rely on official sources. This confirms the incident behind the LockBit5 listing of boad.org added to this wire as a watch entry on 24 December, when the group claimed 257 GB across 215,421 files and 25,907 folders. BOAD has not confirmed the actor, the data nature or volume, any ransom demand, or any operational interruption, so the group's figures remain an unconfirmed claim. The primary communiqué itself was not retrieved in this check; confirmation rests on French press reporting of it.",
+      "status": "confirmed ransomware and unauthorised disclosure by BOAD, as reported in French press; actor and claimed volume unconfirmed",
+      "known": "Ransomware attack and unauthorised data disclosure confirmed by the bank; precautionary measures, expert mobilisation and authority engagement as above.",
+      "unknown": "Actor identity, data types and volume, ransom demand or payment, operational impact, and whether the LockBit5 claim accurately describes the stolen data.",
+      "bfsi_impact": "BOAD is the joint development-finance institution of the eight WAEMU states, holding sovereign and project-finance material; confirmed ransomware with data disclosure at a multilateral development bank is a high-impact BFSI incident, and partner institutions should watch for misuse of disclosed material and impersonation.",
+      "source_name": "Financial Afrik, 27 December 2026: BOAD confirms ransomware cyberattack and data disclosure (translated from French)",
+      "source_url": "https://www.financialafrik.com/2026/12/27/boad-cyberattaque-rancongiciel-divulgation-donnees/"
+    },
+    {
+      "id": "breaking-bank-of-cyprus-suspected-cyberattack-20261227",
+      "timestamp_sgt": "2026-12-27T17:09:00+08:00",
+      "severity": "high",
+      "type": "Named bank suspends digital channels after suspected cyberattack: Bank of Cyprus takes Web Banking, Joey and insurance services offline as a precaution",
+      "headline": "Bank of Cyprus suspends Web Banking, the Joey app and insurance services after suspicious activity that may be linked to a cyberattack; the bank says it contained the incident and has found no indication so far of a personal-data leak or unauthorised transactions",
+      "summary": "Bank of Cyprus said in a statement on Sunday 27 December 2026, reported from 09:09 UTC, 17:09 SGT, that its security systems had detected suspicious activity earlier in the day that may be linked to a cyberattack, that its cybersecurity team responded immediately and contained the incident, and that checks so far had found no indication of a leak of personal data or unauthorised transactions. As a precaution it temporarily suspended Web Banking, the Joey app and the myGenikes app, myEurolife app and myEurolife portal insurance services. The mobile banking app continues to operate normally and customers can still use their cards, including Joey cards. The bank gave no restoration date, saying services will return once security checks are complete and that this may take time. The cyberattack itself is suspected, not confirmed, and no vector or actor was disclosed. The Cyprus Mail report of the statement could not be fetched directly in this check; the facts rest on multiple consistent reports of the bank's statement, including a Greek report quoting it in full (translated from Greek).",
+      "status": "confirmed suspension and bank statement; cyberattack suspected, not confirmed; no data leak or unauthorised transactions found so far",
+      "known": "Suspicious activity detected 27 December, incident contained per the bank, five services suspended, mobile banking and cards working.",
+      "unknown": "Whether an intrusion occurred, the vector and actor, whether any data was accessed, and when suspended services will return.",
+      "bfsi_impact": "A named bank, reported as Cyprus's largest, plus its insurance channels are partly offline on a Sunday; customer channel disruption is confirmed, while data and funds impact is not established so far. No evidence links this incident to the same-day Saraswat Bank suspension in India.",
+      "source_name": "CyprNews, 27 December 2026: Possible cyberattack on Bank of Cyprus, citing Bank of Cyprus and Philenews",
+      "source_url": "https://www.cyprnews.pl/en/podejrzenie-cyberataku-na-bank-of-cyprus-czesc-uslug-zawieszona/"
+    },
+    {
+      "id": "breaking-saraswat-bank-cyber-incident-20261227",
+      "timestamp_sgt": "2026-12-27T16:38:00+08:00",
+      "severity": "high",
+      "type": "Named bank suspends all digital channels after a cyber incident: Saraswat Co-operative Bank puts mobile and internet banking and its website on hold (late catch, bank notice 15:02 SGT)",
+      "headline": "Saraswat Co-operative Bank suspends retail and corporate mobile and internet banking and its website as a precaution after a cyber incident, saying no customer account is impacted",
+      "summary": "Saraswat Co-operative Bank, a Mumbai-headquartered co-operative bank in India, said in a post on its official X account at 07:02 UTC, 15:02 SGT on 27 December 2026, reported by the Times of India at 14:08 IST, 16:38 SGT, that its digital channels, including retail and corporate mobile and internet banking and the bank's website, were temporarily put on hold as a matter of precaution due to a cyber incident. The bank said no customer account is impacted and that it would restore services shortly after taking the steps needed to safeguard all channels, without giving an exact timeline. It did not disclose the nature of the incident, how it was detected, or who was responsible, and did not address UPI, cards or ATMs. Reporting noted more than 230 customer outage reports in the prior 24 hours, which is not a bank-confirmed figure. No Reserve Bank of India statement was found in this check. This is a late catch: the bank's notice was issued just before the 16:00 check window and reporting fell inside it.",
+      "status": "confirmed by the bank's own notice; incident nature, vector and actor undisclosed",
+      "known": "All named digital channels and the website suspended as a precaution; bank says no customer account is impacted.",
+      "unknown": "What the cyber incident involved, whether data was accessed, the status of UPI, cards and ATMs, and when services will be restored.",
+      "bfsi_impact": "A named Indian bank has taken its full digital channel set offline; the confirmed impact is service availability, with account impact denied by the bank so far. No evidence links this incident to the same-day Bank of Cyprus suspension.",
+      "source_name": "Times of India, 27 December 2026: Saraswat Bank puts digital channels on hold after cyber incident",
+      "source_url": "https://timesofindia.indiatimes.com/technology/tech-news/saraswat-bank-announces-digital-channels-including-retail-corporate-mobile-and-internet-banking-and-banks-website-are-temporarily-put-on-hold/articleshow/137078251.cms"
+    },
+    {
       "id": "breaking-spf-csa-artex-aof-singapore-breaches-20261227",
       "timestamp_sgt": "2026-12-27T12:48:00+08:00",
       "severity": "high",
@@ -3628,6 +3670,62 @@
     }
   ],
   "entries": [
+    {
+      "id": "entry-baac-thailand-denies-dataset-leaked-from-bank-20261227",
+      "timestamp_sgt": "2026-12-27T18:51:00+08:00",
+      "severity": "watch",
+      "type": "Thai state bank denial update: BAAC says the dataset offered on the Dark Web did not leak from the bank (update)",
+      "headline": "BAAC says fact-checking found the dataset offered for sale on the Dark Web did not leak from the bank, in an additional clarification on 27 December; the seller's 112 million-record claim remains unverified and no Bank of Thailand statement was found (update)",
+      "summary": "BAAC, the Bank for Agriculture and Agricultural Cooperatives, issued an additional clarification on 27 December 2026, posted on its official Facebook account at 10:40 UTC, 18:40 SGT and reported in Thai press at 17:51 ICT, 18:51 SGT (translated from Thai), saying that fact-checking had found the dataset offered on the Dark Web was a dataset that did not leak from the bank, that it operates under strict cybersecurity standards, and that it would provide further updates. This is stronger than the bank's earlier statement the same day, already on this wire, which said only that it was urgently investigating; the Thai wording should be used rather than one English secondary summary that narrowed it to the bank's core banking systems. BAAC did not say where the dataset came from, whether it contains genuine customer data obtained from another source, or how it checked. The seller's claims, including 112 million deposit and account records, remain unverified, and no Bank of Thailand or personal-data regulator statement was found in this check.",
+      "status": "confirmed bank denial that the dataset leaked from BAAC, as reported in Thai press and on the bank's official account; dataset origin and authenticity still unknown",
+      "known": "BAAC's denial as above; no regulator statement found.",
+      "unknown": "Dataset origin, whether any genuine BAAC customer data is in it via a third party, the bank's checking method, and any regulator notification.",
+      "bfsi_impact": "The denial lowers the probability of a breach at the Thai state agricultural bank, but impersonation and OTP-fraud risk remains while a dataset is being marketed under its name.",
+      "source_name": "iBusiness (MGR), 27 December 2026: BAAC insists the Dark Web dataset did not come from the bank (translated from Thai)",
+      "source_url": "https://ibusiness.co/detail/9690000121562"
+    },
+    {
+      "id": "entry-mimori-apex-group-focus-partners-claims-20261227",
+      "timestamp_sgt": "2026-12-27T18:49:00+08:00",
+      "severity": "watch",
+      "type": "Ransomware leak-site claims naming two financial firms, unconfirmed: Mimori lists Apex Group and Focus Partners Wealth in a batch also naming five law firms",
+      "headline": "Mimori claims Apex Group, a global fund-services provider, and Focus Partners Wealth, a wealth manager, in listings first seen on 27 December; both are unconfirmed group claims with deadlines already passed, suggesting the posts date from mid-December",
+      "summary": "Ransomware.live first observed a Mimori listing for Apex Group at 10:46 UTC, 18:46 SGT on 27 December 2026 and for Focus Partners at 10:49 UTC, 18:49 SGT, as part of an eight-name Mimori batch also naming the law firms Steptoe & Johnson, Best Best & Krieger, GRSM, Blank Rome and Williams Mullen, and Tiger Analytics. Apex Group is described in the group's text as a global financial services provider established in Bermuda, providing fund services, depositary, custody and related services to asset managers; the group claims 76.8 GB, while another tracker records 71.6 GB and a 14 December discovery date, so the volume and timing conflict and are not added together. Focus Partners Wealth is an independent registered investment adviser and wealth manager; no data volume was stated. Both listings show estimated attack dates and publication deadlines in mid-December that have already passed, which suggests the posts are dated around 14 to 15 December and aggregator ingestion lagged by about two weeks. No victim confirmation or statement was found for either firm, and no BFSI client was named in the law-firm listings.",
+      "status": "reported / unconfirmed: leak-site claims only, no victim confirmation",
+      "known": "Group, victim names, discovery times and claimed Apex volume as above, with the volume conflict noted.",
+      "unknown": "Whether either breach occurred, data types and client impact, encryption, and why the listings surfaced only on 27 December.",
+      "bfsi_impact": "A fund administrator and custody-adjacent provider and a wealth manager would each carry client-data and supplier risk if the claims are genuine; the accompanying law-firm claims add a possible BFSI client-data angle, with no client named.",
+      "source_name": "ransomware.live, Apex Group listing by Mimori, discovered 27 December 2026",
+      "source_url": "https://www.ransomware.live/id/QXBleCBHcm91cEBNaW1vcmk"
+    },
+    {
+      "id": "entry-bangladesh-banks-restore-digital-banking-20261227",
+      "timestamp_sgt": "2026-12-27T17:55:00+08:00",
+      "severity": "watch",
+      "type": "Sector restoration update: most Bangladeshi banks restore digital banking and bKash and Nagad are fully operational (update)",
+      "headline": "Most banks in Bangladesh have restored digital banking services and bKash and Nagad are fully operational, The Business Standard reported on 27 December, after about a week of suspensions (update)",
+      "summary": "The Business Standard reported on 27 December 2026 at 15:55 Bangladesh time, 17:55 SGT, updated 18:16 SGT, that more than half of banks in Bangladesh had restored digital banking services and the rest were gradually resuming, with bKash and Nagad fully operational. Named services reported back included Dutch-Bangla NexusPay, City Bank Citytouch, BRAC Astha, Islami Bank CellFin and EBL Skybanking, and bKash said agreements with about 46 banks were in place with more than half resumed. The restoration follows about a week of suspensions in the incident already tracked on this wire. The central bank had previously said full service required clearance from the national cyber agency, and no announcement that such clearance was given was found in this check. Loss figures in earlier reporting remain disputed and are not restated or added together here.",
+      "status": "reported restoration, based on bank officials speaking to The Business Standard; clearance position unconfirmed",
+      "known": "Majority restoration and named services back as above.",
+      "unknown": "Whether national cyber agency clearance was given, the final loss figure, and whether all banks have fully resumed.",
+      "bfsi_impact": "A sector-wide return to digital channels reduces customer disruption in Bangladesh, while customers are back on systems whose investigations are unfinished.",
+      "source_name": "The Business Standard, 27 December 2026: Most banks restore digital banking services, bKash and Nagad fully operational",
+      "source_url": "https://www.tbsnews.net/economy/banking/most-banks-restore-digital-banking-services-bkash-nagad-fully-operational-1644326"
+    },
+    {
+      "id": "entry-bank-of-maharashtra-first-arrests-20261227",
+      "timestamp_sgt": "2026-12-27T14:06:00+08:00",
+      "severity": "watch",
+      "type": "Law-enforcement update in a named-bank fraud: first arrests in the Bank of Maharashtra Rs 92.54 crore case (late catch, update)",
+      "headline": "Police make the first formal arrests in the Bank of Maharashtra Rs 92.54 crore cyber fraud, a Pune couple, reported on 27 December; frozen-amount and account counts conflict between reports and are kept separate (update)",
+      "summary": "Moneycontrol reported on 27 December 2026 at 11:36 IST, 14:06 SGT, that police had made the first formal arrests in the Bank of Maharashtra cyber fraud case already tracked on this wire, arresting a Pune couple early on Sunday and alleging about Rs 1.30 crore reached accounts linked to them. The fraud, between 14 and 17 December through the MahaPay platform, allegedly bypassed maker-checker and one-time-passcode controls across 1,113 transactions and 57 banks. Recovery figures conflict: Moneycontrol reported about Rs 21 crore frozen and more than 65,000 accounts traced, while an earlier NDTV and PTI count gave Rs 20 crore frozen and about 60,000 accounts; the two counts are different scopes or dates and are not added together. This is a late catch from before the 16:00 check window, not a new incident.",
+      "status": "reported arrests, based on police reporting; recovery figures conflicting",
+      "known": "First formal arrests and the alleged amount linked to the couple, as reported.",
+      "unknown": "The final frozen amount and account count, total recovery, and whether further arrests or charges follow.",
+      "bfsi_impact": "A material law-enforcement step in a major Indian bank fraud involving payment-control bypass and mule accounts across many banks; the mule-account network remains the wider BFSI risk.",
+      "source_name": "Moneycontrol, 27 December 2026: First arrests in Bank of Maharashtra Rs 92.54 crore cyber fraud",
+      "source_url": "https://www.moneycontrol.com/news/business/rs-92-54-crore-65-000-bank-accounts-and-a-pune-couple-first-arrests-in-bank-of-maharashtra-cyber-fraud-14111834.html"
+    },
     {
       "id": "entry-baac-thailand-bank-statement-investigating-20261227",
       "timestamp_sgt": "2026-12-27T12:47:00+08:00",
@@ -13793,8 +13891,8 @@
       "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
     }
   ],
-  "last_checked_sgt": "2026-12-27T16:00:00+08:00",
-  "next_check_sgt": "2026-12-27T20:00:00+08:00",
-  "updated_sgt": "2026-12-27T16:00:00+08:00",
+  "last_checked_sgt": "2026-12-27T20:00:00+08:00",
+  "next_check_sgt": "2026-12-28T00:00:00+08:00",
+  "updated_sgt": "2026-12-27T20:00:00+08:00",
   "version": 1
 }
