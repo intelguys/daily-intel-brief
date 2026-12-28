@@ -3699,6 +3699,34 @@
   ],
   "entries": [
     {
+      "id": "entry-halopsa-halo2shell-public-poc-20261228",
+      "timestamp_sgt": "2026-12-28T10:32:00+08:00",
+      "severity": "watch",
+      "type": "Public unauthenticated exploit for MSP platform HaloPSA, vendor hosted instances offline, no exploitation observed; BFSI risk via managed service providers (update)",
+      "headline": "HaloPSA keeps hosted instances offline after a public unauthenticated exploit, Halo2Shell, was published; the vendor confirmed additional vulnerabilities on 28 December and Huntress had not observed exploitation, with no named BFSI victim",
+      "summary": "A researcher published a public proof of concept for an unauthenticated HaloPSA exploit chain, dubbed Halo2Shell, at about 20:35 UTC on 27 December 2026, 04:35 SGT on 28 December. Halo took hosted instances offline on 27 December and on 28 December said at 08:03 SGT that a fix for the original flaw had been validated while hosted instances stayed offline, confirmed at 08:43 SGT that some additional reported vulnerabilities were valid, and said at 10:32 SGT that beta fixes were on track for 12:00 SGT with stable fixes to follow. Huntress said it had not observed exploitation in partner environments, and no CVE had been assigned in the reporting checked. No named BFSI victim or confirmed exploitation was reported.",
+      "status": "confirmed public proof of concept and vendor response; exploitation not observed by Huntress; no CVE assigned in reporting checked",
+      "known": "Public unauthenticated exploit chain reported against tested HaloPSA 2.250.112, hosted instances offline, additional vulnerabilities confirmed by the vendor on 28 December, beta fixes due 12:00 SGT.",
+      "unknown": "Full affected version range, whether any self-hosted instance has been exploited, and whether any BFSI firm or its provider is affected.",
+      "bfsi_impact": "Indirect supply-chain risk: HaloPSA is used by managed service providers and can hold client integration credentials, so BFSI firms using an MSP on HaloPSA, or self-hosting it, should confirm patching and review access; there is no confirmed BFSI compromise.",
+      "source_name": "Huntress, December 2026: Halo2Shell HaloPSA exploit",
+      "source_url": "https://www.huntress.com/blog/halo2shell-halopsa"
+    },
+    {
+      "id": "entry-n0n-company-405-424-named-insurers-20261228",
+      "timestamp_sgt": "2026-12-28T09:32:00+08:00",
+      "severity": "watch",
+      "type": "Ransomware leak-site naming reveal: n0n names insurers from its 21 December anonymised Company #405-#424 batch; unconfirmed (update)",
+      "headline": "n0n names AG Insurance, AAA Northeast and four health insurers from its 21 December anonymised batch at 09:25-09:32 SGT on 28 December, claiming portal accounts and customer credential records; no victim has confirmed and the claims are unconfirmed (update)",
+      "summary": "Ransomware.live recorded n0n naming AG Insurance of Belgium at 01:30 UTC on 28 December 2026, 09:30 SGT, and AAA Northeast, a US motor club and insurance firm, at 01:32 UTC, 09:32 SGT. Both were first listed anonymously on 21 December as Company #419 and #423 in the #405-#424 batch already on the wire, so 28 December is the naming date, not a proven incident date. Four health insurers were named in the same minutes: Alliant Health Plans at 09:25 SGT, AvMed at 09:26 SGT and Antidote Health Plan of Arizona at 09:27 SGT, plus Germany's BIG direkt gesund, listed anonymously as Company #418 on 21 December. The group claims small portal excerpts and credential records, including two employer accounts and five employer contracts plus 179 credential records for AG Insurance, and ten member accounts plus a claimed 96,523 login records for AAA Northeast; the other claims include member records, a broker registry and portal credentials. Status is shown as not paid, exposed, with a 31 December 00:15 UTC deadline, 08:15 SGT, for the listings checked. No victim confirmation was found. AG Insurance separately confirmed a cloud-system incident on 8 December in which customer data may have leaked; whether the n0n claim relates to that incident is not established, and the claimed portal and credential scope differs from the insurer's statement.",
+      "status": "reported / unconfirmed group claims; naming reveal of 21 December anonymised listings; no victim confirmation",
+      "known": "Named 09:25-09:32 SGT 28 December; AG Insurance, AAA Northeast and BIG direkt gesund trace to anonymised 21 December listings #419, #423 and #418; deadline 31 December 08:15 SGT for listings checked; dating for AvMed and Alliant conflicts between trackers and is kept separate.",
+      "unknown": "Whether any intrusion or data theft occurred at any named organisation, whether claimed credential records are genuine or current, any link between the AG Insurance claim and its confirmed 8 December incident, and whether data is published at the deadline.",
+      "bfsi_impact": "Six named insurers, including Belgium's largest insurer and a large US motor club and insurance firm, in one unconfirmed credential-focused claim batch; the practical risk if any claim is genuine is account takeover and impersonation using portal credentials and member data, so monitoring for victim confirmation and credential-stuffing signals is warranted, with no confirmed breach to act on yet.",
+      "source_name": "Ransomware.live, discovered 28 December 2026 01:30 UTC: AG Insurance claimed by n0n",
+      "source_url": "https://www.ransomware.live/id/QUcgSW5zdXJhbmNlQE4wbg"
+    },
+    {
       "id": "entry-spectrum-insurance-group-wasp-claim-20261228",
       "timestamp_sgt": "2026-12-28T05:11:00+08:00",
       "severity": "watch",
@@ -14073,8 +14101,8 @@
       "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
     }
   ],
-  "last_checked_sgt": "2026-12-28T08:00:00+08:00",
-  "next_check_sgt": "2026-12-28T12:00:00+08:00",
-  "updated_sgt": "2026-12-28T08:00:00+08:00",
+  "last_checked_sgt": "2026-12-28T12:00:00+08:00",
+  "next_check_sgt": "2026-12-28T16:00:00+08:00",
+  "updated_sgt": "2026-12-28T12:00:00+08:00",
   "version": 1
 }
