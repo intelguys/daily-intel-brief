@@ -85,6 +85,20 @@
    "source_url": "https://www.cnbctv18.com/market/stocks/bandhan-bank-share-price-detects-cybersecurity-incident-says-banking-services-unaffected-20061766.htm"
   },
   {
+   "id": "breaking-citrix-endpoint-management-cloud-breach-20261229",
+   "timestamp_sgt": "2026-12-29T00:07:00+08:00",
+   "severity": "high",
+   "type": "Confirmed vendor cloud breach with credentials, tokens and keys copied: Citrix Endpoint Management Cloud, CVE-2026-90436 exploited (late catch)",
+   "headline": "Citrix confirmed in a notice at 00:07 SGT on 29 December that an attacker exploited CVE-2026-90436 on 24 December and copied Endpoint Management Cloud customer data including credentials, tokens, certificates and keys, and says all cloud customers must rotate directory, VPN and Wi-Fi secrets and API keys (late catch)",
+   "summary": "Citrix's security-incident notice, published at 16:07 UTC on 28 December 2026, 00:07 SGT on 29 December, says an attacker exploited CVE-2026-90436, an Apache Axis 1.4 flaw, on 24 December and copied data for some Endpoint Management Cloud customers: usernames, email addresses and mobile numbers, device details including location history, directory and gateway settings, and credentials, tokens, certificates and keys, which Citrix says must be treated as exposed even where encrypted. Citrix says it contained the incident, rebuilt the service on new servers, rotated Citrix-managed secrets and notified affected customers directly, and urges all Endpoint Management Cloud customers to rotate Active Directory or Entra ID bind credentials, VPN and Wi-Fi passwords, API keys and APNs certificates. On-premises XenMobile Server was not part of the data incident, but Citrix issued patch CTX697472 after observing exploitation attempts against unmitigated XenMobile systems. CVE-2026-90436 carries a CVSS score of 9.8 and was added to CISA's KEV catalogue on 18 November 2026. No affected customer is named in the notice and no BFSI customer has been identified in reporting checked; public proof-of-concept status is not established in the sources read, but exploitation in the wild is confirmed by Citrix itself.",
+   "status": "confirmed by Citrix vendor notice; affected-customer count and identities not disclosed; no BFSI customer named",
+   "known": "Exploitation on 24 December via CVE-2026-90436; credentials, tokens, certificates and keys copied for some cloud customers; service rebuilt; all cloud customers told to rotate secrets.",
+   "unknown": "Number and names of affected customers, whether any BFSI firm is affected, attacker identity, and whether stolen credentials have been used.",
+   "bfsi_impact": "Any BFSI firm using Endpoint Management Cloud or XenMobile should rotate directory bind, VPN and Wi-Fi credentials, API keys and APNs certificates, review enrolled devices and accounts since 24 December, and watch for phishing using copied contact and device data.",
+   "source_name": "Citrix, 28-29 December 2026: Notice of security incident, Citrix Endpoint Management Cloud service",
+   "source_url": "https://community.citrix.com/techzone-blogs/110_security-updates/notice-of-security-incident-citrix-endpoint-management-cloud-service-r1675/"
+  },
+  {
    "id": "breaking-bank-of-valletta-customer-data-breach-20261228",
    "timestamp_sgt": "2026-12-28T23:28:00+08:00",
    "severity": "high",
@@ -3839,6 +3853,34 @@
  ],
  "entries": [
   {
+   "id": "entry-thaicert-financial-sector-warning-20261229",
+   "timestamp_sgt": "2026-12-29T15:01:00+08:00",
+   "severity": "watch",
+   "type": "National CERT sector warning re-reporting holiday bank incidents: ThaiCERT (translated from Thai)",
+   "headline": "ThaiCERT warned at 15:01 SGT on 29 December that the financial sector faces growing AI-enhanced cyber threats, citing the Bank of Cyprus, Axis Bank, Caixa Geral de Depositos, Nexi and Maybank Singapore incidents already on this wire, with no new victim named (translated from Thai)",
+   "summary": "ThaiCERT's advisory, published at 14:01 Bangkok time on 29 December 2026, 15:01 SGT (original language: Thai, translated; an English version was also published), warns financial institutions about AI-enhanced attack capability and recaps recent incidents including Bank of Cyprus, Axis Bank, Caixa Geral de Depositos, Nexi, with about 42,000 records including some card verification values, and Maybank Singapore. The advisory is a re-report citing press coverage, not a primary disclosure, and names no new victim, indicator or exploitation claim; it provides no evidence linking the Singapore ARTEX activity to the European or Indian incidents. It is recorded as sector signalling from a national CERT during the holiday incident wave.",
+   "status": "confirmed CERT advisory (translated from Thai); underlying incidents already on this wire; no new victim",
+   "known": "Advisory time and incidents cited as above.",
+   "unknown": "Any Thailand-specific victim or indicator; none stated.",
+   "bfsi_impact": "Watch-level sector signalling only; useful corroboration that the Nexi and Caixa cases are circulating in CERT channels.",
+   "source_name": "ThaiCERT, 29 December 2026: Financial sector faces growing cyber threats as AI enhances attack capabilities (original language: Thai, translated)",
+   "source_url": "https://www.thaicert.or.th/en/2026/12/29/financial-sector-faces-growing-cyber-threats-as-ai-enhances-attack-capabilities-against-financial-institutions/"
+  },
+  {
+   "id": "entry-n0n-company-429-unnamed-us-health-insurer-20261229",
+   "timestamp_sgt": "2026-12-29T12:57:00+08:00",
+   "severity": "watch",
+   "type": "Reported/unconfirmed ransomware leak-site listing, unnamed insurer: n0n Company #429, United States health insurer label",
+   "headline": "The n0n group listed an unnamed United States health insurer as Company #429 at 12:57 SGT on 29 December with a deadline of 12:04 SGT on 1 January 2027; the claim is unconfirmed, states no data volume, and arrived in a bulk batch",
+   "summary": "Tracker reporting records the n0n listing at 04:57 UTC on 29 December 2026, 12:57 SGT, labelled financial services and health insurance in the United States, with the victim anonymised as Company #429 and a publication deadline of 04:04 UTC on 1 January 2027, 12:04 SGT. No claimed volume or data types were stated, and because the victim is unnamed no confirmation is possible. The listing arrived within about four minutes alongside six other anonymised listings, Companies #425 to #431, spanning law firms, hospitals and a telephony provider, which lowers confidence in any single entry; n0n routinely posts such bulk batches. No other group posted a new named BFSI victim in the 12:00 to 16:00 SGT window in sources checked.",
+   "status": "reported/unconfirmed leak-site claim; victim unnamed; bulk-batch listing",
+   "known": "Listing time, sector label and deadline as above; no volume stated.",
+   "unknown": "Victim identity, whether any intrusion or data theft occurred, and what data if any is held.",
+   "bfsi_impact": "A naming watch to 1 January only; no named institution to alert unless n0n identifies the insurer.",
+   "source_name": "QPulse, 29 December 2026: n0n claims breach of financial-services entity Company #429",
+   "source_url": "https://qpulse.quasarcybertech.com/news/12025/ransomware-group-n0n-claims-breach-of-financial-services-entity-company-429"
+  },
+  {
    "id": "entry-standard-insurance-wasp-claim-20261229",
    "timestamp_sgt": "2026-12-29T09:02:00+08:00",
    "severity": "watch",
@@ -4007,6 +4049,20 @@
    "source_url": "https://www.morningstar.com/news/dow-jones/202612283509/coinbase-loses-estimated-86-million-in-christmas-day-hack"
   },
   {
+   "id": "entry-symantec-cloverworm-crypto-finance-20261228",
+   "timestamp_sgt": "2026-12-29T01:14:00+08:00",
+   "severity": "watch",
+   "type": "Vendor research: North Korea-linked Cloverworm campaign against crypto and finance staff, more than 1,900 victims reported (late catch)",
+   "headline": "Symantec reported on 28 December that the North Korea-linked Cloverworm campaign has compromised more than 1,900 crypto and finance victims in more than 24 countries since November 2025, including staff at at least 11 crypto exchanges, stealing about 2 TB (late catch)",
+   "summary": "Symantec's Threat Hunter Team research, reported on 28 December 2026 with one secondary timestamp of 17:14 UTC, 01:14 SGT on 29 December, attributes Cloverworm to a North Korea-linked actor and says the campaign has run since at least November 2025 and was still active in mid-November 2026, with more than 1,900 victims in more than 24 countries, including at least 19 employees across at least 11 crypto exchanges and trading venues, and about 2 TB stolen. Lures include fake Teams and Zoom meeting ClickFix prompts and a trojanised Kopi AI Agent macOS installer, with commercial AI used for research and triage; wallets, credentials, identity documents, SSH keys and Telegram sessions were stolen. Symantec says it worked with CISA through the Joint Cyber Defense Collaborative to notify dozens of victims. No exchange is named in reporting checked, and losses specific to Cloverworm are not stated; a separate FBI figure for related FaceStealer reporting must not be merged with this campaign. The primary Symantec page was not opened in this check, so figures rest on secondary summaries of the vendor report.",
+   "status": "reported vendor research via secondary summaries; no victim named; loss figure not stated for this campaign",
+   "known": "Victim and country counts, exchange-staff targeting, lure types and data categories as reported.",
+   "unknown": "Named exchanges, Cloverworm-specific losses, and current activity beyond mid-November 2026.",
+   "bfsi_impact": "Crypto and digital-asset firms and executives are the target set; meeting-lure ClickFix defence and exchange-staff endpoint controls are the practical points.",
+   "source_name": "Cyfar summary of Symantec research, 28 December 2026: Cloverworm compromises more than 1,900 crypto and financial victims",
+   "source_url": "https://cyfar.ca/posts/cloverworm-north-korean-apt-uses-ai-to-help-compromise-more-than-1900-crypto-and-financial-victims"
+  },
+  {
    "id": "entry-bank-of-chania-accounts-targeted-20261228",
    "timestamp_sgt": "2026-12-29T00:21:00+08:00",
    "severity": "watch",
@@ -4145,6 +4201,20 @@
    "bfsi_impact": "The channel-suspension phase at Cyprus's largest lender has closed with no data or transaction impact found so far; the incident cause remains open.",
    "source_name": "Cyprus News Digest, 28 December 2026: Bank of Cyprus services temporarily suspended following suspected cyberattack (restoration update)",
    "source_url": "https://cyprusnewsdigest.com/cluster/43485/bank-of-cyprus-services-temporarily-suspended-following-suspected-cyberattack"
+  },
+  {
+   "id": "entry-apache-activemq-cve-2026-149118-20261228",
+   "timestamp_sgt": "2026-12-28T15:58:00+08:00",
+   "severity": "watch",
+   "type": "Critical pre-authentication RCE with reported public PoC, no exploitation reported: Apache ActiveMQ CVE-2026-149118 (late catch)",
+   "headline": "Apache ActiveMQ CVE-2026-149118 is a critical pre-authentication remote-code-execution flaw where the WebSocket connector is enabled, with a public proof of concept reported on 28 December and no exploitation reported; it is not in CISA KEV (late catch)",
+   "summary": "Apache rates CVE-2026-149118 critical, with no CVSS score yet published: WebSocket subprotocol handling can load an attacker-supplied broker configuration before authentication where the WS or WSS connector is enabled and reachable. Affected versions are 5.14.0 to 5.19.12 and 6.0.0 to 6.4.0, fixed in 5.19.13 and 6.4.1, released on 20 December. The advisory was published on 26 December and the CVE on 28 December SGT; a public proof-of-concept repository was reported at 07:58 UTC on 28 December, 15:58 SGT, though an earlier secondary source said no public PoC existed, so the PoC is recorded as reported and the repository is not linked here because it was not verified. The WebSocket connector is off by default in standard configuration, so exposure is conditional. No in-the-wild exploitation has been reported and the flaw is not in CISA's KEV catalogue as of this check.",
+   "status": "confirmed vulnerability; reported public PoC, unverified here; no exploitation reported; not in KEV",
+   "known": "Affected and fixed versions as above; exposure requires an enabled, reachable WS/WSS connector.",
+   "unknown": "BFSI exposure and any in-the-wild use.",
+   "bfsi_impact": "ActiveMQ is widely embedded in payment and messaging estates; patch or disable the WebSocket connector where it is reachable.",
+   "source_name": "Uptycs threat bulletin, 28 December 2026: CVE-2026-149118 Apache ActiveMQ unauthenticated RCE",
+   "source_url": "https://www.uptycs.com/resources/threat-bulletins/20261228/cve-2026-149118-apache-activemq-unauthenticated-rce-via-websocket-subprotocol-handling"
   },
   {
    "id": "entry-tsukuba-bank-sbi-neobanking-update-20261228",
@@ -14675,8 +14745,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2026-12-29T12:00:00+08:00",
- "next_check_sgt": "2026-12-29T16:00:00+08:00",
- "updated_sgt": "2026-12-29T12:00:00+08:00",
+ "last_checked_sgt": "2026-12-29T16:00:00+08:00",
+ "next_check_sgt": "2026-12-29T20:00:00+08:00",
+ "updated_sgt": "2026-12-29T16:00:00+08:00",
  "version": 1
 }
