@@ -1,6 +1,20 @@
 {
  "breaking": [
   {
+   "id": "breaking-china-mps-bank-direct-link-warning-20261229",
+   "timestamp_sgt": "2026-12-29T17:35:00+08:00",
+   "severity": "high",
+   "type": "Sector alert: China Ministry of Public Security warning on AI-assisted forged payment orders via bank-enterprise direct links (translated from Chinese)",
+   "headline": "China's Ministry of Public Security warned on 29 December, in a notice republished at 17:35 SGT, that AI-assisted hackers have breached bank-enterprise direct-connection ports of multiple payment institutions and forged payment orders through compromised ERP systems, with Shanghai police citing one firm losing more than 18 million yuan in more than 400 transfers (translated from Chinese)",
+   "summary": "The Ministry of Public Security Criminal Investigation Bureau's warning, issued on WeChat on 29 December 2026 and republished by Sina at 17:35 Beijing time, 17:35 SGT (original language: Chinese, translated; corroborated by EFE in Spanish and other regional reporting), says attackers compromise enterprise ERP and office systems, with Kingdee and Yonyou named, then issue forged payment instructions over bank-enterprise direct links that banks process as genuine. Shanghai police, in a statement reported on 28 December, cited one firm losing more than 18 million yuan across more than 400 unauthorised transfers; an Urumqi case in reporting involved more than 10 million yuan. Caixin earlier reported more than 50 third-party payment institutions' settlement accounts breached, with the latest wave on the night of 24 December; that scale figure is media and industry-source reporting, not an official total, and no official victim list or total loss has been published. Bank core systems are not reported breached; the compromise is on the enterprise ERP side. The campaign itself is already on this wire from 26 December; the police warning and the Shanghai loss figure are the new developments. Any link to the ARTEX framework is reported and unconfirmed, and translation of attribution claims should be treated with caution. Authorities advise second review of payments, payee whitelists, limits, removing U-shield tokens outside working hours, and disconnecting the direct link and requesting stop-payment on any anomaly.",
+   "status": "confirmed police sector warning (translated from Chinese); scale and total-loss figures reported/unconfirmed; ARTEX link unconfirmed",
+   "known": "Warning issued 29 December; ERP-side compromise and forged direct-link payment orders; Shanghai case of more than 400 transfers and more than 18 million yuan as reported by police via press.",
+   "unknown": "Official victim list, total losses, actor identity, and whether any bank core system was breached; none is reported.",
+   "bfsi_impact": "Directly relevant to corporate banking and treasury payment controls across APAC: enforce second approval, payee whitelists, transaction limits and anomaly checks on ERP-to-bank direct links, and treat valid-certificate instructions from compromised ERP hosts as a live fraud pattern.",
+   "source_name": "Sina republication of Ministry of Public Security warning, 29 December 2026 (original language: Chinese, translated)",
+   "source_url": "https://k.sina.com.cn/article_1887344341_707e96d502001zf06.html"
+  },
+  {
    "id": "breaking-endowus-nightfall-client-data-20261229",
    "timestamp_sgt": "2026-12-29T11:05:00+08:00",
    "severity": "high",
@@ -41,6 +55,20 @@
    "bfsi_impact": "Print-management servers are common in bank branches and offices and are often reachable internally; any internet-facing NG/MF server should be patched to 26.0.8 immediately and hunted for compromise, since patching alone does not remove an existing intrusion.",
    "source_name": "Linux Updates, 28 December 2026: PaperCut Fixes Out: Upgrade to 26.0.8 Now (reporting PaperCut security bulletin of 29 December 2026)",
    "source_url": "https://linuxupdates.org/article/papercut-fixes-out-upgrade-26-0-8-25-0-15"
+  },
+  {
+   "id": "breaking-cass-information-touchpoint-payments-20261229",
+   "timestamp_sgt": "2026-12-29T05:21:00+08:00",
+   "severity": "high",
+   "type": "Confirmed breach with unauthorised payments initiated and voided: Cass Information Systems TouchPoint platform (late catch)",
+   "headline": "Cass Information Systems disclosed in an SEC filing reported at 05:21 SGT on 29 December that an unauthorised party accessed its TouchPoint church-management platform, obtained donor and congregant data and initiated a limited number of unauthorised payments, all identified ones voided (late catch)",
+   "summary": "Cass Information Systems, a bank holding company and payment processor and parent of Cass Commercial Bank, disclosed in an SEC Form 8-K filed on 28 December 2026, reported at 21:21 UTC on 28 December, 05:21 SGT on 29 December, that an unauthorised party accessed its TouchPoint church-management software platform, identified on 21 December, obtained congregant and donor data and initiated a limited number of unauthorised payment transactions. The company says all identified unauthorised payments were voided, the aggregate amount was not material, and no ransomware or encryption was identified. It says the platform is separate from its corporate and Cass Commercial Bank banking systems, with no evidence those were accessed, and that banking regulators were notified. The filing was made under Item 8.01 rather than the material-cybersecurity-incident item, reflecting the company's judgement that the incident was not material. The number of people affected, the data fields beyond congregant and donor information, and the source and full scope of the access are not stated. This is a late catch: the disclosure was made before the 16:00 SGT check but was not on this wire.",
+   "status": "confirmed by the company's SEC filing; payments voided; banking systems stated unaffected; scope and affected count not disclosed",
+   "known": "Platform access identified 21 December; donor and congregant data obtained; limited unauthorised payments initiated and voided; regulators notified.",
+   "unknown": "Number of people affected, data fields taken, intrusion source, and whether access extended beyond the TouchPoint platform.",
+   "bfsi_impact": "A named payment processor had unauthorised payments actually initiated from a subsidiary platform; the practical points are platform segregation from banking systems, payment-authorisation anomaly checks, and rapid voiding and regulator notification.",
+   "source_name": "BreachTally, 28-29 December 2026: Cass Information Systems SEC Form 8-K excerpt",
+   "source_url": "https://breachtally.com/notice/sec-8k/0000708781-26-000040"
   },
   {
    "id": "breaking-bng-bank-security-incident-20261228",
@@ -3853,6 +3881,62 @@
  ],
  "entries": [
   {
+   "id": "entry-peru-interbank-artex-sbs-update-20261229",
+   "timestamp_sgt": "2026-12-29T19:09:00+08:00",
+   "severity": "watch",
+   "type": "Material update to wired item: Peru SBS names ARTEX in Interbank incident (translated from Spanish)",
+   "headline": "Peru's banking superintendency told Congress, in reporting updated at 19:09 SGT on 29 December, that the Interbank incident already on this wire involved the ARTEX framework and targeted the bank's internal transaction-management keys, with no state attribution made (translated from Spanish)",
+   "summary": "Reporting updated at 11:09 UTC on 29 December 2026, 19:09 SGT (original language: Spanish, translated; a Portuguese version was also published), says Peru's Superintendencia de Banca, Seguros y AFP told Congress the Interbank incident involved Artex, or ARTEX, that the attackers sought internal transaction-management keys, and that the bank suspended services from 20 December to rotate keys. No APT or state attribution was made. The incident itself, the key-targeting and the channel shutdown are already on this wire from 24 December; the regulator naming ARTEX is the new development. No new evidence of data compromise or money extraction was reported in this update.",
+   "status": "reported regulator statement to Congress via press (translated from Spanish); ARTEX naming new, underlying incident already on this wire",
+   "known": "SBS statement as reported; services suspended from 20 December for key rotation.",
+   "unknown": "Actor identity, whether keys or data were obtained, and final forensic findings.",
+   "bfsi_impact": "Regulator-level naming of ARTEX in a transaction-key incident reinforces the agentic-tooling pattern in this month's bank attacks; key-management segregation and rotation readiness are the control points.",
+   "source_name": "CiberLatam, 29 December 2026: Interbank suspended channels after digital threat (original language: Spanish, translated)",
+   "source_url": "https://ciberlatam.com/noticias/interbank-suspendio-canales-amenaza-digital"
+  },
+  {
+   "id": "entry-quickfee-syntax-claim-20261229",
+   "timestamp_sgt": "2026-12-29T18:59:00+08:00",
+   "severity": "watch",
+   "type": "Reported/unconfirmed ransomware leak-site listing, named payments firm: QuickFee claimed by Syntax",
+   "headline": "The Syntax group listed QuickFee, an Australian-founded payments and financing company, at 18:59 SGT on 29 December claiming 50 MB and more than 60,000 records, with no deadline shown; the claim is unconfirmed",
+   "summary": "Ransomware.live recorded the Syntax listing at 10:59 UTC on 29 December 2026, 18:59 SGT. QuickFee provides payments and financing to accounting, legal and other professional-services firms, helping them collect invoices and offer client payment plans. The group claims 50 MB and more than 60,000 records; no data types beyond the record count and no publication deadline were shown in tracker summaries checked. No QuickFee confirmation, regulator notice or independent reporting was found, so this is a reported and unconfirmed watch entry, not a confirmed breach. Syntax is an emerging group first seen in mid-December 2026, with prior claims mainly against law firms and one against a Singapore financial-services firm on 20 December; no confirmed track record is established in sources checked. It was the only new named BFSI listing in the 16:00 to 20:00 SGT window across all groups checked.",
+   "status": "reported/unconfirmed leak-site claim; no victim confirmation found; emerging group",
+   "known": "Listing time, claimed volume and record count as above; no deadline shown.",
+   "unknown": "Whether any intrusion or data theft occurred, what records are held, and any ransom demand.",
+   "bfsi_impact": "If true, client invoice and payment-plan data from a payments provider to professional-services firms would support invoice fraud and phishing against those firms' clients; no action is possible on an unconfirmed claim beyond monitoring for confirmation.",
+   "source_name": "Ransomware.live, 29 December 2026: QuickFee listing by Syntax",
+   "source_url": "https://www.ransomware.live/id/UXVpY2tGZWVAU3ludGF4"
+  },
+  {
+   "id": "entry-thailand-indonesia-financial-cyber-orders-20261229",
+   "timestamp_sgt": "2026-12-29T17:08:00+08:00",
+   "severity": "watch",
+   "type": "Government sector signalling: Thailand and Indonesia order financial-system cyber vigilance (translated from Thai and Indonesian)",
+   "headline": "Thailand's prime minister ordered the finance ministry and central bank to coordinate a financial-system cyber watch on 29 December, and Indonesian officials said the same day, in reporting at 17:08 SGT, that the president had ordered inter-agency coordination against cyberattacks including on the financial sector, with banks temporarily limiting digital transaction limits (translated from Thai and Indonesian)",
+   "summary": "Thai reporting on 29 December 2026 (original language: Thai, translated) says the prime minister ordered the Ministry of Finance and the Bank of Thailand to coordinate with commercial banks and cyber agencies to inspect and prevent financial-system cyberattack risk, following the ThaiCERT financial-sector warning already on this wire. Indonesian reporting published at 16:08 Western Indonesia time, 17:08 SGT (original language: Indonesian, translated), says officials at the Financial Services Authority in Jakarta disclosed that President Prabowo had instructed the head of the government communication agency about two weeks earlier to coordinate the communications ministry, the national cyber agency and other bodies to anticipate cyberattacks including on the financial sector, with round-the-clock holiday monitoring and several banks, including BCA, Mandiri, OCBC, Maybank Indonesia and Allo, temporarily limiting digital transaction limits. No new Thai or Indonesian victim was named in either report; Indonesian coverage recapped the earlier Bank Kalsel and Bank Jambi cases, which are not new. This is sector signalling during the holiday incident wave, recorded as a watch entry.",
+   "status": "reported government orders via local press (translated from Thai and Indonesian); no new victim named",
+   "known": "Orders and limit reductions as reported above.",
+   "unknown": "Any specific threat prompting the orders; none was stated.",
+   "bfsi_impact": "Watch-level signalling that APAC governments are treating the holiday bank-attack wave as a systemic risk; transaction-limit reductions are a visible defensive measure other markets may copy.",
+   "source_name": "AFU.id, 29 December 2026: two regional banks attacked, compensation rules (original language: Indonesian, translated)",
+   "source_url": "https://afu.id/ekonomi/dua-bank-daerah-diserang-siber-rp144-miliar-uang-nasabah-sempat-raib-begini-aturan-ganti-ruginya"
+  },
+  {
+   "id": "entry-uzbekistan-central-bank-artex-attempts-20261229",
+   "timestamp_sgt": "2026-12-29T15:36:00+08:00",
+   "severity": "watch",
+   "type": "Regulator-confirmed attack attempts with named AI tooling: Central Bank of Uzbekistan on ARTEX (translated from Russian)",
+   "headline": "Uzbekistan's central bank confirmed on 29 December, in reporting from 15:36 SGT, unauthorised-access attempts at a number of unnamed commercial banks using agentic offensive platforms including ARTEX, with success and losses unknown (translated from Russian)",
+   "summary": "The Central Bank of Uzbekistan confirmed to Gazeta.uz, in reporting published from 12:36 Tashkent time on 29 December 2026, 15:36 SGT, with further reports through the afternoon (original language: Russian, translated; English corroboration published the same day), that a number of commercial banks faced unauthorised-access attempts using agentic offensive platforms including ARTEX. The regulator did not name the banks, said only an affected bank may disclose its own position, and did not order service suspensions or a payments ban. Several banks had December app outages, but the regulator did not state a link. Whether any attempt succeeded, and any losses, are unknown. A hosting provider, AIRNET, was separately hit on the night to 22 December. This is distinct from the Group-IB CaravanCrawler research on Uzbekistan already on this wire, which concerned October activity. Recorded as a watch entry: a regulator confirming ARTEX attempts against banks, with no named victim.",
+   "status": "confirmed attempts by the regulator (translated from Russian); banks unnamed; success and losses unknown",
+   "known": "Regulator confirmation, ARTEX named, no suspension order, as above.",
+   "unknown": "Which banks were targeted, whether any attempt succeeded, and any data or funds impact.",
+   "bfsi_impact": "Another national regulator naming ARTEX against its banks in the same week as the Singapore and Peru cases; unnamed victims mean monitoring rather than institution-specific action.",
+   "source_name": "Oblakouz, 29 December 2026: Central Bank of Uzbekistan confirms cyberattack attempts on banks (original language: Russian, translated)",
+   "source_url": "https://www.oblakouz.uz/news/2026/12/29/tsentrobank-uzbekistana-podtverdil-popytki-kiberatak-na-banki-s-ispol"
+  },
+  {
    "id": "entry-thaicert-financial-sector-warning-20261229",
    "timestamp_sgt": "2026-12-29T15:01:00+08:00",
    "severity": "watch",
@@ -3907,6 +3991,20 @@
    "bfsi_impact": "If true, a major global investment firm's portfolio-company and investor data could be exposed ahead of a near-term deadline; watch for a KKR statement before 1 January.",
    "source_name": "ransomware.live: Paradox listing for KKR, 29 December 2026",
    "source_url": "https://www.ransomware.live/id/S0tSQFBhcmFkb3g"
+  },
+  {
+   "id": "entry-cse-italian-banks-christmas-outage-20261229",
+   "timestamp_sgt": "2026-12-29T08:24:00+08:00",
+   "severity": "watch",
+   "type": "Reported shared-provider attack blocking bank apps over Christmas: CSE consortium, Italy (late catch)",
+   "headline": "Customers of several Italian banks, including Banca Generali, Cassa di Ravenna and Banca di Piacenza, could not use banking apps or online banking from Christmas Eve until 27 December after a reported cyberattack on shared IT consortium CSE, which shut services as a precaution (late catch)",
+   "summary": "Reporting published at 00:24 UTC on 29 December 2026, 08:24 SGT, citing CSE chief executive Vittorio Lombardi in Quotidiano Nazionale, says the Consorzio Servizi Bancari suffered a heavy attack and shut services itself as a precaution from Christmas Eve until Sunday 27 December, blocking app and online-banking access for member banks including Banca Generali, Cassa di Ravenna and Banca di Piacenza. Banca Generali's app was reported working again on the morning of Monday 28 December, with no official bank statement found by Monday evening. The chief executive said neither customer data nor money was taken and claimed AI agents and source addresses in Singapore and the Far East; those are company claims only, unverified, and source addresses do not establish attribution. No CSE website notice, Bank of Italy or national cybersecurity agency statement, or Banca Generali statement was found in this check. This is a late catch, reported rather than confirmed, recorded as a watch entry.",
+   "status": "reported; single primary voice (CSE chief executive via newspaper); no bank or regulator confirmation found; no-data-loss claim unverified",
+   "known": "Outage period and named member banks as reported; app restoration reported 28 December.",
+   "unknown": "Attack vector, actor, full member-bank list, and whether any data was accessed.",
+   "bfsi_impact": "A shared banking IT provider outage over Christmas mirrors this month's vendor-concentration pattern; member banks' digital channels were down for days on a precautionary shutdown.",
+   "source_name": "CyberSIXT, 29 December 2026: CSE cyberattack blocks Italian bank apps",
+   "source_url": "https://cybersixt.com/originals/cse-italian-banks-cyberattack"
   },
   {
    "id": "entry-simulassur-magnolia-iban-documents-20261228",
@@ -4103,6 +4201,20 @@
    "bfsi_impact": "A fourth insurer widens the Serrala payment-data exposure; affected customers across all four insurers remain at risk of targeted payment-fraud messages using real payment references.",
    "source_name": "RTV Utrecht, 28 December 2026: ONVZ warns customers about data leak at Serrala (translated from Dutch)",
    "source_url": "https://utrecht.headliner.nl/item/onvz-waarschuwt-klanten-voor-datalek-klik-niet-op-een-verdachte-link-rtvutrecht-18691"
+  },
+  {
+   "id": "entry-mailcow-sogo-file-read-exploited-20261228",
+   "timestamp_sgt": "2026-12-28T23:11:00+08:00",
+   "severity": "watch",
+   "type": "Actively exploited unauthenticated file-read, no CVE, no BFSI victim named: mailcow/SOGo (late catch)",
+   "headline": "mailcow released version 2026-12b at 23:11 SGT on 28 December fixing a SOGo webmail flaw, enabled by default, that attackers are exploiting to read files without signing in and reach every mailbox on a server; no CVE has been assigned and no BFSI victim is named (late catch)",
+   "summary": "The mailcow project released 2026-12b at 15:11 UTC on 28 December 2026, 23:11 SGT, after reports of attacks exploiting a SOGo webmail flaw that lets an unauthenticated attacker read files inside the SOGo container; those files can expose the internal Dovecot master credential and with it every mailbox on the server. SOGo is enabled by default, so all mailcow installations with it enabled are affected, including the 16 and 17 December updates, and the version number does not show patch state, only image tags do. Upstream SOGo has no fixed release yet, its latest being 5.12.14 from 24 November, and fix patches were public in SOPE sources from 9 December. No CVE has been assigned to this flaw in the release notes; separate SOGo CVEs are older, different flaws and must not be conflated. No public proof of concept was reported in sources checked, but exploitation is reported by the project itself. No victim count and no BFSI victim are known. This is a late catch recorded as a watch entry on active exploitation with generic BFSI relevance.",
+   "status": "confirmed project-reported exploitation; no CVE assigned; no BFSI victim named; no public PoC reported",
+   "known": "Affected configuration, fix release and exploitation reports as above.",
+   "unknown": "Victim count, any BFSI exposure, and attacker identity.",
+   "bfsi_impact": "Any BFSI firm self-hosting mailcow with SOGo enabled risks full mailbox compromise, including password-reset and payment-approval mail; update to 2026-12b or disable SOGo and rotate mailbox credentials if exposed.",
+   "source_name": "The Hacker News, 29 December 2026: mailcow warns of attacks targeting SOGo flaw",
+   "source_url": "http://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html"
   },
   {
    "id": "entry-maybank-singapore-mas-statement-20261228",
@@ -14745,8 +14857,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2026-12-29T16:00:00+08:00",
- "next_check_sgt": "2026-12-29T20:00:00+08:00",
- "updated_sgt": "2026-12-29T16:00:00+08:00",
+ "last_checked_sgt": "2026-12-29T20:00:00+08:00",
+ "next_check_sgt": "2026-12-30T00:00:00+08:00",
+ "updated_sgt": "2026-12-29T20:00:00+08:00",
  "version": 1
 }
