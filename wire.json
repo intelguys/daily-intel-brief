@@ -1,6 +1,34 @@
 {
  "breaking": [
   {
+   "id": "breaking-endowus-nightfall-client-data-20261229",
+   "timestamp_sgt": "2026-12-29T11:05:00+08:00",
+   "severity": "high",
+   "type": "Named Singapore wealth platform confirms client data downloaded via security vendor: Endowus, via Nightfall, MAS and PDPC notified",
+   "headline": "Endowus told affected clients on 29 December that an unauthorised party used vendor Nightfall's access to download files from its internal document storage on 24 December, exposing names, email addresses and broker account numbers; it says there is no sign of access to client accounts, investments or cash, and has notified MAS and the PDPC",
+   "summary": "CNA reported at 11:05 SGT on 29 December 2026, from emails Endowus sent that day to affected clients, that Nightfall, a vendor that helps Endowus detect and protect sensitive information in its internal systems, suffered a security incident and an unauthorised party used Nightfall's access to download files from Endowus' internal document storage on 24 December. Information accessed included names, email addresses, broker account numbers, residency status, funding sources, account status and amounts invested or deposited. Endowus said the files were separate from its app and website, that it found no sign of access to client accounts, investments or cash, and that no client passwords or one-time passwords were in the files reviewed. Nightfall disabled the access key used on 24 December and Endowus has revoked all other Nightfall access as a precaution. Endowus has notified the Monetary Authority of Singapore and the Personal Data Protection Commission, and said the incident also affected multiple Nightfall clients across the region. This is the second named financial firm to report a 24 December Nightfall-key incident, after Toss in South Korea, already on this wire; whether the same attacker or key-theft method was involved is not established in the reporting checked.",
+   "status": "confirmed by Endowus in client emails as reported by CNA; client count not disclosed",
+   "known": "Files downloaded on 24 December using Nightfall access; data categories as above; no sign of account, investment or cash access; vendor access revoked; MAS and PDPC notified.",
+   "unknown": "Number of clients affected, attacker identity, whether the data has been published or sold, the full list of affected Nightfall clients, and any link to other Singapore incidents.",
+   "bfsi_impact": "A Singapore wealth platform's client identity, broker-account and investment data supports impersonation of Endowus, its custodian UOB Kay Hian, banks or authorities. Firms that give data-security vendors standing access to document stores should audit and, where not needed, revoke those keys.",
+   "source_name": "CNA, 29 December 2026: Endowus customer data downloaded without authorisation in third-party security breach",
+   "source_url": "https://www.channelnewsasia.com/singapore/endowus-data-breach-personal-information-funds-6740586"
+  },
+  {
+   "id": "breaking-jt-banka-money-taken-51-customers-20261228",
+   "timestamp_sgt": "2026-12-29T07:30:00+08:00",
+   "severity": "high",
+   "type": "Named bank confirms money taken from customer accounts and personal-data access: J&T Banka, Czechia and Slovakia (late catch, translated reporting)",
+   "headline": "J&T Banka confirmed late on 28 December that attackers withdrew money from about 51 customers' accounts, an estimated CZK 32 million (about EUR 1.3 million) that the bank has reimbursed, and accessed some customers' personal data, while internet and mobile banking and outgoing payments remain restricted for all about 120,000 clients (late catch)",
+   "summary": "Reporting updated at 23:30 UTC on 28 December 2026, 07:30 SGT on 29 December, citing J&T Banka spokesperson Martin Tesar to Hospodarske noviny via CTK (original reporting in Czech, translated), corrects the bank's Sunday position that no customer had lost money: attackers withdrew money from the accounts of about 51 customers and the bank reimbursed every affected customer in full, at an estimated cost of about CZK 32 million, about EUR 1.3 million; that loss figure is a newspaper estimate, not a bank-confirmed exact amount. The bank says it has been under cyberattack since 25 December, unauthorised access to some customers' personal data occurred with the scope still being established, and internet and mobile banking and outgoing payments are restricted for all about 120,000 clients in Czechia and its Slovak branch, while cards and ATMs work. No restoration date was given; services are to return step by step once safe. Penta Bank's electronic services also remain restricted and Patria Finance reported a security incident in the same reporting, with no common perpetrator established.",
+   "status": "confirmed by J&T Banka spokesperson as reported (translated); loss figure is a press estimate; data scope still unknown",
+   "known": "About 51 customers had money withdrawn and were reimbursed; personal data of some customers accessed; channels restricted for about 120,000 clients; cards and ATMs work.",
+   "unknown": "Attack vector and actor, how many customers' data was accessed and which data, exact loss, restoration timing, and any link to Penta Bank, Patria Finance or other Czech cases.",
+   "bfsi_impact": "Confirmed unauthorised withdrawals plus data access at a named bank, with a full channel shutdown over the year-end period; the correction from no loss to money taken is the material point for customer-fraud monitoring.",
+   "source_name": "Puls sveta / CTK, 28-29 December 2026: J&T Banka confirms money was taken from customers' accounts, bank reimbursed them",
+   "source_url": "https://pulssveta.cz/en/clanek/cesko-slovensko-jt-banka-omezeni-bankovnictvi-kyberutoky-2026/"
+  },
+  {
    "id": "breaking-papercut-ng-mf-fixes-released-20261229",
    "timestamp_sgt": "2026-12-29T07:00:00+08:00",
    "severity": "high",
@@ -3811,6 +3839,48 @@
  ],
  "entries": [
   {
+   "id": "entry-standard-insurance-wasp-claim-20261229",
+   "timestamp_sgt": "2026-12-29T09:02:00+08:00",
+   "severity": "watch",
+   "type": "Reported/unconfirmed ransomware leak-site listing naming an insurer: Wasp claims Standard Insurance; entity identity conflict in secondary reporting",
+   "headline": "The Wasp group listed Standard Insurance at 09:02 SGT on 29 December with a publication deadline of 08:11 SGT on 12 January 2027; the claim is unconfirmed and secondary reporting conflicts on whether the entity is standard-insurance.com in the Philippines or a Portland, Oregon insurer",
+   "summary": "Ransomware.live recorded the Wasp listing at 01:02 UTC on 29 December 2026, 09:02 SGT, with a deadline of 00:11 UTC on 12 January 2027, 08:11 SGT. No data volume was stated and no victim confirmation was found. Secondary trackers conflict on identity: some tie the listing to standard-insurance.com, a Philippines insurer, while others describe a Portland, Oregon financial-services provider, so no specific entity or country is asserted here. Wasp is an emerging group and its claims should be treated with caution until independently verified; leaked-credential exposure signals cited by trackers are not proof of this intrusion.",
+   "status": "reported/unconfirmed leak-site claim; no victim confirmation; entity identity unresolved",
+   "known": "Listing time and deadline as above; no volume stated.",
+   "unknown": "Which Standard Insurance entity is meant, whether an intrusion occurred, and what data if any was taken.",
+   "bfsi_impact": "If the Philippines entity is correct this is an APAC insurer claim; either way it is watch-level until the organisation confirms or data is published.",
+   "source_name": "ransomware.live: Wasp listing for Standard Insurance, 29 December 2026",
+   "source_url": "https://www.ransomware.live/id/U3RhbmRhcmQgSW5zdXJhbmNlQFdhc3A"
+  },
+  {
+   "id": "entry-kkr-paradox-claim-20261229",
+   "timestamp_sgt": "2026-12-29T08:25:00+08:00",
+   "severity": "watch",
+   "type": "Reported/unconfirmed ransomware leak-site listing naming a BFSI victim: Paradox claims KKR, 144.54 GB claimed",
+   "headline": "The Paradox group listed KKR at 08:25 SGT on 29 December claiming 144.54 GB with a deadline of 07:23 SGT on 1 January 2027; the claim is unconfirmed and one tracker dates first sighting to 28 December",
+   "summary": "Ransomware.live discovered the Paradox listing for KKR, the United States investment firm, at 00:25 UTC on 29 December 2026, 08:25 SGT, claiming 144.54 GB with a deadline of 23:23 UTC on 31 December, 07:23 SGT on 1 January 2027. The group text reported is only a demand to meet its terms, with no data types or samples described, and no KKR confirmation was found. Paradox is an emerging group that previously claimed Apollo Global Management and Morgan Lewis on 23 December, already on this wire. One tracker dates first sighting of the KKR listing to 28 December without a time, so the listing may have appeared late on 28 December UTC; the ransomware.live detection time is used here.",
+   "status": "reported/unconfirmed leak-site claim by an emerging group; no victim confirmation",
+   "known": "Claimed volume and deadline as above; no data types or samples described in reporting checked.",
+   "unknown": "Whether any intrusion, encryption or exfiltration occurred, what data is held, and the ransom demand.",
+   "bfsi_impact": "If true, a major global investment firm's portfolio-company and investor data could be exposed ahead of a near-term deadline; watch for a KKR statement before 1 January.",
+   "source_name": "ransomware.live: Paradox listing for KKR, 29 December 2026",
+   "source_url": "https://www.ransomware.live/id/S0tSQFBhcmFkb3g"
+  },
+  {
+   "id": "entry-simulassur-magnolia-iban-documents-20261228",
+   "timestamp_sgt": "2026-12-29T08:23:00+08:00",
+   "severity": "watch",
+   "type": "Named French mortgage-insurance platform reports unauthorised access to e-signed documents possibly containing IBANs: Simulassur / Magnolia group (translated from French)",
+   "headline": "Simulassur, a French mortgage-insurance platform in the Magnolia group, alerted clients after unauthorised access discovered on 24 December to electronically signed PDFs that may contain IBANs, mortgage amounts and lending-bank names, in French reporting at 08:23 SGT on 29 December (translated from French)",
+   "summary": "French breach-tracker reporting (original language: French, translated), with a Fuites Infos item at 01:23 CET on 29 December 2026, 08:23 SGT, and a reported client email at 21:27 CET on 28 December, says Simulassur discovered unauthorised access on 24 December to electronically signed PDF documents. The documents may contain identity and contact details, mortgage amount and duration, the lending bank's name, IBANs and borrower-insurance subscription questionnaires; whether medical questionnaires were affected is not stated. Client spaces were said not to be targeted, contracts remain valid, the flaw was said to be fixed and the CNIL said to be informed. A sister brand, Magnolia.fr, was reported with the same pattern the night before; whether the two are one technical incident is not formally confirmed. One tracker states it had not independently authenticated the original notification, so this is recorded as reported and company-attributed, not independently confirmed. Access is not proven exfiltration, and per-document contents are not stated.",
+   "status": "reported, company-attributed via French breach trackers (translated); not independently authenticated; client count unknown",
+   "known": "Access discovered 24 December; e-signed PDFs possibly containing IBAN and mortgage data; flaw said fixed and CNIL said informed.",
+   "unknown": "Number of clients and documents, whether files were copied, access duration, attacker, and whether Magnolia.fr is the same incident.",
+   "bfsi_impact": "IBAN plus mortgage and lender detail supports targeted fraud and fraudulent direct-debit attempts against French borrowers; scale is the open question.",
+   "source_name": "Fuites Infos, 28-29 December 2026: Simulassur (original language: French, translated)",
+   "source_url": "https://fuitesinfos.fr/article/2026-12-28-simulassur"
+  },
+  {
    "id": "entry-wasp-deloitte-claim-20261228",
    "timestamp_sgt": "2026-12-29T07:58:00+08:00",
    "severity": "watch",
@@ -3825,6 +3895,34 @@
    "source_url": "https://breachnews.com/ransomware/wasp-ransomware-17-victims-lausanne-fronius/"
   },
   {
+   "id": "entry-ayvens-bank-logins-disabled-nibc-20261228",
+   "timestamp_sgt": "2026-12-29T06:50:00+08:00",
+   "severity": "watch",
+   "type": "Named Dutch savings bank disables logins over increased cyber activity: Ayvens Bank; NIBC savers also locked out, cause undisclosed (late catch, translated reporting)",
+   "headline": "Ayvens Bank, a Dutch online savings bank with more than 280,000 customers in the Netherlands and Germany, disabled customer logins and new savings accounts late on 28 December after detecting increased cyber activity, saying there are no signs savings were affected or money is missing; NIBC savers are also locked out with no cause disclosed (late catch)",
+   "summary": "Dutch broadcaster NOS reporting late on 28 December 2026, at about 23:50 CET, 06:50 SGT on 29 December (original reporting in Dutch, translated), says Ayvens Bank customers had been unable to log in since Monday morning, initially attributed to overrunning maintenance, before the bank said late Monday that it had detected increased cyber activity and had temporarily disabled logins and new savings-account opening as a precaution to prevent unauthorised access to systems and savings accounts. The bank said there are no indications savings balances were affected or money has gone missing, and gave no restoration time. Ayvens, formerly LeasePlan Bank, had more than 280,000 customers in the Netherlands and Germany in 2024. Savers at NIBC are also locked out; no cause has been disclosed for NIBC and it must not be attributed to a cyber incident. Whether the Ayvens, NIBC and BNG Bank disruptions, the last already on this wire, are linked is not established.",
+   "status": "confirmed precautionary login shutdown by Ayvens Bank via NOS (translated); unauthorised access not confirmed; NIBC cause undisclosed",
+   "known": "Logins and new accounts disabled, no signs of affected savings or missing money per the bank, no restoration time.",
+   "unknown": "Nature of the cyber activity, whether unauthorised access occurred, restoration timing, NIBC's cause, and any link between the Dutch bank disruptions.",
+   "bfsi_impact": "A third Dutch bank disrupted in the same holiday period, with a large retail savings base locked out; watch-level unless access or loss is confirmed.",
+   "source_name": "Blade Intel reporting NOS, 29 December 2026: Ayvens Bank locks savers out over increased cyber activity",
+   "source_url": "https://bladeintel.com/featured/ayvens-bank-locks-savers-out-over-increased-cyber-activity/"
+  },
+  {
+   "id": "entry-zebu-medusalocker-relisting-archive-20261228",
+   "timestamp_sgt": "2026-12-29T06:14:00+08:00",
+   "severity": "watch",
+   "type": "Update to tracked leak-site claim: MedusaLocker re-lists Zebu Share with claimed client-archive contents; still unconfirmed",
+   "headline": "MedusaLocker re-listed Indian stockbroker Zebu Share and Wealth Managements on 28 December, now claiming an archive of client statements, contract notes, margin and collateral reports and demat holding extracts, first seen at 06:14 SGT on 29 December; the claim remains unconfirmed and the firm was first listed on 17 December",
+   "summary": "RansomLook recorded the re-listing at 22:14 UTC on 28 December 2026, 06:14 SGT on 29 December. Unlike the original 17 December listing already on this wire, which stated no data detail and appeared in a bulk batch, the 28 December listing describes an archive holding client statements of accounts, contract notes, bill and debit summaries, margin and collateral status reports, delivery and fixed-deposit alerts, open-position workings, demat holding extracts and back-office database scripts, with demo access to a limited number of files per folder reported by trackers. No volume, deadline or victim confirmation was found, and the claimed contents are the group's assertion, not verified. MedusaLocker has posted an unusually high volume of victims in December, which warrants extra caution on any single listing.",
+   "status": "reported/unconfirmed leak-site re-listing with claimed contents; no victim or regulator confirmation",
+   "known": "Re-listing on 28 December with claimed archive categories as above; original listing was 17 December.",
+   "unknown": "Whether an intrusion occurred, whether the archive is genuine or current, client count, and any deadline.",
+   "bfsi_impact": "If genuine, Indian brokerage client statements and demat extracts would support targeted fraud; the bulk-listing history means confirmation should be awaited before treating this as a breach.",
+   "source_name": "DeXpose, 28-29 December 2026: MedusaLocker targets Zebu Share and Wealth Managements",
+   "source_url": "https://www.dexpose.io/medusalocker-targets-zebu-share-and-wealth-managements-pvt-ltd/"
+  },
+  {
    "id": "entry-braincipher-stone-ridge-insurance-claim-20261229",
    "timestamp_sgt": "2026-12-29T05:21:00+08:00",
    "severity": "watch",
@@ -3837,6 +3935,20 @@
    "bfsi_impact": "If true, insurance customer and financial records could be misused for fraud and impersonation; watch for victim confirmation before the January deadline.",
    "source_name": "ransomware.live: Braincipher listing for stoneridgeinsurance.ca, 28 December 2026",
    "source_url": "https://www.ransomware.live/id/c3RvbmVyaWRnZWluc3VyYW5jZS5jYUBCcmFpbkNpcGhlcg"
+  },
+  {
+   "id": "entry-ibm-gentlemen-claim-20261228",
+   "timestamp_sgt": "2026-12-29T05:01:00+08:00",
+   "severity": "watch",
+   "type": "Reported/unconfirmed ransomware leak-site listing with BFSI supplier angle: The Gentlemen claims IBM in a batch of technology giants, no evidence described",
+   "headline": "The Gentlemen group listed IBM at 05:01 SGT on 29 December as one of eight technology giants named within about 25 minutes, with profile text only and no evidence or samples described; the claim is unconfirmed",
+   "summary": "Tracker reporting puts the IBM listing at 21:01 UTC on 28 December 2026, 05:01 SGT on 29 December, as one of eight large technology companies listed by The Gentlemen in about 25 minutes, with company-profile text only and no stolen-data evidence or samples described. No IBM statement was found. The batch pattern and absence of evidence raise credibility questions, so this is recorded only as a watch entry because IBM is a major technology supplier to BFSI, and a client-data angle is possible but not evidenced.",
+   "status": "reported/unconfirmed leak-site claim in a bulk batch; no evidence described; no victim confirmation",
+   "known": "Listing time and batch pattern as above.",
+   "unknown": "Whether any intrusion occurred and whether any IBM or client data is held.",
+   "bfsi_impact": "Supplier-angle watch only; do not treat as an IBM breach without confirmation or published data.",
+   "source_name": "BreachNews, 28 December 2026: The Gentlemen listings including IBM",
+   "source_url": "https://breachnews.com/?p=7052"
   },
   {
    "id": "entry-beobank-instant-payments-paused-20261228",
@@ -3893,6 +4005,20 @@
    "bfsi_impact": "A major exchange lost corporate cash through a logic bug rather than key compromise; the controls lesson is deposit-crediting validation, and the unconfirmed scale should not be quoted as established.",
    "source_name": "Morningstar / Dow Jones, 28 December 2026: Coinbase loses estimated $86 million in Christmas Day hack",
    "source_url": "https://www.morningstar.com/news/dow-jones/202612283509/coinbase-loses-estimated-86-million-in-christmas-day-hack"
+  },
+  {
+   "id": "entry-bank-of-chania-accounts-targeted-20261228",
+   "timestamp_sgt": "2026-12-29T00:21:00+08:00",
+   "severity": "watch",
+   "type": "Named Greek bank accounts targeted in holiday wave: Bank of Chania, about 100 customers, leak reports conflict (late catch)",
+   "headline": "About 100 Bank of Chania customer accounts were targeted from 24 December with no money moved, in Greek reporting that became public on 28 December; reports conflict on whether names, phone numbers and email addresses of fewer than 100 customers leaked (late catch)",
+   "summary": "Greek media reporting that became public on 28 December 2026, with an English digest published at 16:21 UTC, 00:21 SGT on 29 December, citing unnamed bank sources and a bank executive, says an attack beginning on 24 December targeted about 100 Bank of Chania customer accounts over several days and that defences blocked account breach and transactions, with no unauthorised transaction and no money moved. Reports conflict on data: one version, sourced to ERT, says names, phone numbers and email addresses of fewer than 100 customers may have leaked and those customers were informed and asked to change passwords, while another version says no personal data leaked. No bank statement was found in this check, so the leak question is unresolved and neither version is asserted here. The reporting sits in a Greek holiday wave in which the Bank of Greece governor advised keeping some cash at home on 28 December after the DIAS and Snappi incidents already on this wire.",
+   "status": "reported via Greek media citing bank sources; no bank statement found; leak reports conflict",
+   "known": "About 100 accounts targeted from 24 December; no money moved in reporting checked.",
+   "unknown": "Whether any personal data leaked, the vector, and the actor.",
+   "bfsi_impact": "Account-takeover attempts against a named EU bank in the holiday wave; customer contact-detail exposure, if the leak version is correct, would support phishing.",
+   "source_name": "Neoverse, 28 December 2026: Chania Bank cyberattack, 100 customers, reports differ on data leak",
+   "source_url": "https://www.neoverse.news/en/news/chania-bank-cyberattack-100-customers-reports-differ-data-leak"
   },
   {
    "id": "entry-halopsa-halo2shell-exploitation-observed-20261229",
@@ -4063,6 +4189,20 @@
    "source_url": "https://www.thehindubusinessline.com/news/police-arrest-couple-in-bank-of-maharashtra-cyberattack-recover-22-crore-of-92-crore-stolen/article71864244.ece"
   },
   {
+   "id": "entry-minkabu-corporate-service-credentials-20261228",
+   "timestamp_sgt": "2026-12-28T14:55:00+08:00",
+   "severity": "watch",
+   "type": "Named Japanese financial-information provider confirms second unauthorised-access disclosure: Minkabu the Infonoid, about 280,000 ID and password records (late catch, translated from Japanese)",
+   "headline": "Minkabu the Infonoid disclosed on 28 December that unauthorised access to a corporate financial-information service database exposed about 280,000 ID and password records, about 2,300 names and about 120 email addresses; the credentials are for the view-only information service, not financial-institution accounts (late catch, translated from Japanese)",
+   "summary": "Minkabu's TDnet timely disclosure of 28 December 2026, reported at 14:55 SGT that day (original language: Japanese, translated), says unauthorised access was confirmed on 21 December to a database server for its corporate foreign-exchange margin and commodity-futures information service, and information was referenced or viewed by a third party. Counts are per item with possible overlap, not unique users: about 280,000 ID and password records, about 2,300 names and about 120 email addresses. The service is view-only with no trading or money movement, and the leaked IDs and passwords are for the information service, not financial-institution account credentials. The company says this is a separate system from its earlier media-service incident, already on this wire from November, with no direct link; access was blocked, weak points fixed, and the matter reported to the Personal Information Protection Commission on 25 December. Password storage format was not stated, so the passwords should be treated as exposed.",
+   "status": "confirmed by company TDnet disclosure (translated from Japanese); counts per item, not unique users",
+   "known": "Access confirmed 21 December, record counts as above, view-only service, separate from the November incident per the company.",
+   "unknown": "Password storage format, which client firms use the service, unique-user count, actor and vector.",
+   "bfsi_impact": "Credential-stuffing and phishing risk to corporate users of a financial-information service distributed through financial institutions; not a direct account-credential leak.",
+   "source_name": "Minkabu the Infonoid TDnet disclosure via Yahoo disclosure mirror, 28 December 2026 (original language: Japanese, translated)",
+   "source_url": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261228/20261228504603.pdf"
+  },
+  {
    "id": "entry-saraswat-bank-digital-restoration-expected-20261228",
    "timestamp_sgt": "2026-12-28T14:53:00+08:00",
    "severity": "watch",
@@ -4089,6 +4229,20 @@
    "bfsi_impact": "Indirect supply-chain risk falls for hosted users, but BFSI firms using an MSP that self-hosts HaloPSA, or self-hosting it themselves, remain exposed until the fix is installed and access is reviewed, because the platform can hold client integration credentials.",
    "source_name": "Halo Service Solutions status updates, 28 December 2026, as reported by TechLensDaily: Halo says hosted PSA instances are back online after security patch rollout",
    "source_url": "https://www.techlensdaily.com/news/halo-hosted-psa-security-outage-patch-rollout/"
+  },
+  {
+   "id": "entry-slovenia-dbs-lon-online-banking-offline-20261228",
+   "timestamp_sgt": "2026-12-28T12:00:00+08:00",
+   "severity": "watch",
+   "type": "Two named Slovenian banks take online banking offline after cyber incidents: DBS and Hranilnica LON; shared-software link unconfirmed (late catch)",
+   "headline": "Slovenian banks DBS and Hranilnica LON took online and mobile banking offline from 27 December after cyber incidents, both saying customer funds and data are safe, in reporting dated 28 December; a shared software-provider link is reported but unconfirmed (late catch)",
+   "summary": "Slovenian press reporting via English digests dated 28 December 2026, timestamped here at midday SGT as no clock time was given, says Dezelna banka Slovenije (DBS) disabled online and mobile banking and temporarily suspended branch services, while cards, ATMs, Apple Pay and Flik instant payments worked normally, and Hranilnica LON disabled its eLON and mLON services as a precaution after consulting software providers, saying its systems prevented unauthorised access. Both banks say customer data and funds are safe. One Slovenian outlet alleged entry through the online-banking app and shared HRC software; that common-cause link is not confirmed and is recorded as a hypothesis to verify, not a fact. No restoration date was given for either bank.",
+   "status": "reported, corroborated by Slovenian outlets and bank notices as cited; shared-vendor link unconfirmed",
+   "known": "Both banks' online channels offline from 27 December; cards and ATMs working; both say funds and data safe.",
+   "unknown": "Actor, vector, whether a shared provider is the common cause, and restoration timing.",
+   "bfsi_impact": "Two named banks with suspended digital channels in the European holiday wave; the possible shared-vendor angle is the point to watch.",
+   "source_name": "Dateline Global, 28 December 2026: Slovenian banks DBS and LON take online banking offline after cyber incident",
+   "source_url": "https://datelineglobal.org/country/slovenia/2026-12-28/36b6da4592-slovenian-banks-dbs-and-lon-take-online-banking-offline-after-cyber-incident"
   },
   {
    "id": "entry-korea-payment-networks-card-records-20261228",
@@ -14521,8 +14675,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2026-12-29T08:00:00+08:00",
- "next_check_sgt": "2026-12-29T12:00:00+08:00",
- "updated_sgt": "2026-12-29T08:00:00+08:00",
+ "last_checked_sgt": "2026-12-29T12:00:00+08:00",
+ "next_check_sgt": "2026-12-29T16:00:00+08:00",
+ "updated_sgt": "2026-12-29T12:00:00+08:00",
  "version": 1
 }
