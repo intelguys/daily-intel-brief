@@ -1,6 +1,20 @@
 {
  "breaking": [
   {
+   "id": "breaking-singapore-pools-identity-data-494k-20261229",
+   "timestamp_sgt": "2026-12-29T20:08:00+08:00",
+   "severity": "high",
+   "type": "Confirmed major identity-data breach: Singapore Pools Customer Onboarding Module",
+   "headline": "Singapore Pools said at 20:08 SGT on 29 December that identity data of about 494,000 customers was accessed in a cybersecurity incident detected on 26 December, with no evidence betting accounts, passwords or balances were compromised",
+   "summary": "Singapore Pools, Singapore's sole legal betting operator, said in a statement reported by CNA at 20:08 SGT on 29 December 2026 that it detected the incident on 26 December and contained the threat at 23:45 that day. The affected system is the Customer Onboarding Module, used only for identity verification during account registration and reactivation and operating independently of betting systems; it has been suspended. Accessed data includes names, identification numbers, residential addresses, dates of birth and nationalities of about 494,000 customers who verified identity at branches or by online video, plus about 500 supporting documents submitted during account applications. Customers who verified through Singpass are not affected. The operator says there is no evidence betting accounts, passwords or account balances were compromised, no evidence of unauthorised betting or financial transactions, and no evidence of further unauthorised access since containment. Authorities have been informed, affected customers are to be notified by email on 30 December, and the operator says it will not notify by phone or SMS or seek personal details. The actor, entry vector and whether data was exfiltrated or published are not stated; a third-party vendor built the system and is unnamed in reporting checked. Singapore Pools is not itself a BFSI firm; this is recorded as breaking on the major-breach threshold because of the scale of Singapore identity data involved.",
+   "status": "confirmed by the operator's statement via CNA; actor, vector and exfiltration unknown; no account or balance compromise evidenced",
+   "known": "Detection 26 December, containment 23:45 SGT 26 December, about 494,000 customers' identity data and about 500 supporting documents accessed, onboarding module suspended, Singpass users unaffected.",
+   "unknown": "Actor identity, entry vector, vendor identity, and whether accessed data was exfiltrated, sold or published.",
+   "bfsi_impact": "A large Singapore identity dataset of this kind supports account-opening fraud, impersonation and targeted phishing against banks and insurers; BFSI firms should expect misuse attempts using names, ID numbers, addresses and dates of birth, and treat unsolicited contact claiming to be Singapore Pools notification by phone or SMS as suspect.",
+   "source_name": "CNA, 29 December 2026: About 494,000 Singapore Pools users' data compromised in cybersecurity incident",
+   "source_url": "https://www.channelnewsasia.com/singapore/singapore-pools-cybersecurity-data-leak-6741356"
+  },
+  {
    "id": "breaking-china-mps-bank-direct-link-warning-20261229",
    "timestamp_sgt": "2026-12-29T17:35:00+08:00",
    "severity": "high",
@@ -3881,6 +3895,48 @@
  ],
  "entries": [
   {
+   "id": "entry-electronic-processing-services-booba-claim-20261229",
+   "timestamp_sgt": "2026-12-29T23:40:00+08:00",
+   "severity": "watch",
+   "type": "Reported/unconfirmed ransomware leak-site listing, named financial-services firm: Electronic Processing Services LLC claimed by Booba Project",
+   "headline": "The Booba Project group listed a US financial-services firm named Electronic Processing Services LLC in tracker data generated at 23:40 SGT on 29 December, with no volume, deadline or victim confirmation found; the claim is unconfirmed",
+   "summary": "Tracker data generated at 15:40 UTC on 29 December 2026, 23:40 SGT, lists Electronic Processing Services LLC, classified as a US financial-services firm, among Booba Project victims in a batch discovered that evening Singapore time; the exact discovery minute for this listing was not independently verified. No claimed volume, publication deadline, sample, domain or data types were found, and no victim statement, regulator filing or press corroboration was found in this check. The name is generic and the entity's identity is not established, so it should not be assumed to be a payments processor of scale. Booba Project is a double-extortion crew previously profiled by Palo Alto Networks Unit 42. This was the only new named BFSI listing discovered in the 20:00 to 00:00 SGT window across all groups checked, in which 21 listings were discovered in total, 13 of them a The Gentlemen batch posted on 27-28 December and discovered late, none of those confirmed and none BFSI. Recorded as a reported and unconfirmed watch entry.",
+   "status": "reported/unconfirmed leak-site claim; single tracker sighting; entity identity not established; no victim confirmation found",
+   "known": "Listing present in 29 December tracker data; sector classified financial services, country US, group Booba Project.",
+   "unknown": "Which entity this is, whether any intrusion or data theft occurred, data types, and any ransom demand or deadline.",
+   "bfsi_impact": "If the entity is genuinely an electronic-processing provider, client bank or merchant data and business-email-compromise or wire-fraud risk would follow; on current evidence this is monitoring only, pending identity and corroboration.",
+   "source_name": "CyberFortnightly Today, 29 December 2026 edition: daily claims list",
+   "source_url": "https://today.cyberfortnightly.com/editions/2026-12-29.html"
+  },
+  {
+   "id": "entry-advancer-global-banking-details-20261229",
+   "timestamp_sgt": "2026-12-29T21:15:00+08:00",
+   "severity": "watch",
+   "type": "Confirmed breach including banking details at non-BFSI firm: Advancer Global, Singapore",
+   "headline": "Advancer Global disclosed on 29 December, in reporting at 21:15 SGT, a cyber breach detected on 26 December affecting about 8,000 employees and customers including banking details, with no material operational impact reported",
+   "summary": "Reuters reported at 13:15 UTC on 29 December 2026, 21:15 SGT, that Singapore-listed Advancer Global disclosed in an SGX filing the same day a cybersecurity incident detected on 26 December. Systems affected include its enterprise resource planning, facilities dashboard and time-management systems. Preliminary findings put about 8,000 employees and customers affected, with names, identification and contact details and banking details among the data accessed. The company reported the matter to the Singapore Police Force and the Personal Data Protection Commission and said there was no material impact on operations, with accounting and financial reporting unaffected. The actor, entry vector, and whether data was exfiltrated or misused are not stated. Advancer Global is a staffing and facilities-services firm, not a BFSI firm; this is a watch entry because banking details were among the data accessed.",
+   "status": "confirmed company SGX disclosure via Reuters; scope preliminary; actor and exfiltration unknown",
+   "known": "Detection 26 December, about 8,000 people preliminarily, banking details included, police and PDPC reported, no material operational impact stated.",
+   "unknown": "Actor, vector, final affected count, and any misuse of banking details.",
+   "bfsi_impact": "Exposed banking details tied to identity and contact data support payment fraud and targeted phishing against the individuals' banks; no BFSI firm is named as breached.",
+   "source_name": "Reuters, 29 December 2026: Singapore Pools, Advancer Global join growing list of cyberattack targets in city-state",
+   "source_url": "https://www.reuters.com/legal/litigation/singapore-pools-advancer-global-join-growing-list-cyberattack-targets-city-state-2026-12-29/"
+  },
+  {
+   "id": "entry-marcali-rhysida-financing-bank-fields-20261229",
+   "timestamp_sgt": "2026-12-29T19:35:00+08:00",
+   "severity": "watch",
+   "type": "Reported/unconfirmed ransomware leak-site listing, non-BFSI victim with financing-bank data fields: Marcali claimed by Rhysida (late catch)",
+   "headline": "Rhysida listed Colombian retailer Marcali at 19:35 SGT on 29 December claiming 393.48 GB including customer financing records naming financing banks, with a 5 January deadline; the claim is unconfirmed (late catch)",
+   "summary": "Ransomware.live recorded the Rhysida listing at 11:35 UTC on 29 December 2026, 19:35 SGT, just before this check's window. The group claims 393.48 GB across 692,276 files, including customer orders and invoices with identification, phone, email and date-of-birth fields, financed amounts and the financing bank for each record. The stated publication deadline is 10:27 UTC on 5 January 2027, 18:27 SGT. No Marcali confirmation or independent reporting was found, so this is a reported and unconfirmed watch entry. Marcali is a retailer, not a BFSI firm; the BFSI angle is the claimed financing-bank fields linking named customers to their lenders. This is a late catch from immediately before the 20:00 SGT check.",
+   "status": "reported/unconfirmed leak-site claim; no victim confirmation found",
+   "known": "Listing time, claimed volume and file count, claimed data fields and deadline as above.",
+   "unknown": "Whether any intrusion or data theft occurred, which financing banks are named in the claimed data, and any ransom demand.",
+   "bfsi_impact": "If true, customer-to-lender linkage with identity and financed-amount data would support targeted loan and payment fraud against named customers and their financing banks.",
+   "source_name": "Ransomware.live, 29 December 2026: Marcali listing by Rhysida",
+   "source_url": "https://www.ransomware.live/id/TWFyY2FsaUByaHlzaWRh"
+  },
+  {
    "id": "entry-peru-interbank-artex-sbs-update-20261229",
    "timestamp_sgt": "2026-12-29T19:09:00+08:00",
    "severity": "watch",
@@ -3923,6 +3979,34 @@
    "source_url": "https://afu.id/ekonomi/dua-bank-daerah-diserang-siber-rp144-miliar-uang-nasabah-sempat-raib-begini-aturan-ganti-ruginya"
   },
   {
+   "id": "entry-baac-thailand-minister-denial-update-20261229",
+   "timestamp_sgt": "2026-12-29T17:03:00+08:00",
+   "severity": "watch",
+   "type": "Material update to wired item: Thailand finance minister on BAAC dataset claim (translated from Thai)",
+   "headline": "Thailand's finance minister said at 17:03 SGT on 29 December that the dataset claimed as BAAC customer records leaked from a network interacting with the bank, not from the bank itself, and ordered state banks onto round-the-clock holiday monitoring (translated from Thai)",
+   "summary": "Thai reporting on 29 December 2026 (original language: Thai, translated) says the finance minister stated at 16:03 Indochina time, 17:03 SGT, that the dataset offered for sale as Bank for Agriculture and Agricultural Cooperatives records came from a network interacting with the bank rather than being hacked from the bank, and ordered state banks to run 24-hour monitoring, task teams, patching and backups over the New Year period. The underlying claim, a seller offering a claimed 112 million account records, and BAAC's 27 December denial that the dataset leaked from the bank are already on this wire; the 112 million figure remains a seller claim only, with no sample verified in sources checked and the seller account flagged as suspicious. The true source, scope and authenticity of the dataset remain unknown. The minister's interacting-network statement and the state-bank monitoring order are the new developments, recorded as a watch update.",
+   "status": "reported ministerial statement via Thai press (translated from Thai); underlying dataset claim unconfirmed and denied as a direct bank leak",
+   "known": "Ministerial statement and monitoring order as reported; BAAC denial already on this wire from 27 December.",
+   "unknown": "True source and authenticity of the claimed dataset, and whether any genuine BAAC customer data is in it.",
+   "bfsi_impact": "Official attention to a claimed agricultural-bank dataset during the holiday period, with state banks ordered to heightened monitoring; the unconfirmed scale figure should not be used as a confirmed record count.",
+   "source_name": "Khaosod, 29 December 2026: finance minister on BAAC data claim (original language: Thai, translated)",
+   "source_url": "https://www.khaosod.co.th/economics/news_10516843"
+  },
+  {
+   "id": "entry-bytedance-ui-tars-cve-2026-81735-exploited-20261229",
+   "timestamp_sgt": "2026-12-29T15:50:00+08:00",
+   "severity": "watch",
+   "type": "Actively exploited critical AI-agent flaw, no BFSI victim named: ByteDance UI-TARS CVE-2026-81735 (late catch)",
+   "headline": "A CVSS 10 flaw in ByteDance's UI-TARS desktop AI agent, CVE-2026-81735, is being actively exploited according to VulnCheck, in reporting at 15:50 SGT on 29 December, with the npm package still unpatched and no BFSI victim named (late catch)",
+   "summary": "Reporting at 07:50 UTC on 29 December 2026, 15:50 SGT, citing VulnCheck, says CVE-2026-81735, a CVSS 10 vulnerability in ByteDance's UI-TARS desktop AI agent, is under active exploitation. It is in VulnCheck's exploited-vulnerability tracking, not in CISA's Known Exploited Vulnerabilities catalogue, which had no addition dated 29 December UTC in this check. The npm package was still vulnerable at reporting and the GitHub repository archived; exploitation details were withheld and no verified public proof of concept was found in sources checked. No BFSI victim is named. This is a late catch recorded as a watch entry on active exploitation of AI-agent tooling with generic BFSI relevance.",
+   "status": "reported active exploitation per VulnCheck via press; not a CISA KEV entry; no public PoC verified; no BFSI victim named",
+   "known": "CVE identifier, CVSS 10 rating, exploitation report and unpatched npm package as above.",
+   "unknown": "Victim count, any BFSI exposure, and attacker identity.",
+   "bfsi_impact": "Desktop AI agents with local system access are a growing endpoint risk in BFSI environments; any firm running UI-TARS should remove or isolate it until a fixed release exists, and review agent tooling generally for similar exposure.",
+   "source_name": "The Hacker News, 29 December 2026: hackers exploit CVSS 10 ByteDance UI-TARS flaw",
+   "source_url": "http://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html"
+  },
+  {
    "id": "entry-uzbekistan-central-bank-artex-attempts-20261229",
    "timestamp_sgt": "2026-12-29T15:36:00+08:00",
    "severity": "watch",
@@ -3949,6 +4033,20 @@
    "bfsi_impact": "Watch-level sector signalling only; useful corroboration that the Nexi and Caixa cases are circulating in CERT channels.",
    "source_name": "ThaiCERT, 29 December 2026: Financial sector faces growing cyber threats as AI enhances attack capabilities (original language: Thai, translated)",
    "source_url": "https://www.thaicert.or.th/en/2026/12/29/financial-sector-faces-growing-cyber-threats-as-ai-enhances-attack-capabilities-against-financial-institutions/"
+  },
+  {
+   "id": "entry-nagelmackers-degroof-offline-update-20261229",
+   "timestamp_sgt": "2026-12-29T14:31:00+08:00",
+   "severity": "watch",
+   "type": "Material update to wired items: Nagelmackers suspected intrusion and two major flaws; Degroof Petercam still offline (translated from Dutch)",
+   "headline": "Nagelmackers found a suspected intrusion and two significant security flaws after taking services offline on 26 December, and it and Degroof Petercam remained offline on 29 December in reporting at 14:31 SGT, with no data or money loss claimed (translated from Dutch)",
+   "summary": "Dutch reporting published at 06:31 UTC on 29 December 2026, 14:31 SGT (original language: Dutch, translated; French reporting the same day), citing bank officers via RTBF and La Libre, says Nagelmackers noticed a suspected intrusion on Saturday 26 December on two non-critical servers, holding telephony data and regulatory reporting, and found two significant security flaws. The bank, with about 100,000 customers, kept its website and app offline past a hoped-for 28 December evening reopening with no new date; cards and ATMs work, no suspicious transactions were reported, and the bank says no personal data was stolen. Degroof Petercam's site and app also remained offline after several days, citing a sharp rise in sector cyber threats, with core banking stated unaffected and no reopening date. The precautionary shutdowns themselves are already on this wire from 26-29 December; the suspected intrusion, the two flaws and the continued outage are the new developments. No regulator confirmation was found, and there is no evidence the Belgian cases are coordinated.",
+   "status": "reported bank-officer statements via Belgian press (translated from Dutch); suspected intrusion not regulator-confirmed; no-data-loss claim is the bank's",
+   "known": "Suspected intrusion date, affected server types, two flaws, continued outage and working cards/ATMs as reported.",
+   "unknown": "Whether the suspected intrusion succeeded, actor identity, and reopening dates for both banks.",
+   "bfsi_impact": "Two named Belgian private banks' digital channels down for days over the holiday period on a suspected intrusion; a further instance of the Christmas precautionary-shutdown pattern already on this wire.",
+   "source_name": "ITdaily, 29 December 2026: Nagelmackers and Degroof Petercam offline (original language: Dutch, translated)",
+   "source_url": "https://itdaily.be/nieuws/beveiliging/nagelmackers-degroof-petercam-offline/"
   },
   {
    "id": "entry-n0n-company-429-unnamed-us-health-insurer-20261229",
@@ -4467,6 +4565,20 @@
    "bfsi_impact": "Six named insurers, including Belgium's largest insurer and a large US motor club and insurance firm, in one unconfirmed credential-focused claim batch; the practical risk if any claim is genuine is account takeover and impersonation using portal credentials and member data, so monitoring for victim confirmation and credential-stuffing signals is warranted, with no confirmed breach to act on yet.",
    "source_name": "Ransomware.live, discovered 28 December 2026 01:30 UTC: AG Insurance claimed by n0n",
    "source_url": "https://www.ransomware.live/id/QUcgSW5zdXJhbmNlQE4wbg"
+  },
+  {
+   "id": "entry-taipei-star-bank-restored-20261228",
+   "timestamp_sgt": "2026-12-28T08:00:00+08:00",
+   "severity": "watch",
+   "type": "Material update to wired item: Taipei Star Bank services restored, incident called a hacker attack (translated from Chinese)",
+   "headline": "Taipei Star Bank restored internet and mobile banking at 08:00 SGT on 28 December and now calls the 24 December digital-account incident a hacker attack with the threat removed, with the number of bogus accounts still undisclosed (translated from Chinese)",
+   "summary": "Taiwan reporting (original language: Traditional Chinese, translated) says Taipei Star Bank restored online and mobile banking at 08:00 on 28 December 2026 after shutting digital account opening, internet banking and its mobile app following the 24 December incident already on this wire, in which suspected hackers opened digital accounts through an abnormal process at about 03:00 that day and an online-banking program anomaly was found. The bank's wording has shifted from suspected incident to hacker attack, with the threat stated removed; Taiwan's Financial Supervisory Commission confirmed it received a major-incident report. No customer loss or personal-data leak has been found so far, a third-party firm is investigating, and the status of digital account opening and the number of bogus accounts opened remain undisclosed. A planned maintenance pause on 29 December is separate. This restoration and reclassification update is a late catch recorded as a watch entry.",
+   "status": "confirmed bank disclosure and regulator major-incident report as reported (translated from Chinese); bogus-account count undisclosed",
+   "known": "Restoration time, hacker-attack reclassification, threat-removed statement and regulator report as above.",
+   "unknown": "Number of bogus accounts opened, whether any were used for fraud, actor identity, and digital account-opening status.",
+   "bfsi_impact": "Account-opening abuse at a named bank is a mule-account and fraud risk even after services are restored; the undisclosed bogus-account count is the figure to watch.",
+   "source_name": "iThome Taiwan, 28 December 2026: five listed firms disclose incidents including Taipei Star Bank (original language: Chinese, translated)",
+   "source_url": "https://www.ithome.com.tw/news/181697"
   },
   {
    "id": "entry-toss-nightfall-partner-data-20261228",
@@ -14857,8 +14969,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2026-12-29T20:00:00+08:00",
- "next_check_sgt": "2026-12-30T00:00:00+08:00",
- "updated_sgt": "2026-12-29T20:00:00+08:00",
+ "last_checked_sgt": "2026-12-30T00:00:00+08:00",
+ "next_check_sgt": "2026-12-30T04:00:00+08:00",
+ "updated_sgt": "2026-12-30T00:00:00+08:00",
  "version": 1
 }
