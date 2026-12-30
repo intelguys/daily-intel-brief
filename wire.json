@@ -1,6 +1,34 @@
 {
  "breaking": [
   {
+   "id": "breaking-bank-of-valletta-still-offline-denies-ransomware-20261230",
+   "timestamp_sgt": "2026-12-30T04:21:00+08:00",
+   "severity": "high",
+   "type": "Material update to wired breaking item: Bank of Valletta online and mobile banking still down, bank denies ransomware and a 60 million euro ransom claim, central bank helping process essential payments",
+   "headline": "Bank of Valletta said in an update reported at 04:21 SGT on 30 December that its online and mobile banking remain offline since 27 December, denied that ransomware affected its infrastructure or core banking, and rebutted a 60 million euro ransom claim, while Malta's central bank helps process salary and pension payments",
+   "summary": "Bank of Valletta's Tuesday-evening update, reported at 21:21 Malta time on 29 December 2026, 04:21 SGT on 30 December, says online and mobile banking remain suspended as they have been since suspicious activity late on 27 December, the third suspension in five days, with no restoration date given. The bank, whose confirmation on 28 December that the confidentiality of certain customer information was affected is already on this wire, denies ransomware on its infrastructure or core banking system and rebuts a 60 million euro ransom allegation circulating on social media. It continues to report no evidence of unauthorised transactions or balance changes; the customer-data fields and number affected remain undisclosed. Fifteen branches have extended hours to 18:00 on 30 December, ATMs and cards work, the bank cannot receive or respond to email, and the Central Bank of Malta is helping banks process salary and pension payments, with the government saying about 86,000 people and 92.5 million euros in pensions and benefits are on schedule. The intrusion vector, whether data was copied out, and the actor remain unknown.",
+   "status": "confirmed bank update via Malta press; customer-information confidentiality affected as previously confirmed; ransomware denied by the bank; data scope and restoration time unknown",
+   "known": "Continued digital-channel outage, the ransomware and ransom-claim denials, branch and payment-continuity measures, and no evidence of unauthorised transactions, as above.",
+   "unknown": "Intrusion vector and date, data fields and customer count, whether data was exfiltrated, restoration time, and actor identity.",
+   "bfsi_impact": "National-scale retail banking disruption in Malta over the holiday period, with payment-continuity measures and phishing and social-engineering risk around channel reactivation; a precedent for prolonged precautionary channel shutdowns after a confirmed customer-data confidentiality breach.",
+   "source_name": "Gozo News, 29 December 2026: BOV extends branch opening hours, prioritises salary and pension payments",
+   "source_url": "https://gozo.news/129747/bov-extends-branch-opening-hours-prioritises-salary-and-pension-payments/"
+  },
+  {
+   "id": "breaking-cisa-kev-glpi-carel-nu-validator-20261229",
+   "timestamp_sgt": "2026-12-30T01:48:00+08:00",
+   "severity": "high",
+   "type": "New CISA KEV entries, active exploitation confirmed by CISA: two GLPI flaws, CAREL boss weak credentials, Nu Html Checker RCE",
+   "headline": "CISA added four actively exploited flaws to its KEV catalogue at 01:48 SGT on 30 December, including a GLPI plug-in flaw observed chained to unauthenticated remote code execution, taking the catalogue to 1,874 entries; no BFSI victim is named",
+   "summary": "CISA released catalogue version 2026.12.29 at 17:48 UTC on 29 December 2026, 01:48 SGT on 30 December, adding four vulnerabilities based on evidence of active exploitation and taking the Known Exploited Vulnerabilities catalogue from 1,870 to 1,874 entries. The additions are CVE-2020-15175, a Teclib GLPI flaw allowing external access to files and directories, including possible deletion of the protection on the files directory and exposure of logs and session data; CVE-2026-52728, a pluginsGLPI GenericObject code-generation flaw that CISA says has been observed chained with a separate authorisation weakness to achieve unauthenticated remote code execution, fixed in GenericObject 2.14.15; CVE-2026-149358, weak or predictable credentials on a built-in privileged service account in CAREL boss Supervisors, rated CVSS 9.3, with exploitation observed in November 2026 according to CAREL's advisory; and CVE-2026-161211, an unauthenticated remote code execution flaw in the Validator Nu.Validator (Nu Html Checker) web service, rated CVSS 9.8 and fixed in version 26.12.22, which is the flaw used in the W3C breach of 19 to 20 December. Known ransomware use is recorded as unknown for all four, and no BFSI victim is named for any of them. A public proof of concept is reported for CVE-2026-52728, a public exploit module in Orange Cyberdefense's glpwnme tool reported since August 2026, which this check did not independently verify and therefore does not link; the exploitation mechanism for CVE-2026-161211 is publicly described in the maintainer advisory. No public proof of concept was verified for CVE-2020-15175 or CVE-2026-149358, and CAREL has not published the predictable credentials.",
+   "status": "confirmed active exploitation per CISA primary alert; ransomware use unknown for all four; no BFSI victim named; public PoC reported for CVE-2026-52728, mechanism described for CVE-2026-161211, none verified for the other two",
+   "known": "The four CVE identifiers, products, fixed versions where stated, catalogue version, release time and entry count as above.",
+   "unknown": "Actor identity, victim count, any BFSI exposure, and whether the reported glpwnme module is the exploit used in the observed chaining.",
+   "bfsi_impact": "GLPI is widely used for IT asset management and helpdesks in banks and insurers, so the unauthenticated RCE chain and session exposure are the main BFSI risks: patch or isolate internet-facing GLPI and GenericObject, and hunt for locale-file injection and session theft. CAREL boss systems control building heating, cooling and refrigeration in branches and data centres and should not be internet-facing. The Nu checker matters only where self-hosted as a web service.",
+   "source_name": "CISA, 29 December 2026: CISA Adds Four Known Exploited Vulnerabilities to Catalog",
+   "source_url": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog"
+  },
+  {
    "id": "breaking-singapore-pools-identity-data-494k-20261229",
    "timestamp_sgt": "2026-12-29T20:08:00+08:00",
    "severity": "high",
@@ -3895,6 +3923,118 @@
  ],
  "entries": [
   {
+   "id": "entry-oliva-associates-cpas-insomnia-claim-20261230",
+   "timestamp_sgt": "2026-12-30T06:04:00+08:00",
+   "severity": "watch",
+   "type": "Reported/unconfirmed ransomware leak-site listing, BFSI-adjacent: Oliva & Associates CPAs claimed by Insomnia",
+   "headline": "The Insomnia group listed San Diego accounting firm Oliva & Associates CPAs at 06:04 SGT on 30 December with a 3 January deadline; no data types are stated and no BFSI client is evidenced, so the claim is unconfirmed",
+   "summary": "Ransomware.live recorded the Insomnia listing at 22:04 UTC on 29 December 2026, 06:04 SGT on 30 December, with an estimated attack date of 8 December and a deadline of 18:00 UTC on 2 January 2027, 02:00 SGT on 3 January. The victim is a small San Diego CPA firm offering tax planning and preparation, financial consulting and estate planning. The listing text retrieved states no data types or volume, and no victim statement was found, so this is a reported and unconfirmed watch entry. The BFSI angle is indirect only: an accounting firm holds client tax and financial records, but no bank, insurer or other financial institution is named or evidenced as a client. It was one of five new leak-site listings in this check's window across all groups; the other four named non-BFSI victims and are not carried on this wire.",
+   "status": "reported/unconfirmed leak-site claim; no victim confirmation found; no BFSI client evidenced",
+   "known": "Listing time, group, victim identity and deadline as above.",
+   "unknown": "Whether any intrusion or data theft occurred, data types and volume, and client identities.",
+   "bfsi_impact": "If genuine, localised exposure of client tax and financial records with phishing and business-email-compromise risk against the firm's clients; no sector impact is evidenced.",
+   "source_name": "Ransomware.live, 29 December 2026: Oliva & Associates CPAs listing by Insomnia",
+   "source_url": "https://www.ransomware.live/id/T2xpdmEgJiBBc3NvY2lhdGVzIENQQXNAaW5zb21uaWE"
+  },
+  {
+   "id": "entry-hanseatic-bank-letter-corroborated-second-customer-20261230",
+   "timestamp_sgt": "2026-12-30T03:51:00+08:00",
+   "severity": "watch",
+   "type": "Material update to wired item: Hanseatic Bank customer letter corroborated by a second customer (translated from German; late catch)",
+   "headline": "German reporting updated at 03:51 SGT on 30 December says a second Hanseatic Bank customer received a letter matching the reported provider-attack disclosure, and a German outlet's headline says the bank confirms a data leak; press-office confirmation is still pending (translated from German)",
+   "summary": "Rohtext updated its Hanseatic Bank report at 20:51 Central European time on 29 December 2026, 03:51 SGT on 30 December, just before this check's window, making this a late catch (original language: German, translated). A second customer forwarded extracts of a notification email received at 18:39 CET whose wording matches the Reddit screenshots already on this wire in essential points: an external cyberattack via a service provider, personal data affected including first and last name, date of birth, gender, postal address, phone and email, BaFin and the data-protection authority informed, a criminal complaint filed, and online-banking access blocked pending app reinstallation and re-registration. Rohtext says the original email has not yet been independently checked and press-office confirmation is still pending, so this remains reported rather than confirmed. A mobiFlip headline on 29 December says the bank confirms a data leak after a cyber incident, with an aggregator summary stating a limited number of customers and no financial losses identified to date; that summary's detection date and scope are treated with caution. The bank's public line on 28 December was still only technical updates, and online banking, the app and online applications have been offline since 21 December with no restoration date. Provider identity, attack date, customer count and full data scope remain unknown. One aggregator's claim of an in-window confirmation time appears to be a timezone conversion error and is not relied on.",
+   "status": "reported, strengthening: second-customer corroboration and a confirmation headline (translated from German); press-office confirmation pending",
+   "known": "The second customer's matching letter extracts, the reported data fields, and the continued outage, as above.",
+   "unknown": "Provider identity, attack date and vector, number of customers affected, and full data scope.",
+   "bfsi_impact": "A named German retail bank with about a million customers faces identity-data exposure via a provider and an eight-day digital outage; if the confirmation headline is borne out, this upgrades from a letter-screenshot claim to a confirmed provider breach with phishing and identity-fraud risk.",
+   "source_name": "Rohtext, updated 29 December 2026: Hanseatic Bank customer letter (original language: German, translated)",
+   "source_url": "https://rohtext.de/news/hanseatic-bank-kundenanschreiben-offenbart"
+  },
+  {
+   "id": "entry-obsoft-company11-unnamed-us-behavioural-health-insurer-20261230",
+   "timestamp_sgt": "2026-12-30T03:23:00+08:00",
+   "severity": "watch",
+   "type": "Reported/unconfirmed ransomware leak-site listing, unnamed insurer: Obsoft Company #11",
+   "headline": "The Obsoft group listed an unnamed US behavioural-health insurer as Company #11 at 03:23 SGT on 30 December claiming 1,856,831 members' personal data, with a 3 January deadline; the claim is unconfirmed",
+   "summary": "Ransomware.live recorded the Obsoft listing at 19:23 UTC on 29 December 2026, 03:23 SGT on 30 December, in pending status with a deadline of 18:00 UTC on 2 January 2027, 02:00 SGT on 3 January. The group claims data on 1,856,831 members with personally identifiable information and 478,374 members with protected health information, including 130,228 substance-addiction treatment records; no data volume is stated. The organisation is not named, no victim or regulator confirmation was found, and trackers mark the claim as attacker-asserted only, so this is a reported and unconfirmed watch entry. Whether any breach occurred, and whether the case involves encryption or exfiltration only, are unknown.",
+   "status": "reported/unconfirmed leak-site claim; victim unnamed; no confirmation found",
+   "known": "Listing time, claimed record counts and deadline as above.",
+   "unknown": "The insurer's identity, whether any intrusion or data theft occurred, and data authenticity.",
+   "bfsi_impact": "If genuine, a US health insurer's member personal and health data at this scale, including substance-addiction records, is high-sensitivity material for phishing and extortion against members and plan sponsors; there is no named institution to act on until the group names it or a disclosure appears.",
+   "source_name": "Ransomware.live, 29 December 2026: Company #11 listing by Obsoft",
+   "source_url": "https://ransomware.live/id/Q29tcGFueSAjMTFAT0JTT0ZU"
+  },
+  {
+   "id": "entry-bng-bank-not-back-30-dec-nibc-login-restored-20261230",
+   "timestamp_sgt": "2026-12-30T02:00:00+08:00",
+   "severity": "watch",
+   "type": "Material update to wired items: BNG Bank outage extended past 30 December; NIBC customer login restored (translated from Dutch)",
+   "headline": "BNG Bank said in an update at 02:00 SGT on 30 December that its Mijn BNG service is not expected back on 30 December, while NIBC restored existing-customer login on 29 December with new accounts still blocked (translated from Dutch)",
+   "summary": "Dutch reporting (original language: Dutch, translated) summarised in a timeline update timestamped 18:00 UTC on 29 December 2026, 02:00 SGT on 30 December, says BNG Bank does not expect Mijn BNG back on 30 December and gave its next update for 11:00 UTC on 30 December. BNG's confirmed security incident, precautionary shutdown and blocked municipal payments are already on this wire from 28 to 29 December; the extension is the new development. The same reporting says NIBC, whose savings-platform closure alongside Ayvens Bank is already on this wire, restored login for existing customers later on 29 December while new account opening remains blocked, and that the Dutch NCSC cannot confirm a JBoss software flaw as the cause or whether the three Dutch bank incidents are connected. No data theft, fund loss or actor has been established for any of the three banks, and Ayvens and NIBC are reported to deny using JBoss.",
+   "status": "reported bank updates via Dutch reporting (translated from Dutch); no confirmed data or money loss; common cause unconfirmed",
+   "known": "BNG extension and next-update time, NIBC login restoration with new accounts still blocked, and the NCSC position as above.",
+   "unknown": "Whether unauthorised access occurred at any of the three banks, actor identity, and BNG's restoration date.",
+   "bfsi_impact": "A Dutch public-sector bank's payment services remain down into a further day, affecting municipalities' benefit payments, while a second bank's partial restoration shows the closures are being unwound at different speeds; the unconfirmed common-cause question is the point to watch.",
+   "source_name": "Netherlands bank outage timeline, updated 29 December 2026 (secondary aggregator summarising Dutch reporting, translated)",
+   "source_url": "https://www.isitdown-now.com/en/blog/netherlands-bank-outage-december-2026"
+  },
+  {
+   "id": "entry-netherlands-five-banks-nwb-insingergilissen-jboss-disputed-20261230",
+   "timestamp_sgt": "2026-12-30T01:07:00+08:00",
+   "severity": "watch",
+   "type": "Material update to wired items: Dutch bank outages expand to five banks, JBoss link reported but disputed (translated from Dutch; late catch)",
+   "headline": "Dutch reporting at 01:07 SGT on 30 December says NWB Bank and InsingerGilissen also took online payment systems offline, making five Dutch banks affected, with a JBoss flaw reported as a partial cause but disputed by banks that say they do not use it (translated from Dutch)",
+   "summary": "Businesswise reported at 18:07 Central European time on 29 December 2026, 01:07 SGT on 30 December, before this check's window, making this a late catch (original language: Dutch, translated). NWB Bank, the Dutch water-sector bank, and private bank InsingerGilissen have also taken online payment systems offline, joining BNG Bank, NIBC and Ayvens Bank, whose incidents are already on this wire. Dutch reporting citing BNR says service provider Centric attributes the problems at least partly to a flaw in JBoss software and counts at least one affected bank among its customers; BNG would not say whether JBoss applies to it. Ayvens and NIBC say they do not use JBoss at all, and the Dutch NCSC cannot confirm the cause or whether the incidents are linked, so JBoss is a reported and disputed possible factor, not an established root cause. No confirmed data or money loss at the five Dutch banks is reported. BNG's next update is due at 11:00 UTC on 30 December, 19:00 SGT. The Belgian cases, Nagelmackers' suspected intrusion and Degroof Petercam's outage, and Beobank's instant-payment pause are already on this wire.",
+   "status": "confirmed service restrictions via Dutch press (translated from Dutch); cause and linkage unconfirmed; JBoss link disputed",
+   "known": "The two additional banks offline, the Centric JBoss claim, the Ayvens and NIBC denials of JBoss use, and the NCSC position, as above.",
+   "unknown": "Whether unauthorised access occurred at any of the five banks, any common cause or shared-platform link, and restoration dates.",
+   "bfsi_impact": "A sector-wide precautionary shutdown pattern across Dutch banking, including public-sector and water-sector payment services; the shared-platform and vendor-concentration question is the key BFSI angle, and it remains unproven.",
+   "source_name": "Businesswise, 29 December 2026: Ayvens Bank, BNG and NIBC login problems (original language: Dutch, translated)",
+   "source_url": "https://www.businesswise.nl/it/ayvens-bank-bng-nibc-inloggen~1fffac0"
+  },
+  {
+   "id": "entry-fidelidade-n0n-deadline-passed-no-publication-evidenced-20261230",
+   "timestamp_sgt": "2026-12-30T01:07:00+08:00",
+   "severity": "watch",
+   "type": "Material status update to wired item: Fidelidade n0n publication deadline passed with no publication evidenced",
+   "headline": "The n0n publication deadline for Portuguese insurer Fidelidade passed at 01:07 SGT on 30 December with no evidence found of data being published or of any status change as of the 08:00 SGT check",
+   "summary": "Fidelidade, Portugal's largest insurer, was named by the n0n group on 23 December 2026 marked not paid and exposed, and confirmed on 24 December that it had received the extortion communication alleging customer health-claim and direct-debit data while saying its investigation had found no evidence of unauthorised access; both are already on this wire. The group's stated deadline was 17:07 UTC on 29 December, 01:07 SGT on 30 December. Searches in English and Portuguese after the deadline found no report of data being published and no status change; the freshest tracker update found predates the deadline. Absence of a found publication is not proof that nothing was released, so this is recorded as a watch status update, not as an exposure or as a resolution, and was re-checked at the 08:00 SGT check, which again found no evidence of publication; the group's not-paid-exposed label also appears on listings without evidenced publication, so the label alone does not prove a leak, and the case will be re-checked at the 12:00 SGT check. No volume or samples have been published in sources checked.",
+   "status": "deadline passed; no publication evidenced in sources checked as of 08:00 SGT 30 December; underlying claim still unconfirmed",
+   "known": "Deadline time and the absence of any found post-deadline publication or status change.",
+   "unknown": "Whether data was released anywhere not yet indexed, whether payment or negotiation occurred, and whether any intrusion took place.",
+   "bfsi_impact": "A named major insurer's extortion deadline passing without evidenced publication lowers the immediate exposure risk but does not close the case; claimed health-claim and bank-debit-mandate data would be high-sensitivity if released.",
+   "source_name": "Ransomware.live, Fidelidade listing by n0n (deadline 29 December 2026)",
+   "source_url": "https://www.ransomware.live/id/RmlkZWxpZGFkZUBOMG4"
+  },
+  {
+   "id": "entry-pakistan-easypaisa-jazzcash-disruptions-task-force-20261230",
+   "timestamp_sgt": "2026-12-30T01:02:00+08:00",
+   "severity": "watch",
+   "type": "Reported/unconfirmed attack claim with confirmed disruption: Pakistan wallet and bank app outages, federal Cybersecurity Task Force formed",
+   "headline": "Pakistan formed a federal Cybersecurity Task Force after Easypaisa, JazzCash and several bank apps were disrupted on 28 to 29 December, in reporting following a social-media lead at 01:02 SGT on 30 December; no successful attack has been officially confirmed",
+   "summary": "A LinkedIn post published at 17:02 UTC on 29 December 2026, 01:02 SGT on 30 December, claimed multiple Pakistani banks had temporarily suspended mobile apps as a precaution after suspected attack attempts; a social post alone is not confirmation. Pakistani press reporting corroborates the disruption and the official response, not a successful coordinated attack: Easypaisa suspended its app for security-related maintenance with customer funds stated safe after login failures from 28 December, JazzCash and several banks including Bank Alfalah and Habib Metro were disrupted, the IT minister said some banking apps were taken offline as a precaution, and the federal government constituted a high-level Cybersecurity Task Force including the State Bank of Pakistan governor, with its inaugural meeting on 30 December. Authorities have not publicly confirmed a successful cyberattack in this wave, have not confirmed the incidents are connected, and social-media claims of Rs104 billion stolen are unverified. The confirmed Bank of Khyber case from 7 December is separate and already on this wire.",
+   "status": "disruption and task force confirmed by local press; successful or coordinated attack reported/unconfirmed; theft figure unverified",
+   "known": "App disruptions and precautionary shutdowns on 28 to 29 December, Easypaisa maintenance statement, and task-force formation with a 30 December first meeting.",
+   "unknown": "Whether any breach or theft occurred in this wave, and whether the disruptions share a common cause.",
+   "bfsi_impact": "Sector-wide payments disruption in Pakistan during the holiday period, with panic and phishing risk from unverified theft claims; the task force's first findings are the next material point.",
+   "source_name": "ProPakistani, 29 December 2026: federal Cybersecurity Task Force formed after Easypaisa, JazzCash and bank disruptions",
+   "source_url": "https://propakistani.pk/?p=1141691"
+  },
+  {
+   "id": "entry-holm-bank-client-data-card-transactions-claim-20261230",
+   "timestamp_sgt": "2026-12-30T00:02:00+08:00",
+   "severity": "watch",
+   "type": "Reported/unconfirmed named-bank breach claim: Holm Bank, Estonia (translated from Estonian)",
+   "headline": "Estonian reporting at 00:02 SGT on 30 December says Holm Bank was hit by a cyberattack in which client data was accessed and unauthorised card transactions were made; this is single-source and unconfirmed (translated from Estonian)",
+   "summary": "An Ärileht/Delfi report first published at 18:02 Estonian time on 29 December 2026, 00:02 SGT on 30 December (original language: Estonian, translated), is headlined that a cyberattack hit Holm Bank, client data was accessed and unauthorised card transactions were made. The report is carried by a single source in the aggregator that surfaced it, and no statement from the bank, the Estonian regulator or the Police and Border Guard Board was found in follow-up searching, so the claim is recorded as reported and unconfirmed rather than as a confirmed breach. Customer numbers, transaction amounts, attack timing, reimbursement and actor are all unstated in sources checked. This entry should be upgraded if a bank or police primary confirms it, and withdrawn or corrected if the bank denies it.",
+   "status": "reported/unconfirmed, single source (translated from Estonian); no bank, regulator or police primary found",
+   "known": "The reported claim and its publication time as above, and nothing further.",
+   "unknown": "Whether an attack occurred, how many clients are affected, amounts taken, and actor identity.",
+   "bfsi_impact": "If confirmed, a named bank with both client-data access and unauthorised card transactions meets the breaking threshold on money movement; until a primary confirms it, cardholders' exposure cannot be sized.",
+   "source_name": "Baltic Monitor, 29 December 2026: Holm Bank incident report (summarising Ärileht/Delfi, original language: Estonian, translated)",
+   "source_url": "https://balticmonitor.eu/incidents/event/24128-incident-holm-bank"
+  },
+  {
    "id": "entry-electronic-processing-services-booba-claim-20261229",
    "timestamp_sgt": "2026-12-29T23:40:00+08:00",
    "severity": "watch",
@@ -3907,6 +4047,20 @@
    "bfsi_impact": "If the entity is genuinely an electronic-processing provider, client bank or merchant data and business-email-compromise or wire-fraud risk would follow; on current evidence this is monitoring only, pending identity and corroboration.",
    "source_name": "CyberFortnightly Today, 29 December 2026 edition: daily claims list",
    "source_url": "https://today.cyberfortnightly.com/editions/2026-12-29.html"
+  },
+  {
+   "id": "entry-dalian-bjb-infotech-shiba-claim-20261229",
+   "timestamp_sgt": "2026-12-29T23:30:00+08:00",
+   "severity": "watch",
+   "type": "Reported/unconfirmed ransomware leak-site listing, BFSI supplier angle: Dalian BJB Infotech Co claimed by Shiba (late catch)",
+   "headline": "The Shiba group listed Chinese IT firm Dalian BJB Infotech Co at 23:30 SGT on 29 December; the firm is stated to serve major Japanese banks, insurers and securities firms, and the claim is unconfirmed (late catch)",
+   "summary": "Trackers recorded the Shiba listing at 15:30 UTC on 29 December 2026, 23:30 SGT, just before this check's window, making this a late catch. Dalian BJB Information Technology Co, a Chinese software and IT services firm of about 800 employees, is stated by one tracker to provide services to major Japanese banks, insurers, securities firms and asset managers; that client base, not the firm's own sector, is the BFSI angle. No claimed volume or deadline was stated in sources found, the group is quoted as threatening full publication unless contacted, and no company statement or independent confirmation was found, so this is a reported and unconfirmed watch entry. Whether client data, code or access was taken is unknown.",
+   "status": "reported/unconfirmed leak-site claim; no victim confirmation found (late catch)",
+   "known": "Listing time, group, victim identity and stated Japanese BFSI client base as above.",
+   "unknown": "Whether any intrusion or data theft occurred, and whether any BFSI client data or access is involved.",
+   "bfsi_impact": "Potential third-party risk for Japanese BFSI firms using this supplier for software or offshore development; firms with exposure should check contracts and access paths, but there is no evidence any client was affected.",
+   "source_name": "QPulse, 29 December 2026: Shiba group claims attack on Dalian BJB Infotech Co",
+   "source_url": "https://qpulse.quasarcybertech.com/news/12082/shiba-ransomware-group-claims-attack-on-dalian-bjb-infotech-co"
   },
   {
    "id": "entry-advancer-global-banking-details-20261229",
@@ -3965,6 +4119,20 @@
    "source_url": "https://www.ransomware.live/id/UXVpY2tGZWVAU3ludGF4"
   },
   {
+   "id": "entry-tamil-nadu-grama-bank-app-suspended-malicious-traffic-20261229",
+   "timestamp_sgt": "2026-12-29T17:19:00+08:00",
+   "severity": "watch",
+   "type": "Reported precautionary app suspension, attack denied by the bank: Tamil Nadu Grama Bank (late catch)",
+   "headline": "A social-media lead at 17:19 SGT on 29 December, corroborated by Indian press reporting, says Tamil Nadu Grama Bank suspended its mobile app from 25 December after its provider saw a high volume of malicious traffic; the bank says there was no cyberattack on mobile banking (late catch)",
+   "summary": "A LinkedIn post published at 09:19 UTC on 29 December 2026, 17:19 SGT, cited Times of India reporting that Tamil Nadu Grama Bank suspended its TREAT mobile app, used by more than 360,000 mobile customers, from 25 December after its service provider observed an unusual high volume of malicious traffic. A social post alone is not confirmation; the corroborating press report quotes a bank spokesperson saying there was no cyberattack on mobile banking, that internet banking, UPI, ATM, point-of-sale and e-commerce channels kept working, and that the app would be restored with additional controls on 29 December. No evidence was found that restoration failed or that customer data or funds were affected. This is a watch entry for a precautionary suspension with the attack denied, below the breaking threshold, added as a late catch.",
+   "status": "app suspension and malicious-traffic observation reported via press; cyberattack denied by the bank; no data or fund impact reported",
+   "known": "The suspension from 25 December, the provider's malicious-traffic observation, other channels working, and the planned 29 December restoration, as reported.",
+   "unknown": "Traffic source and intent, and whether restoration completed on schedule.",
+   "bfsi_impact": "Another Indian bank channel suspension in December's run, but on the bank's account a defensive response to traffic volume rather than a breach; the pattern of provider-observed attacks on regional-bank apps is the point to watch.",
+   "source_name": "Times of India, 29 December 2026: Tamil Nadu Grama Bank suspends mobile banking app after high volume of malicious traffic",
+   "source_url": "https://timesofindia.indiatimes.com/city/chennai/tamil-nadu-grama-bank-suspends-mobile-banking-app-after-high-volume-of-malicious-traffic/articleshow/137131798.cms"
+  },
+  {
    "id": "entry-thailand-indonesia-financial-cyber-orders-20261229",
    "timestamp_sgt": "2026-12-29T17:08:00+08:00",
    "severity": "watch",
@@ -3993,6 +4161,20 @@
    "source_url": "https://www.khaosod.co.th/economics/news_10516843"
   },
   {
+   "id": "entry-woori-bank-leak-timeline-14175-records-20261229",
+   "timestamp_sgt": "2026-12-29T16:49:00+08:00",
+   "severity": "watch",
+   "type": "Material update to wired item: Woori Bank leak timeline for 14,175 records (translated from Korean)",
+   "headline": "Korean reporting at 16:49 SGT on 29 December sets out Woori Bank's leak timeline: 14,175 records taken in 17 minutes on 15 December, the partner portal shut about 40 hours after detection (translated from Korean)",
+   "summary": "Seoul Shinmun reporting published at 17:49 Korea time on 29 December 2026, 16:49 SGT (original language: Korean, translated), gives a detailed timeline for the Woori Bank leak already on this wire. Woori FIS detected mass external attack attempts at about 13:00 on 14 December against an external partner-service application page; the hacking began at 00:53 on 15 December and 14,175 records, 13,437 employees and 738 applicants with names, phone numbers and email addresses, leaked in 17 minutes. The Financial Security Institute asked the bank to check an anomaly at 02:56 on 15 December, the overseas IP was blocked at 09:12, the bank recognised the leak at 11:33 on 16 December, first reported to the Financial Supervisory Service at 22:33 that day, shut the partner portal Ieum at 18:28 on 16 December, about 40 hours after detection, and posted its notice on 17 December. The bank cites a quickly changing AI attack pattern and forensic analysis time. Actor identity and any misuse of the data remain unknown. This is a late-catch watch update on accountability and detection lag, not a new breach.",
+   "status": "reported timeline via Korean press (translated from Korean); incident itself already on this wire; actor and misuse unknown",
+   "known": "Detection, leak, blocking, reporting and portal-shutdown times and the record breakdown as above.",
+   "unknown": "Actor identity, initial access beyond the partner-service page, and whether the leaked records have been misused.",
+   "bfsi_impact": "A named major bank's partner-portal exposure with a 40-hour gap between detection and portal shutdown is a third-party access-control lesson for BFSI firms running partner and applicant portals.",
+   "source_name": "Seoul Shinmun, 29 December 2026: Woori Bank leak timeline (original language: Korean, translated)",
+   "source_url": "https://www.seoul.co.kr/news/economy/finance/2026/12/29/20261229500221"
+  },
+  {
    "id": "entry-bytedance-ui-tars-cve-2026-81735-exploited-20261229",
    "timestamp_sgt": "2026-12-29T15:50:00+08:00",
    "severity": "watch",
@@ -4019,6 +4201,20 @@
    "bfsi_impact": "Another national regulator naming ARTEX against its banks in the same week as the Singapore and Peru cases; unnamed victims mean monitoring rather than institution-specific action.",
    "source_name": "Oblakouz, 29 December 2026: Central Bank of Uzbekistan confirms cyberattack attempts on banks (original language: Russian, translated)",
    "source_url": "https://www.oblakouz.uz/news/2026/12/29/tsentrobank-uzbekistana-podtverdil-popytki-kiberatak-na-banki-s-ispol"
+  },
+  {
+   "id": "entry-sbi-india-government-confirms-october-breach-4280-20261229",
+   "timestamp_sgt": "2026-12-29T15:10:00+08:00",
+   "severity": "watch",
+   "type": "Material confirmation of a historical incident: Indian government confirms October 2026 State Bank of India breach affecting 4,280 customers (late catch)",
+   "headline": "Indian reporting at 15:10 SGT on 29 December says the government has confirmed an October 2026 dark-web breach at State Bank of India affecting 4,280 customers, far below earlier unverified claims of about 375,000 records (late catch)",
+   "summary": "Reporting published at 12:40 India time on 29 December 2026, 15:10 SGT, on a written Lok Sabha reply dated 28 December, says the Finance Ministry confirmed that CERT-In found State Bank of India customer records on the dark web in October 2026 and that 4,280 customers were affected, were notified, and a forensic audit was ordered. The data fields are not disclosed in the reporting, and the confirmed count is not reconciled with earlier unverified claims of about 375,000 records. This is a confirmed but historical October incident surfacing in a parliamentary answer, recorded as a watch entry and a late catch rather than a new breach. It adds to December's run of Indian financial-institution disclosures already on this wire.",
+   "status": "confirmed by government parliamentary reply as reported; historical October incident; data fields undisclosed",
+   "known": "The October dark-web discovery, the 4,280 confirmed affected customers, notification and forensic audit, as reported.",
+   "unknown": "Data fields, intrusion vector and date, actor, and how the confirmed count relates to earlier larger claims.",
+   "bfsi_impact": "A disclosure-gap signal at India's largest bank: a confirmed customer-data breach reaching the public record through Parliament months later, during a month of repeated Indian BFSI incident disclosures.",
+   "source_name": "Gizbot, 29 December 2026: SBI data breach, records of 4,280 customers found on dark web, government confirms",
+   "source_url": "https://www.gizbot.com/news/sbi-data-breach-records-of-4-280-customers-found-on-dark-web-government-confirms-130733.html"
   },
   {
    "id": "entry-thaicert-financial-sector-warning-20261229",
@@ -4061,6 +4257,48 @@
    "bfsi_impact": "A naming watch to 1 January only; no named institution to alert unless n0n identifies the insurer.",
    "source_name": "QPulse, 29 December 2026: n0n claims breach of financial-services entity Company #429",
    "source_url": "https://qpulse.quasarcybertech.com/news/12025/ransomware-group-n0n-claims-breach-of-financial-services-entity-company-429"
+  },
+  {
+   "id": "entry-endowus-amount-period-clarification-account-numbers-disputed-20261229",
+   "timestamp_sgt": "2026-12-29T12:00:00+08:00",
+   "severity": "watch",
+   "type": "Material clarification and conflicting reports on a wired breaking item: Endowus invested-amount period and broker account numbers",
+   "headline": "Later reporting on 29 December clarifies that the invested amounts in the Endowus files are net amounts invested between 23 January and 11 February 2025, not current balances, while reports conflict on whether broker account numbers were exposed",
+   "summary": "Later 29 December 2026 reporting on the Endowus and Nightfall incident already on this wire, for which no publication time was found so this entry is dated to that day, adds a clarification attributed to a subsequent Endowus update: the invested or deposited amount in the downloaded files is the net amount invested between 23 January and 11 February 2025, if any, and does not reflect current balances. Reports conflict on one data category: CNA and the Straits Times say broker account numbers were among the information accessed, while Mothership reports Endowus saying no account numbers were exposed. That conflict is flagged here rather than resolved; the breaking entry's wording follows CNA. No leak-site or extortion claim naming Endowus or Nightfall was found in this check. The affected-client count remains undisclosed, and Endowus continues to report no sign of access to client accounts, investments or cash, with MAS and the PDPC notified.",
+   "status": "amount-period clarification reported; broker-account-number exposure disputed between reports; no extortion claim found",
+   "known": "The January to February 2025 net-invested-amount clarification and the conflicting account-number reports, as above.",
+   "unknown": "Whether broker account numbers were in the files, the affected-client count, and whether the data has been misused.",
+   "bfsi_impact": "The clarification narrows what the exposed amounts reveal about clients' current wealth, while the account-number conflict matters for phishing and impersonation risk and should be settled by the firm or the regulators.",
+   "source_name": "AsiaOne, 29 December 2026: Endowus clients' personal info exposed in Nightfall security incident",
+   "source_url": "https://www.asiaone.com/singapore/endowus-clients-personal-info-exposed-nightfall-security-incident"
+  },
+  {
+   "id": "entry-hanseatic-bank-customer-letter-provider-attack-claim-20261229",
+   "timestamp_sgt": "2026-12-29T12:00:00+08:00",
+   "severity": "watch",
+   "type": "Reported/unconfirmed named-bank data-leak claim: Hanseatic Bank customer letter screenshots (translated from German; late catch)",
+   "headline": "German reporting on 29 December describes screenshots of a purported Hanseatic Bank customer letter disclosing a service-provider cyberattack and personal-data leak, with BaFin stated as informed; the letter's authenticity is unconfirmed (translated from German)",
+   "summary": "Rohtext reporting on 29 December 2026 (original language: German, translated; no publication time found, so this entry is dated to that day) describes screenshots posted on Reddit of a purported Hanseatic Bank customer letter. The letter as reported describes an external cyberattack via a service provider, personal data affected including name, date of birth, gender, postal address, phone and email, BaFin and the data-protection authority informed, a criminal complaint filed, no financial damage so far, online-banking access blocked and the app to be reinstalled and re-registered. The outlet could not independently confirm the letter's authenticity, and the bank's response to press enquiry on 28 December referred only to technical updates and its information page, which shows online banking, the app and online applications unavailable; Hanseatic's outage itself is already on this wire from 24 December. The provider, attack date and customer count are unstated. This is a reported and unconfirmed watch entry, to be upgraded on a bank or BaFin primary.",
+   "status": "reported/unconfirmed; primary source is an unverified letter screenshot (translated from German); outage itself already on this wire",
+   "known": "The reported letter contents and the bank's technical-updates response as above.",
+   "unknown": "Letter authenticity, provider identity, attack date, customer count and full data scope.",
+   "bfsi_impact": "If genuine, a named German bank's customers face identity-data exposure via a provider, with re-registration friction; if the letter is fabricated, it is itself a phishing risk against the bank's customers.",
+   "source_name": "Rohtext, 29 December 2026: Hanseatic Bank customer letter (original language: German, translated)",
+   "source_url": "https://rohtext.de/news/hanseatic-bank-kundenanschreiben-offenbart"
+  },
+  {
+   "id": "entry-hamkorbank-outage-ibt-tajikistan-update-20261229",
+   "timestamp_sgt": "2026-12-29T12:00:00+08:00",
+   "severity": "watch",
+   "type": "Material update to wired item: Hamkorbank outage second day and International Bank of Tajikistan attack acknowledgement (translated from Russian; late catch)",
+   "headline": "Russian-language reporting on 29 December says Hamkorbank customers were unable to log in, transfer or pay by card for a second day, and Tajikistan's International Bank acknowledged a massive cyberattack from 25 December (translated from Russian)",
+   "summary": "Fergana reporting on 29 December 2026 (original language: Russian, translated; no publication time found, so this entry is dated to that day) adds named-bank detail to the Uzbekistan central-bank statement already on this wire, in which unauthorised-access attempts using agentic offensive platforms including ARTEX were confirmed at unnamed commercial banks. Hamkorbank, a major Uzbek private bank, is reported to have left customers unable to log in, transfer funds or pay by card for a second day, announcing technical works on 29 December for security and stable operation, with its Tez service also affected. Separately, the International Bank of Tajikistan is reported to have acknowledged a massive cyberattack running for several days from 25 December, saying money and personal data are unaffected. Attribution of the Hamkorbank outage to ARTEX or to any successful intrusion is not established, and the central bank did not order payment or app suspensions. Extra caution applies to attribution claims in regional reporting; the outage and acknowledgement are the reported facts.",
+   "status": "reported via Russian-language regional press (translated from Russian); ARTEX success at Hamkorbank not established; Uzbekistan central-bank statement already on this wire",
+   "known": "Hamkorbank's second-day outage and technical-works announcement, and the Tajik bank's attack acknowledgement, as reported.",
+   "unknown": "Cause of the Hamkorbank outage, whether any intrusion succeeded at either bank, and any data or money loss.",
+   "bfsi_impact": "Named-bank service outages in Central Asia alongside confirmed agentic-platform access attempts at unnamed banks; the pattern matters for BFSI firms watching AI-agent intrusion tooling, without overstating attribution.",
+   "source_name": "Fergana, 29 December 2026: Uzbekistan and Tajikistan bank outages (original language: Russian, translated)",
+   "source_url": "https://fergana.me/articles/152239/"
   },
   {
    "id": "entry-standard-insurance-wasp-claim-20261229",
@@ -14969,8 +15207,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2026-12-30T00:00:00+08:00",
- "next_check_sgt": "2026-12-30T04:00:00+08:00",
- "updated_sgt": "2026-12-30T00:00:00+08:00",
+ "last_checked_sgt": "2026-12-30T08:00:00+08:00",
+ "next_check_sgt": "2026-12-30T12:00:00+08:00",
+ "updated_sgt": "2026-12-30T08:00:00+08:00",
  "version": 1
 }
