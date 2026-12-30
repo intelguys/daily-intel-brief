@@ -3923,6 +3923,34 @@
  ],
  "entries": [
   {
+   "id": "entry-woori-bank-detection-containment-timeline-20261230",
+   "timestamp_sgt": "2026-12-30T08:54:00+08:00",
+   "severity": "watch",
+   "type": "Material timeline update to wired Woori Bank leak (translated from Korean)",
+   "headline": "Korean reporting at 08:54 SGT on 30 December sets out Woori Bank's incident timeline from a lawmaker-obtained log: attack attempts detected on 14 December, 14,175 people's data leaked about 12 hours later, and the affiliate portal shut about 40 hours after detection (translated from Korean)",
+   "summary": "Seoul Shinmun reporting published at 09:54 Korea time on 30 December 2026, 08:54 SGT, translated from Korean and sourced to an incident-progress document obtained by a lawmaker's office, says Woori FIS detected mass external attack attempts on the affiliate-service application portal on 14 December at about 13:00 Korea time, the leak of 13,437 employees' and 738 applicants' names, phone numbers, email addresses and user IDs followed within about 17 minutes of hacking beginning on 15 December, overseas addresses were blocked that morning, and the portal was suspended on 16 December, about 40 hours after detection; reports vary slightly between 40 and 42 hours. The bank recognised the leak on 16 December, reported to the Financial Supervisory Service that night and posted its notice on 17 December, all already on this wire. The portal sat outside the scope of ISMS-P and electronic-finance infrastructure certification. The bank says no resident-registration or financial information was included and attributes the attack to AI use with rapidly changing patterns; no new customer funds loss is reported. This is a timeline and governance update to the December incident, not a new breach.",
+   "status": "reported timeline from lawmaker-obtained document with bank comment (translated from Korean); no new bank primary statement in-window",
+   "known": "Detection, leak, blocking, shutdown, regulator-report and notice times as reported; 14,175 people affected; portal outside certification scope.",
+   "unknown": "Initial access and any two-factor bypass method, attacker identity beyond the bank's AI claim, and whether other systems were affected.",
+   "bfsi_impact": "Detection-to-containment delay and an affiliate portal outside certification scope at a major Korean bank are the control lessons; partner and affiliate portals are a recurring entry path in December's BFSI incidents.",
+   "source_name": "Seoul Shinmun via Naver, 30 December 2026: Woori Bank timeline (translated from Korean)",
+   "source_url": "https://n.news.naver.com/article/081/0003713354"
+  },
+  {
+   "id": "entry-n0n-five-bcbs-health-insurers-claim-20261230",
+   "timestamp_sgt": "2026-12-30T08:24:00+08:00",
+   "severity": "watch",
+   "type": "New named BFSI victims on unconfirmed leak-site claim: five Blue Cross Blue Shield health insurers named by n0n",
+   "headline": "The n0n group named five US Blue Cross Blue Shield health insurers between 08:24 and 11:25 SGT on 30 December, claiming member, claims and portal-credential records with sample-scale wording and no volume stated; no plan has confirmed and the claims are unconfirmed",
+   "summary": "Ransomware.live recorded n0n listings for Blue Cross Blue Shield of Montana at 00:24 UTC on 30 December 2026, 08:24 SGT, and for the Texas, Arizona and Oklahoma plans at about 00:25 UTC, 08:25 SGT, with Blue Cross and Blue Shield of Illinois added at 03:25 UTC, 11:25 SGT. The Texas, Oklahoma, Montana and Illinois plans operate under Health Care Service Corporation; Arizona is an independent licensee. The group claims member records including names, dates of birth, member and subscriber identifiers, addresses and contact details, medical claim records, explanation-of-benefits and health-history documents, member ID-card records and member-portal login credentials said to be captured on the organisations' domains. No volume or total record count is stated and the Texas and Oklahoma wording describes a member record, suggesting sample-scale data consistent with n0n's small third-party dataset pattern; this should not be presented as a mass breach. Deadlines are 08:15 SGT on 5 January 2027 for the first four plans and 10:15 SGT on 5 January for Illinois. The group's not-paid-exposed label is a group label, not proof of publication. No statement from any plan or Health Care Service Corporation was found. Separately, the anonymised n0n Company #424 health-insurance deadline passed at 08:16 SGT on 30 December with no naming or publication evidenced as of the 12:00 SGT check; no source links #424 to any of these plans and no such mapping is asserted.",
+   "status": "reported/unconfirmed criminal claims; no victim confirmation found; sample-scale wording; publication not evidenced",
+   "known": "The five listings, claimed data categories and January deadlines as recorded by trackers; #424 deadline passed with outcome not evidenced.",
+   "unknown": "Whether any intrusion occurred at any plan, the data source (plan systems or a vendor or marketing dataset), member counts, and whether portal credentials are genuine or current.",
+   "bfsi_impact": "Five named health insurers: if genuine, member personal and health data plus portal credentials would enable targeted phishing, medical identity fraud and credential stuffing against members and employer groups, but scale appears sample-level on current wording.",
+   "source_name": "ransomware.live: Blue Cross and Blue Shield of Texas listing by n0n, 30 December 2026",
+   "source_url": "https://www.ransomware.live/id/Qmx1ZSBDcm9zcyBhbmQgQmx1ZSBTaGllbGQgb2YgVGV4YXNATjBu"
+  },
+  {
    "id": "entry-oliva-associates-cpas-insomnia-claim-20261230",
    "timestamp_sgt": "2026-12-30T06:04:00+08:00",
    "severity": "watch",
@@ -3935,6 +3963,20 @@
    "bfsi_impact": "If genuine, localised exposure of client tax and financial records with phishing and business-email-compromise risk against the firm's clients; no sector impact is evidenced.",
    "source_name": "Ransomware.live, 29 December 2026: Oliva & Associates CPAs listing by Insomnia",
    "source_url": "https://www.ransomware.live/id/T2xpdmEgJiBBc3NvY2lhdGVzIENQQXNAaW5zb21uaWE"
+  },
+  {
+   "id": "entry-hanseatic-bank-confirms-provider-incident-20261230",
+   "timestamp_sgt": "2026-12-30T04:56:00+08:00",
+   "severity": "watch",
+   "type": "Verification upgrade to wired Hanseatic Bank item: bank publicly confirms provider cyber incident (translated from German; late catch)",
+   "headline": "Hanseatic Bank's updated notice, reported at 04:56 SGT on 30 December, publicly confirms a cyber incident via a third-party provider affecting a limited number of customers' personal data, with no known customer financial losses and digital services still down since 21 December (translated from German; late catch)",
+   "summary": "German reporting updated at 21:56 Central European time on 29 December 2026, 04:56 SGT on 30 December, translated from German and added here as a late catch, says Hanseatic Bank's information page now confirms an anomaly in IT infrastructure linked to a third-party provider, detected the previous week, with digital services deactivated and investigation finding a cyber incident affecting personal data of a limited number of customers, who have been notified. No financial losses to customers are known so far, online banking and the app remain down as they have been since 21 December, and cards mostly work. This supersedes the letter-only status of the entries already on this wire, including the second-customer letter corroboration; the fields named in one customer's letter (name, date of birth, gender, postal address, phone, email) should not be generalised to all affected customers. The provider identity, number affected, full data scope, whether data was copied out and the restoration date remain undisclosed, and no separate press-office confirmation was found in-window.",
+   "status": "confirmed by bank public notice as reported (translated from German); provider, count, data scope and restoration unknown",
+   "known": "Provider-linked incident, limited customer personal data affected, notifications sent, no known customer financial losses, continued digital outage.",
+   "unknown": "Provider identity, attack date and vector, number affected, whether data was exfiltrated, and restoration time.",
+   "bfsi_impact": "A confirmed German retail-bank data incident through a provider with a nine-day digital outage: phishing and identity-fraud risk for notified customers and a vendor-concentration lesson for BFSI third-party oversight.",
+   "source_name": "Rohtext, updated 29 December 2026: Hanseatic Bank customer letter and bank confirmation (translated from German)",
+   "source_url": "https://rohtext.de/news/hanseatic-bank-kundenanschreiben-offenbart"
   },
   {
    "id": "entry-hanseatic-bank-letter-corroborated-second-customer-20261230",
@@ -3963,6 +4005,20 @@
    "bfsi_impact": "If genuine, a US health insurer's member personal and health data at this scale, including substance-addiction records, is high-sensitivity material for phishing and extortion against members and plan sponsors; there is no named institution to act on until the group names it or a disclosure appears.",
    "source_name": "Ransomware.live, 29 December 2026: Company #11 listing by Obsoft",
    "source_url": "https://ransomware.live/id/Q29tcGFueSAjMTFAT0JTT0ZU"
+  },
+  {
+   "id": "entry-fincen-containment-faq-fi-portal-down-20261230",
+   "timestamp_sgt": "2026-12-30T02:47:00+08:00",
+   "severity": "watch",
+   "type": "BFSI regulator containment update: FinCEN says intruder out, FI Portal still down, filing deadlines (late catch)",
+   "headline": "FinCEN's containment update, reported at 02:47 SGT on 30 December, says the intruder is out and contained to a subset of systems with no evidence of reach to financial-institution systems, while the FI Portal remains down and some filing deadlines fall on 30 December (late catch)",
+   "summary": "Reporting at 18:47 UTC on 29 December 2026, 02:47 SGT on 30 December, added here as a late catch, summarises FinCEN's frequently-asked-questions update dated 28 December on the November intrusion already on this wire. FinCEN says unusual activity was notified on 18 November and systems taken offline the same day, there is no evidence of a residual or persistent threat or of access reaching law-enforcement, regulator or financial-institution systems, suspicious-transaction reporting resumed on 14 December with new keys, and BSA E-Filing stayed up. The FI Portal remains under remediation with no return date; reports due between 18 November and 29 December must be filed by 30 December, FI Portal filings are extended to 8 January 2027 and beneficial-ownership filings to 15 January, with no enforcement for good-faith delays. The actor, initial access and whether BSA data was taken remain undisclosed. This is a containment and operational-deadline update, not a new victim or exploitation report.",
+   "status": "confirmed as FinCEN's own account via its FAQ; actor and data-taken unknown",
+   "known": "Containment position, resumed reporting with new keys, FI Portal still down, and the filing extensions as above.",
+   "unknown": "Initial access date and method, actor identity, and whether any BSA data was copied out.",
+   "bfsi_impact": "Directly relevant to US BSA filers and 314(a) respondents facing the 30 December deadline, and a regulator-as-victim precedent for BFSI reporting-channel resilience.",
+   "source_name": "PYMNTS, 29 December 2026: FinCEN says systems safe after November cyber incursion",
+   "source_url": "https://www.pymnts.com/cybersecurity/2026/fincen-says-systems-safe-after-november-cyber-incursion/"
   },
   {
    "id": "entry-bng-bank-not-back-30-dec-nibc-login-restored-20261230",
@@ -3997,9 +4053,9 @@
    "timestamp_sgt": "2026-12-30T01:07:00+08:00",
    "severity": "watch",
    "type": "Material status update to wired item: Fidelidade n0n publication deadline passed with no publication evidenced",
-   "headline": "The n0n publication deadline for Portuguese insurer Fidelidade passed at 01:07 SGT on 30 December with no evidence found of data being published or of any status change as of the 08:00 SGT check",
-   "summary": "Fidelidade, Portugal's largest insurer, was named by the n0n group on 23 December 2026 marked not paid and exposed, and confirmed on 24 December that it had received the extortion communication alleging customer health-claim and direct-debit data while saying its investigation had found no evidence of unauthorised access; both are already on this wire. The group's stated deadline was 17:07 UTC on 29 December, 01:07 SGT on 30 December. Searches in English and Portuguese after the deadline found no report of data being published and no status change; the freshest tracker update found predates the deadline. Absence of a found publication is not proof that nothing was released, so this is recorded as a watch status update, not as an exposure or as a resolution, and was re-checked at the 08:00 SGT check, which again found no evidence of publication; the group's not-paid-exposed label also appears on listings without evidenced publication, so the label alone does not prove a leak, and the case will be re-checked at the 12:00 SGT check. No volume or samples have been published in sources checked.",
-   "status": "deadline passed; no publication evidenced in sources checked as of 08:00 SGT 30 December; underlying claim still unconfirmed",
+   "headline": "The n0n publication deadline for Portuguese insurer Fidelidade passed at 01:07 SGT on 30 December with no evidence found of data being published or of any status change as of the 12:00 SGT check",
+   "summary": "Fidelidade, Portugal's largest insurer, was named by the n0n group on 23 December 2026 marked not paid and exposed, and confirmed on 24 December that it had received the extortion communication alleging customer health-claim and direct-debit data while saying its investigation had found no evidence of unauthorised access; both are already on this wire. The group's stated deadline was 17:07 UTC on 29 December, 01:07 SGT on 30 December. Searches in English and Portuguese after the deadline found no report of data being published and no status change; the freshest tracker update found predates the deadline. Absence of a found publication is not proof that nothing was released, so this is recorded as a watch status update, not as an exposure or as a resolution, and was re-checked at the 08:00 SGT check, which again found no evidence of publication; the group's not-paid-exposed label also appears on listings without evidenced publication, so the label alone does not prove a leak, and the case was re-checked again at the 12:00 SGT check, which still found no sample, volume, download evidence or new Fidelidade statement. No volume or samples have been published in sources checked.",
+   "status": "deadline passed; no publication evidenced in sources checked as of 12:00 SGT 30 December; underlying claim still unconfirmed",
    "known": "Deadline time and the absence of any found post-deadline publication or status change.",
    "unknown": "Whether data was released anywhere not yet indexed, whether payment or negotiation occurred, and whether any intrusion took place.",
    "bfsi_impact": "A named major insurer's extortion deadline passing without evidenced publication lowers the immediate exposure risk but does not close the case; claimed health-claim and bank-debit-mandate data would be high-sensitivity if released.",
@@ -4039,9 +4095,9 @@
    "timestamp_sgt": "2026-12-29T23:40:00+08:00",
    "severity": "watch",
    "type": "Reported/unconfirmed ransomware leak-site listing, named financial-services firm: Electronic Processing Services LLC claimed by Booba Project",
-   "headline": "The Booba Project group listed a US financial-services firm named Electronic Processing Services LLC in tracker data generated at 23:40 SGT on 29 December, with no volume, deadline or victim confirmation found; the claim is unconfirmed",
-   "summary": "Tracker data generated at 15:40 UTC on 29 December 2026, 23:40 SGT, lists Electronic Processing Services LLC, classified as a US financial-services firm, among Booba Project victims in a batch discovered that evening Singapore time; the exact discovery minute for this listing was not independently verified. No claimed volume, publication deadline, sample, domain or data types were found, and no victim statement, regulator filing or press corroboration was found in this check. The name is generic and the entity's identity is not established, so it should not be assumed to be a payments processor of scale. Booba Project is a double-extortion crew previously profiled by Palo Alto Networks Unit 42. This was the only new named BFSI listing discovered in the 20:00 to 00:00 SGT window across all groups checked, in which 21 listings were discovered in total, 13 of them a The Gentlemen batch posted on 27-28 December and discovered late, none of those confirmed and none BFSI. Recorded as a reported and unconfirmed watch entry.",
-   "status": "reported/unconfirmed leak-site claim; single tracker sighting; entity identity not established; no victim confirmation found",
+   "headline": "The Booba Project group listed a US financial-services firm named Electronic Processing Services LLC on 29 December, with secondary reporting now giving the domain epsagain.com and a claimed 1 GB; no victim confirmation has been found and the claim is unconfirmed",
+   "summary": "Tracker data generated at 15:40 UTC on 29 December 2026, 23:40 SGT, lists Electronic Processing Services LLC, classified as a US financial-services firm, among Booba Project victims in a batch discovered that evening Singapore time; the exact discovery minute for this listing was not independently verified. No claimed volume, publication deadline, sample, domain or data types were found, and no victim statement, regulator filing or press corroboration was found in this check. The name is generic and the entity's identity is not established, so it should not be assumed to be a payments processor of scale. Booba Project is a double-extortion crew previously profiled by Palo Alto Networks Unit 42. This was the only new named BFSI listing discovered in the 20:00 to 00:00 SGT window across all groups checked, in which 21 listings were discovered in total, 13 of them a The Gentlemen batch posted on 27-28 December and discovered late, none of those confirmed and none BFSI. Recorded as a reported and unconfirmed watch entry. Secondary reporting retrieved at the 12:00 SGT check on 30 December gives the domain epsagain.com and a claimed 1 GB stolen, attributed to the group; no deadline, sample or victim statement was found, so the identity and scale remain unestablished.",
+   "status": "reported/unconfirmed leak-site claim; domain epsagain.com and claimed 1 GB from secondary reporting; no victim confirmation found",
    "known": "Listing present in 29 December tracker data; sector classified financial services, country US, group Booba Project.",
    "unknown": "Which entity this is, whether any intrusion or data theft occurred, data types, and any ransom demand or deadline.",
    "bfsi_impact": "If the entity is genuinely an electronic-processing provider, client bank or merchant data and business-email-compromise or wire-fraud risk would follow; on current evidence this is monitoring only, pending identity and corroboration.",
@@ -4063,6 +4119,20 @@
    "source_url": "https://qpulse.quasarcybertech.com/news/12082/shiba-ransomware-group-claims-attack-on-dalian-bjb-infotech-co"
   },
   {
+   "id": "entry-google-gemini4-code-copied-sec-8k-20261229",
+   "timestamp_sgt": "2026-12-29T22:24:00+08:00",
+   "severity": "watch",
+   "type": "Major non-BFSI breach with AI-supplier relevance: Gemini 4 code copied, Alphabet SEC material-incident filing (late catch)",
+   "headline": "Alphabet filed an SEC material-incident report at 22:24 SGT on 29 December confirming Gemini 4 Hydrogen and Carbon code was copied in a 24 to 25 December intrusion via an employee-credential vulnerability, with no customer or training data accessed (late catch)",
+   "summary": "Google's disclosure and Alphabet's SEC Form 8-K accepted at 09:24 Eastern time on 29 December 2026, 22:24 SGT, added here as a late catch, confirm an intruder used a vulnerability involving an employee credential to enter a standalone cloud testing environment hosting Gemini models on 24 to 25 December and obtained copies of code from versions of Gemini 4 Hydrogen and Carbon. Access was blocked; Google reports no indication of model tampering, insider involvement, or access to customer, user or training data, and law enforcement is engaged, with an FBI investigation reported. Whether model weights were included, the volume and sensitivity of the code, how the credential was obtained, the detection date and the financial impact are not stated, and the attacker is unattributed. No BFSI victim or customer data is named; this is a watch entry for AI-supplier and credential-compromise risk, not a BFSI breaking item.",
+   "status": "confirmed by Google and Alphabet SEC filing; FBI probe reported; weights and attacker unknown",
+   "known": "Intrusion dates, employee-credential vulnerability, code copied, access blocked, and no customer or training data access indicated.",
+   "unknown": "Attacker identity, whether weights were taken, code volume and sensitivity, and financial impact.",
+   "bfsi_impact": "Indirect: model-IP and AI-supplier risk for BFSI firms building on frontier models, and another employee-credential entry pattern relevant to BFSI AI estates.",
+   "source_name": "ChipDispatch, 29 December 2026: Alphabet tells SEC Gemini 4 code was copied",
+   "source_url": "https://chipdispatch.com/articles/alphabet-tells-sec-gemini-4-code-was-copied-25"
+  },
+  {
    "id": "entry-advancer-global-banking-details-20261229",
    "timestamp_sgt": "2026-12-29T21:15:00+08:00",
    "severity": "watch",
@@ -4077,6 +4147,20 @@
    "source_url": "https://www.reuters.com/legal/litigation/singapore-pools-advancer-global-join-growing-list-cyberattack-targets-city-state-2026-12-29/"
   },
   {
+   "id": "entry-red-hat-ansible-galaxy-breach-tokens-20261229",
+   "timestamp_sgt": "2026-12-29T20:28:00+08:00",
+   "severity": "watch",
+   "type": "Supply-chain breach: Red Hat Ansible Galaxy zero-day, tokens exposed in logs (late catch)",
+   "headline": "Red Hat took Ansible Galaxy offline after a 7 December import-worker zero-day compromise exposed Galaxy and GitHub tokens in logs, in reporting at 20:28 SGT on 29 December; no malicious collection changes were found in 1,026 versions checked (late catch)",
+   "summary": "Reporting at 07:28 Eastern time on 29 December 2026, 20:28 SGT, added here as a late catch, describes a confirmed Ansible Galaxy incident: an import-worker zero-day was used on 7 December to upload six malicious collections within about 16 minutes, and exposed logs contained 31 Galaxy API tokens, 62 GitHub user tokens, a production database password, an AWS key pair, an OAuth client secret, application secrets and four admin password hashes. The database held 38,215 accounts, 6,686 API tokens and 20,432 linked GitHub accounts, counted rather than proven taken. Galaxy is offline, credentials were rotated and sessions invalidated, and StepSecurity found no malicious change in 1,026 collection versions from 7 to 26 December that it recovered, which is not an all-clear. The actor, whether the hosted Automation Hub importer was also exploited, and any downstream compromise are unknown, and no BFSI victim is named.",
+   "status": "confirmed incident by Ansible and Red Hat containment statement; technical scope reported by researchers",
+   "known": "Zero-day import-worker compromise, token and secret exposure in logs, Galaxy offline, rotation and session invalidation, and the StepSecurity version check.",
+   "unknown": "Actor identity, Automation Hub exposure, and whether any downstream BFSI automation estate was compromised.",
+   "bfsi_impact": "BFSI automation teams should audit collections downloaded since 7 December, rotate Galaxy and GitHub tokens, and check CI/CD pipelines that consume Ansible content.",
+   "source_name": "BleepingComputer, 29 December 2026: Red Hat takes Ansible Galaxy offline following security breach",
+   "source_url": "https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/"
+  },
+  {
    "id": "entry-marcali-rhysida-financing-bank-fields-20261229",
    "timestamp_sgt": "2026-12-29T19:35:00+08:00",
    "severity": "watch",
@@ -4089,6 +4173,20 @@
    "bfsi_impact": "If true, customer-to-lender linkage with identity and financed-amount data would support targeted loan and payment fraud against named customers and their financing banks.",
    "source_name": "Ransomware.live, 29 December 2026: Marcali listing by Rhysida",
    "source_url": "https://www.ransomware.live/id/TWFyY2FsaUByaHlzaWRh"
+  },
+  {
+   "id": "entry-anicom-insurance-unauthorised-access-20261229",
+   "timestamp_sgt": "2026-12-29T19:32:00+08:00",
+   "severity": "watch",
+   "type": "Named BFSI victim confirmed, small scale: Anicom Insurance Japan unauthorised access (translated from Japanese; late catch)",
+   "headline": "Japan's Anicom Insurance confirmed in a notice at 19:32 SGT on 29 December that unauthorised access affected 510 customers through a veterinary-hospital system and 54 My Page accounts, with only partial bank and card identifiers involved and no secondary damage confirmed (translated from Japanese; late catch)",
+   "summary": "Anicom Insurance's primary notice published at 20:32 Japan time on 29 December 2026, 19:32 SGT, translated from Japanese and added here as a late catch, confirms suspicious My Page access detected on 25 December with unauthorised logins since 5 December affecting 45 confirmed and 9 possible accounts, and unauthorised access confirmed on 28 December to a veterinary-hospital contract-validity system through misused hospital accounts, affecting 510 customers across 16 facilities. Possible data includes names, dates of birth, contact details, policy numbers and details, partial bank-account identifiers limited to bank, branch, account-holder name in kana and last three digits, and card last four digits; the veterinary system held policy numbers, surnames, pet names and diagnosis, treatment and claim amounts. The overlap between the 510 customers and 54 accounts is not stated and the figures should not be added. No secondary damage is confirmed, some web services are suspended into early January, and affected customers were to be emailed by noon Japan time on 30 December. The credential source and whether data was copied out beyond viewing are unknown.",
+   "status": "confirmed by insurer primary notice (translated from Japanese); small scale, partial financial identifiers only",
+   "known": "Two access paths, 510 customers and 54 accounts, data categories, service suspensions and notification plan as above.",
+   "unknown": "Root cause and credential source, exfiltration beyond viewing, and overlap between the two groups.",
+   "bfsi_impact": "A small confirmed insurance breach whose partner-account misuse pattern is relevant to BFSI partner and affiliate portals; partial identifiers limit direct fraud value but support phishing.",
+   "source_name": "Anicom Insurance, 29 December 2026: notice of unauthorised access (translated from Japanese)",
+   "source_url": "https://www.anicom-sompo.co.jp/news-release/2026/20261228/"
   },
   {
    "id": "entry-peru-interbank-artex-sbs-update-20261229",
@@ -15207,8 +15305,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2026-12-30T08:00:00+08:00",
- "next_check_sgt": "2026-12-30T12:00:00+08:00",
- "updated_sgt": "2026-12-30T08:00:00+08:00",
+ "last_checked_sgt": "2026-12-30T12:00:00+08:00",
+ "next_check_sgt": "2026-12-30T16:00:00+08:00",
+ "updated_sgt": "2026-12-30T12:00:00+08:00",
  "version": 1
 }
