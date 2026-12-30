@@ -1,6 +1,20 @@
 {
   "breaking": [
     {
+      "id": "breaking-bank-of-india-mfa-binding-bypass-rs522crore-20261230",
+      "timestamp_sgt": "2026-12-30T19:22:00+08:00",
+      "severity": "high",
+      "type": "Named BFSI victim, realised customer losses: Bank of India police complaint alleges multi-factor authentication transaction-binding bypass and beneficiary manipulation; late catch, first reported earlier on 30 December",
+      "headline": "Bank of India has lodged a police complaint alleging attackers bypassed multi-factor authentication transaction binding and manipulated beneficiaries to move a little over Rs 5.2 crore from 67 customers in 175 unauthorised transactions, in reporting through 30 December including Economic Times at 19:22 SGT; the figures are from the bank's complaint as reported, not a bank-published loss statement",
+      "summary": "Reporting on 30 December 2026, first seen in Indian press that morning SGT and amplified in-window, says Bank of India complained to Maharashtra Nodal Cyber Police, which registered a first information report, after customers reported unauthorised debits. The bank's fraud-risk team found authentication records showing transactions of just Rs 1 while much larger amounts were actually transferred, so the transactions cleared without further authentication. Investigators are reported to have identified 223 fraudulent attempts, 175 executed using only transaction passwords, totalling a little over Rs 5.2 crore across 67 customers, with 29 attempts from 29 different internet addresses in about two hours and beneficiary accounts concentrated at three other banks. The reported techniques are multi-factor authentication transaction-binding bypass and beneficiary manipulation, meaning the amount and beneficiary approved did not match what was executed. This follows the bank's 24 December exchange filing, already on this wire, disclosing an attempted incident in its Universal Application transaction flow, suspected compromise of a few customers' credentials and suspension of fund transfers and beneficiary additions; whether the losses are the same incident or a separate one is not stated in the reporting. How credentials or sessions were obtained, when the transactions occurred, and whether customers have been reimbursed remain unknown.",
+      "status": "reported, well-sourced: bank complaint to Maharashtra Nodal Cyber Police and registered FIR as reported by Economic Times, Times of India and others; loss figures are police-complaint figures, not bank-confirmed in a filing",
+      "known": "67 customers, 175 of 223 attempts executed, a little over Rs 5.2 crore, Rs 1 shown at authentication, 29 addresses in about two hours, beneficiaries concentrated at three banks, as reported.",
+      "unknown": "Initial access and credential theft method, transaction dates, link to the 24 December filing, recovery and reimbursement, and attacker identity.",
+      "bfsi_impact": "A transaction-authorisation bypass at a major Indian bank, where the amount displayed for authentication differed from the amount sent, is directly relevant to retail internet and mobile banking controls: transaction binding, beneficiary-change controls and amount-display integrity. Realised customer losses move this beyond the attempted incident disclosed on 24 December.",
+      "source_name": "Economic Times, 30 December 2026: Money leaves from 67 customers' accounts without making payments; Bank of India detects 175 fraudulent transactions",
+      "source_url": "https://economictimes.indiatimes.com/news/new-updates/money-leaves-from-67-customers-accounts-without-making-payments-they-lose-over-rs-5-2-crore-bank-of-india-detects-175-fraudulent-transactions-suspends-fund-transfers/articleshow/137166560.cms"
+    },
+    {
       "id": "breaking-bank-of-valletta-still-offline-denies-ransomware-20261230",
       "timestamp_sgt": "2026-12-30T04:21:00+08:00",
       "severity": "high",
@@ -3923,6 +3937,76 @@
   ],
   "entries": [
     {
+      "id": "entry-dutch-banks-bng-still-down-nibc-ayvens-reclose-20261230",
+      "timestamp_sgt": "2026-12-30T19:00:00+08:00",
+      "severity": "watch",
+      "type": "Material update to wired Dutch bank disruption: BNG portal still unavailable with customer tests starting; NIBC savings platform closed a second time and Ayvens transfers paused again (Dutch, translated)",
+      "headline": "BNG Bank said at 19:00 SGT on 30 December that its Mijn BNG portal remained unavailable all day and individual customer tests were starting with no full-restoration date, while NIBC closed its savings platform a second time and Ayvens Bank paused transfers again hours after restoring them (translated from Dutch)",
+      "summary": "BNG Bank's scheduled update at 12:00 Central European Time on 30 December 2026, 19:00 SGT, confirms Mijn BNG was unavailable all day, so customers could not enter or authorise payments or view accounts through the portal, while incoming payments, loans and treasury remained operational. Some municipalities still could not transfer benefits or living allowances, many customers had found alternative payment routes, and the bank was starting individual customer tests for a controlled, phased resumption without saying when the portal would be fully available. Separately, NIBC closed its savings platform again on Wednesday, reported at 16:28 SGT, after reopening on Tuesday afternoon; Dutch reporting quoting the bank's notice attributes the renewed closure to ongoing cyber activity and calls it preventive (translated from Dutch). Ayvens Bank, whose website transfers had been restored earlier on Wednesday, paused transfers again at 12:00 Central European Time, 19:00 SGT, citing ongoing security measures, with website login working and its app still unavailable (translated from Dutch). No breach, data loss or lost funds have been confirmed at any of the three, and whether the cases are connected has not been established.",
+      "status": "confirmed service status: BNG and Ayvens primary pages (Ayvens translated from Dutch); NIBC closure reported in Dutch press quoting the bank notice and by Reuters; cause and any link between cases unconfirmed",
+      "known": "Mijn BNG down all day with phased customer tests starting and no restoration date; NIBC platform re-closed; Ayvens transfers re-paused with app still down; no confirmed data or funds loss.",
+      "unknown": "Root cause at each bank, whether unauthorised access occurred, what triggered the NIBC and Ayvens reversals, restoration times, and whether the cases share an actor or provider.",
+      "bfsi_impact": "Recovery in the Dutch cluster is not holding: two reversals on the day BNG began phased testing prolong municipal benefit-payment disruption into a third day and raise phishing risk around outage messaging. Restoration announcements in this cluster should be treated as provisional until they hold.",
+      "source_name": "BNG Bank, 30 December 2026 update 12:00 CET: Temporary disruption to Mijn BNG access",
+      "source_url": "https://www.bngbank.nl/en/news/temporary-disruption-to-my-bng-access"
+    },
+    {
+      "id": "entry-china-banks-manual-corporate-payment-checks-20261230",
+      "timestamp_sgt": "2026-12-30T18:42:00+08:00",
+      "severity": "watch",
+      "type": "Sector response update to wired China bank-enterprise direct-link warning: major banks restore manual corporate-payment checks (translated from Chinese)",
+      "headline": "Chinese and Japanese reporting on 30 December, at 18:11 to 18:42 SGT, says China's major banks are restoring manual checks on corporate payments and urging clients to disconnect third-party interfaces after fraudulent instructions were submitted through bank-enterprise direct links with valid credentials (translated from Chinese)",
+      "summary": "Reuters reporting relayed in Chinese and Japanese press on 30 December 2026, translated from Chinese, citing four people familiar with the matter, says the big four state banks and joint-stock banks are urging corporate clients to check payment-system vulnerabilities and disconnect third-party interfaces, and manual checks on corporate payments are resuming. The latest wave, on the night of 24 December, is reported to have targeted enterprise resource planning and office systems rather than bank core networks, with malware in compromised corporate systems submitting fraudulent instructions through bank-enterprise direct links using valid digital credentials; some companies are reported to have lost millions of yuan. The Payment and Clearing Association of China's 30 December response, reported in Chinese press, says payment institutions are not connected into the bank-enterprise direct channel and preliminary verification points to sporadic attacks on enterprise-side finance systems directly connected to banks or payment institutions (translated from Chinese). Reuters did not independently verify any role for artificial intelligence. Chinese press figures of more than 50 third-party payment firms intruded and eight-figure yuan losses at some enterprises are press and police-social-media reported only and are not confirmed here. This updates the Ministry of Public Security warning already on this wire; no new named victim is reported.",
+      "status": "reported: Reuters citing unnamed sources, relayed in Chinese/Japanese press (translated); association response as reported in Chinese press; artificial-intelligence role and larger loss figures unverified",
+      "known": "Manual corporate-payment checks resuming, clients urged to disconnect third-party interfaces, enterprise-side systems rather than bank cores reported as the target, association narrowing of the channel at risk.",
+      "unknown": "Named victims, verified total losses, whether any bank core system was breached, and the actual role of artificial intelligence.",
+      "bfsi_impact": "The trust model for direct-connect corporate payment channels is being tightened sector-wide in China, with a manual-review rollback that carries operational cost for Asia-Pacific corporate banking and a control lesson for any bank accepting instructions from client-side systems on valid credentials alone.",
+      "source_name": "Liberty Times, 30 December 2026: China major banks restore manual corporate-payment checks (translated from Chinese)",
+      "source_url": "https://ec.ltn.com.tw/article/breakingnews/5688254"
+    },
+    {
+      "id": "entry-bank-of-valletta-partial-restoration-20261230",
+      "timestamp_sgt": "2026-12-30T18:39:00+08:00",
+      "severity": "watch",
+      "type": "Material update to wired breaking item: Bank of Valletta partially resumes payments; internet and mobile banking and 3D Secure still unavailable",
+      "headline": "Bank of Valletta said on 30 December, in reporting at 18:39 SGT, that salaries, payrolls and student stipends had been processed and cards, wallets and cash machines were working, while internet banking, mobile banking and 3D Secure authentication remained unavailable",
+      "summary": "Bank of Valletta's Wednesday statement, reported by Malta outlets from 17:43 SGT and the Malta Independent at 18:39 SGT on 30 December 2026, says overnight processing covered salaries, private-company payrolls and student stipends, its 94 cash machines were operational with real-time balances, and cards at point of sale, Google Wallet, Apple Pay and MobilePOS were working. Online card payments were operational except BOV 3D Secure authentication, which remained unavailable, and the bank said its teams continued working to restore internet banking, mobile banking and other affected systems; customers still could not access the app. Fifteen branches opened until 18:00 local time, no penalties or extra charges would apply for missed obligations, and new cheque and over-the-counter tariffs were postponed indefinitely. This is a partial restoration, not a return of digital channels, and it follows the bank's confirmation, already on this wire, that the confidentiality of certain customer information was affected and its denial of ransomware. The data fields, customer count and restoration date remain undisclosed.",
+      "status": "confirmed bank statement via Malta press and Reuters; partial restoration only, digital channels still down; customer-data scope still undisclosed",
+      "known": "Payroll and benefit processing, cards, wallets and cash machines working; internet and mobile banking and 3D Secure still unavailable; fee and penalty relief measures.",
+      "unknown": "Nature and extent of the customer-information breach, attacker and entry vector, and when internet and mobile banking return.",
+      "bfsi_impact": "Malta's largest bank moving from suspension to partial payments on day three reduces payment-continuity risk, but the continued digital-channel outage and missing 3D Secure keep fraud and phishing risk elevated around reactivation.",
+      "source_name": "Malta Independent, 30 December 2026: Bank of Valletta update on payment processing and availability of banking services",
+      "source_url": "https://josannecassar.com/hot-topics/bov-updates-customers-on-payment-processing-and-availability-of-banking-services/"
+    },
+    {
+      "id": "entry-red-john-anonymised-wealth-title-insurance-claims-20261230",
+      "timestamp_sgt": "2026-12-30T18:02:00+08:00",
+      "severity": "watch",
+      "type": "New anonymised BFSI listings on unconfirmed leak-site claims: Red John RJ-015 wealth management and RJ-014 title insurance/escrow, identities undisclosed",
+      "headline": "The emerging Red John group listed two anonymised financial-services victims on 30 December, detected at 18:01 and 18:02 SGT: RJ-015 Redacted, described as a wealth-management firm, and RJ-014 Redacted, described as a title insurance and escrow entity, with deadlines in late January 2027; neither identity nor claimed data has been disclosed and both claims are unconfirmed",
+      "summary": "RansomLook first observed the Red John batch at 17:44 SGT on 30 December 2026 and ransomware.live detected RJ-015 Redacted at 18:01 SGT and RJ-014 Redacted at 18:02 SGT, in an all-groups leak-site sweep. RJ-015 is described as a wealth-management firm with a deadline of 29 January 2027 at about 06:22 SGT; RJ-014 is described as a title insurance and escrow entity, reported by one tracker as having up to 50 employees, with a deadline in late January 2027. No identity, country, claimed data type or volume was found for either, and no victim confirmation is possible while they remain anonymised. A third anonymised listing in the same batch, RJ-013 Redacted, is described as accounting software and is BFSI-adjacent only; one tracker mislabels it as title insurance, a conflict flagged here rather than resolved. The rest of the batch is pharmaceutical and other non-BFSI names. Tracker text suggesting data had been published is boilerplate tied to the deadline and is not publication proof. Red John is an emerging group and its claims carry added caution.",
+      "status": "reported/unconfirmed criminal claims; victims anonymised, no confirmation found; emerging-group caution",
+      "known": "Two anonymised financial-services listings, sector descriptions, detection times and late-January deadlines as above; no data claim evidenced.",
+      "unknown": "Identities, countries, whether any intrusion or data theft occurred, claimed data and volumes, and whether the group names the victims.",
+      "bfsi_impact": "Wealth-management and title/escrow firms hold client financial and closing data, so naming would matter, but with identities undisclosed there is no assessable BFSI exposure yet; this is a naming watch, not a confirmed breach.",
+      "source_name": "ransomware.live, 30 December 2026: RJ-015 Redacted, Red John",
+      "source_url": "https://www.ransomware.live/id/UkotMDE1IFJlZGFjdGVkQFJlZCBKb2hu"
+    },
+    {
+      "id": "entry-energbank-scope-10000-potentially-affected-20261230",
+      "timestamp_sgt": "2026-12-30T17:00:00+08:00",
+      "severity": "watch",
+      "type": "Material scope update to wired Energbank incident: more than 10,000 people potentially affected, full card numbers, passwords, tokens and one-time codes in the potentially compromised set (translated from Russian)",
+      "headline": "Moldova's data-protection centre said, in Russian-language reporting at 17:00 SGT on 30 December, that Energbank's preliminary notification put more than 10,000 people as potentially affected, with full bank-card numbers, passwords, web-banking token data and one-time codes among the potentially compromised categories (translated from Russian)",
+      "summary": "Nokta reported at 09:00 UTC on 30 December 2026, 17:00 SGT, translated from Russian, that the National Centre for Personal Data Protection, replying to its enquiry, said Energbank notified it of the incident on 15 December at 19:39 local time and that the bank's preliminary information put more than 10,000 individuals as potentially affected. The potentially compromised categories listed are email addresses and usernames; internal administrator passwords, static passwords and Web Banking token data; website password hashes and one-time confirmation codes; full bank-card numbers with expiry dates and holder names; financial information including loan requests; copies of identity documents, photographs and uploaded documents; and authorisation history including login time, internet address and device. The centre stressed these categories are potentially affected: what actually reached outsiders, and in what volume, has not been established, and the exact number affected is still being determined. It is conducting a preliminary check, with a decision on a full investigation pending, and the bank is still identifying customers to notify. This quantifies the mid-December incident already on this wire, in which the bank said checks found no unauthorised debits. Translation preserves the potentially-affected distinction; it should not be read as confirmed exfiltration.",
+      "status": "confirmed scope as regulator response citing the bank's own preliminary notification (translated from Russian); categories potentially affected, not confirmed taken",
+      "known": "More than 10,000 potentially affected, the data categories listed, notification on 15 December, preliminary regulatory check under way, no unauthorised debits found per the bank's earlier notice.",
+      "unknown": "What data was actually taken and its volume, exact affected count, attacker identity, and whether credentials or card data have been misused.",
+      "bfsi_impact": "A potentially compromised set spanning full card numbers, passwords, tokens and one-time codes is high-risk for account takeover and card fraud even without debits to date; credential rotation and card reissue decisions are the control questions for any similarly exposed bank.",
+      "source_name": "Nokta, 30 December 2026: More than 10,000 Energbank clients may have been affected by a data leak (translated from Russian)",
+      "source_url": "https://nokta.md/bolee-10-tysyach-klientov-energbank-mogli-postradat-ot-utechki-dannyh-chto-proizoshlo-s-bankom/"
+    },
+    {
       "id": "entry-abs-singapore-banks-precautions-compensation-20261230",
       "timestamp_sgt": "2026-12-30T15:35:00+08:00",
       "headline": "The Association of Banks in Singapore said on 30 December, in reporting at 15:35 SGT, that banks may add authentication checks, lower transaction limits or temporarily suspend some online services amid rising cyber threats, and will compensate account losses from breaches of their own or outsourced providers' defences",
@@ -4215,6 +4299,20 @@
       "bfsi_impact": "Indirect: model-IP and AI-supplier risk for BFSI firms building on frontier models, and another employee-credential entry pattern relevant to BFSI AI estates.",
       "source_name": "ChipDispatch, 29 December 2026: Alphabet tells SEC Gemini 4 code was copied",
       "source_url": "https://chipdispatch.com/articles/alphabet-tells-sec-gemini-4-code-was-copied-25"
+    },
+    {
+      "id": "entry-brasil-bitcoin-hot-wallet-theft-estimated-67m-20261229",
+      "timestamp_sgt": "2026-12-29T22:22:00+08:00",
+      "severity": "watch",
+      "type": "Late catch: named crypto exchange confirms wallet security incident and suspends platform; hot-wallet outflows estimated at about US$6.6 million to US$6.7 million by analytics firms, not confirmed by the exchange",
+      "headline": "Brasil Bitcoin confirmed on 29 December, in a statement reported at 22:22 SGT, that it had identified a security incident involving its crypto-asset wallets that morning and suspended platform access, while blockchain analytics firms estimated hot-wallet outflows at about US$6.6 million to US$6.7 million across multiple networks; the exchange has published no loss figure",
+      "summary": "Brasil Bitcoin, a Brazilian crypto exchange, said in a statement on X on 29 December 2026, reported at 14:22 UTC, 22:22 SGT, that it identified a security incident involving its crypto-asset wallets that morning, temporarily suspended platform access as a precaution, and was investigating and tracing the assets with industry partners and authorities. It gave no loss figure, did not say whether customer balances were affected, and gave no reopening date; no further statement on customer balances or reopening had been published by the morning of 30 December in the reporting checked. Analytics firms estimated the outflows differently by scope: Bitquery put about US$6.6 million across eight chains between 08:15 and 10:12 UTC on 29 December, and Scam Sniffer about US$6.7 million across 15 blockchains, with deposits continuing into compromised wallets after the drain began; these estimates are not exchange-confirmed and should not be added together. The emptied wallets are reported to appear in the exchange's own published proof-of-reserves address list. This is a late catch from 29 December, added at the 20:00 SGT check on 30 December.",
+      "status": "confirmed incident and platform suspension by the exchange; loss figures estimated by analytics firms, not confirmed by the exchange; customer-balance impact unstated",
+      "known": "Wallet incident on the morning of 29 December, platform access suspended, tracing with partners and authorities, estimated outflows and continued deposits into compromised wallets as reported.",
+      "unknown": "Final loss, how the wallets were accessed, whether customer balances are affected or will be reimbursed, recovery or freezes, and reopening date.",
+      "bfsi_impact": "Hot-wallet key compromise with deposits continuing into drained wallets is the control lesson for BFSI digital-asset operations: deposit-address rotation and kill-switches on anomalous outflows, alongside proof-of-reserves address exposure.",
+      "source_name": "CryptoNews, 30 December 2026: Brasil Bitcoin hack hits US$6.7 million as deposits kept flowing after first alert",
+      "source_url": "https://cryptonews.net/news/security/33963481/"
     },
     {
       "id": "entry-advancer-global-banking-details-20261229",
@@ -15389,8 +15487,8 @@
       "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
     }
   ],
-  "last_checked_sgt": "2026-12-30T16:00:00+08:00",
-  "next_check_sgt": "2026-12-30T20:00:00+08:00",
-  "updated_sgt": "2026-12-30T16:00:00+08:00",
+  "last_checked_sgt": "2026-12-30T20:00:00+08:00",
+  "next_check_sgt": "2026-12-31T00:00:00+08:00",
+  "updated_sgt": "2026-12-30T20:00:00+08:00",
   "version": 1
 }
