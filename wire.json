@@ -1,20 +1,6 @@
 {
   "breaking": [
     {
-      "id": "breaking-hana-bank-indonesia-irregular-transfers-20261230",
-      "timestamp_sgt": "2026-12-30T20:29:00+08:00",
-      "severity": "high",
-      "type": "Named BFSI victim, suspected unauthorised external access: Hana Bank's Indonesian subsidiary discloses 1.4 billion won in irregular transfers, hacking suspected not confirmed",
-      "headline": "Hana Bank disclosed on 30 December, in reporting at 20:29 SGT, that its Indonesian subsidiary detected irregular fund transfers totalling 1.4 billion won (about US$1.05 million) through its digital banking system on 13 December, suspected to result from unauthorised external access; transactions were suspended and access blocked, and the bank says no financial losses have been confirmed to date",
-      "summary": "Korea JoongAng Daily reported at 12:29 UTC on 30 December 2026, 20:29 SGT, that Hana Bank disclosed an incident at its Indonesian subsidiary involving irregular fund transfers totalling 1.4 billion won, about US$1.05 million, through the subsidiary's banking system. The subsidiary detected transfers through its digital banking system on 13 December suspected to have resulted from unauthorised external access, immediately suspended transactions and blocked access, and the bank says no financial losses have been confirmed to date. Hana Bank is investigating whether hackers gained unauthorised access, so a cyberattack is suspected, not confirmed. The bank said it blocked access from overseas locations, tightened fund-transfer authentication and inspected all operational servers. This incident was not on this wire before the midnight check on 31 December; the disclosure is a late catch from 30 December. Entry method, number and destination of transfers, customer-data exposure and final loss or recovery remain unknown.",
-      "status": "confirmed disclosure by the bank via Korean reporting; unauthorised external access suspected, hacking not confirmed; no financial loss confirmed to date",
-      "known": "Irregular transfers of 1.4 billion won detected 13 December at the Indonesian subsidiary, transactions suspended, access blocked, overseas access blocked and transfer authentication tightened.",
-      "unknown": "Entry method, whether hacking is confirmed, number and destination of transfers, customer-data exposure, and final loss or recovery.",
-      "bfsi_impact": "Unauthorised-transfer activity at a major Korean bank's Indonesian unit fits the December Asia-Pacific bank wave and puts cross-border subsidiary digital-banking controls and transfer authentication in focus, even with no loss confirmed yet.",
-      "source_name": "Korea JoongAng Daily, 30 December 2026: Hana Bank probes possible hacking after 1.4 billion won in irregular transfers at Indonesian subsidiary",
-      "source_url": "https://www.koreajoongangdaily.com/business/hana-bank-probes-possible-hacking-after-14-billion-won-in-irregular-transfers-at-indonesian-subsidiarynbsp/13048230"
-    },
-    {
       "id": "breaking-cisa-kev-trellix-vcenter-papercut-eight-20261231",
       "timestamp_sgt": "2026-12-31T03:30:00+08:00",
       "severity": "high",
@@ -4034,48 +4020,6 @@
     }
   ],
   "entries": [
-    {
-      "id": "entry-eztaxreturn-breach-2-6m-ssn-w2-20261230",
-      "timestamp_sgt": "2026-12-30T15:23:00+08:00",
-      "severity": "watch",
-      "type": "Late catch: US online tax preparation service ezTaxReturn breach affects about 2.6 million customers, including Social Security numbers and W-2 data",
-      "headline": "State authority listings in Oregon and Wisconsin put a 10 December breach at US online tax preparation service ezTaxReturn at about 2.6 million customers, with names, Social Security numbers, W-2 wage and income details and other tax documents exposed, in reporting at 15:23 SGT on 30 December; this is a late catch added at the midnight check",
-      "summary": "SecurityWeek reported at 07:23 UTC on 30 December 2026, 15:23 SGT, that Oregon and Wisconsin state authority listings indicate a breach at ezTaxReturn, an authorised Internal Revenue Service electronic filing provider since 1999, occurred on 10 December and affected approximately 2.6 million customers, with the public notified on 21 December according to the Wisconsin listing. Exposed information includes customer names, Social Security numbers, wage and income details from W-2 forms and other tax documents. No public statement or notification letter from the company could be located at the time of reporting, it is unclear how the breach occurred or whether data was exfiltrated, and no known cybercrime group had claimed credit. This is a late catch from 30 December added at the midnight check on 31 December.",
-      "status": "confirmed via state authority listings as reported; no company public statement located; exfiltration unconfirmed",
-      "known": "About 2.6 million customers, 10 December breach date, data categories as above, public notification on 21 December per Wisconsin listing.",
-      "unknown": "Entry method, whether data was copied out, and any credit-monitoring offer.",
-      "bfsi_impact": "Social Security numbers with W-2 and tax documents ahead of filing season are direct tax-refund and identity fraud material, with read-across to BFSI account-opening and refund-account controls.",
-      "source_name": "SecurityWeek, 30 December 2026: ezTaxReturn data breach impacts 2.6 million people",
-      "source_url": "https://www.securityweek.com/eztaxreturn-data-breach-impacts-2-6-million-people/"
-    },
-    {
-      "id": "entry-hkma-more-than-ten-incident-reports-20261230",
-      "timestamp_sgt": "2026-12-30T18:15:00+08:00",
-      "severity": "watch",
-      "type": "Sector alert, late catch: HKMA says more than ten cyber incident reports since mid-December endpoint scan, most targeting bank systems directly (translated from Chinese)",
-      "headline": "Hong Kong's HKMA disclosed on 30 December, in reporting from 16:20 to 18:15 SGT, that it had received more than ten cybersecurity incident reports since requiring banks to scan internet-accessible endpoints in mid-December, about 80 per cent targeting bank systems directly, including two unauthorised-transaction cases and one corporate customer with a larger loss (translated from Chinese); this is a late catch added at the midnight check",
-      "summary": "Chinese reporting on 30 December 2026, translated from Chinese, says HKMA deputy chief executive Arthur Yuen disclosed that since the HKMA required all Hong Kong banks to scan internet-accessible endpoints in mid-December, more than ten cybersecurity incident reports had been received, with about 80 per cent of attacks targeting bank systems directly rather than third parties. Two cases involved unauthorised transactions detected by bank monitoring, reversed or with recovery initiated; one corporate customer suffered a relatively large financial loss after its own systems were hacked; and one case involved several past e-banking statements being leaked, with customers notified. The exact count behind more than ten and the size of the larger loss were not quantified, and no banks were named. An artificial-intelligence cyber-risk task force also published practical guidance and a use-case collection on 30 December, and banks may need to briefly suspend services to patch or contain. This sector disclosure is a late catch from 30 December added at the midnight check on 31 December.",
-      "status": "confirmed regulator disclosure via Hong Kong press (translated from Chinese); banks unnamed, figures unquantified beyond those stated",
-      "known": "More than ten reports since the mid-December scan, about 80 per cent targeting bank systems directly, two unauthorised-transaction cases, one larger corporate-customer loss, one e-statement leak.",
-      "unknown": "Named banks, amounts, incident dates and attacker attribution.",
-      "bfsi_impact": "A major Asia-Pacific regulator reporting a shift to direct attacks on bank systems, with unauthorised transactions already seen, is a sector posture signal for Hong Kong and regional BFSI endpoint and authentication controls.",
-      "source_name": "Ifeng (Chinese reporting), 30 December 2026: HKMA incident reports since endpoint scan (translated from Chinese)",
-      "source_url": "https://feng.ifeng.com/c/8zHlaeCzUMJ"
-    },
-    {
-      "id": "entry-banestes-pix-still-unstable-reply-due-20261231",
-      "timestamp_sgt": "2026-12-31T01:53:00+08:00",
-      "severity": "watch",
-      "type": "Material update to wired Banestes watch entry: Pix available but still punctually unstable, no normalisation deadline, written reply due 31 December (translated from Portuguese)",
-      "headline": "Banestes said on 30 December, in Portuguese reporting at 01:53 SGT on 31 December, that Pix and other services are available but may still show punctual instability with no full-normalisation deadline, prosecutors were answered on Wednesday with a written reply due 31 December, and a cyberattack cause remains unconfirmed (translated from Portuguese)",
-      "summary": "Portuguese reporting published at 14:53 Brazil time on 30 December 2026, 01:53 SGT on 31 December, translated from Portuguese, updates the Banestes item already on this wire: Pix, boleto, TED, cards and statements are available but may show punctual instability, with no deadline for full normalisation and customer complaints still high on Wednesday. The bank says isolated undue transactions were resolved with no client financial loss, the Espírito Santo public prosecutor's 48-hour demand was answered on Wednesday afternoon, and a written reply is due on 31 December. The bank continues to describe a security measure after atypical activity plus technical failures, with investigation ongoing and regulators notified; a cyberattack is still not confirmed and that wording should not be upgraded. Cause, affected count and salary-payment impact remain unknown.",
-      "status": "confirmed instability and prosecutor process as reported (translated from Portuguese); cyberattack cause unconfirmed",
-      "known": "Services available with punctual instability, no normalisation deadline, prosecutor answered with written reply due 31 December, isolated undue transactions resolved with no client loss per the bank.",
-      "unknown": "Cause, whether a cyberattack occurred, number affected, and when services fully normalise.",
-      "bfsi_impact": "Prolonged retail-payments disruption at a named state bank over year-end, with the 31 December written reply the next decision point; it escalates if an attack or wider scale is confirmed.",
-      "source_name": "Investidor10, 30 December 2026: Banestes investigates atypical activities after suspending Pix for 1.5 million clients (translated from Portuguese)",
-      "source_url": "https://investidor10.com.br/noticias/banestes-investiga-atividades-atipicas-apos-suspender-pix-de-1-5-milhao-de-clientes-124786/"
-    },
     {
       "id": "entry-openly-cuckleaks-claim-20261231",
       "timestamp_sgt": "2026-12-31T06:31:00+08:00",
