@@ -1,6 +1,34 @@
 {
   "breaking": [
     {
+      "id": "breaking-rentenbank-partner-portal-20261231",
+      "severity": "high",
+      "timestamp_sgt": "2026-12-31T08:39:00+08:00",
+      "type": "Confirmed unauthorised portal access, bank account details affected: Rentenbank, Germany (late catch; bank announced 30 December, translated from German)",
+      "headline": "Germany's Rentenbank announced on 30 December, in analysis reported at 08:39 SGT on 31 December, that unauthorised access to its partner portal on 24 December affected personal data including bank account details of grant applicants since 2020 (translated from German; late catch)",
+      "summary": "Analysis of Rentenbank's German press release of 30 December, published at 08:39 SGT on 31 December and translated from German, says the development bank for farming and rural areas found unauthorised access to its partner portal on 24 December, learned of it on 28 December, and took the portal offline, aiming to restore it in the first week of January 2027. Affected are people and businesses that applied for grants since 2020, based on findings so far; personal data including bank account details is affected, while passwords are said to be safe on current information. The banking supervisor, law enforcement and data-protection authorities have been told, affected parties are being emailed directly, grant deadlines will be extended, and IT forensics specialists are investigating with the data protection officer. No independent reporting was found in this check and the bank's primary release URL was not surfaced, so the linked source is the secondary analysis of the bank's own release.",
+      "status": "confirmed by the bank's own release as reported in secondary analysis; no independent reporting found; primary release URL not surfaced in this check",
+      "known": "Portal access date, discovery and announcement dates, applicant cohort since 2020, bank account details affected, portal offline.",
+      "unknown": "Number affected, full data types, actor and access method, and whether data was copied out.",
+      "bfsi_impact": "Bank account details of grant applicants create payment-diversion and business-email-compromise risk against applicants and the bank; portal access controls and payment-detail change verification are the immediate controls.",
+      "source_name": "Trusty Crouton, 31 December 2026: The Rentenbank partner portal breach (analysis of the bank's German release, translated from German)",
+      "source_url": "https://trustycrouton.com/blog/rentenbank-partner-portal-breach/"
+    },
+    {
+      "id": "breaking-equifax-australia-lender-credentials-20261231",
+      "severity": "high",
+      "timestamp_sgt": "2026-12-31T06:12:00+08:00",
+      "type": "Confirmed unauthorised credit-file access via lender credentials: Equifax Australia / Pepper Money (late catch, surfaced this check)",
+      "headline": "Equifax Australia confirmed on 31 December, reported at 06:12 SGT, that an unauthorised party used credentials assigned to a lending customer to access individual credit files over three days, with at least 10 people notified of A$1,000 Pepper Money loan attempts they did not make",
+      "summary": "ABC News reported on 31 December that Equifax Australia confirmed an unauthorised third party used credentials assigned to one of its lending customers to access a number of individual credit files over a three-day period; access has been disabled and Equifax says internal investigations have not revealed anything suggesting its own systems were compromised. The ABC said it knew of at least 10 people notified that someone had tried to take out a A$1,000 loan in their name with non-bank lender Pepper Money. Pepper Money chief executive Mario Rehayem said Pepper did not request the credit checks, received no related loan applications, and its systems have not been compromised. The Sydney Morning Herald reported the credentials were Pepper Money's; Equifax's quoted statement does not name the lending customer. Affected consumers will be notified by mail with blocks placed on their credit reports. The total number of files accessed has not been disclosed.",
+      "status": "confirmed by Equifax Australia and Pepper Money statements to ABC News; total scale undisclosed",
+      "known": "Credential-abuse route, three-day access period, at least 10 notified A$1,000 loan attempts, access disabled, neither firm says its own systems were compromised.",
+      "unknown": "Total credit files accessed, exact dates, how the credentials were obtained, and whether any loan was approved.",
+      "bfsi_impact": "Credit-file access through a legitimate lender login enables fraudulent loan enquiries and identity misuse; bureau credential governance and enquiry anomaly detection are the control points for lenders.",
+      "source_name": "ABC News, 31 December 2026: Equifax customers report fraudulent loan attempts after credit files breach (via OzBreach summary linking the ABC report)",
+      "source_url": "https://ozbreach.com/incidents/equifax-australia-credit-files-december-2026"
+    },
+    {
       "id": "breaking-cisa-kev-trellix-vcenter-papercut-eight-20261231",
       "timestamp_sgt": "2026-12-31T03:30:00+08:00",
       "severity": "high",
@@ -57,6 +85,20 @@
       "source_url": "https://www.dailybaltic.com/48599/holm-bank-cyberattack-exposes-customer-data-and-enables-card-fraud/"
     },
     {
+      "id": "breaking-hana-bank-indonesia-irregular-transfers-20261230",
+      "timestamp_sgt": "2026-12-30T20:29:00+08:00",
+      "severity": "high",
+      "type": "Named BFSI victim, suspected unauthorised external access: Hana Bank's Indonesian subsidiary discloses 1.4 billion won in irregular transfers, hacking suspected not confirmed",
+      "headline": "Hana Bank disclosed on 30 December, in reporting at 20:29 SGT, that its Indonesian subsidiary detected irregular fund transfers totalling 1.4 billion won (about US$1.05 million) through its digital banking system on 13 December, suspected to result from unauthorised external access; transactions were suspended and access blocked, and the bank says no financial losses have been confirmed to date",
+      "summary": "Korea JoongAng Daily reported at 12:29 UTC on 30 December 2026, 20:29 SGT, that Hana Bank disclosed an incident at its Indonesian subsidiary involving irregular fund transfers totalling 1.4 billion won, about US$1.05 million, through the subsidiary's banking system. The subsidiary detected transfers through its digital banking system on 13 December suspected to have resulted from unauthorised external access, immediately suspended transactions and blocked access, and the bank says no financial losses have been confirmed to date. Hana Bank is investigating whether hackers gained unauthorised access, so a cyberattack is suspected, not confirmed. The bank said it blocked access from overseas locations, tightened fund-transfer authentication and inspected all operational servers. This incident was not on this wire before the midnight check on 31 December; the disclosure is a late catch from 30 December. Entry method, number and destination of transfers, customer-data exposure and final loss or recovery remain unknown.",
+      "status": "confirmed disclosure by the bank via Korean reporting; unauthorised external access suspected, hacking not confirmed; no financial loss confirmed to date",
+      "known": "Irregular transfers of 1.4 billion won detected 13 December at the Indonesian subsidiary, transactions suspended, access blocked, overseas access blocked and transfer authentication tightened.",
+      "unknown": "Entry method, whether hacking is confirmed, number and destination of transfers, customer-data exposure, and final loss or recovery.",
+      "bfsi_impact": "Unauthorised-transfer activity at a major Korean bank's Indonesian unit fits the December Asia-Pacific bank wave and puts cross-border subsidiary digital-banking controls and transfer authentication in focus, even with no loss confirmed yet.",
+      "source_name": "Korea JoongAng Daily, 30 December 2026: Hana Bank probes possible hacking after 1.4 billion won in irregular transfers at Indonesian subsidiary",
+      "source_url": "https://www.koreajoongangdaily.com/business/hana-bank-probes-possible-hacking-after-14-billion-won-in-irregular-transfers-at-indonesian-subsidiarynbsp/13048230"
+    },
+    {
       "id": "breaking-bank-of-india-mfa-binding-bypass-rs522crore-20261230",
       "timestamp_sgt": "2026-12-30T19:22:00+08:00",
       "severity": "high",
@@ -97,6 +139,20 @@
       "bfsi_impact": "Health-insurer identity, clinical and claims data at this scale feeds medical identity theft and fraudulent claims; the employee-account and fake-provider routes are directly relevant to insurer portal controls.",
       "source_name": "SecurityWeek via SecurityReview, 30 December 2026: Oscar Health reports data breach affecting 8.1 million people in Texas filing",
       "source_url": "https://securityreview.com/news/oscar-health-reports-data-breach-affecting-8-1-million-people-in-texas-filing"
+    },
+    {
+      "id": "breaking-credito-y-caucion-atradius-20261231",
+      "severity": "high",
+      "timestamp_sgt": "2026-12-30T15:39:00+08:00",
+      "type": "Confirmed cyber incident disrupting insurer systems, Spain and Portugal: Crédito y Caución (Atradius) (late catch, translated from Spanish)",
+      "headline": "Crédito y Caución, Atradius's trade-credit insurer in Spain and Portugal, confirmed a cyber incident detected on 28 December that disrupted some systems in both countries, with no evidence so far of customer-data access or extraction (translated from Spanish; late catch)",
+      "summary": "Spanish reporting on 30 December, translated from Spanish, says Crédito y Caución reported a cybersecurity incident detected on 28 December affecting certain systems in Spain and Portugal. The company activated security, response and containment protocols, which affected the normal operation of some applications, and specialist teams are progressively restoring operations. Clients and brokers have been informed and communication deadlines for these days will be adapted. The company says it has not so far identified evidence of access to or extraction of customer information, and the investigation into the full scope continues. The attack type, actor and whether shared Atradius group services are affected have not been disclosed.",
+      "status": "confirmed incident by the company as reported in Spanish press; scope and data impact unconfirmed",
+      "known": "Detection date, Spain and Portugal systems affected, application disruption, no customer-data access or extraction evidence identified so far.",
+      "unknown": "Vector, ransomware involvement, data theft, restoration date, and any wider Atradius group impact.",
+      "bfsi_impact": "Trade-credit insurance operations in Iberia are disrupted; the open question for BFSI counterparties is whether shared group infrastructure or client financial data is involved.",
+      "source_name": "Diario Financiero, 30 December 2026: Crédito y Caución sufre un incidente de ciberseguridad que afecta a sus sistemas en España y Portugal (translated from Spanish)",
+      "source_url": "https://diariofinanciero.com/credito-y-caucion-sufre-un-incidente-de-ciberseguridad-que-afecta-a-sus-sistemas-en-espana-y-portugal/"
     },
     {
       "id": "breaking-bank-of-valletta-still-offline-denies-ransomware-20261230",
@@ -4021,6 +4077,34 @@
   ],
   "entries": [
     {
+      "id": "entry-ag-insurance-n0n-deadline-passed-20261231",
+      "severity": "watch",
+      "timestamp_sgt": "2026-12-31T08:15:00+08:00",
+      "type": "Status update to wired n0n claim: AG Insurance publication deadline passed, no new publication evidenced",
+      "headline": "The n0n publication deadline for AG Insurance passed at 08:15 SGT on 31 December with the listing already marked not paid and exposed; no evidence of new data publication, payment or a new AG statement was found in this check",
+      "summary": "AG Insurance was named by n0n on 28 December and is already tracked on this wire; its stated publication deadline was 00:15 UTC on 31 December, 08:15 SGT. Searches in this check found no report of new data being published after the deadline, no new AG statement on the n0n listing, and no payment or denial news. AG's 8 December disclosure of a supporting-cloud-systems incident, in which copies of customer data may have leaked, remains the confirmed position, and nothing published connects that incident to n0n. The claimed dataset remains unverified. A deadline passing without evidenced publication is a status note, not confirmation that data was or was not released.",
+      "status": "reported/unconfirmed leak-site claim; deadline passed, publication not evidenced in this check",
+      "known": "Listing, deadline time, not-paid-exposed marking, and absence of a found publication report or new victim statement in this check.",
+      "unknown": "Whether data was published on channels not picked up by trackers, and whether the claim relates to AG's disclosed December incident.",
+      "bfsi_impact": "For a named insurer, unverified credential and employer-contract claims remain a watch item for policyholder and employer-channel fraud until confirmed or refuted.",
+      "source_name": "Ransomware.live: Victim AG Insurance, claimed by n0n",
+      "source_url": "https://www.ransomware.live/id/QUcgSW5zdXJhbmNlQE4wbg"
+    },
+    {
+      "id": "entry-microsoft-storm3429-ivanti-node-guidance-20261231",
+      "severity": "watch",
+      "timestamp_sgt": "2026-12-31T08:00:00+08:00",
+      "type": "Vendor guidance update on wired Storm-3429 Ivanti ITSM credential abuse; Node.js CVE-2026-143945 public PoC, no exploitation observed",
+      "headline": "Microsoft's 30 December guidance says Storm-3429 has since 18 December signed in to Entra ID tenants as Ivanti ITSM integrations using stored credentials, and notes a public proof of concept for Node.js CVE-2026-143945 with no exploitation observed as of 30 December",
+      "summary": "Microsoft's security blog dated 30 December, surfaced in this check, gives hunt and remediation guidance for the Storm-3429 activity already tracked on this wire from the Ivanti ITSM cloud suspension: the actor used credentials stored in Ivanti ITSM to sign in as integrations, mapped users and applications via Microsoft Graph, searched mailboxes for credentials and added credentials to other applications. Microsoft advises hunting integration sign-ins, Graph reconnaissance, mailbox credential searches and application credential additions, disabling rather than deleting affected service principals, reviewing Entra audit logs from 17 December, and rotating credentials found in mailboxes. Separately, Microsoft notes a public proof of concept for Node.js CVE-2026-143945, previously tracked here with a private exploit, can crash applications and under specific conditions allow server code execution; upgrade to Node 26.15.1 or later, and as of 30 December Microsoft had not observed exploitation or customer compromise. No public PoC repository was verified or linked in this check.",
+      "status": "confirmed guidance from Microsoft primary source; Node.js exploitation not observed by Microsoft as of 30 December; public PoC reported by Microsoft",
+      "known": "Storm-3429 techniques and hunt guidance as above; Node.js public PoC existence per Microsoft and fixed version.",
+      "unknown": "Which BFSI tenants, if any, were accessed via stored integration credentials, and whether the Node.js PoC is being used in the wild.",
+      "bfsi_impact": "Stored-integration-credential abuse is directly relevant to BFSI SaaS and ITSM estates; internet-facing Node.js JSON services should be patched and checked, not patched alone.",
+      "source_name": "Microsoft Security Blog, 30 December 2026: Turning threat intelligence into action: strengthening defenses against emerging AI-powered attacks",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/30/turning-threat-intelligence-into-action-strengthening-defenses-against-emerging-ai-powered-attacks/"
+    },
+    {
       "id": "entry-openly-cuckleaks-claim-20261231",
       "timestamp_sgt": "2026-12-31T06:31:00+08:00",
       "severity": "watch",
@@ -4091,6 +4175,20 @@
       "source_url": "https://news1.fr/news/dutch-bank-bng-payment-delays-ayvens-nibc-december-2026"
     },
     {
+      "id": "entry-banestes-pix-still-unstable-reply-due-20261231",
+      "timestamp_sgt": "2026-12-31T01:53:00+08:00",
+      "severity": "watch",
+      "type": "Material update to wired Banestes watch entry: Pix available but still punctually unstable, no normalisation deadline, written reply due 31 December (translated from Portuguese)",
+      "headline": "Banestes said on 30 December, in Portuguese reporting at 01:53 SGT on 31 December, that Pix and other services are available but may still show punctual instability with no full-normalisation deadline, prosecutors were answered on Wednesday with a written reply due 31 December, and a cyberattack cause remains unconfirmed (translated from Portuguese)",
+      "summary": "Portuguese reporting published at 14:53 Brazil time on 30 December 2026, 01:53 SGT on 31 December, translated from Portuguese, updates the Banestes item already on this wire: Pix, boleto, TED, cards and statements are available but may show punctual instability, with no deadline for full normalisation and customer complaints still high on Wednesday. The bank says isolated undue transactions were resolved with no client financial loss, the Espírito Santo public prosecutor's 48-hour demand was answered on Wednesday afternoon, and a written reply is due on 31 December. The bank continues to describe a security measure after atypical activity plus technical failures, with investigation ongoing and regulators notified; a cyberattack is still not confirmed and that wording should not be upgraded. Cause, affected count and salary-payment impact remain unknown.",
+      "status": "confirmed instability and prosecutor process as reported (translated from Portuguese); cyberattack cause unconfirmed",
+      "known": "Services available with punctual instability, no normalisation deadline, prosecutor answered with written reply due 31 December, isolated undue transactions resolved with no client loss per the bank.",
+      "unknown": "Cause, whether a cyberattack occurred, number affected, and when services fully normalise.",
+      "bfsi_impact": "Prolonged retail-payments disruption at a named state bank over year-end, with the 31 December written reply the next decision point; it escalates if an attack or wider scale is confirmed.",
+      "source_name": "Investidor10, 30 December 2026: Banestes investigates atypical activities after suspending Pix for 1.5 million clients (translated from Portuguese)",
+      "source_url": "https://investidor10.com.br/noticias/banestes-investiga-atividades-atipicas-apos-suspender-pix-de-1-5-milhao-de-clientes-124786/"
+    },
+    {
       "id": "entry-exodus-red-john-rj016-swap-records-20261231",
       "timestamp_sgt": "2026-12-31T01:14:00+08:00",
       "severity": "watch",
@@ -4117,6 +4215,20 @@
       "bfsi_impact": "A national CERT sector warning supports treating the Dutch and Belgian bank suspensions as a probing wave and raising onboarding and account-creation monitoring.",
       "source_name": "NLCyber, 30 December 2026: NCSC warning on suspicious activity against financial sector",
       "source_url": "https://www.nlcyber.com/all/news/0992d1e7-ca82-432b-a963-5ad72aa6faae"
+    },
+    {
+      "id": "entry-hanseatic-bank-statement-phishing-warning-20261231",
+      "severity": "watch",
+      "timestamp_sgt": "2026-12-30T21:30:00+08:00",
+      "type": "Material update to wired Hanseatic Bank incident: formal bank statement and phishing warning (translated from German; late catch)",
+      "headline": "Hanseatic Bank issued a formal statement on 30 December confirming the third-party-provider cyber incident already tracked on this wire, and German reporting at 21:30 SGT on 30 December added a warning about phishing mails exploiting the incident (translated from German; late catch)",
+      "summary": "The bank's statement of 30 December, translated from German, confirms a cyber incident via an unnamed third-party provider affecting personal data of a limited number of customers, with online banking and the app off since 21 December, no known customer financial losses, and BaFin and the data-protection authority notified. This formalises the confirmation already tracked on this wire from 30 December reporting. The new element is a phishing-mail warning in German reporting updated at 21:30 SGT on 30 December; whether any phishing uses breached data is not confirmed. The provider identity, number affected and restoration date remain undisclosed.",
+      "status": "confirmed by bank statement; phishing warning reported in German press, link to breached data unconfirmed",
+      "known": "Bank statement, provider route, limited customers' personal data, digital services off since 21 December, no known financial losses.",
+      "unknown": "Provider, number affected, data scope per customer, restoration date, and whether phishing mails use breached data.",
+      "bfsi_impact": "A named retail bank's prolonged digital outage plus incident-themed phishing is a customer-fraud risk; supplier-route compromise remains the control lesson.",
+      "source_name": "Hanseatic Bank, 30 December 2026: press statement on the cyber incident (translated from German)",
+      "source_url": "https://www.hanseaticbank.de/fileadmin/docs/pressemitteilungen/pm_hanseatic_bank_cybervorfall"
     },
     {
       "id": "entry-nab-accounting-nullset-claim-20261230",
@@ -4175,6 +4287,20 @@
       "source_url": "https://josannecassar.com/hot-topics/bov-updates-customers-on-payment-processing-and-availability-of-banking-services/"
     },
     {
+      "id": "entry-hkma-more-than-ten-incident-reports-20261230",
+      "timestamp_sgt": "2026-12-30T18:15:00+08:00",
+      "severity": "watch",
+      "type": "Sector alert, late catch: HKMA says more than ten cyber incident reports since mid-December endpoint scan, most targeting bank systems directly (translated from Chinese)",
+      "headline": "Hong Kong's HKMA disclosed on 30 December, in reporting from 16:20 to 18:15 SGT, that it had received more than ten cybersecurity incident reports since requiring banks to scan internet-accessible endpoints in mid-December, about 80 per cent targeting bank systems directly, including two unauthorised-transaction cases and one corporate customer with a larger loss (translated from Chinese); this is a late catch added at the midnight check",
+      "summary": "Chinese reporting on 30 December 2026, translated from Chinese, says HKMA deputy chief executive Arthur Yuen disclosed that since the HKMA required all Hong Kong banks to scan internet-accessible endpoints in mid-December, more than ten cybersecurity incident reports had been received, with about 80 per cent of attacks targeting bank systems directly rather than third parties. Two cases involved unauthorised transactions detected by bank monitoring, reversed or with recovery initiated; one corporate customer suffered a relatively large financial loss after its own systems were hacked; and one case involved several past e-banking statements being leaked, with customers notified. The exact count behind more than ten and the size of the larger loss were not quantified, and no banks were named. An artificial-intelligence cyber-risk task force also published practical guidance and a use-case collection on 30 December, and banks may need to briefly suspend services to patch or contain. This sector disclosure is a late catch from 30 December added at the midnight check on 31 December.",
+      "status": "confirmed regulator disclosure via Hong Kong press (translated from Chinese); banks unnamed, figures unquantified beyond those stated",
+      "known": "More than ten reports since the mid-December scan, about 80 per cent targeting bank systems directly, two unauthorised-transaction cases, one larger corporate-customer loss, one e-statement leak.",
+      "unknown": "Named banks, amounts, incident dates and attacker attribution.",
+      "bfsi_impact": "A major Asia-Pacific regulator reporting a shift to direct attacks on bank systems, with unauthorised transactions already seen, is a sector posture signal for Hong Kong and regional BFSI endpoint and authentication controls.",
+      "source_name": "Ifeng (Chinese reporting), 30 December 2026: HKMA incident reports since endpoint scan (translated from Chinese)",
+      "source_url": "https://feng.ifeng.com/c/8zHlaeCzUMJ"
+    },
+    {
       "id": "entry-red-john-anonymised-wealth-title-insurance-claims-20261230",
       "timestamp_sgt": "2026-12-30T18:02:00+08:00",
       "severity": "watch",
@@ -4215,6 +4341,20 @@
       "type": "Sector statement: ABS Singapore banks may lower limits or suspend some online services and will compensate breach losses",
       "source_name": "CNA, 30 December 2026: Singapore banks may lower transaction limits, suspend some online services amid rising cyber threats: ABS",
       "source_url": "https://www.channelnewsasia.com/singapore/banks-cybersecurity-maybank-abs-6739296"
+    },
+    {
+      "id": "entry-eztaxreturn-breach-2-6m-ssn-w2-20261230",
+      "timestamp_sgt": "2026-12-30T15:23:00+08:00",
+      "severity": "watch",
+      "type": "Late catch: US online tax preparation service ezTaxReturn breach affects about 2.6 million customers, including Social Security numbers and W-2 data",
+      "headline": "State authority listings in Oregon and Wisconsin put a 10 December breach at US online tax preparation service ezTaxReturn at about 2.6 million customers, with names, Social Security numbers, W-2 wage and income details and other tax documents exposed, in reporting at 15:23 SGT on 30 December; this is a late catch added at the midnight check",
+      "summary": "SecurityWeek reported at 07:23 UTC on 30 December 2026, 15:23 SGT, that Oregon and Wisconsin state authority listings indicate a breach at ezTaxReturn, an authorised Internal Revenue Service electronic filing provider since 1999, occurred on 10 December and affected approximately 2.6 million customers, with the public notified on 21 December according to the Wisconsin listing. Exposed information includes customer names, Social Security numbers, wage and income details from W-2 forms and other tax documents. No public statement or notification letter from the company could be located at the time of reporting, it is unclear how the breach occurred or whether data was exfiltrated, and no known cybercrime group had claimed credit. This is a late catch from 30 December added at the midnight check on 31 December.",
+      "status": "confirmed via state authority listings as reported; no company public statement located; exfiltration unconfirmed",
+      "known": "About 2.6 million customers, 10 December breach date, data categories as above, public notification on 21 December per Wisconsin listing.",
+      "unknown": "Entry method, whether data was copied out, and any credit-monitoring offer.",
+      "bfsi_impact": "Social Security numbers with W-2 and tax documents ahead of filing season are direct tax-refund and identity fraud material, with read-across to BFSI account-opening and refund-account controls.",
+      "source_name": "SecurityWeek, 30 December 2026: ezTaxReturn data breach impacts 2.6 million people",
+      "source_url": "https://www.securityweek.com/eztaxreturn-data-breach-impacts-2-6-million-people/"
     },
     {
       "id": "entry-pakistan-sbp-funds-safe-wallets-reported-restored-20261230",
@@ -15683,8 +15823,8 @@
       "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
     }
   ],
-  "last_checked_sgt": "2026-12-31T08:00:00+08:00",
-  "next_check_sgt": "2026-12-31T12:00:00+08:00",
-  "updated_sgt": "2026-12-31T08:00:00+08:00",
+  "last_checked_sgt": "2026-12-31T12:00:00+08:00",
+  "next_check_sgt": "2026-12-31T16:00:00+08:00",
+  "updated_sgt": "2026-12-31T12:00:00+08:00",
   "version": 1
 }
