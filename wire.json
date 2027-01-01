@@ -1,6 +1,20 @@
 {
  "breaking": [
   {
+   "id": "breaking-china-miit-nvdb-second-bank-link-alert-20270101",
+   "severity": "high",
+   "timestamp_sgt": "2027-01-01T08:44:00+08:00",
+   "type": "Sector alert, active fund diversion: China MIIT/NVDB second urgent warning on bank-enterprise direct links (late catch)",
+   "headline": "China's Ministry of Industry and Information Technology, through its NVDB platform, issued a second urgent alert in three days on 31 December over AI-assisted forged payment instructions through bank-enterprise direct links, reported in English at 08:44 SGT on 1 January; it flags unauthenticated or weakly authenticated APIs (late catch)",
+   "summary": "The NVDB risk notice of 31 December warns attackers are using AI and other tools to exploit high-risk flaws in internet-facing corporate office, financial and direct-connection systems and basic software, and unauthenticated or weakly authenticated APIs, to forge payment instructions and divert funds through bank-enterprise links. It follows the Ministry of Public Security warning of 29 December already tracked on this wire. The NVDB did not disclose the number of affected businesses, total losses or specific AI tools. Scale remains disputed: Caixin reporting relayed by SCMP said settlement accounts linked to more than 50 third-party payment providers were targeted, while the Payment and Clearing Association of China said on 30 December its preliminary assessment found sporadic attacks mainly on businesses' own financial systems. One Shanghai company was reported by police to have lost more than CNY18 million in more than 400 unauthorised transfers; that figure covers one company. NVDB measures include patching, API authentication and authorisation review, strong passwords, rate limits, disabling interfaces outside working hours, and keeping such systems off the public internet unless necessary. Some large Chinese banks are restoring manual reviews of corporate payments.",
+   "status": "confirmed official alert as reported by SCMP and re-reporting; scale, losses and AI role disputed/unconfirmed",
+   "known": "Second alert in three days, API authentication weakness named, controls recommended, manual bank reviews reported.",
+   "unknown": "Nationwide victim count, total losses, specific AI tools, and whether payment institutions themselves were breached.",
+   "bfsi_impact": "Direct-link payment diversion bypasses bank core systems by abusing trusted corporate channels; BFSI controls that matter are API authentication, payee whitelists, second approval, transaction limits and out-of-hours disabling, especially over holidays.",
+   "source_name": "South China Morning Post, 31 December 2026: China issues second urgent alert in 3 days over AI hackers draining corporate accounts",
+   "source_url": "https://www.scmp.com/tech/tech-trends/article/3379964/china-issues-second-urgent-alert-three-days-over-ai-hackers-draining-corporate-accounts"
+  },
+  {
    "id": "breaking-prisma-medios-de-pago-card-data-argentina-20270101",
    "severity": "high",
    "timestamp_sgt": "2027-01-01T06:12:00+08:00",
@@ -4231,6 +4245,34 @@
  ],
  "entries": [
   {
+   "id": "entry-carter-ledyard-milburn-paradox-claim-20270101",
+   "severity": "watch",
+   "timestamp_sgt": "2027-01-01T09:28:00+08:00",
+   "type": "Ransomware/extortion leak claim, non-BFSI victim with BFSI client angle, unconfirmed: Carter Ledyard & Milburn listed by Paradox",
+   "headline": "The Paradox extortion group listed US law firm Carter Ledyard & Milburn at 09:28 SGT on 1 January, claiming 11.97 GB exfiltrated with a publication deadline of 08:22 SGT on 4 January; the firm has not confirmed an incident",
+   "summary": "Ransomware.live first detected the listing at 01:28 UTC on 1 January and flags Paradox as an emerging group, so the claim should be treated with caution until independently verified. The claimed volume and deadline are the group's figures. Carter Ledyard & Milburn is a law firm, not a BFSI institution; no BFSI client is named in the listing as reported. Its practice includes financial-services work, so client or litigation material, if genuine, could include BFSI client information.",
+   "status": "reported/unconfirmed: leak-site claim only; no victim confirmation found",
+   "known": "Group, victim, first-detected time, claimed volume and deadline.",
+   "unknown": "Whether any intrusion or data theft occurred, data types, and any BFSI client exposure.",
+   "bfsi_impact": "Law-firm data theft is a BFSI supply-chain watch item where client files, deal documents or litigation material could enable fraud, extortion or market-sensitive disclosure.",
+   "source_name": "Ransomware.live victim page, discovered 1 January 2027 01:28 UTC: Carter Ledyard & Milburn claimed by Paradox",
+   "source_url": "https://www.ransomware.live/id/Q2FydGVyIExlZHlhcmQgJiBNaWxidXJuQFBhcmFkb3g"
+  },
+  {
+   "id": "entry-france-public-services-suspensions-update-20270101",
+   "severity": "watch",
+   "timestamp_sgt": "2027-01-01T08:30:00+08:00",
+   "type": "Public-services cyber wave update: France suspends Interior Ministry sites, Antai and tax portal (translated from French)",
+   "headline": "France suspended all public-facing Interior Ministry sites for three days, re-suspended the Antai fine-payment service and preventively closed impots.gouv until 4 January, in AFP reporting at 08:30 SGT on 1 January (translated from French)",
+   "summary": "AFP reports the Interior Ministry announced on Thursday evening a three-day suspension of all its public-facing sites, reopening progressively once security conditions are met. Antai, just reopened on Wednesday after three days closed following a cyberattack, was suspended again. The tax portal impots.gouv was preventively suspended until 4 January after the DGFiP cadastral consultation service was hacked on the night of 23-24 December; a claim of more than 35 million owner identifiers is unconfirmed. The Parcoursup information site was attacked on Thursday morning with, per the ministry, no candidate personal data involved. Prime Minister Sebastien Lecornu will chair an interministerial crisis cell on Monday. This updates the France Titres compromise already tracked on this wire; the claimant figure of 120.4 million driving-licence records and 70,000 identity-document scans remains unconfirmed, and records are not people.",
+   "status": "confirmed service suspensions as reported by AFP (translated from French); attacker volume claims reported/unconfirmed",
+   "known": "Three-day Interior Ministry suspension, Antai re-suspension, impots.gouv closed to 4 January, Monday crisis meeting.",
+   "unknown": "True data volumes, whether one actor is behind all intrusions, and reopening dates beyond those stated.",
+   "bfsi_impact": "Non-BFSI victims with a direct BFSI angle: identity-document and property-owner data at scale enable account-opening, credit and payment fraud, and suspended tax/payment portals create phishing cover.",
+   "source_name": "AFP via Wargny, 1 January 2027: Sites suspendus, donnees volees : les services publics sous une vague de cyberattaques (translated from French)",
+   "source_url": "https://www.wargny.com/fr/actualites/categorie/police-et-justice/sites-suspendus-donnees-volees-les-services-publics-sous-une-vague-de-cyberattaques-afp-9aa8ff5abc163fd3af6e072bb2b3d9caa1811a20"
+  },
+  {
    "id": "entry-lockton-whitearmor-claim-20270101",
    "severity": "watch",
    "timestamp_sgt": "2027-01-01T06:15:00+08:00",
@@ -4257,6 +4299,34 @@
    "bfsi_impact": "Corporate-banking credential attacks with precautionary resets are a payment-fraud and impersonation watch item, especially where new credentials are delivered over email/SMS channels that phishers imitate.",
    "source_name": "Plataforma Media, 31 December 2026: BPI deteta tentativa de ciberataque ao serviço de empresas e bloqueia credenciais por precaução (translated from Portuguese)",
    "source_url": "https://www.plataformamedia.com/2027/01/01/bpi-deteta-tentativa-de-ciberataque-ao-servico-de-empresas-e-bloqueia-credenciais-por-precaucao/"
+  },
+  {
+   "id": "entry-japan-malaysia-banks-new-year-suspensions-20270101",
+   "severity": "watch",
+   "timestamp_sgt": "2027-01-01T01:00:00+08:00",
+   "type": "Preventive New Year online-banking suspensions: Japanese and Malaysian banks (late catch; translated from Chinese)",
+   "headline": "Mizuho Bank suspended Mizuho Direct, its app and telephone-banking automated voice for 54 hours from 01:00 SGT on 1 January as a precaution, with other Japanese banks and several Malaysian banks also suspending or restricting digital services over the New Year holiday (translated from Chinese; late catch)",
+   "summary": "Chinese reporting dated 1 January says Mizuho suspended internet banking, app and telephone automated voice from 02:00 JST on 1 January to 08:00 JST on 3 January and advised customers needing urgent transfers to use ATMs. Sendai Bank and Kirayaka Bank preventively suspended online banking, Taiko Bank suspended its mobile app from 31 December to 4 January, DOCOMO SMTB Net Bank suspended own-bank and interbank transfers from 1 to 4 January, and SBJ Bank restricted interbank transfers via online and mobile banking. In Malaysia, five banks including Maybank, MBSB Bank and Affin Bank suspended web banking or shortened digital-service hours, CIMB, RHB and AmBank shortened hours, and PayNet and industry associations imposed a temporary RM10,000 per-transaction cap on DuitNow instant transfers, DuitNow QR and shared-ATM instant transfers. No breach of these banks is reported in this source; the Malaysian bank count differs between reports, so no single count is treated as confirmed here.",
+   "status": "confirmed preventive measures as reported (translated from Chinese); no confirmed breach of these banks in this source",
+   "known": "Mizuho 54-hour suspension window, other named Japanese restrictions, Malaysian caps and shortened hours.",
+   "unknown": "Full list of Malaysian banks affected and whether any suspension follows a specific threat or incident.",
+   "bfsi_impact": "Sector-wide precautionary shutdowns in Japan and Malaysia signal elevated holiday-period risk perception in APAC BFSI and create payment friction and impersonation cover while channels are restricted.",
+   "source_name": "People News (Taiwan), 1 January 2027: Japanese and Malaysian banks suspend online banking and restrict transfers over New Year (translated from Chinese)",
+   "source_url": "https://www.peoplenews.tw/articles/economic-news/75912"
+  },
+  {
+   "id": "entry-prudential-singapore-mhc-third-insurer-20270101",
+   "severity": "watch",
+   "timestamp_sgt": "2027-01-01T00:40:00+08:00",
+   "type": "Named Singapore insurer, vendor breach widened: Prudential is third insurer in MHC Medical Network incident (late catch)",
+   "headline": "Prudential Singapore confirmed its corporate members' data was breached in the MHC Medical Network incident, making it a third affected insurer alongside Income Insurance and MSIG Singapore already tracked on this wire, in reporting at 00:40 SGT on 1 January (late catch)",
+   "summary": "The three insurers issued notices on 31 December, a week after MHC detected unauthorised access to some administrative applications on 24 December and contained it the same day. Prudential said its own systems remained secure and investigations are ongoing; it did not specify data types or numbers in this reporting. MHC notified the Personal Data Protection Commission, engaged an independent cybersecurity firm, and said dark-web and public-site scans had so far found no evidence data was shared online. Income customer data potentially exposed, already tracked, includes NRIC and bank account numbers and medical diagnoses; those fields are Income's disclosure and are not attributed to Prudential here.",
+   "status": "confirmed by Prudential as reported; data types and scale for Prudential undisclosed",
+   "known": "Third insurer named, corporate members affected, own systems said secure, MHC containment and PDPC notification.",
+   "unknown": "Number of Prudential members affected, data fields, attacker and whether data was copied.",
+   "bfsi_impact": "A widening Singapore insurer supply-chain breach increases impersonation and payment-fraud risk for corporate health-benefit members across multiple insurers from one administrator.",
+   "source_name": "Goody Feed, 1 January 2027: Income Insurance, MSIG & Prudential Issue Data Breach Alerts After Cyberattack on Healthcare Service Provider",
+   "source_url": "https://goodyfeed.com/income-insurance-msig-prudential-issue-data-breach-alerts-after-cyberattack-on-healthcare-service-provider/"
   },
   {
    "id": "entry-argen-co-member-files-exposed-20261231",
@@ -16383,8 +16453,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2027-01-01T08:00:00+08:00",
- "next_check_sgt": "2027-01-01T12:00:00+08:00",
- "updated_sgt": "2027-01-01T08:00:00+08:00",
+ "last_checked_sgt": "2027-01-01T12:00:00+08:00",
+ "next_check_sgt": "2027-01-01T16:00:00+08:00",
+ "updated_sgt": "2027-01-01T12:00:00+08:00",
  "version": 1
 }
