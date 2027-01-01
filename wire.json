@@ -4245,6 +4245,20 @@
  ],
  "entries": [
   {
+   "id": "entry-netherlands-banks-asn-nibc-restrictions-widen-20270101",
+   "severity": "watch",
+   "timestamp_sgt": "2027-01-01T14:00:00+08:00",
+   "type": "Dutch banking cyber wave update: ASN Bank widens restrictions to existing customers, NIBC website offline (translated from Dutch)",
+   "headline": "ASN Bank widened its cyber restrictions to existing customers on New Year's Eve and NIBC took its regular website offline, in Dutch reporting published at 14:00 SGT on 1 January; BNG Bank's portal remains unavailable until at least 4 January (translated from Dutch)",
+   "summary": "Dutch reporting (published 07:00 CET, 14:00 SGT, on 1 January) says ASN Bank, which paused new current and savings accounts and insurance on 31 December as already tracked on this wire, announced at 22:21 CET on New Year's Eve (05:21 SGT on 1 January) that existing customers temporarily cannot change their daily limit, register the banking app on a new phone, or adjust some debit-card settings in the app; payments, transfers, savings and payment requests still work. Savings bank NIBC, after closing its savings platform for a second time on Wednesday, took its regular website offline on Thursday evening, leaving only a statement that it is working with specialists on solutions; it has about 329,000 savings customers. Ayvens Bank customers can log in and transfer via the website again, but its savings app remains out of use and payments submitted 1-3 January will probably be processed after the weekend. BNG Bank's Mijn BNG portal, unavailable since 28 December, remains down until at least Monday 4 January, with a police report filed and notifications to the Dutch data-protection authority and DNB; whether data was taken is still under investigation. Rabobank confirmed attempted intrusions were repelled with no damage, and Triodos Bank and bunq reported heightened threat with services available. DNB sees a strong increase in incidents with no common cause established and no indication of broader payment disruption; the Dutch NCSC says attacks are mainly exploratory, some logins or account creations succeeded before further access was blocked, and deeper intrusion cannot yet be excluded.",
+   "status": "confirmed service restrictions as reported (translated from Dutch); data theft at BNG unconfirmed and under investigation",
+   "known": "ASN existing-customer restrictions, NIBC website offline, Ayvens partial restoration, BNG portal down to at least 4 January, NCSC exploratory-attack assessment.",
+   "unknown": "Whether any bank was breached beyond exploratory access, whether BNG data was taken, and restoration dates for ASN and NIBC.",
+   "bfsi_impact": "A multi-bank Dutch wave with widening customer restrictions over the New Year holiday shows onboarding and account-takeover pressure across retail and municipal banking, with payment delays and impersonation cover while channels are limited.",
+   "source_name": "Actueel365, 1 January 2027: Cyberdreiging bij banken houdt aan, ASN breidt maatregelen uit en NIBC haalt website offline (translated from Dutch)",
+   "source_url": "https://actueel365.nl/cyberaanvallen-nederlandse-banken-update-1-januari-2027"
+  },
+  {
    "id": "entry-carter-ledyard-milburn-paradox-claim-20270101",
    "severity": "watch",
    "timestamp_sgt": "2027-01-01T09:28:00+08:00",
@@ -4327,6 +4341,48 @@
    "bfsi_impact": "A widening Singapore insurer supply-chain breach increases impersonation and payment-fraud risk for corporate health-benefit members across multiple insurers from one administrator.",
    "source_name": "Goody Feed, 1 January 2027: Income Insurance, MSIG & Prudential Issue Data Breach Alerts After Cyberattack on Healthcare Service Provider",
    "source_url": "https://goodyfeed.com/income-insurance-msig-prudential-issue-data-breach-alerts-after-cyberattack-on-healthcare-service-provider/"
+  },
+  {
+   "id": "entry-goosehead-insurance-quote-data-sale-claim-20270101",
+   "severity": "watch",
+   "timestamp_sgt": "2027-01-01T00:31:00+08:00",
+   "type": "Insurance data-sale claim, unconfirmed: Goosehead Insurance quote records allegedly offered for US$1,500 (late catch)",
+   "headline": "An actor using the handle mayblife claimed on 31 December, in a listing surfaced at 00:31 SGT on 1 January, to be selling Goosehead Insurance quote data including 362,749 full quote sessions; the claim is unverified and Goosehead has not confirmed an incident (late catch)",
+   "summary": "Dark Web Informer reports the listing, dated 31 December, asks US$1,500 for data claimed to have been taken in December 2026: 362,749 full quote sessions and 363,442 Fastlane sessions covering 266,524 people, plus 1,059 signed application PDFs of which the actor says 1,026 contain payment card or bank transfer details. Claimed contents include names, birth dates, contact details, Social Security numbers, driver's licence numbers and vehicle and property information; the session figures overlap and must not be added together as a victim count. The breach, counts and sample have not been independently verified, the seller account was created in December 2026 with no reputation, and no Goosehead statement was found as of 31 December. A separate disclosed 2025 Goosehead incident is not linked to this claim in the reporting.",
+   "status": "reported/unconfirmed: data-sale claim only; no victim confirmation found",
+   "known": "Actor handle, listing date, asking price and claimed session counts and data fields.",
+   "unknown": "Whether any intrusion or data theft occurred, authenticity of the sample, and any affected-person count.",
+   "bfsi_impact": "If authentic, insurance quote data with identity numbers and payment details in application PDFs would enable identity theft, fraudulent credit and policy applications, and agent impersonation.",
+   "source_name": "Dark Web Informer, 31 December 2026: Goosehead Insurance Data Breach Allegedly Exposes 362,749 Quote Records",
+   "source_url": "https://darkwebinformer.com/goosehead-insurance-data-breach-allegedly-exposes-362749-quote-records/"
+  },
+  {
+   "id": "entry-gnp-seguros-confirms-incident-20270101",
+   "severity": "watch",
+   "timestamp_sgt": "2027-01-01T00:00:00+08:00",
+   "type": "Named Mexican insurer confirms incident: GNP Seguros suspends some digital services (late catch)",
+   "headline": "GNP Seguros confirmed an information security incident in a statement on 31 December, reported on 1 January, and temporarily suspended some digital services; it says banking information, account numbers, passwords and security keys were not compromised (late catch)",
+   "summary": "GNP Seguros said it had started an investigation, implemented containment measures, informed the competent authorities and is contacting policyholders whose information could be involved, offering a dedicated support channel. Digital services are returning gradually after the precautionary suspension, with portals and apps showing a maintenance notice and no confirmed full-restoration date. The company has not disclosed the number of affected customers or the exact information involved, and has not confirmed that data was copied. This is the first named-insurer confirmation in the Mexican insurer wave already tracked on this wire, where the industry association AMIS neither confirmed nor ruled out exposure and an emerging group claimed GNP and other insurers from 26 December; those claim figures remain unconfirmed and are not adopted here.",
+   "status": "confirmed incident by GNP statement as reported; scale, data types and copying undisclosed",
+   "known": "Incident confirmed, some digital services suspended, authorities informed, customers being contacted, bank data and passwords said not compromised.",
+   "unknown": "Affected count, data categories, entry path, actor and whether data was copied.",
+   "bfsi_impact": "A major Mexican insurer confirming an incident in a multi-insurer wave raises policyholder impersonation and payment-redirection risk while digital channels are disrupted.",
+   "source_name": "Gizmo Times, 1 January 2027: Mexico's GNP Seguros suspends some digital services after security incident, contacts customers",
+   "source_url": "https://www.gizmotimes.com/news/gnp-seguros-mexico-cyber-incident-digital-services/61733"
+  },
+  {
+   "id": "entry-brasil-bitcoin-no-customer-losses-update-20270101",
+   "severity": "watch",
+   "timestamp_sgt": "2027-01-01T00:00:00+08:00",
+   "type": "Crypto exchange update: Brasil Bitcoin says customers will not face losses, platform still offline (late catch)",
+   "headline": "Brasil Bitcoin said in a security update reported on 1 January that customers would not suffer losses from the wallet attack already tracked on this wire, while its platform remained unavailable with no reopening date (late catch)",
+   "summary": "The exchange said its technical investigation was in its final phase, the exploited vulnerability had been identified and fixing had begun, and a technical report would follow. It described the attack methods as complex and highly sophisticated and said it is cooperating with Brazil's central bank, federal prosecutors, civil police and federal police, with digital-forensics specialists engaged to identify the attackers and recover funds. The update did not specify the amount involved or the funding source for making customers whole; third-party outflow estimates of about US$6.6 million already tracked on this wire remain unconfirmed by the exchange.",
+   "status": "confirmed exchange statement as reported; loss amount and recovery undisclosed",
+   "known": "No-customer-loss pledge, vulnerability identified, platform still offline, authorities and forensics engaged.",
+   "unknown": "Confirmed loss figure, attack method, reopening date and how customers will be made whole.",
+   "bfsi_impact": "A prolonged exchange outage with a no-loss pledge but no disclosed figure leaves customer-access and confidence risk, and sets a test for Brazilian crypto-incident disclosure.",
+   "source_name": "TokenTrace, 1 January 2027: Brasil Bitcoin says customers will not face losses as exchange remains offline",
+   "source_url": "https://tokentrace.net/2027/01/01/brasil-bitcoin-says-customers-will-not-face-losses-as-exchange-remains-offline/"
   },
   {
    "id": "entry-argen-co-member-files-exposed-20261231",
@@ -4789,6 +4845,20 @@
    "bfsi_impact": "A national CERT sector warning supports treating the Dutch and Belgian bank suspensions as a probing wave and raising onboarding and account-creation monitoring.",
    "source_name": "NLCyber, 30 December 2026: NCSC warning on suspicious activity against financial sector",
    "source_url": "https://www.nlcyber.com/all/news/0992d1e7-ca82-432b-a963-5ad72aa6faae"
+  },
+  {
+   "id": "entry-accountantsworld-payment-processing-paused-20261230",
+   "severity": "watch",
+   "timestamp_sgt": "2026-12-30T23:07:00+08:00",
+   "type": "Accounting and payroll provider breach: AccountantsWorld pauses payment processing after unauthorised access (late catch)",
+   "headline": "AccountantsWorld told customers on 28 December, in reporting at 23:07 SGT on 30 December, that an unauthorised user accessed certain systems and personal information may have been taken; certain payment processing is paused (late catch)",
+   "summary": "CPA Practice Advisor saw a 28 December customer email in which AccountantsWorld confirmed unauthorised access to certain systems, evidence that personal information may have been taken, restricted access to parts of the service and temporarily paused certain payment-processing activities while verifying system and record integrity. Some customers, employers and employees may be unable to sign in or complete normal processing. The company said it had not identified a loss of customer funds, with payment validation ongoing, and would not resume affected processing until checks are complete. Products affected, data categories, affected count and restoration date are undisclosed; payroll context raises bank-detail sensitivity, but the company has not said bank details were taken.",
+   "status": "confirmed unauthorised access by company email as reported; data taken and scale unconfirmed",
+   "known": "Unauthorised access, possible personal-information theft, payment processing paused, no customer-fund loss identified so far.",
+   "unknown": "Data categories, affected customers and individuals, entry path and restoration date.",
+   "bfsi_impact": "A payroll and accounting provider pausing payments after a breach creates payroll-delay, payment-redirection and impersonation risk for employer clients and their banks.",
+   "source_name": "CPA Practice Advisor, 30 December 2026: AccountantsWorld Warns Customers of Security Breach",
+   "source_url": "https://www.cpapracticeadvisor.com/2026/12/30/accountantsworld-warns-customers-of-security-breach/196915/"
   },
   {
    "id": "entry-hanseatic-bank-statement-phishing-warning-20261231",
@@ -16453,8 +16523,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2027-01-01T12:00:00+08:00",
- "next_check_sgt": "2027-01-01T16:00:00+08:00",
- "updated_sgt": "2027-01-01T12:00:00+08:00",
+ "last_checked_sgt": "2027-01-01T16:00:00+08:00",
+ "next_check_sgt": "2027-01-01T20:00:00+08:00",
+ "updated_sgt": "2027-01-01T16:00:00+08:00",
  "version": 1
 }
