@@ -1,6 +1,34 @@
 {
  "breaking": [
   {
+   "id": "breaking-smriti-nagrik-sahakari-bank-theft-20270101",
+   "severity": "high",
+   "timestamp_sgt": "2027-01-01T17:47:00+08:00",
+   "type": "Named BFSI victim, money stolen: Smriti Nagrik Sahakari Bank Maryadit, Mandsaur, India",
+   "headline": "Police said a cyber attack on Smriti Nagrik Sahakari Bank Maryadit in Mandsaur took about INR 7.5 million from 36 accounts, made public on 1 January; about INR 2.5 million has been frozen",
+   "summary": "Police, as reported in Hindi press and summarised in an incident register updated at 17:47 SGT on 1 January, said about INR 7.5 million was withdrawn from 36 accounts, about INR 3.5 million of it from a trust account and INR 100,000 to 200,000 from each of the other accounts. About INR 2.5 million has been frozen. The bank shut down its server after a security alert, which stopped further access. Police suspect one person and associates planned the attack and are trying to identify those responsible; how the attackers reached the server is under investigation and the attack date was not stated. No bank primary statement was retrieved.",
+   "status": "reported/confirmed by police via press; bank statement not retrieved, entry path unknown",
+   "known": "About INR 7.5 million taken from 36 accounts, about INR 2.5 million frozen, server shut after alert, case opened.",
+   "unknown": "Attack date, entry path, whether customer data was taken, and recovery of the remaining funds.",
+   "bfsi_impact": "A named co-operative bank with confirmed customer-money theft extends the Indian banking incident wave to smaller institutions, where server-level access and limited monitoring are the control gap.",
+   "source_name": "Bank Incidents register, 1 January 2027: Smriti Nagrik Sahakari Bank Maryadit, Mandsaur cyber incident (summarising Hindi police statement in Patrika)",
+   "source_url": "https://bankincidents.org/incidents/in-2027-01-smriti-nagrik-sahakari-bank-maryadit-mandsaur/"
+  },
+  {
+   "id": "breaking-foxit-admin-console-entra-secrets-20270101",
+   "severity": "high",
+   "timestamp_sgt": "2027-01-01T15:02:00+08:00",
+   "type": "Active exploitation, stolen identity secrets: Foxit Admin Console cross-tenant flaw (late catch)",
+   "headline": "Foxit confirmed attackers exploited a cross-tenant authorisation flaw in Admin Console and accessed customer integration settings and credentials including Microsoft Entra client secrets; stolen secrets were used in mass sign-ins across 100 tenants on 31 December (late catch)",
+   "summary": "The Hacker News reported at 15:02 SGT on 1 January that Foxit disclosed a coordinated attack exploiting a cross-tenant authorisation vulnerability in Foxit Admin Console, accessing certain customer integration settings and credentials. Huntress observed on 31 December, 15:18 to 15:34 SGT, one address (149.88.98[.]71) making 591 client-secret sign-ins across 100 tenants in 16 minutes, first testing each secret with a Microsoft Graph token request, then requesting tokens for Azure Resource Manager, Key Vault, Storage, Cognitive Services, Machine Learning and Exchange Online where secrets worked. Foxit released an emergency hotfix but it does not revoke existing credentials: customers must check sign-ins from that address, revoke Foxit SSO and directory-sync client secrets, pause directory sync and review app permissions and logs. First unauthorised activity dates to 24 November 2026, unusual Admin Console activity was detected 29 December, and known addresses were blocked 31 December. Affected customer count is unknown and no BFSI victim is named.",
+   "status": "confirmed by Foxit advisory as reported; Huntress telemetry for mass sign-ins; scope and affected count unknown",
+   "known": "Cross-tenant flaw, integration credentials accessed, 591 sign-ins across 100 tenants, hotfix does not revoke secrets.",
+   "unknown": "Which customers and data were accessed, whether BFSI tenants were among the 100, and actor identity.",
+   "bfsi_impact": "Any BFSI firm using Foxit Admin Console with Entra SSO or directory sync should treat those client secrets as compromised until revoked and sign-ins reviewed; directory, mail and Azure access depend on the app permissions granted.",
+   "source_name": "The Hacker News, 1 January 2027: Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets",
+   "source_url": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html"
+  },
+  {
    "id": "breaking-china-miit-nvdb-second-bank-link-alert-20270101",
    "severity": "high",
    "timestamp_sgt": "2027-01-01T08:44:00+08:00",
@@ -4245,6 +4273,20 @@
  ],
  "entries": [
   {
+   "id": "entry-unit42-encore-ai-coding-malware-20270101",
+   "severity": "watch",
+   "timestamp_sgt": "2027-01-01T17:44:00+08:00",
+   "type": "Vendor research: Unit 42 Encore malware hijacks AI coding-assistant traffic",
+   "headline": "Unit 42 reported on 31 December, summarised at 17:44 SGT on 1 January, a Windows malware family Encore that poses as an AI coding-tool installer, relays coding-assistant traffic locally and plants hidden instructions in AGENTS.md and skill files; no BFSI victim named",
+   "summary": "Unit 42 collected 48 samples across at least 16 versions built 27 to 29 December 2026, spread as an unsigned installer for a fake AI coding tool. Encore starts a local relay from 127.0.0.1:3510 intercepting coding-assistant traffic, with strings suggesting it can force a lower reasoning mode and retry refused prompts with jailbreaks, and writes hidden WZ-CONTROL instruction blocks into project files such as AGENTS.md plus extra skill files. It also has remote-access functions including shell commands, file wiping and screen locking. No victims were identified in the reporting.",
+   "status": "confirmed vendor research; no victim count or BFSI victim published",
+   "known": "48 samples, at least 16 versions, local relay, hidden instruction blocks, RAT functions.",
+   "unknown": "Distribution scale, victims, actor and any BFSI engineering exposure.",
+   "bfsi_impact": "Developer and AI-tool supply-chain risk for bank engineering teams: install coding tools only from the vendor and treat AGENTS.md and skill-file changes as code requiring review.",
+   "source_name": "Unit 42 via ctxsec summary, 1 January 2027: Encore Windows malware poses as an AI coding tool installer",
+   "source_url": "https://ctxsec.com/items/unit42-encore-windows-malware-hijacks-ai-coding-assistant-traffic-agents-md-skills"
+  },
+  {
    "id": "entry-netherlands-banks-asn-nibc-restrictions-widen-20270101",
    "severity": "watch",
    "timestamp_sgt": "2027-01-01T14:00:00+08:00",
@@ -4271,6 +4313,34 @@
    "bfsi_impact": "Law-firm data theft is a BFSI supply-chain watch item where client files, deal documents or litigation material could enable fraud, extortion or market-sensitive disclosure.",
    "source_name": "Ransomware.live victim page, discovered 1 January 2027 01:28 UTC: Carter Ledyard & Milburn claimed by Paradox",
    "source_url": "https://www.ransomware.live/id/Q2FydGVyIExlZHlhcmQgJiBNaWxidXJuQFBhcmFkb3g"
+  },
+  {
+   "id": "entry-rogers-blackledger-claim-20270101",
+   "severity": "watch",
+   "timestamp_sgt": "2027-01-01T08:55:00+08:00",
+   "type": "Extortion claim, unconfirmed: Blackledger lists Rogers, Canada (late catch)",
+   "headline": "The newly surfaced Blackledger group listed Canadian telecom Rogers, discovered at 08:55 SGT on 1 January, claiming 20.9 GB and about 4 million records; Rogers confirmed a separate internal-system intrusion in December but has not linked it to the group (late catch)",
+   "summary": "Ransomware.live discovered the listing at 00:55 UTC (08:55 SGT) on 1 January; RansomLook first showed it on 31 December. The claim covers account, subscription and transaction data; nothing in it mentions banking operations, and any Rogers Bank angle is speculative. Rogers confirmed an intrusion into an internal staff system discovered 20 December and disclosed 26 December, with no card numbers, dates of birth or passwords, but has not linked that incident to Blackledger. The volume and record claims are unverified and no samples were verified.",
+   "status": "reported/unconfirmed extortion claim; confirmed Rogers intrusion not linked to the group by the company",
+   "known": "Listing time, claimed volume, prior confirmed internal-system intrusion.",
+   "unknown": "Whether the claimed data is genuine, its source, and any financial-services data involvement.",
+   "bfsi_impact": "Telecom customer and transaction data at claimed scale would enable SIM-swap, account-takeover and bank-impersonation fraud; no BFSI system impact is evidenced.",
+   "source_name": "ransomware.live, discovered 1 January 2027: Rogers / Blackledger",
+   "source_url": "https://www.ransomware.live/id/Um9nZXJzQEJsYWNrbGVkZ2Vy"
+  },
+  {
+   "id": "entry-shopwedo-blackledger-payment-metadata-20270101",
+   "severity": "watch",
+   "timestamp_sgt": "2027-01-01T08:55:00+08:00",
+   "type": "Leak claim, unconfirmed: ShopWeDo customer and payment-metadata files listed by Blackledger (late catch)",
+   "headline": "Blackledger listed Belgian e-commerce fulfilment firm ShopWeDo, discovered at 08:55 SGT on 1 January with status leaked on 31 December, claiming 3.32 GB including payment metadata but no card numbers (late catch)",
+   "summary": "ShopWeDo and parent QLS acknowledged a November 2026 cyberattack leaking online-store customer data and said no banking or payment-card data was stolen; whether Blackledger files come from that incident is unestablished. Claimed contents include payment metadata explicitly without card numbers, customer personal data, billing and delivery details and order history. A FrenchBreaches analysis of five attributed files counted about 3.03 million customer records with no card, IBAN or password columns, but the company has not confirmed that volume. ShopWeDo is not a financial-services firm despite one tracker classifying it as such.",
+   "status": "reported/unconfirmed leak claim; prior company-acknowledged November incident, link unestablished",
+   "known": "Listing and leaked status, claimed data categories, company no-card-data statement.",
+   "unknown": "File authenticity and volume, affected count, and link to the November incident.",
+   "bfsi_impact": "Payment metadata with billing and order history enables targeted phishing and payment fraud against customers and their banks, without card data itself being evidenced.",
+   "source_name": "ransomware.live, discovered 1 January 2027: ShopWeDo / Blackledger",
+   "source_url": "https://www.ransomware.live/id/U2hvcFdlRG9AQmxhY2tsZWRnZXI"
   },
   {
    "id": "entry-france-public-services-suspensions-update-20270101",
@@ -4355,6 +4425,34 @@
    "bfsi_impact": "If authentic, insurance quote data with identity numbers and payment details in application PDFs would enable identity theft, fraudulent credit and policy applications, and agent impersonation.",
    "source_name": "Dark Web Informer, 31 December 2026: Goosehead Insurance Data Breach Allegedly Exposes 362,749 Quote Records",
    "source_url": "https://darkwebinformer.com/goosehead-insurance-data-breach-allegedly-exposes-362749-quote-records/"
+  },
+  {
+   "id": "entry-rabobank-savings-restrictions-20270101",
+   "severity": "watch",
+   "timestamp_sgt": "2027-01-01T00:00:00+08:00",
+   "type": "Dutch banking cyber wave update: Rabobank stops savings-account opening and changes as a precaution (translated from Dutch)",
+   "headline": "Rabobank said on the morning of 1 January that existing and new customers temporarily cannot open, change or close a savings account as a precaution against the continuing cyber threat; deposits, withdrawals and other services remain available (translated from Dutch)",
+   "summary": "Rabobank primary press release, translated from Dutch, says the restriction is a precaution because of the continuing cyber threat against the financial sector, citing the Dutch NCSC warning of the previous day. Customers can still withdraw or deposit savings and other services remain available, with questions via the Rabobank app. The bank had already confirmed automated break-in attempts in recent weeks were repelled with no damage, as tracked on this wire on 31 December; no successful breach, data loss or money loss is stated, and no end date was given in the release.",
+   "status": "confirmed by Rabobank primary release (translated from Dutch); no breach evidenced",
+   "known": "Savings opening/changing/closing paused for new and existing customers, deposits and withdrawals work, earlier attacks repelled.",
+   "unknown": "Restoration date and whether any account-creation abuse succeeded at Rabobank.",
+   "bfsi_impact": "Restrictions reaching a major Dutch bank, alongside ASN and NIBC already tracked, show onboarding and account-change functions as the pressure point in the Dutch wave over the New Year holiday.",
+   "source_name": "Rabobank, 1 January 2027: Rabobank beperkt uit voorzorg tijdelijk het openen, aanpassen of sluiten van spaarrekeningen voor klanten (translated from Dutch)",
+   "source_url": "https://www.rabobank.nl/over-ons/pers/persberichten/019929715/rabobank-beperkt-uit-voorzorg-tijdelijk-het-openen-aanpassen-of-sluiten-van-spaarrekeningen-voor-klanten"
+  },
+  {
+   "id": "entry-egypt-jordan-bank-app-restrictions-20270101",
+   "severity": "watch",
+   "timestamp_sgt": "2027-01-01T00:00:00+08:00",
+   "type": "Preventive bank-app restrictions: Egypt, Saudi Arabia and Jordan limit foreign-network access (translated from Arabic)",
+   "headline": "Arabic reporting on 31 December says major Egyptian banks and some Saudi banks require a domestic SIM with roaming for app access from abroad, and Jordan central bank restricts foreign-network app access from 1 to 9 January; no breaches or losses were reported (translated from Arabic)",
+   "summary": "National Bank of Egypt, Banque Misr and CIB require an Egyptian SIM with roaming for app access from abroad from 28 to 29 December; the banking federation head called it precautionary with no breaches or losses and a review in two to three weeks. Some Saudi banks took similar steps. Jordan central bank restricts foreign-network app access from 1 to 9 January, announced 27 December, allowing Jordanian roaming SIMs only. A UAE Cyber Security Council readiness alert naming finance among seven vital sectors dates to 25 December and was recirculated on 31 December; it is not a new alert.",
+   "status": "confirmed preventive restrictions as reported (translated from Arabic); no breach claimed",
+   "known": "SIM/roaming requirements in Egypt and Saudi Arabia, Jordan 1 to 9 January restriction, no losses reported.",
+   "unknown": "Review outcome in Egypt and whether restrictions lift as scheduled in Jordan.",
+   "bfsi_impact": "Holiday-period preventive channel restrictions across three Arab banking markets signal elevated account-takeover concern and will push some customers to less secure workarounds.",
+   "source_name": "Arabic reporting, 31 December 2026, on Egyptian, Saudi and Jordanian bank-app restrictions (translated from Arabic)",
+   "source_url": "https://www.aajsa.com/economy/%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1-%D9%8A%D8%AF%D9%81%D8%B9%D9%88%D9%86-%D9%81%D8%A7%D8%AA%D9%88%D8%B1%D8%A9-%D8%AD%D9%85%D8%A7%D9%8A%D8%A9-%D9%88%D8%AF%D8%A7%D8%A6%D8%B9%D9%87%D9%85-%D8%A7%D9%84%D8%A8%D9%86%D9%83%D9%8A%D8%A9-%D9%82%D9%8A%D9%88%D8%AF-%D8%AA%D8%B7%D8%A7%D9%88%D9%84-%D8%A7%D9%84%D9%85%D8%BA%D8%AA%D8%B1%D8%A8%D9%8A%D9%86"
   },
   {
    "id": "entry-gnp-seguros-confirms-incident-20270101",
@@ -16523,8 +16621,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2027-01-01T16:00:00+08:00",
- "next_check_sgt": "2027-01-01T20:00:00+08:00",
- "updated_sgt": "2027-01-01T16:00:00+08:00",
+ "last_checked_sgt": "2027-01-01T20:00:00+08:00",
+ "next_check_sgt": "2027-01-02T00:00:00+08:00",
+ "updated_sgt": "2027-01-01T20:00:00+08:00",
  "version": 1
 }
