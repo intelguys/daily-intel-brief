@@ -1,6 +1,20 @@
 {
  "breaking": [
   {
+   "id": "breaking-prisma-medios-de-pago-card-data-argentina-20270101",
+   "severity": "high",
+   "timestamp_sgt": "2027-01-01T06:12:00+08:00",
+   "type": "Major payment-processor breach, named banks affected: Prisma Medios de Pago, Argentina (translated from Spanish)",
+   "headline": "Argentina card processor Prisma Medios de Pago confirmed unauthorised access to its systems and that information on some cards was compromised, in reporting at 06:12 SGT on 1 January; financial-sector sources estimate close to one million Visa, Mastercard and American Express cards may be affected (translated from Spanish)",
+   "summary": "Spanish reporting (first reports 03:21 and 04:06 SGT, further detail 06:08-06:12 SGT) says Prisma detected the intrusion during the week, notified Argentina's central bank (BCRA) on Wednesday 30 December, and then contacted issuing institutions individually to identify potentially compromised cards. Prisma confirmed unauthorised access and that some card information was compromised, and said it is working with issuers and cybersecurity specialists. Issuers reported affected include Banco Nación, Santander, Banco Provincia, ICBC and Grupo Petersen banks (Santa Fe, Entre Ríos, San Juan and Santa Cruz), plus fintech-issued cards; no official issuer list has been published. Banks have preventively blocked internet/e-commerce purchases on affected cards and may replace cards where exposure is confirmed; physical, contactless, automatic-debit and tokenised wallet (for example MODO) use is reported not to be affected in the same way. The close-to-one-million figure is a financial-sector source estimate in the reporting, not a Prisma-confirmed count, and a card is not a person. Reported exposed fields are card numbers and the security codes used for online purchases; the Spanish conditional in the reporting (habría comprometido) marks the scale and code exposure as reported, not confirmed.",
+   "status": "confirmed by Prisma via press reporting: unauthorised access and some card data compromised (translated from Spanish); scale, data fields and issuer list reported/unconfirmed",
+   "known": "Unauthorised access, some card data compromised, BCRA notified 30 December, issuers contacted, online purchases blocked preventively on affected cards.",
+   "unknown": "Definitive card count, full issuer list, actor, entry method, and whether data has been used for fraud.",
+   "bfsi_impact": "A central card processor breach touching multiple named banks creates immediate e-commerce fraud risk and mass card-blocking/reissue load over the New Year holiday; tokenised channels are reported unaffected, which focuses controls on card-not-present transactions and replacement-card phishing.",
+   "source_name": "Los Andes, 31 December 2026: Por el hackeo a Prisma, bloquearon miles de tarjetas Visa, Mastercard y American en Argentina (translated from Spanish)",
+   "source_url": "https://www.losandes.com.ar/economia/por-el-hackeo-prisma-bloquearon-miles-tarjetas-visa-mastercard-y-american-argentina-los-bancos-afectados-n6019905"
+  },
+  {
    "id": "breaking-cisa-kev-halopsa-cve-2026-160777-20270101",
    "severity": "high",
    "timestamp_sgt": "2027-01-01T01:20:00+08:00",
@@ -4217,6 +4231,48 @@
  ],
  "entries": [
   {
+   "id": "entry-lockton-whitearmor-claim-20270101",
+   "severity": "watch",
+   "timestamp_sgt": "2027-01-01T06:15:00+08:00",
+   "type": "Ransomware/extortion leak claim, named BFSI victim, unconfirmed: Lockton listed by Whitearmor",
+   "headline": "The Whitearmor data-theft extortion group listed insurance broker Lockton at 06:15 SGT on 1 January (first observed by RansomLook at 22:15 UTC on 31 December); no data volume, data types, demand or deadline is stated in available reporting and Lockton has not confirmed an incident",
+   "summary": "RansomLook's all-group recent-posts list first observed the Lockton post by Whitearmor at 22:15 UTC on 31 December, and SOCRadar's Whitearmor profile independently showed Lockton as a claimed US financial-services victim at crawl. Secondary reporting says the listing does not specify what data is claimed or whether a ransom is demanded. A prior, unrelated Lockton Southeast data-breach class-action settlement reported in April 2026 predates Whitearmor and should not be conflated with this claim. Whitearmor has previously named large firms whose incidents were confirmed by victims, so the claim is not dismissed, but it remains a leak-site claim only.",
+   "status": "reported/unconfirmed: leak-site claim corroborated by two trackers; no victim confirmation found",
+   "known": "Group, victim, first-observed time, absence of stated volume/demand/deadline in reporting.",
+   "unknown": "Whether any intrusion or data theft occurred, data types and volume, deadline, and any client/insurer exposure.",
+   "bfsi_impact": "Lockton is a major insurance broker and reinsurance intermediary holding client policy, claims and benefits data; if genuine, client and insurer notification plus phishing/BEC risk follow.",
+   "source_name": "RansomLook recent posts (all groups), first observed 31 December 2026 22:15 UTC",
+   "source_url": "https://www.ransomlook.io/recent?window=7"
+  },
+  {
+   "id": "entry-bpi-net-empresas-credential-block-20270101",
+   "severity": "watch",
+   "timestamp_sgt": "2027-01-01T03:23:00+08:00",
+   "type": "Corporate digital-banking access attempts, credentials blocked as precaution: BPI, Portugal (late catch; translated from Portuguese)",
+   "headline": "Portugal's BPI detected unauthorised-access attempts against its BPI Net Empresas corporate digital-banking service and blocked existing credentials as a precaution, in reporting at 03:23 SGT on 1 January (translated from Portuguese; late catch, just before this check window)",
+   "summary": "Plataforma Media, reporting the bank's statement, says BPI identified unauthorised-access attempts on BPI Net Empresas, stopped the suspicious activity, and blocked existing access credentials to prevent misuse of corporate accounts. New access details are to be issued to affected customers by email and SMS. The bank did not state the scale of the attempt or how many companies were potentially covered. No confirmed unauthorised account access is reported in the linked source.",
+   "status": "confirmed attempts and precautionary credential block as reported by the bank (translated from Portuguese); no confirmed breach reported",
+   "known": "Target service, credential block, reissue by email/SMS.",
+   "unknown": "Number of companies affected, attempt method, and whether any access succeeded.",
+   "bfsi_impact": "Corporate-banking credential attacks with precautionary resets are a payment-fraud and impersonation watch item, especially where new credentials are delivered over email/SMS channels that phishers imitate.",
+   "source_name": "Plataforma Media, 31 December 2026: BPI deteta tentativa de ciberataque ao serviço de empresas e bloqueia credenciais por precaução (translated from Portuguese)",
+   "source_url": "https://www.plataformamedia.com/2027/01/01/bpi-deteta-tentativa-de-ciberataque-ao-servico-de-empresas-e-bloqueia-credenciais-por-precaucao/"
+  },
+  {
+   "id": "entry-argen-co-member-files-exposed-20261231",
+   "severity": "watch",
+   "timestamp_sgt": "2026-12-31T23:20:00+08:00",
+   "type": "Bank-linked cooperative member files exposed by misconfiguration: Argen-Co / Argenta, Belgium (late catch)",
+   "headline": "Argen-Co, the cooperative holding a minority stake in Belgian bank Argenta, confirmed member files were searchable and downloadable online due to a storage misconfiguration, in reporting at 23:20 SGT on 31 December; files may include identity-card copies, national register numbers, signatures and IBANs (late catch)",
+   "summary": "Analysis of Argen-Co's own notice says a security researcher alerted the cooperative on 29 December, after which access was closed, a forensic investigation began and the Belgian Data Protection Authority was notified. Exposed documents may include name, address and date of birth, IBAN, dividend and tax certificates, identity-card copies with national register number and signature, and transfer/exit forms, for current and former members; the cooperative has tens of thousands of members, which is total membership, not a victim count. Argen-Co has found no signs of malicious access so far but cannot rule it out, and has not stated how long files were open or how many people are involved. Nothing in the notice says Argenta accounts, online banking or the app were hit, and no link to Argenta's December website incident is reported.",
+   "status": "confirmed exposure by Argen-Co's own notice as analysed; malicious access unconfirmed",
+   "known": "Misconfiguration cause, researcher alert 29 December, access closed, DPA notified, possible data fields.",
+   "unknown": "Exposure duration, number affected, and whether files were downloaded by malicious parties.",
+   "bfsi_impact": "Identity documents plus IBAN and signature create identity-fraud and highly targeted phishing risk for bank-linked members, even though bank accounts themselves are not reported hit.",
+   "source_name": "Van Oirbeek analysis of Argen-Co notice, 31 December 2026: Argen-Co data leak: which data, and what should you do?",
+   "source_url": "https://www.vanoirbeek.com/en/blog/argen-co-data-leak-members"
+  },
+  {
    "id": "entry-wiz-false-positive-critical-malware-alerts-20261231",
    "severity": "watch",
    "timestamp_sgt": "2026-12-31T23:09:00+08:00",
@@ -4229,6 +4285,20 @@
    "bfsi_impact": "False criticals in cloud estates create SOC noise and triage load for BFSI cloud teams; no data or systems compromise.",
    "source_name": "ServerNewsHub reporting Wiz status notice, 31 December 2026: Wiz false Diicot alerts",
    "source_url": "https://servernewshub.com/wiz-false-diicot-alerts-linux-bash-curl-december-2026/"
+  },
+  {
+   "id": "entry-dnb-dutch-banks-cyber-incidents-rise-20261231",
+   "severity": "watch",
+   "timestamp_sgt": "2026-12-31T23:00:00+08:00",
+   "type": "Regulator sector statement: DNB on sharp rise in Dutch bank cyber incidents (late catch; translated from Dutch)",
+   "headline": "De Nederlandsche Bank said on 31 December, updated 23:00 SGT, that Dutch banks face a sharp increase in cyber incidents with heightened activity elsewhere in Europe, no common cause established, and no indication of broader payment-traffic disruption (translated from Dutch; late catch)",
+   "summary": "DNB's statement, translated from Dutch, says the possibilities AI offers to mount attacks quickly and exploit vulnerabilities appear to play a role. DNB is in close contact with the ECB, the finance ministry, the AFM and financial-sector parties, with intensive information exchange. Banks remain responsible for incident handling, safe service restoration and customer communication, and temporarily taking services offline can be an appropriate precaution. This statement is sector context for the Dutch bank incidents already tracked on this wire (BNG, Rabobank, ASN Bank), not a new named victim.",
+   "status": "confirmed regulator statement (translated from Dutch); no common cause established",
+   "known": "Sharp rise in incidents, European dimension, AI role as assessed by DNB, no broader payment disruption indicated.",
+   "unknown": "Whether incidents share a cause or actor, and the full set of affected institutions.",
+   "bfsi_impact": "A central bank publicly flagging a sector-wide incident surge, with AI-accelerated exploitation, is a posture signal for European BFSI over the holiday period.",
+   "source_name": "De Nederlandsche Bank, 31 December 2026: DNB werkt nauw samen met betrokken partijen bij cyberincidenten (translated from Dutch)",
+   "source_url": "https://www.dnb.nl/algemeen-nieuws/nieuws-2026/dnb-werkt-nauw-samen-met-betrokken-partijen-bij-cyberincidenten/"
   },
   {
    "id": "entry-unit42-etherhiding-blockchain-c2-20261231",
@@ -4299,6 +4369,20 @@
    "bfsi_impact": "Company name plus IBAN is enough for credible invoice and transfer fraud against business customers, even though an IBAN alone gives no account access.",
    "source_name": "Cyberattaque.org, 31 December 2026: Banque Populaire alerts its clients after a cyberattack (original language: French, translated)",
    "source_url": "https://www.cyberattaque.org/la-banque-populaire-alerte-ses-clients-apres-une-cyberattaque/"
+  },
+  {
+   "id": "entry-france-titres-data-compromise-claim-20261231",
+   "severity": "watch",
+   "timestamp_sgt": "2026-12-31T20:07:00+08:00",
+   "type": "Identity-document platform data compromise confirmed, large claim unconfirmed: France Titres, France (late catch; translated from French)",
+   "headline": "France's Interior Ministry confirmed on 31 December a data compromise at France Titres (ex-ANTS, identity cards, passports and driving licences) and suspended all its online services, after a claimant using the name 0xRuby claimed 120.4 million records and 70,000 identity-document scans at 20:07 SGT (translated from French; late catch)",
+   "summary": "French reporting says the ministry characterised the compromise late on the morning of 31 December, reversing an earlier same-day statement that no data had been exfiltrated; personal data may have been stolen and checks are under way. ANSSI was alerted and the matter referred to the Paris prosecutor, who grouped four claimed 0xRuby attacks (National Assembly, cadastre, France Titres, Parcoursup) into one investigation. The 45 GB / 120,421,410-record / 70,000-scan figures are the claimant's and are unconfirmed; records are not people. Franceinfo and Le Monde found dozens of identity-card and passport copies in a published sample and confirmed several identities, which supports some genuine data without verifying the claimed scale.",
+   "status": "compromise confirmed by the Interior Ministry as reported (translated from French); volume and actor claim reported/unconfirmed",
+   "known": "Ministry confirmation, services suspended, ANSSI alerted, sample containing genuine-looking identity documents as reported.",
+   "unknown": "True record count, data fields at scale, entry method, and whether data is being sold or used.",
+   "bfsi_impact": "Non-BFSI victim with a direct BFSI angle: genuine identity-document scans at scale enable account-opening, credit and SIM-swap fraud against banks and lenders.",
+   "source_name": "Selectronic summarising franceinfo and Le Monde, 31 December 2026: France Titres : l'Intérieur confirme un vol de données (translated from French)",
+   "source_url": "https://www.selectronic.fr/web/france-titres-vol-donnees-confirme/"
   },
   {
    "id": "entry-bng-bank-portal-closed-until-4-jan-20261231",
@@ -16299,8 +16383,8 @@
    "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
   }
  ],
- "last_checked_sgt": "2027-01-01T04:00:00+08:00",
- "next_check_sgt": "2027-01-01T08:00:00+08:00",
- "updated_sgt": "2027-01-01T04:00:00+08:00",
+ "last_checked_sgt": "2027-01-01T08:00:00+08:00",
+ "next_check_sgt": "2027-01-01T12:00:00+08:00",
+ "updated_sgt": "2027-01-01T08:00:00+08:00",
  "version": 1
 }
