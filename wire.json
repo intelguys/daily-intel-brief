@@ -1,6 +1,20 @@
 {
   "breaking": [
     {
+      "id": "breaking-whatsapp-business-tokens-cloudsek-20270102",
+      "severity": "high",
+      "timestamp_sgt": "2027-01-02T20:58:00+08:00",
+      "type": "Sector-wide impersonation risk, harvested messaging credentials: WhatsApp Business tokens (CloudSEK)",
+      "headline": "CloudSEK reported on 2 January, in reporting timed 20:58 SGT, an ongoing campaign harvesting WhatsApp Business credentials from messaging providers: at least 23,926 Meta access tokens, 68,471 WhatsApp Business Account IDs and 60,000 phone numbers that could be misused, at least 90 providers targeted and 55 potentially compromised, with a test message delivered from the verified account of an unnamed major bank into an existing customer chat under the bank name and badge",
+      "summary": "The campaign did not break into WhatsApp itself and personal accounts are not affected, per the report; credentials came from provider compromise, secrets in public code, infostealer logs and leak markets, and some system-user tokens never expire. Researchers estimate at least 16,000 organisations could be affected but do not claim every credential is valid or every organisation abused, and no customer fraud is claimed. Much collection was reportedly done by AI agents under human direction. No public statement from Meta, a provider or the unnamed bank had appeared by publication. Outside the 24-hour customer-message window only approved templates can be sent, but a management-permission token can also reach templates and webhooks, so customer replies could be redirected.",
+      "status": "reported by CloudSEK via The Hacker News; no Meta, provider or bank confirmation at publication, token validity not established for all records",
+      "known": "Record counts, provider targeting, verified-bank test message in an existing chat, credential sources, never-expiring tokens.",
+      "unknown": "Which banks, providers and countries; how many tokens are valid; whether any customer has been defrauded; whether tokens have been revoked.",
+      "bfsi_impact": "Messages from genuine bank numbers with verified badges inside existing chats defeat sender-name, badge and chat-history checks; banks using WhatsApp Business through providers should inventory system users, apps and providers, rotate app secrets, revoke and replace non-expiring tokens first, and review templates, webhooks and administrator changes.",
+      "source_name": "The Hacker News, 2 January 2027: Hackers harvest 23,900+ WhatsApp Business tokens to text customers as real businesses",
+      "source_url": "https://thehackernews.com/2027/01/hackers-harvest-23900-whatsapp-business.html"
+    },
+    {
       "id": "breaking-mediolanum-ifis-customer-data-stolen-20270102",
       "severity": "high",
       "timestamp_sgt": "2027-01-02T19:15:00+08:00",
@@ -181,6 +195,20 @@
       "bfsi_impact": "A full digital and interbank-transfer suspension at a large Indian urban co-operative bank extends the co-operative bank incident cluster and tests contingency payment arrangements for its customers.",
       "source_name": "The TechBag, 1 January 2027: TJSB Sahakari Bank suspends NEFT, RTGS and net banking after cyber incident",
       "source_url": "https://www.thetechbag.com/blog/tjsb-sahakari-bank-cyber-incident-neft-rtgs-net-banking-off"
+    },
+    {
+      "id": "breaking-graphic-era-bandhan-bank-transfers-20270101",
+      "severity": "high",
+      "timestamp_sgt": "2027-01-01T13:33:00+08:00",
+      "type": "Named bank accounts drained without OTP (late catch, reported 1 January): Graphic Era Educational Society accounts at Bandhan Bank, India",
+      "headline": "The Hindu reported at 11:03 IST (13:33 SGT) on 1 January that Rs 8.13 crore was allegedly siphoned on 29-30 December from Graphic Era Educational Society accounts at Bandhan Bank Rajpur Road branch, Dehradun, in 24 transactions across 10 banks via RTGS, IMPS, NEFT and internal transfers, with no OTP generated and no authorisation sought from the account holder, per the society complaint to cyber police",
+      "summary": "Rs 1 crore was automatically returned on 30 December and a further Rs 6.13 crore recovered, leaving Rs 1 crore under investigation. The complaint names recipient accounts at Axis Bank, ICICI Bank, IDFC Bank, Punjab National Bank, Kotak Mahindra Bank, Union Bank, RBL Bank, Yes Bank, IndusInd Bank and Bandhan Bank. No official link has been established between this case and Bandhan Bank separate 28 December cybersecurity-incident disclosure already on the wire, and the two should not be merged.",
+      "status": "reported from victim complaint to cyber police and National Cyber Crime Reporting Portal; investigation under way, bank systems role unestablished",
+      "known": "Amount, dates, 24 transactions, 10 recipient banks, no OTP per complaint, Rs 7.13 crore returned or recovered.",
+      "unknown": "Entry route, how authorisation was bypassed, whether bank systems, credentials or insider access were involved, final loss.",
+      "bfsi_impact": "Unauthorised multi-rail transfers without OTP from a corporate account, layered across 10 banks, is the same authorisation-bypass pattern in the current Indian bank wave; corporate payment controls and beneficiary monitoring need immediate review.",
+      "source_name": "The Hindu, 1 January 2027: Rs 8.13 crore siphoned off from Graphic Era Educational Society accounts in Dehradun",
+      "source_url": "https://www.thehindu.com/news/national/uttarakhand/813-crore-siphoned-off-from-graphic-era-educational-society-accounts-in-dehradun/article71879160.ece"
     },
     {
       "id": "breaking-china-miit-nvdb-second-bank-link-alert-20270101",
@@ -4427,6 +4455,132 @@
   ],
   "entries": [
     {
+      "id": "entry-leak-sweep-nonbfsi-20270103-early",
+      "severity": "watch",
+      "timestamp_sgt": "2027-01-03T03:26:00+08:00",
+      "type": "Reported/unconfirmed watch, all-groups leak-site sweep 00:00-04:00 SGT: no new named BFSI listing",
+      "headline": "The all-groups leak-site sweep for 00:00-04:00 SGT on 3 January found no new named BFSI victim and no named non-BFSI victim with a BFSI client angle; the in-window listings evidenced were plain non-BFSI: Hyflock listed Italian municipality Comune di Paratico, detected 02:52 SGT with over 529 GB claimed, and Wallstreet listed US paediatric hospital CHKD (Children's Hospital of The King's Daughters), discovered 03:26 SGT with patient records and password hashes claimed",
+      "summary": "The Paratico incident itself was publicly acknowledged by the mayor on 30 December; Hyflock responsibility and data volume are unverified. The CHKD claims, including 228,091 patient records and a 6 January 03:24 SGT deadline, are unverified and no hospital statement was found. One masked Redpipe listing in the same window is carried separately as a watch entry because its sector is unknown. All leak-site claims are unverified criminal assertions; tracker indexing lagged ransomware.live by one to two hours on these posts.",
+      "status": "reported/unconfirmed leak-site claims; no BFSI angle evidenced in-window",
+      "known": "In-window non-BFSI listings, groups and discovery times, sweep coverage to 04:00 SGT.",
+      "unknown": "Whether a listing posted late in the window by a group not yet crawled by the indexes exists.",
+      "bfsi_impact": "No new BFSI leak-site exposure evidenced this window; the masked Redpipe name and the earlier Payoutsking batch remain the unmasking watch.",
+      "source_name": "Ransomware.live victim index, discovered 2 January 2027 19:26 UTC (03:26 SGT 3 January)",
+      "source_url": "https://www.ransomware.live/id/Q0hLRCAoQ2hpbGRyZW7igJlzIEhvc3BpdGFsIG9mIFRoZSBLaW5n4oCZcyBEYXVnaHRlcnMpQFdhbGxzdHJlZXQ"
+    },
+    {
+      "id": "entry-redpipe-masked-in-ru-20270103",
+      "severity": "watch",
+      "timestamp_sgt": "2027-01-03T00:24:00+08:00",
+      "type": "Reported/unconfirmed watch, masked leak-site listing, sector unknown: in***ru, Russia (Redpipe)",
+      "headline": "Redpipe listed a masked Russian victim shown as in***ru, first seen on the leak site at 16:24 UTC on 2 January (00:24 SGT on 3 January), with a countdown to full data publication on 10 January 07:59 SGT and no data volume or sector disclosed",
+      "summary": "Identity and sector are not disclosed, so a BFSI identity can neither be ruled in nor out; this is a watch entry on that basis alone. RansomLook first observed the same listing at 02:17 SGT, which is tracker lag, not a second listing. Redpipe is flagged by ransomware.live as an emerging group and also carried the masked Payoutsking batch already on the wire. The claim is an unverified criminal assertion with no victim confirmation.",
+      "status": "reported/unconfirmed leak-site claim; victim identity and sector unknown",
+      "known": "Masked name, country, discovery time, publication deadline.",
+      "unknown": "Who the victim is, its sector, what data is held, whether any breach occurred.",
+      "bfsi_impact": "Only material if unmasking shows a BFSI victim; until then it sits with the Payoutsking masked names as an unmasking watch.",
+      "source_name": "Ransomware.live, first seen 2 January 2027 16:24 UTC (00:24 SGT 3 January): in***ru (Redpipe)",
+      "source_url": "https://ransomware.live/id/aW4qKipydUBSZWRwaXBl"
+    },
+    {
+      "id": "entry-simplygo-two-incidents-20270102",
+      "severity": "watch",
+      "timestamp_sgt": "2027-01-02T23:12:00+08:00",
+      "type": "Watch, Singapore payment accounts accessed and transactions attempted, blocked (late catch, reported 2 January): SimplyGo",
+      "headline": "Channel NewsAsia reported at 23:12 SGT on 2 January that SimplyGo, the LTA-owned transit fare-payment provider, contained two separate incidents: unusual activity detected on 30 December led to an unauthorised party accessing 10 customer accounts and attempting unauthorised transactions, which safeguards blocked with no customer funds lost; separately, about 12,600 NSF concession-card photographs were accessed between September and November 2026 through the concession-card portal photo-preview function",
+      "summary": "Personal, bank and payment-card details in the 10 accounts were masked and not displayed in full, per SimplyGo. The app was temporarily suspended and restored at 11:30 SGT on 31 December, with no further unusual activity since. The photograph access, discovered 31 December, affected NSFs born 2006-2008; SimplyGo says underlying records with NRIC numbers and names, and bank or payment-card details, were not accessed. The preview function will be removed, authorities were notified, and affected customers will be emailed. Preliminary findings treat the two systems as unrelated.",
+      "status": "confirmed by SimplyGo media statement via CNA; entry route and attacker unknown",
+      "known": "10 accounts accessed, transactions blocked, no funds lost, masking held, about 12,600 photographs accessed Sep-Nov 2026.",
+      "unknown": "How the 10 accounts were entered, attacker identity, whether photographs were onward-shared.",
+      "bfsi_impact": "Direct impact is contained and no bank is named; relevance is payment-account takeover attempts in Singapore during the heightened CSA alert period, plus ID-photograph exposure usable for impersonation against BFSI onboarding and account recovery.",
+      "source_name": "Channel NewsAsia, 2 January 2027 23:12 SGT: SimplyGo reports two cyber breaches involving about 12,600 NSF concession card photos and 10 customer accounts",
+      "source_url": "https://www.channelnewsasia.com/singapore/simplygo-cybersecurity-breach-nsf-consession-card-photos-6746916"
+    },
+    {
+      "id": "entry-olb-app-shutdown-vendor-attack-20270102",
+      "severity": "watch",
+      "timestamp_sgt": "2027-01-02T22:07:00+08:00",
+      "type": "Watch, named bank app shut after vendor attack, no customer data indicated: Oldenburgische Landesbank (OLB), Germany (translated from German)",
+      "headline": "OLB confirmed in dpa reporting timed 15:07 CET (22:07 SGT) on 2 January that its banking app has been shut as a precaution since the evening of 30 December after a cyberattack on an external service provider, expected back during Monday 4 January; the bank says there was no security incident at OLB itself and no indications customer data are affected (translated from German)",
+      "summary": "Cards, ATMs and statement printers remain usable, and browser online banking works except where the app-linked security procedure is needed. The provider is not named and no direct link to the separate Hanseatic Bank provider incident already on the wire is confirmed; the two should not be merged. Vorsorglich abgeschaltet means precautionary shutdown, not proof of OLB compromise.",
+      "status": "confirmed by OLB via dpa (translated from German); provider and customer impact undisclosed",
+      "known": "App down since 30 December evening, vendor attack confirmed, no customer-data indication, expected return during 4 January.",
+      "unknown": "Provider identity, whether it held OLB customer data, number affected, exact restoration time.",
+      "bfsi_impact": "A named bank losing its app for five days through a vendor, in the same week as other German and Dutch restrictions, keeps vendor concentration and channel-fallback risk in focus.",
+      "source_name": "Die Niedersachsen (dpa), 2 January 2027: OLB switches off banking app as a precaution after cyberattack (translated from German)",
+      "source_url": "https://www.dieniedersachsen.de/wirtschaft/oldenburger-olb-schaltet-banking-app-nach-cyberangriff-vorsorglich-ab-3217652"
+    },
+    {
+      "id": "entry-prisma-card-reissuance-update-20270102",
+      "severity": "watch",
+      "timestamp_sgt": "2027-01-02T21:28:00+08:00",
+      "type": "Watch update, card reissuance under way: Prisma Medios de Pago, Argentina (translated from Spanish)",
+      "headline": "Argentine reporting at 13:28 UTC (21:28 SGT) on 2 January said banks are reprinting Prisma-compromised Visa, Mastercard and American Express cards free with new number, expiry and security code, a process begun on the night of 30 December, while neither Prisma nor the central bank has published an official affected count (translated from Spanish)",
+      "summary": "Prisma detected unauthorised access on 30 December, notified the Banco Central and issuers the same day, and the case became public on 31 December; this updates the breaking entry already on the wire. Private sector estimates near one million cards remain unconfirmed and must not be stated as the official figure. Issuers named include Banco Nacion, Santander, Banco Provincia, ICBC, Macro, Hipotecario, Comafi and Grupo Petersen banks; internet purchases are restricted or blocked on affected cards while in-person, contactless and tokenised wallet payments generally continue.",
+      "status": "confirmed unauthorised access by Prisma as reported (translated from Spanish); scale and data fields unconfirmed",
+      "known": "Reissuance under way since 30 December night, named issuers, e-commerce restrictions, no official count.",
+      "unknown": "Official card total, exact data fields taken, attacker, fraudulent use and losses.",
+      "bfsi_impact": "Mass reissuance at a national card processor keeps e-commerce fraud and customer-impersonation risk live until old credentials are invalidated; the unconfirmed one-million figure should not drive planning.",
+      "source_name": "La Opinion, 2 January 2027: Cards blocked by a cyberattack, what to do if yours was affected (translated from Spanish)",
+      "source_url": "https://laopinionline.ar/articulo/tarjetas-bloqueadas-por-un-ciberataque-que-hacer-si-te-toco"
+    },
+    {
+      "id": "entry-brb-pix-sending-still-down-20270102",
+      "severity": "watch",
+      "timestamp_sgt": "2027-01-02T21:12:00+08:00",
+      "type": "Watch update, outgoing Pix still down on fourth day, no restoration date: Banco de Brasília (BRB), Brazil (translated from Portuguese)",
+      "headline": "Portuguese reporting updated at 10:12 BRT (21:12 SGT) on 2 January said BRB customers still could not send Pix payments on the fourth day since the suspension began on 30 December, with no restoration date given; receiving Pix was normalised on 31 December per the bank, and boleto payments, cards, withdrawals and transfers between BRB accounts remained available (translated from Portuguese)",
+      "summary": "BRB told Metrópoles sending remains temporarily unavailable, teams are working to restore it as soon as possible, and no customer suffered financial loss. This updates the BRB entry already on the wire. The cause remains disputed in wording: BRB calls it an internal security occurrence related to Pix (ocorrência de segurança, not a confirmed hack in the bank wording), while Poder360 reported hackers reached an intermediate Pix layer to try to steal bank funds, which BRB has not confirmed.",
+      "status": "confirmed continuing service restriction by BRB statements (translated from Portuguese); intrusion and fund-diversion attempt unconfirmed",
+      "known": "Outgoing Pix down since 30 December, incoming Pix normalised, other channels working, no customer loss per bank, no return date.",
+      "unknown": "Whether attackers entered BRB systems, whether bank funds were targeted or lost, entry path, restoration time.",
+      "bfsi_impact": "Continuing disruption to Brazil instant-payment rail at a named public bank, with impersonation risk while customers use alternative channels and fake unblock offers circulate.",
+      "source_name": "Clique Financas, updated 2 January 2027 (translated from Portuguese): BRB Pix suspended, what works and how to pay bills",
+      "source_url": "https://cliquefinancas.com.br/pix-do-brb/"
+    },
+    {
+      "id": "entry-leak-sweep-nonbfsi-20270102-evening",
+      "severity": "watch",
+      "timestamp_sgt": "2027-01-02T20:10:00+08:00",
+      "type": "Reported/unconfirmed watch, all-groups leak-site sweep 20:00-00:00 SGT: no new BFSI listing",
+      "headline": "The all-groups leak-site sweep for 20:00 SGT on 2 January to midnight found no new named BFSI, masked or BFSI-client-angle listing; the only in-window listings evidenced were plain non-BFSI: Anubis listed US heat-treating firm FPM Heat Treating, discovered 20:10 SGT on 2 January with 235 GB claimed, and Shiba listed US credential-evaluation firm The Evaluation Company, placed by board order before midnight with no exact discovery time",
+      "summary": "Four other trackers date the FPM Heat Treating post to 1 January, so ransomware.live likely indexed it late. A Panzer listing of construction firm Experto Electrical Installations at 19:54 SGT fell just before the window and is also plain non-BFSI. GreenFi/CuckLeaks and Sovos/Whitearmor, surfaced again in the sweep, are already on the wire. All leak-site claims are unverified criminal assertions.",
+      "status": "reported/unconfirmed leak-site claims; no BFSI angle evidenced in-window",
+      "known": "In-window non-BFSI listings and times, sweep coverage to midnight SGT.",
+      "unknown": "Whether a listing posted late in the window by a group not yet crawled by the indexes exists.",
+      "bfsi_impact": "No new BFSI leak-site exposure evidenced this window; masked Payoutsking and Redpipe names from earlier on 2 January remain the unmasking watch.",
+      "source_name": "Orion Incident Tracker claims board, crawled 2 January 2027 16:00 UTC (midnight SGT)",
+      "source_url": "https://www.orion-security.net/incident-tracker/claims"
+    },
+    {
+      "id": "entry-lithuania-max-alert-bank-accounts-20270102",
+      "severity": "watch",
+      "timestamp_sgt": "2027-01-02T19:35:00+08:00",
+      "type": "Watch update, maximum cyber alert and about 200,000 bank account numbers quantified: Lithuania e-government gateway (translated from Lithuanian)",
+      "headline": "Lithuanian reporting at 11:35 UTC (19:35 SGT) on 2 January said the National Cyber Security Centre raised vigilance to its highest level after a National Security Commission meeting, and the State Digital Solutions Agency quantified the Electronic Government Gateway (VIISP) breach already on the wire: data on 2.7 million individuals and 200,000 legal entities, mainly names, personal codes and birth dates, plus about 200,000 bank account numbers and tens of thousands of residential addresses from user profiles (translated from Lithuanian)",
+      "summary": "Attackers reportedly entered through the Lithuanian Geological Survey network connection channel to the gateway; the intrusion itself lasted about 40 minutes in this reporting (earlier reporting said no more than 30 minutes), detected on 31 December. Phone numbers and email addresses may have been reached in some cases. Authorities say the stolen data alone cannot log into bank accounts, but social-engineering risk rises. AI-tool use is a preliminary specialist suspicion, not established attribution. Residents could check from 17:00 local time on 3 January whether their data was taken. The 2.7 million and 200,000 figures are records, not necessarily unique people.",
+      "status": "confirmed major breach and maximum alert by Lithuanian authorities as reported (translated from Lithuanian); actor and AI use unproven",
+      "known": "Record counts, about 200,000 bank account numbers, addresses, entry via Geological Survey channel, maximum alert.",
+      "unknown": "Attacker identity, whether AI tools were used, exact duration, duplicate records, full profile-field scope.",
+      "bfsi_impact": "Names, birth dates, national IDs, addresses and bank account numbers in combination enable convincing impersonation of bank customers; no bank system compromise is reported.",
+      "source_name": "77.lt, 2 January 2027 (translated from Lithuanian): Government gateway attack, data of 2.9 million users leaked",
+      "source_url": "https://77.lt/valdzios-vartu-ataka-nutekejo-2-9-mln-naudotoju-duomenys-kaip-pasitikrinti"
+    },
+    {
+      "id": "entry-bank-of-maharashtra-arrests-update-20270102",
+      "severity": "watch",
+      "timestamp_sgt": "2027-01-02T19:34:00+08:00",
+      "type": "Watch update, arrests and freezes in major bank theft: Bank of Maharashtra, India",
+      "headline": "Free Press Journal reported at 17:04 IST (19:34 SGT) on 2 January that Pune Cyber Police have arrested 14 people in the Rs 92.54 crore Bank of Maharashtra fraud and frozen about Rs 20 crore through the National Cyber Crime Reporting Portal, with an OTP-bypass app called LP Pay recovered and suspected Telegram contact with Chinese nationals under investigation",
+      "summary": "Police say the December theft ran through 1,113 transactions, 57 banks and nearly 59,000 accounts in about 50 layers, with commissions allegedly paid in USDT. Police have not established whether the attack on the bank corporate internet banking portal was launched from China or what role the Chinese contacts played; that attribution question remains open. This updates the Bank of Maharashtra breaking entries already on the wire; the 1 January zero-balance disruption remains attributed by the bank to a delayed end-of-day process, not a cyberattack.",
+      "status": "reported from Pune Cyber Police statements; mastermind and final beneficiaries unidentified, foreign role unestablished",
+      "known": "14 arrests, about Rs 20 crore frozen, LP Pay app, layering scale, USDT commissions alleged.",
+      "unknown": "Who broke into the corporate portal, mastermind, final beneficiaries, total recovery.",
+      "bfsi_impact": "OTP-bypass tooling, mule-account layering at national scale and crypto commissions show the cash-out network behind the Indian bank wave; account-opening and mule monitoring are the control points.",
+      "source_name": "Free Press Journal, 2 January 2027: Pune Cyber Police uncover Telegram chats, Chinese links in Rs 92.54-crore Bank of Maharashtra fraud",
+      "source_url": "https://www.freepressjournal.in/amp/pune/pune-cyber-police-uncover-telegram-chats-chinese-links-in-9254-crore-bank-of-maharashtra-fraud"
+    },
+    {
       "id": "entry-caixabank-subsidiary-portals-closed-20270102",
       "severity": "watch",
       "timestamp_sgt": "2027-01-02T19:16:00+08:00",
@@ -4439,6 +4593,20 @@
       "bfsi_impact": "Insurance, pensions and payments portals down for about ten days at a major Spanish bank fits the European precautionary pattern and raises customer-impersonation risk, but stays below breaking threshold without a confirmed incident.",
       "source_name": "PC Bolsa, 2 January 2027: CaixaBank keeps several insurance, pensions and cards websites closed (translated from Spanish)",
       "source_url": "https://sql.pcbolsa.com/Noticia/15069/CaixaBank-mantiene-cerradas-varias-webs-de-seguros-pensiones-y-tarjetas-que-clientes-lo-notan-y-que-sigue-funcionando"
+    },
+    {
+      "id": "entry-gyeonggi-disability-bank-data-20270102",
+      "severity": "watch",
+      "timestamp_sgt": "2027-01-02T19:15:00+08:00",
+      "type": "Watch, bank-account data exposed at programme contractor: Gyeonggi Province disability programme, South Korea",
+      "headline": "Reporting updated 11:15 UTC (19:15 SGT) on 2 January said a contractor breach in South Korea Gyeonggi Province disability benefits programme exposed information on 15,888 people, including bank passbook copies and account numbers, disability details, health measurements, consultation records and payment histories",
+      "summary": "The Nurim Center dates unusual access to 19, 20 and 27 December, spotted 28 December, with outside access blocked over the next two days; participants were texted on 31 December and Yonhap reported the 15,888 figure on 1 January. The province said the incident occurred at a contractor using Naver Cloud, without saying the cloud provider own systems were breached. Whether data was copied or only viewed, and any misuse, is still being checked.",
+      "status": "confirmed by programme operator and province reporting; exfiltration and misuse unproven",
+      "known": "15,888 people, access dates, data categories including bank details, contractor setting.",
+      "unknown": "Whether data was taken, contractor identity, misuse.",
+      "bfsi_impact": "Bank-account data with health and disability records for a vulnerable cohort enables convincing payment-diversion and impersonation fraud against participants and their banks.",
+      "source_name": "Hacked.com, 2 January 2027: South Korean disability program breach exposes bank and health data of 15,888 people",
+      "source_url": "https://hacked.com/news/south-korea-disability-benefits-bank-health-data-breach/"
     },
     {
       "id": "entry-payoutsking-masked-batch-redpipe-20270102",
@@ -4467,6 +4635,34 @@
       "bfsi_impact": "A material crypto theft if accurate, but an unnamed victim limits actionability until the operator is identified.",
       "source_name": "KuCoin flash, 2 January 2027: AML Crypto, exchange service provider hit by hack, US$1.6m lost",
       "source_url": "https://www.kucoin.com/news/flash/aml-crypto-exchange-service-provider-hit-by-hack-1-6m-lost"
+    },
+    {
+      "id": "entry-interbank-smv-unanswered-access-20270102",
+      "severity": "watch",
+      "timestamp_sgt": "2027-01-02T18:10:00+08:00",
+      "type": "Watch update, regulator says bank has not answered whether data was accessed (late catch, reported 2 January): Interbank, Peru (translated from Spanish)",
+      "headline": "Gestão reported at 10:10 UTC (18:10 SGT) on 2 January that Peru securities regulator SMV considers Interbank disclosure incomplete: asked to state whether unauthorised access, data extraction or data exposure occurred during the 20 December incident already on the wire, the bank did not expressly answer, and SMV says its explanation neither confirms nor rules out unauthorised access or exposure (translated from Spanish)",
+      "summary": "Interbank told SMV the channel interruption followed detection of an external threat consistent with an AI-assisted attack attempt (intento de ciberataque means attempt; this is not a confirmed data breach). The app recovered from 21 December, interbank transfers and dynamic CVV viewing on 22 December; the bank says balances were unchanged, no improper charges were detected, funds stayed intact, cards ran in stand-in mode, and late interest and fees from 20-22 December will be refunded. SMV demands clarification of scope, evidence for the funds-safe claim, and the status of the internal investigation and forensic audit.",
+      "status": "confirmed regulator challenge as reported by Gestão (translated from Spanish); access or exposure unconfirmed either way",
+      "known": "SMV incompleteness finding, recovery timeline, bank no-loss position, refund commitment.",
+      "unknown": "Whether attackers entered systems or accessed or extracted personal or financial data, attack path, forensic findings.",
+      "bfsi_impact": "A named bank with an unresolved data-exposure question after an attack in which, per earlier regulator statements on the wire, transaction operating keys were sought; disclosure and sanction risk remain live.",
+      "source_name": "Gestão, 2 January 2027 (translated from Spanish): Interbank, what happened to customer data and accounts after the cyberattack that paralysed services",
+      "source_url": "https://gestion.pe/tu-dinero/finanzas-personales/interbank-que-paso-con-datos-y-cuentas-de-clientes-tras-ciberataque-que-paralizo-servicios-noticia/"
+    },
+    {
+      "id": "entry-philippines-cicc-bsp-carrier-blocking-20270102",
+      "severity": "watch",
+      "timestamp_sgt": "2027-01-02T12:00:00+08:00",
+      "type": "Watch, sector defence measure against AI-powered attacks on banks: Philippines CICC/BSP",
+      "headline": "BusinessMirror reported on 2 January (no time stated) that Philippine telecommunications companies and internet service providers have been cleared to block network activity linked to AI-powered cyberattacks on Philippine banks, after the Cybercrime Investigation and Coordinating Center executive committee approved a Bangko Sentral ng Pilipinas request covering indicators of compromise the BSP submitted",
+      "summary": "The approval was given at a special meeting on 29 December and announced on 31 December, with DICT, the National Telecommunications Commission, NBI, PNP Anti-Cybercrime Group and Department of Justice Office of Cybercrime coordinating. Which banks were targeted, how AI was used, and any losses or data breaches were not disclosed, so this is a sector-alert watch entry, not a named-victim breaking item.",
+      "status": "confirmed sector-defence measure by government statements; underlying attacks undisclosed",
+      "known": "Carrier-level blocking approved, BSP indicators submitted, agencies coordinating, smaller institutions expected to benefit.",
+      "unknown": "Targeted banks, attack method, losses, indicator list, duration of blocks.",
+      "bfsi_impact": "Carrier-level blocking for bank indicators signals active, ongoing targeting of Philippine banks and fintechs over the New Year period; smaller institutions without their own detection benefit most.",
+      "source_name": "BusinessMirror, 2 January 2027: Telcos may now help block cyber attacks on banks",
+      "source_url": "https://businessmirror.com.ph/2027/01/02/telcos-may-now-help-block-cyber-attacks-on-banks/"
     },
     {
       "id": "entry-freeway-japan-payroll-bank-details-20270102",
@@ -17195,8 +17391,8 @@
       "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
     }
   ],
-  "last_checked_sgt": "2027-01-02T20:00:00+08:00",
-  "next_check_sgt": "2027-01-03T00:00:00+08:00",
-  "updated_sgt": "2027-01-02T20:00:00+08:00",
+  "last_checked_sgt": "2027-01-03T04:00:00+08:00",
+  "next_check_sgt": "2027-01-03T08:00:00+08:00",
+  "updated_sgt": "2027-01-03T04:00:00+08:00",
   "version": 1
 }
