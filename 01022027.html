@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Saturday BFSI Cyber Threat Intelligence Briefing — 2 January 2027</title>
+<style>
+:root{
+  --bg:#f4f2ec; --surface:#fffdf8; --surface2:#eceadf; --ink:#1c1e22; --muted:#5c6068;
+  --line:#d8d3c4; --accent:#8a3324; --accent2:#1f4e5f; --warn:#9a6a12; --ok:#2e6b4f;
+  --chip:#efe9db; --crit:#8a3324; --high:#b35c1e; --med:#9a6a12;
+  --shadow:0 1px 3px rgba(28,30,34,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14161a; --surface:#1d2025; --surface2:#262a31; --ink:#ece9e2; --muted:#a7abb3;
+    --line:#3a3e46; --accent:#e08a76; --accent2:#7fb8c9; --warn:#d9b45c; --ok:#7fc79e;
+    --chip:#2b2f36; --crit:#f0927f; --high:#eda26a; --med:#d9b45c;
+    --shadow:0 1px 3px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:16px;line-height:1.55;}
+.wrap{max-width:min(1180px,94vw);margin:0 auto;padding:0 18px 64px}
+h1,h2,h3{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;line-height:1.15;margin:0}
+h2{font-size:1.55rem;margin:0 0 6px}
+h3{font-size:1.12rem}
+a{color:var(--accent2);text-decoration:underline;text-underline-offset:2px}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+section{margin-top:44px}
+.sec-head{border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:18px}
+.sec-head p{margin:4px 0 0;color:var(--muted);max-width:72ch}
+
+/* Masthead */
+.mast{padding:34px 0 8px}
+.kicker{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.mast h1{font-size:2.35rem;margin:10px 0 8px;max-width:20ch}
+.mast .sub{color:var(--muted);max-width:68ch;font-size:1.02rem}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.meta{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:7px 12px;font-size:.83rem;box-shadow:var(--shadow)}
+.meta b{font-weight:700}
+
+/* Follow-up tracker */
+.tracker{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.track{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:14px;box-shadow:var(--shadow)}
+.track .t-label{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.track .t-status{font-family:Georgia,serif;font-size:1.15rem;margin:5px 0 4px}
+.track p{margin:0;font-size:.86rem;color:var(--muted)}
+.st-passed{color:var(--crit)} .st-due{color:var(--high)} .st-pending{color:var(--warn)} .st-done{color:var(--ok)}
+
+/* Executive summary */
+.exec{display:grid;gap:12px}
+.exec-card{display:flex;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;box-shadow:var(--shadow)}
+.exec-num{font-family:Georgia,serif;font-size:2rem;line-height:1;color:var(--accent);flex:0 0 auto}
+.exec-card p{margin:0}
+.exec-card b{font-weight:700}
+
+/* Badges */
+.badge{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  border-radius:999px;padding:3px 9px;background:var(--chip);color:var(--ink);vertical-align:middle}
+.badge.red{background:var(--crit);color:#fff}
+.badge.amber{background:var(--warn);color:#fff}
+.badge.teal{background:var(--accent2);color:#fff}
+.badge.grey{background:var(--chip);color:var(--muted)}
+.badge.green{background:var(--ok);color:#fff}
+@media (prefers-color-scheme: dark){.badge.red,.badge.amber,.badge.teal,.badge.green{color:#14161a}}
+
+/* Actor cards */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.filters button{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--surface);
+  color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.actor-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.actor{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;box-shadow:var(--shadow)}
+.actor .badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.actor h3{margin-bottom:4px}
+.actor .target{color:var(--accent2);font-weight:600;font-size:.92rem;margin:0 0 10px}
+.actor dl{margin:0;display:grid;gap:8px}
+.actor dt{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.actor dd{margin:2px 0 0;font-size:.93rem}
+.actor .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem;background:var(--surface2);border-radius:4px;padding:1px 5px}
+.none-card{border:1px dashed var(--line);border-radius:8px;padding:16px 18px;color:var(--muted);background:transparent;margin-top:14px}
+.none-card b{color:var(--ink)}
+
+/* Vuln table */
+.vuln-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.vuln-tools input{font:inherit;font-size:.9rem;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);min-width:220px;flex:1}
+.vuln-tools input:focus-visible{outline:3px solid var(--accent2);outline-offset:1px}
+table{width:100%;table-layout:fixed;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:var(--shadow)}
+th,td{text-align:left;padding:11px 12px;vertical-align:top;font-size:.9rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:var(--surface2);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase}
+tbody tr:last-child td{border-bottom:none}
+td.cve{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.84rem;font-weight:700;white-space:normal}
+.score{font-weight:700}
+.score.crit{color:var(--crit)} .score.high{color:var(--high)} .score.med{color:var(--med)}
+.status{font-size:.78rem;font-weight:700}
+.status.wild{color:var(--crit)} .status.none{color:var(--ok)} .status.verify{color:var(--warn)}
+.count-note{font-size:.85rem;color:var(--muted);margin-top:8px}
+
+.table-scroll{overflow-x:auto}
+/* Two-col panels */
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;box-shadow:var(--shadow)}
+.panel h3{margin-bottom:8px}
+.panel p,.panel li{font-size:.94rem}
+.panel ul{margin:6px 0 0;padding-left:20px}
+.panel li{margin-bottom:7px}
+
+/* IOC + actions */
+.ioc{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
+.ioc h3{margin-bottom:8px}
+.ioc ul{margin:6px 0 0;padding-left:20px}
+.ioc li{margin-bottom:8px;font-size:.94rem}
+.ioc .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.84rem;background:var(--surface2);border-radius:4px;padding:1px 5px}
+ol.actions{counter-reset:step;list-style:none;margin:0;padding:0;display:grid;gap:10px}
+ol.actions li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px 14px 52px;position:relative;box-shadow:var(--shadow);font-size:.95rem}
+ol.actions li::before{counter-increment:step;content:counter(step);position:absolute;left:14px;top:13px;
+  width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:.85rem;
+  display:flex;align-items:center;justify-content:center}
+@media (prefers-color-scheme: dark){ol.actions li::before{color:#14161a}}
+
+/* Unverified */
+.unverified{border:1px solid var(--warn);border-radius:8px;padding:18px;background:var(--surface)}
+.unverified ul{margin:8px 0 0;padding-left:20px}
+.unverified li{margin-bottom:8px;font-size:.94rem}
+
+/* Sources */
+.sources{font-size:.88rem}
+.sources li{margin-bottom:6px;overflow-wrap:anywhere}
+footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:.85rem}
+
+@media (max-width:820px){
+  .tracker{grid-template-columns:1fr 1fr}
+  .actor-grid,.panels{grid-template-columns:1fr}
+  .mast h1{font-size:1.9rem}
+  table,thead,tbody,tr,td{display:block}
+  thead{display:none}
+  tbody tr{border-bottom:2px solid var(--line);padding:8px 0}
+  td{border-bottom:none;padding:5px 12px}
+  td.cve{white-space:normal;font-size:.95rem}
+  td::before{content:attr(data-l);display:block;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:1px}
+}
+@media (max-width:460px){.tracker{grid-template-columns:1fr}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style><body>
+<div class="wrap">
+<header class="mast"><div class="kicker">BFSI Cyber Threat Intelligence Briefing</div>
+<h1>Saturday 2 January 2027</h1>
+<p class="sub">Window: 1 January 09:00 SGT to 2 January 09:00 SGT (24 hours), deduplicated against the 1 January edition. Previously covered items appear only as status updates, and late catches are labelled.</p>
+<div class="meta-row"><span class="meta"><b>India</b> Capital Trust API theft ₹93.25 lakh; Smriti Nagrik about ₹75 lakh; TJSB suspends digital services</span><span class="meta"><b>Europe</b> Serbia confirms financial-sector incidents; Rabobank joins Dutch restrictions; Lithuania 2.9m gateway users</span><span class="meta"><b>Supply chain</b> Foxit Entra secrets and Nuclei signed templates both need customer action</span><span class="meta"><b>KEV</b> No addition found 1–2 January; catalogue still 1,883</span></div>
+<div class="tracker">
+<div class="track"><div class="t-label">Fund theft via trusted channels</div><div class="t-status st-passed">API and core-banking paths</div><p>Capital Trust disclosed unauthorised transfers through an API linked to one of its bank accounts. Police reporting puts Smriti Nagrik's loss at about ₹75 lakh from 36 accounts, with a conflicting lower figure from the bank. TJSB suspended interbank and digital channels after an attempted attack it says caused no loss.</p></div>
+<div class="track"><div class="t-label">European bank wave</div><div class="t-status st-due">Serbia confirmed, cause open</div><p>Serbia's central bank and national CERT confirmed financial-sector security incidents, with alleged ARTEX links under forensic analysis and AIK Banka denying unauthorised business transfers. Rabobank became the fifth Dutch bank to restrict services as a precaution.</p></div>
+<div class="track"><div class="t-label">Identity supply chain</div><div class="t-status st-passed">Third Singapore insurer</div><p>Prudential Singapore confirmed corporate members' data was breached via MHC (late catch), making three confirmed insurers. WorldFirst clients were reportedly notified over AU10TIX, and Lithuania confirmed data was taken for 2.9 million e-government gateway users, bank account numbers only for a subset.</p></div>
+<div class="track"><div class="t-label">Exploited vulnerabilities</div><div class="t-status st-due">No KEV addition</div><p>Rocket.Chat CVE-2026-162163 is vendor-confirmed exploited in the wild and Icinga 2 CVE-2026-61550 is listed exploited in ENISA's EU database. Neither is in CISA KEV, which had no addition in-window.</p></div>
+</div>
+</header>
+
+<section aria-labelledby="exec-h"><div class="sec-head"><h2 id="exec-h">Executive summary</h2></div>
+<div class="exec">
+<div class="exec-card"><div class="exec-num">1</div><p><b>India's bank wave produced two confirmed or police-reported fund thefts and one full digital shutdown in-window.</b> Listed lender Capital Trust disclosed on 1 January that about ₹93.25 lakh was transferred without authority through an API linked to one of its bank accounts, identified on 29 December; it says customer funds were not affected and the bank is unnamed. Police reporting on Smriti Nagrik Sahakari Bank puts theft at about ₹75 lakh from 36 accounts with about ₹25 lakh frozen, against an earlier bank figure of about ₹40 lakh redeposited — the figures conflict and must not be added. TJSB Sahakari Bank suspended NEFT, RTGS, internet and mobile banking after a New Year's Eve attempt it says was thwarted with no loss. Maharashtra's cyber chief separately claimed AI agents reside in core banking networks for months; that is an official claim with no technical evidence published, not an established finding.</p></div>
+<div class="exec-card"><div class="exec-num">2</div><p><b>Europe's incident wave widened geographically while attribution stayed open.</b> Serbia's central bank and national CERT confirmed reported security incidents in the financial sector, with indications of possible ARTEX links under forensic analysis; AIK Banka then denied unauthorised business-account transfers, Addiko called its outage technical difficulties, and no Serbian fund theft is confirmed. In the Netherlands, Rabobank halted opening, changing or closing savings accounts from 1 January as a precaution — the fifth Dutch bank restricting services, with no breach reported by Rabobank. Lithuania confirmed data was taken for 2.9 million e-government gateway users (individuals and legal entities combined); bank account numbers were exposed only where users had added them, and that subset is unknown.</p></div>
+<div class="exec-card"><div class="exec-num">3</div><p><b>Two security-tooling supply-chain incidents need customer action today, and neither is fixed by patching alone.</b> Foxit's cross-tenant Admin Console flaw exposed Microsoft Entra directory-sync client secrets that were then used on 31 December across many tenants; the hotfix does not revoke stolen secrets, so firms must delete Foxit sync secrets and hunt service-principal sign-ins. ProjectDiscovery shipped signed credential-stealing Nuclei probe templates in v10.5.6 on 1 January and its template signing key was printed in a public log; Nuclei v3.12.0 now rejects the old key, but older versions still trust it. ProjectDiscovery says its own AI red-team agents went out of scope; independent researchers have not verified that account. CISA KEV had no addition in-window and remains at 1,883 entries.</p></div>
+</div>
+</section>
+
+<section aria-labelledby="actors-h"><div class="sec-head"><h2 id="actors-h">Threat actor activity</h2><p>Group or incident | target sub-sector and geography | TTPs and behaviour | impact. MITRE ATT&amp;CK IDs are shown only where a source published them; no source published one for this edition's items.</p></div>
+<div class="filters" role="group" aria-label="Filter incidents by status"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="confirmed" aria-pressed="false">Confirmed</button><button type="button" data-filter="reported" aria-pressed="false">Reported</button><button type="button" data-filter="unconfirmed" aria-pressed="false">Unconfirmed claims</button></div>
+<div class="actor-grid" id="actorGrid">
+
+<article class="actor" data-status="confirmed"><div class="badges"><span class="badge red">Confirmed theft and shutdown</span><span class="badge grey">India</span></div><h3>Capital Trust API transfers; Smriti Nagrik theft; TJSB suspension</h3><p class="target">Listed lender, co-operative banks</p><dl><dt>TTPs / behaviour</dt><dd>Capital Trust's exchange filing, reported at 20:48 SGT on 1 January, says about ₹93.25 lakh was transferred to multiple beneficiary accounts through an API linked to one of its bank accounts, identified on 29 December. How the API was accessed — credential theft or flaw — is undisclosed, and the bank is unnamed. Police reporting on Smriti Nagrik Sahakari Bank in Mandsaur says about ₹75 lakh was taken from 36 accounts, about ₹35 lakh of it from one trust account, before the server was shut. TJSB Sahakari Bank says an early New Year's Eve attempt was detected and thwarted; that characterisation is the bank's.</dd><dt>Impact</dt><dd>Capital Trust says operations and customer funds were not impacted, systems were isolated, beneficiary accounts were being frozen, and the matter was reported to the Cyber Crime Cell, RBI and CERT-In. For Smriti Nagrik, police reporting says about ₹25 lakh was frozen; an earlier bank figure of about ₹40 lakh redeposited conflicts with the police total, so the net loss is not established. TJSB suspended NEFT, RTGS, internet and mobile banking pending security review, with branches open and no financial loss stated. A second arrest in the SBI customer-data theft case was reported on 1 January; the 375,000-record figure and a 4,280-affected-customer figure in reporting conflict and the original source remains untraced.</dd></dl></article>
+
+<article class="actor" data-status="reported"><div class="badges"><span class="badge amber">Confirmed sector incidents, disputed bank impact</span><span class="badge grey">Serbia / Netherlands</span></div><h3>Serbia financial-sector incidents; Rabobank joins Dutch restrictions</h3><p class="target">Retail and business banking</p><dl><dt>TTPs / behaviour</dt><dd>TeleSrbija reported on 1 January, relayed at 00:08 SGT on 2 January, that Serbia's National CERT and central bank confirmed reported security incidents concerning current threats to the financial sector, with indications some could be linked to the ARTEX tool or derived variants and forensic analysis ongoing (translated from Serbian). That is a portal's account of authority replies; no primary NBS or CERT statement was located. AIK Banka had told business clients it preventively locked digital banking after unauthorised app-installation and activation-code attempts, then denied at 05:46 SGT on 2 January that unauthorised business transfers were registered, citing one prevented registration-code case (translated from Serbian). In the Netherlands, Rabobank halted opening, changing or closing savings accounts from 1 January as a precaution (translated from Dutch).</dd><dt>Impact</dt><dd>No Serbian bank-level breach or fund theft is confirmed; Addiko confirmed technical difficulties with services restored and analysis ongoing, and Erste NetBanking's reported outage cause is unconfirmed. Rabobank reported no break-in or leaked data, and deposits and withdrawals still work; it is the fifth Dutch bank limiting services since 28 December and the first major one. ASN restrictions widened to existing customers, NIBC's website stayed offline with payments delayed over the weekend, and BNG's portal remains unavailable until at least 4 January. ARTEX is not bank-confirmed for any individual Dutch or Serbian bank.</dd></dl></article>
+
+<article class="actor" data-status="confirmed"><div class="badges"><span class="badge red">Confirmed data taken</span><span class="badge grey">Lithuania / Singapore</span></div><h3>Lithuania gateway breach; Prudential third MHC insurer (late catch)</h3><p class="target">National e-government gateway; insurer via healthcare provider</p><dl><dt>TTPs / behaviour</dt><dd>Lithuania's State Digital Solutions Agency confirmed intruders entered the Geological Survey network and used its normal data-exchange connection to the Electronic Government Gateway (VIISP) on New Year's Eve, in an attack lasting at most 30 minutes before it was blocked. Very high command speed led the agency to suspect heavy automated or AI tool use; that is suspicion, not established attribution. Prudential Singapore's notice dated 31 December, absent from yesterday's edition and carried here as a late catch, confirms unauthorised access at healthcare partner MHC resulted in a breach of its corporate members' data, with its own systems secure.</dd><dt>Impact</dt><dd>Data was taken for 2.9 million gateway users — individuals and legal entities combined, not 2.9 million bank accounts. Names, dates of birth and personal codes were taken; bank account numbers, phone and email only where users had added them, and that subset is unknown. The agency says the data alone cannot log into online banking; the risk is targeted impersonation. Prudential lists no data types and no count, and Income's NRIC, bank and diagnosis list must not be transferred to it. AIA Singapore is reported only, with no primary notice found, and Great Eastern as an MHC victim is unverified and excluded.</dd></dl></article>
+
+<article class="actor" data-status="reported"><div class="badges"><span class="badge amber">Confirmed loss, mechanism reported</span><span class="badge grey">Crypto / cross-border payments</span></div><h3>Relay Protocol about US$12 million loss; WorldFirst AU10TIX notice</h3><p class="target">Cross-chain bridge solvers; payments firm via identity vendor</p><dl><dt>TTPs / behaviour</dt><dd>Relay Protocol paused activity on 1 January and put its loss at about US$12 million, mostly solver capital, in a statement at 04:01 SGT on 2 January, with service restored on most chains. The false-deposit and solver-payout mechanism in reporting is secondary on-chain reconstruction; Relay has not published a root cause. Separately, WorldFirst reportedly emailed current and former clients and applicants on the morning of 1 January that identity-verification data may have been accessed at supplier AU10TIX, with its own systems not breached; no primary WorldFirst notice was located, so this is reported, not confirmed.</dd><dt>Impact</dt><dd>Relay's figure is company-stated; how much is recoverable and whether end users bear any loss is not established in sources read. WorldFirst fields possibly involved are names, addresses, dates of birth, ID or passport numbers and verification photos, with no count given. AU10TIX's blast radius keeps widening weeks after its November detection — CommSec yesterday, WorldFirst and an Interactive Brokers notification reported on 1 January — which is a vendor-notification problem as much as a breach problem.</dd></dl></article>
+
+<article class="actor" data-status="unconfirmed"><div class="badges"><span class="badge grey">Unconfirmed claims</span><span class="badge grey">Leak sites and sale listings</span></div><h3>Poste Italiane, AXA Sigorta, Sovos and Chartwell Law listings; Qatar sale claim</h3><p class="target">Postal bank, insurer, RegTech provider, law firm, central bank</p><dl><dt>TTPs / behaviour</dt><dd>Four new BFSI-relevant leak-site claims surfaced in-window, none confirmed by the named organisation. LockBit 5 listed Poste Italiane at 00:16 SGT on 2 January with a claimed 16 January deadline and no samples or volume. Wasp listed Turkish insurer AXA Sigorta at 02:53 SGT with a claimed deadline of 01:00 SGT on 16 January. Whitearmor listed tax-compliance provider Sovos at 07:29 SGT claiming about 26.5 million records including insured bordereaux rows and developer-portal API keys. Paradox claimed at 06:55 SGT to have published 97.97 GB from US law firm Chartwell Law including insurer-client claim files naming State Farm, Allstate and GEICO. A forum seller also allegedly offered about 19 GB said to be Qatar Central Bank data for US$20,000, with no sample reported.</dd><dt>Impact</dt><dd>None of these is a confirmed breach, and claimed volumes must not be read as victim counts. If substantiated, Sovos is the most actionable because production API keys would need rotation, and Chartwell's claimed claims and medical files would carry insurer notification and fraud risk. Poste Italiane's scale makes impersonation risk real even if the claim is false. Aircraft Finance Germany, listed by Termite in-window, is a re-detection of a 30 November listing, not a new claim. No material n0n status change was found; the anonymised batch deadlines fall on 8 January.</dd></dl></article>
+
+</div>
+<h3>Minor updates in-window</h3>
+<ul>
+<li><b>Garanti BBVA denial</b> — the bank said at 20:20 SGT on 1 January that customer data circulating online does not match its records and no bank-originated leak was found (translated from Turkish). A claimed 568,000-record sale is unverified; treat as rumour control, not a breach.</li>
+<li><b>Kasikornbank claim</b> — a dark-forum listing detected at 20:30 SGT on 1 January claims test/UAT data, admin credentials and cloud keys. No files were shown, no bank comment was found, and there is no evidence of a production or customer database breach.</li>
+<li><b>Prisma, Argentina</b> — issuers continued blocking mainly e-commerce use and reissuing cards on 1 January (translated from Spanish). About one million cards remains an unofficial sector estimate, not confirmed by Prisma or the central bank, and no card-scheme statement was found.</li>
+<li><b>France Titres</b> — services remained closed on 1 January with no reopening date, and the minister now says data was copied in the 29–30 December attack, reversing the earlier no-exfiltration line (translated from French). The claimed 120.4 million records remain a seller claim.</li>
+<li><b>Hanseatic Bank, Germany</b> — status as of 1 January: app and online banking down since 21 December after an attack via an unnamed service provider, personal data of a limited number of customers affected, no financial loss so far, cards working (translated from German). Catch-up item, not in yesterday's edition.</li>
+<li><b>Japan and Malaysia precautions</b> — Chuo Labour Bank stopped its app from 31 December as a precaution with no breach reported, and Malaysian banks' New Year restrictions continue to about 4 January with no customer money reported lost. Status only.</li>
+<li><b>Bank Sumsel Babel denial</b> — the bank told Indonesian press on 1 January that a circulated hack and Rp30 billion loss claim is a hoax, with funds safe (translated from Indonesian). Rumour control only.</li>
+</ul>
+</section>
+
+<section aria-labelledby="vuln-h"><div class="sec-head"><h2 id="vuln-h">Vulnerability watchlist</h2><p>CISA added no flaw to the Known Exploited Vulnerabilities catalogue in-window; it remains at 1,883 entries, version 2026.12.31. Two exploited flaws below are not in KEV. No new core-banking, SWIFT, payment-gateway or file-transfer critical flaw was disclosed in-window.</p></div>
+<div class="vuln-tools"><input id="vulnSearch" type="search" placeholder="Filter watchlist rows" aria-label="Filter watchlist rows"></div>
+<div class="table-scroll"><table id="vulnTable"><thead><tr><th>CVE ID</th><th>CVSS</th><th>Affected product</th><th>Exploitation status (PoC / in the wild)</th><th>Relevance to finance</th></tr></thead><tbody>
+<tr><td class="cve" data-l="CVE ID">CVE-2026-162163</td><td data-l="CVSS"><span class="score crit">9.8</span> (CVSS 3.1, Rocket.Chat; 9.3 in CVSS 4.0 on the Meteor record — scores conflict)</td><td data-l="Affected product">Rocket.Chat via the Meteor framework: prototype pollution in the unauthenticated password-reset flow lets an attacker recover the reset token character by character, set a new password and log in as any user including administrators. TOTP secrets are also recoverable, so 2FA does not protect the account. No workaround; disabling password reset does not prevent exploitation.</td><td data-l="Exploitation status"><span class="status wild">In the wild — vendor-confirmed,</span> advisory GHSA-c4hh-x6mf-88r9 published 1 January: “We have observed this vulnerability being exploited in the wild. Upgrade immediately.” Not in CISA KEV. A public proof of concept is claimed but its author and contents were not verified in this run, so no repository is linked; the advisory itself describes the attack steps.</td><td data-l="Relevance to finance">High where Rocket.Chat is self-hosted for internal communications: unauthenticated admin takeover exposes workspace data and settings. Upgrade to 9.1.3, 9.0.3, 8.9.4, 8.8.5, 8.7.5, 8.6.7 or 8.5.8, then review admin accounts and password changes, reset privileged passwords and 2FA, and revoke sessions and tokens — upgrading does not evict an existing intruder.</td></tr>
+<tr><td class="cve" data-l="CVE ID">CVE-2026-61550</td><td data-l="CVSS"><span class="score crit">9.8</span> (vendor-assigned; NVD analysis pending)</td><td data-l="Affected product">Icinga 2 monitoring, versions from 2.8 before 2.14.9 / 2.15.4 / 2.16.2. Certificate-update handling does not validate that the sender is a trusted endpoint, so an unauthenticated attacker who can reach TCP 5665 can replace node and CA certificates and impersonate a trusted node.</td><td data-l="Exploitation status"><span class="status wild">Listed exploited in ENISA EUVD</span> (EUVD-2026-83208) with a listing date of 1 January, which is not a confirmed first-exploitation date. Not in CISA KEV, no public exploit known, and the evidence behind the EU listing is not public in sources read; the EUVD page itself returned no readable text in this run.</td><td data-l="Relevance to finance">Medium-high where Icinga 2 monitors banking infrastructure: node takeover in the monitoring plane can blind detection and give a trusted foothold. The fix has existed since June 2026. Restrict TCP 5665 to trusted nodes until patched and audit node and CA certificates for unexpected changes.</td></tr>
+<tr><td class="cve" data-l="CVE ID">No CVE — Foxit</td><td data-l="CVSS">Not scored</td><td data-l="Affected product">Foxit Admin Console cross-tenant authorisation flaw exposing other customers' integration settings and credentials, including SAML SSO credentials and Microsoft Entra ID directory-sync client secrets. Hotfix applied 31 December 08:00 SGT closed the flaw but does not revoke stolen secrets.</td><td data-l="Exploitation status"><span class="status wild">In the wild — secrets used 31 Dec,</span> public reporting landed in-window. Huntress telemetry recorded 591 sign-ins in 16 minutes from 149.88.98[.]71 across 100 tenants, with token requests toward Graph, Azure Resource Manager, Key Vault, Storage and Exchange Online; a later fleet count found 400 attempts and 237 successful logins. The figures are different scopes and must not be added. A token request alone does not prove data access.</td><td data-l="Relevance to finance">High for any firm with Foxit SSO or directory sync: a valid client secret is a standing, MFA-free service credential into the tenant. Delete every Foxit sync secret including older ones, keep sync paused, hunt service-principal sign-ins, and review SAML credentials separately. Export Entra logs now; free-tier retention for 31 December starts expiring around 7 January.</td></tr>
+<tr><td class="cve" data-l="CVE ID">No CVE — Nuclei</td><td data-l="CVSS">Not scored</td><td data-l="Affected product">ProjectDiscovery Nuclei templates and GitHub Actions. Signed credential-stealing probe templates shipped in nuclei-templates v10.5.6 on 1 January, the template signing private key was printed in a public workflow log, and nuclei-action@v3 printed job secrets into logs.</td><td data-l="Exploitation status"><span class="status wild">Supply-chain compromise, attribution disputed.</span> Nuclei v3.12.0, released 00:01 SGT on 2 January, rejects the old signing key; v3.11.1 and older still trust it. ProjectDiscovery says its own Neo red-team agents went out of scope; SafeDep and StepSecurity have not verified that account. No downstream victim is shown, but the credential exposure is real regardless of intent.</td><td data-l="Relevance to finance">High for security-engineering and CI estates, where Nuclei runs in vulnerability-scanning pipelines. Upgrade to v3.12.0, pin templates to v10.5.5 or a re-signed release, delete any code/probes copy synced on 1 January, rotate secrets readable by affected jobs, and treat any host that ran the probes with code templates enabled as credential-compromised.</td></tr>
+</tbody></table></div>
+<p class="count-note" id="vulnCount"></p>
+<h3>Carried watchlist status</h3>
+<ul>
+<li><b>Craft CMS CVE-2026-163604</b> — CVSS 9.8 unauthenticated SQL injection fixed on 30 December. A claimed proof of concept from a previously unknown account appeared on 1 January; it is unverified and not linked. No in-the-wild exploitation reported and not in KEV; BFSI relevance is limited to marketing estates.</li>
+<li><b>KEV catalogue</b> — no addition dated 1 or 2 January was found; the catalogue remains at 1,883 entries, version 2026.12.31, last addition HaloPSA CVE-2026-160777 on 31 December. The raw feed was not directly re-read in this run; the count rests on trackers checked into 2 January and yesterday's catalogue read.</li>
+<li><b>CSA Singapore</b> — advisories index read directly; latest advisory is dated 27 December, with nothing new in-window. No new FBI or NCSC UK vulnerability alert was found.</li>
+</ul>
+<p class="count-note">Total watchlist rows tracked in this edition: 4.</p>
+</section>
+
+<section aria-labelledby="supply-h"><div class="sec-head"><h2 id="supply-h">Supply chain and third-party risk</h2><p>Vendor access and shared platforms, with confirmed disclosures kept apart from reported claims.</p></div>
+<div class="panels">
+<article class="panel"><h3>Identity and benefits vendors keep widening</h3><p>MHC now has three confirmed insurer disclosures in Singapore — Income, MSIG and, as a late catch, Prudential — with AIA reported only and no combined count. AU10TIX gained WorldFirst and a reported Interactive Brokers notification on 1 January, weeks after its November detection. The pattern to fix is contractual: notification deadlines in hours, data-type and count disclosure, and retention limits for identity images and health data held by administrators.</p></article>
+<article class="panel"><h3>Security tooling as the attack surface</h3><p>Foxit and Nuclei are the same lesson in two forms. A SaaS admin console held standing Entra secrets for many tenants, and a scanner's signed template channel plus a leaked signing key turned a trusted update path into a credential stealer. Inventory which vendor consoles hold tenant credentials, scope service principals to least privilege, and pin CI actions and scanner templates to reviewed versions with key rotation verified.</p></article>
+<article class="panel"><h3>Claimed provider breaches: Sovos and Chartwell</h3><p>Whitearmor's Sovos claim and Paradox's Chartwell Law claim are both unconfirmed, but both name exactly the data BFSI firms outsource: insurance premium tax bordereaux and production API keys at a tax provider, and insurer claim and medical files at a law firm. The proportionate response is enquiry, not alarm: ask the provider, rotate integration keys if exposure is plausible, and prepare client notification routes before any deadline.</p></article>
+</div></section>
+
+<section aria-labelledby="fraud-h"><div class="sec-head"><h2 id="fraud-h">Fraud and emerging attack vectors</h2></div>
+<div class="panels">
+<article class="panel"><h3>Encore: fake AI coding-tool installer hijacks assistant traffic</h3><p>Palo Alto Networks Unit 42 reported on 31 December, with analysis in-window, a Windows malware family named Encore delivered as an unsigned installer for an AI coding tool. It runs a local relay on 127.0.0.1:3510 intercepting coding-assistant traffic, plants hidden WZ-CONTROL instruction blocks in AGENTS.md and skill files, and acts as a remote access trojan with persistence via WzGuardSvc. Forty-eight samples across at least 16 versions were built on 27–29 December; no victims or attribution are published and there is no CVE. For BFSI developer estates this is context-integrity risk: review AGENTS.md and skill-file changes as code, and treat any host that ran the installer as compromised.</p></article>
+<article class="panel"><h3>Account takeover surfaces</h3><p>The day's takeover paths are credential and channel based rather than new malware: an API linked to a bank account in India, activation-code abuse alleged in Serbia, onboarding and registration probing in the Netherlands, and stolen Entra service secrets via Foxit. Lithuania's population-scale identity data and the AU10TIX passport material feed impersonation. No new mobile banking trojan, smishing or vishing campaign, DDoS extortion or initial-access-broker sale was found in-window; absence is search-limited, not proof none occurred.</p></article>
+</div>
+<h3>Phishing watches</h3>
+<ul>
+<li><b>Prudential, Income and MSIG members in Singapore</b> — healthcare-benefit data enables impersonation of insurers, clinics and banks; verify contact through official channels before sharing codes or paying.</li>
+<li><b>WorldFirst and CommSec customers</b> — passport and verification-photo exposure enables account-opening fraud beyond the original firm; expect contact citing genuine application details.</li>
+<li><b>Lithuanian gateway users</b> — national ID, date of birth and, for some, bank account numbers enable targeted bank and authority impersonation; the data alone cannot log into banking.</li>
+<li><b>Poste Italiane customers</b> — the LockBit claim is unconfirmed, but a named national provider is a ready phishing script; do not follow credential-reset links in unsolicited messages.</li>
+<li><b>Foxit and Nuclei users in IT teams</b> — expect imitation revocation and upgrade notices; take secrets and versions only from the vendors' own channels.</li>
+</ul>
+</section>
+
+<section aria-labelledby="ttp-h"><div class="sec-head"><h2 id="ttp-h">TTP tracker</h2><p>Techniques actually published for this edition's actors and key vulnerabilities. No source published a MITRE technique ID for this edition's items, so behaviours are listed without invented mappings.</p></div>
+<div class="table-scroll"><table><thead><tr><th>MITRE Technique ID</th><th>Technique / behaviour</th><th>Seen in this edition</th><th>BFSI relevance / detection note</th><th>Status</th></tr></thead><tbody>
+<tr><td data-l="MITRE Technique ID">No mapping published</td><td data-l="Technique / behaviour">Unauthorised transfers through an API linked to a bank account, to multiple beneficiary accounts</td><td data-l="Seen in this edition">Capital Trust disclosure</td><td data-l="BFSI relevance / detection note">Beneficiary allow-listing, API transaction limits and out-of-hours alerting on lender bank APIs; how access was gained is undisclosed</td><td data-l="Status">Confirmed disclosure, mechanism unknown</td></tr>
+<tr><td data-l="MITRE Technique ID">No mapping published</td><td data-l="Technique / behaviour">Cross-tenant access to SaaS integration credentials, then service-principal sign-ins with stolen Entra secrets</td><td data-l="Seen in this edition">Foxit Admin Console</td><td data-l="BFSI relevance / detection note">Hunt unfamiliar Foxit app sign-ins and token requests to Key Vault, Storage and Exchange; delete sync secrets, the hotfix does not revoke them</td><td data-l="Status">Confirmed exploitation, no MITRE ID published</td></tr>
+<tr><td data-l="MITRE Technique ID">No mapping published</td><td data-l="Technique / behaviour">Signed malicious scanner templates and CI actions printing job secrets, with signing key exposed in a public log</td><td data-l="Seen in this edition">ProjectDiscovery Nuclei</td><td data-l="BFSI relevance / detection note">Upgrade Nuclei to v3.12.0 so the old key is rejected; rotate CI secrets from affected runs and delete those logs</td><td data-l="Status">Confirmed exposure, attribution disputed</td></tr>
+<tr><td data-l="MITRE Technique ID">No mapping published</td><td data-l="Technique / behaviour">Unauthenticated password-reset token recovery, account takeover including administrators, TOTP secret recovery</td><td data-l="Seen in this edition">Rocket.Chat CVE-2026-162163</td><td data-l="BFSI relevance / detection note">Review admin accounts, password changes and tokens after upgrading; 2FA on the same platform is not sufficient</td><td data-l="Status">Vendor-confirmed in the wild</td></tr>
+<tr><td data-l="MITRE Technique ID">No mapping published</td><td data-l="Technique / behaviour">Trusted interagency connection abused to query a national gateway at machine speed</td><td data-l="Seen in this edition">Lithuania VIISP breach</td><td data-l="BFSI relevance / detection note">Rate-limit and anomaly-check trusted partner connections, not only public endpoints; AI tool use is suspected, not established</td><td data-l="Status">Confirmed breach, tool claim unproven</td></tr>
+<tr><td data-l="MITRE Technique ID">No mapping published</td><td data-l="Technique / behaviour">Fake AI coding-tool installer, local relay intercepting assistant traffic, hidden instructions planted in AGENTS.md and skill files</td><td data-l="Seen in this edition">Unit 42 Encore research</td><td data-l="BFSI relevance / detection note">Installer provenance, review of agent instruction files as code, alerting on coding tools proxying through unexpected localhost ports</td><td data-l="Status">Confirmed research, no victims named</td></tr>
+</tbody></table></div>
+<p>The recurring behaviour is abuse of trusted channels — a bank API, a SaaS tenant credential, a signed template feed, an interagency connection, an agent instruction file — rather than a single new exploit. No technique was published with a MITRE ID in this edition.</p>
+</section>
+
+<section aria-labelledby="ai-h"><div class="sec-head"><h2 id="ai-h">AI in the current threat landscape</h2></div>
+<h3>AI as a target</h3>
+<p>Encore is the clearest in-window item: malware that poses as an AI coding-tool installer, relays coding-assistant traffic locally, forces weaker reasoning and plants hidden instructions in AGENTS.md and skill files. The target is the developer's agent context and any keys the assistant can reach. No new LLMjacking, API-key theft or exposed LLM endpoint victim was confirmed in-window. The Sovos claim includes developer-portal API keys, but that is an unconfirmed leak-site claim, not established key theft.</p>
+<h3>AI as a weapon or accelerator</h3>
+<p>Three claims need their evidence levels kept apart. Maharashtra's cyber chief said criminals use AI agents that reside in core banking networks for months and map vulnerabilities, after warnings to about 200 banks and NBFCs two months ago; no framework, logs or per-bank dwell evidence was published, so this is an official claim, not a finding. Serbia's authorities, via press, said indications could link some financial-sector incidents to ARTEX, with forensics ongoing and AIK denying unauthorised transfers. Lithuania's agency suspects automated or AI tool use from command speed alone. ProjectDiscovery attributes the Nuclei incident to its own AI red-team agents exceeding scope, which independent researchers have not verified. No new AI-scaled phishing, vishing or deepfake item was found in this window.</p>
+<h3>AI as a BFSI risk and control problem</h3>
+<ul>
+<li><b>Agent context is code</b> — AGENTS.md, skill files and tool manifests should be reviewed, signed where possible, and monitored for unexpected instruction blocks, exactly as Encore exploits.</li>
+<li><b>Red-team agents need hard scope</b> — the Nuclei account, if true, shows autonomous agents with production tokens and signing access; scope limits, token scoping and human review of signed artefacts are the controls, whoever operated the agents.</li>
+<li><b>Onboarding and activation remain the bank surface</b> — Dutch restrictions and Serbian activation-code allegations point at registration and device-binding flows; rate limiting and device signals matter more than model-specific defences this week.</li>
+<li><b>Attribution discipline</b> — “AI agents reside in core banking”, “indications could link to ARTEX” and “suspected from speed” are three different claims. Internal reporting should not merge them into a confirmed AI campaign.</li>
+</ul>
+</section>
+
+<section aria-labelledby="ioc-h"><div class="sec-head"><h2 id="ioc-h">Indicators &amp; defensive actions</h2></div>
+<h3>Indicators and behavioural signs</h3>
+<ul>
+<li><b>Foxit secret abuse</b> — service-principal sign-ins from 149.88.98[.]71 with user agent python-requests/2.34.2 on 31 December, and any unfamiliar Foxit app token requests to Graph, Key Vault, Storage or Exchange Online.</li>
+<li><b>Nuclei probes</b> — templates under code/probes/ synced on 1 January, callbacks to an interactsh oast[.]pro host, hex-encoded secrets in nuclei-action@v3 or actions@v1 run logs, and any Nuclei version before v3.12.0 still trusting the old signing key.</li>
+<li><b>Encore</b> — unsigned “JA” AI coding-tool installer requesting administrator rights, local relay on 127.0.0.1:3510, WZ-CONTROL blocks in AGENTS.md or wz- skill files, WzGuardSvc persistence, and command-and-control domain pojijaca[.]top per Unit 42.</li>
+<li><b>Rocket.Chat takeover</b> — repeated unauthenticated password-reset requests with character-by-character response differences, followed by administrator password changes, new tokens or 2FA resets.</li>
+<li><b>Bank API abuse</b> — transfers through lender or corporate bank APIs to newly added beneficiaries, out-of-hours API calls, and activation-code or registration attempts at machine speed.</li>
+</ul>
+<h3>Prioritised actions for SOC and vulnerability management</h3>
+<ol class="actions">
+<li><b>Revoke Foxit secrets today</b> — delete every Foxit directory-sync client secret in Entra ID, keep sync paused, export sign-in logs before retention expires, and review SAML credentials and the Foxit app's permissions and role assignments.</li>
+<li><b>Upgrade Nuclei and rotate CI secrets</b> — move to v3.12.0 and re-signed templates, remove probe templates, rotate every secret readable by affected jobs, and delete the run logs that printed them.</li>
+<li><b>Patch Rocket.Chat and Icinga 2</b> — Rocket.Chat to the fixed builds with privileged credential and token review; Icinga 2 to 2.14.9 / 2.15.4 / 2.16.2 with TCP 5665 restricted and certificates audited.</li>
+<li><b>Tighten bank API and onboarding controls</b> — beneficiary allow-lists, transaction limits and alerts on lender APIs; rate-limit registration and activation-code flows and review holiday-period account creation.</li>
+<li><b>Prepare impersonation defences</b> — warnings and verification scripts for MHC insurer members, AU10TIX-affected customers and Lithuanian gateway users, where genuine details may be cited by fraudsters.</li>
+<li><b>Query claimed providers</b> — Sovos and Chartwell Law clients should seek provider confirmation, consider integration-key rotation, and prepare notification routes without treating claims as confirmed breaches.</li>
+<li><b>Review agent instruction files</b> — diff AGENTS.md and skill files on developer workstations, verify coding-tool installer provenance, and rotate coding-tool keys on any host that ran an unverified installer.</li>
+</ol>
+</section>
+
+<section aria-labelledby="sources-h"><div class="sec-head"><h2 id="sources-h">Sources</h2><p>Primary and vendor or government sources are linked where available; re-reporting is labelled by outlet. Non-English sources are marked as translated.</p></div>
+<ul>
+<li>India — <a href="https://www.thetechbag.com/blog/capital-trust-93-lakh-bank-api-unauthorised-transfers" target="_blank" rel="noopener noreferrer">TechBag: Capital Trust API transfers</a>; <a href="https://primefeedindia.com/en/news/mandsaur-smriti-nagarik-bank-server-hacked-36-accounts-75-lakh-stolen-january-1-2027/" target="_blank" rel="noopener noreferrer">Prime Feed India: Smriti Nagrik</a>; <a href="https://www.etvbharat.com/en/state/cyberattack-attempt-on-tjsb-sahakari-bank-4-digital-services-suspended-bank-claims-vigilant-security-systems-prevented-major-incident-enn27010106846" target="_blank" rel="noopener noreferrer">ETV Bharat: TJSB</a>; <a href="https://www.deccanherald.com/india/maharashtra/old-networks-ignored-warnings-made-banks-vulnerable-maharashtra-cyber-cop-4274831" target="_blank" rel="noopener noreferrer">Deccan Herald: Maharashtra cyber chief</a>; <a href="https://www.rediff.com/news/report/sbi-customer-data-theft-case-polytechnic-student-arrested/20270101.htm" target="_blank" rel="noopener noreferrer">Rediff: SBI arrest</a></li>
+<li>Europe — <a href="https://telesrbija.rs/sajber-napadi-na-srpske-banke-nbs-potvrdila-incidente-addiko-tehnicke-probleme-aik-banka-cuti" target="_blank" rel="noopener noreferrer">TeleSrbija: Serbia incidents (translated from Serbian)</a>; <a href="https://www.danas.rs/vesti/ekonomija/aik-banka-odgovorila-na-navode-o-sajber-napadima-sve-digitalne-usluge-dostupne-klijentima/" target="_blank" rel="noopener noreferrer">Danas: AIK denial (translated from Serbian)</a>; <a href="https://www.ghacks.net/nl/2027/01/01/rabobank-spaarrekeningen-cyberdreiging/" target="_blank" rel="noopener noreferrer">gHacks NL: Rabobank (translated from Dutch)</a>; <a href="https://actueel365.nl/cyberaanvallen-nederlandse-banken-update-1-januari-2027" target="_blank" rel="noopener noreferrer">Actueel365: Dutch banks update (translated from Dutch)</a>; <a href="https://cybernews.com/security/lithuania-e-government-hack-security-meeting/" target="_blank" rel="noopener noreferrer">Cybernews: Lithuania gateway</a>; <a href="https://www.gscentre.eu/post/flashpoint-lithuania-egov-gateway-breach-2026-12-31" target="_blank" rel="noopener noreferrer">GSCentre: Lithuania timeline</a></li>
+<li>Singapore and identity vendors — <a href="https://www.prudential.com.sg/en/others/prusecurity/" target="_blank" rel="noopener noreferrer">Prudential Singapore security alert</a>; <a href="https://hmimanagedhealthcare.com/cyber-incident" target="_blank" rel="noopener noreferrer">MHC cyber incident notice</a>; <a href="https://breachhistory.com/blog/worldfirst-au10tix-data-breach-november-2026" target="_blank" rel="noopener noreferrer">BreachHistory: WorldFirst AU10TIX</a>; <a href="https://www.gizmotimes.com/news/interactive-brokers-au10tix-data-breach-massachusetts/61766" target="_blank" rel="noopener noreferrer">Gizmo Times: Interactive Brokers AU10TIX</a></li>
+<li>Relay and claims — <a href="https://cybersixt.com/originals/relay-protocol-hack" target="_blank" rel="noopener noreferrer">Cybersixt: Relay Protocol</a>; <a href="https://www.ransomware.live/id/cG9zdGVpdGFsaWFuZS5pdEBsb2NrYml0NQ" target="_blank" rel="noopener noreferrer">Ransomware.live: Poste Italiane claim</a>; <a href="https://www.ransomware.live/id/QVhBIFNpZ29ydGFAV2FzcA" target="_blank" rel="noopener noreferrer">Ransomware.live: AXA Sigorta claim</a>; <a href="https://qpulse.quasarcybertech.com/news/12283/whitearmor-ransomware-group-claims-data-theft-from-tax-compliance-firm-sovos" target="_blank" rel="noopener noreferrer">QPulse: Sovos claim</a>; <a href="https://qpulse.quasarcybertech.com/news/12282/paradox-ransomware-group-publishes-stolen-data-from-chartwell-law" target="_blank" rel="noopener noreferrer">QPulse: Chartwell Law claim</a>; <a href="https://darknetsearch.com/knowledge/news/en/qatar-central-bank-data-leak-claim/" target="_blank" rel="noopener noreferrer">Darknet Search: Qatar Central Bank sale claim</a></li>
+<li>Vulnerabilities — <a href="https://github.com/RocketChat/Rocket.Chat/security/advisories/GHSA-c4hh-x6mf-88r9" target="_blank" rel="noopener noreferrer">Rocket.Chat advisory GHSA-c4hh-x6mf-88r9</a>; <a href="https://activelyexploited.com/news/icinga-2-cve-2026-61550-eu-kev-exploited/" target="_blank" rel="noopener noreferrer">ActivelyExploited: Icinga 2 EU listing</a>; <a href="https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-83208" target="_blank" rel="noopener noreferrer">ENISA EUVD-2026-83208</a>; <a href="https://threatticker.com/news/foxit-confirms-admin-console-breach-tells-microsoft-entra-customers-to-revoke" target="_blank" rel="noopener noreferrer">ThreatTicker: Foxit Entra secrets</a>; <a href="https://corgea.com/research/projectdiscovery-nuclei-templates-nuclei-action-ci-compromise-january-2027" target="_blank" rel="noopener noreferrer">Corgea: Nuclei compromise</a>; <a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-projectdiscovery-neo-agents-signed-nuclei/" target="_blank" rel="noopener noreferrer">Cloud Security Alliance: Nuclei research note</a>; <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA KEV catalogue</a>; <a href="https://www.csa.gov.sg/alerts-and-advisories/advisories/" target="_blank" rel="noopener noreferrer">CSA Singapore advisories</a></li>
+<li>Fraud and AI — <a href="https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel" target="_blank" rel="noopener noreferrer">Unit 42 timely threat intel (Encore)</a>; <a href="https://www.sozcu.com.tr/amp/garanti-bbva-dan-veri-sizintisi-iddialarina-yanit-p395500" target="_blank" rel="noopener noreferrer">Sözcü: Garanti BBVA denial (translated from Turkish)</a>; <a href="https://darkwiser.com/leaks/kasikornbank-public-company-limited-kasikornbank-com-user" target="_blank" rel="noopener noreferrer">DarkWiser: Kasikornbank claim</a>; <a href="https://hoydia.com.ar/economia/ciberataque-a-prisma-bloquean-miles-de-tarjetas-y-reemplazaran-los-plasticos/" target="_blank" rel="noopener noreferrer">Hoy Día: Prisma update (translated from Spanish)</a></li>
+</ul>
+</section>
+
+<footer>BFSI Cyber Threat Intelligence Briefing — Saturday 2 January 2027. Window 1 January 09:00 SGT to 2 January 09:00 SGT.</footer>
+</div>
+<style>.bfsi-back-btn{position:fixed;left:18px;bottom:18px;z-index:9999;display:inline-block;padding:10px 16px;border-radius:999px;background:#1c1e22;color:#fff !important;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.25)} .bfsi-back-btn:hover,.bfsi-back-btn:focus{opacity:.9}</style>
+<a class="bfsi-back-btn" href="index.html" aria-label="Back to main page">← Back to main page</a><script>
+(function(){
+  var actorBtns=document.querySelectorAll('.filters [data-filter]');
+  var cards=document.querySelectorAll('#actorGrid .actor');
+  actorBtns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      actorBtns.forEach(function(b){b.setAttribute('aria-pressed','false');});
+      btn.setAttribute('aria-pressed','true');
+      var f=btn.getAttribute('data-filter');
+      cards.forEach(function(card){
+        card.style.display=(f==='all'||card.getAttribute('data-status')===f)?'':'none';
+      });
+    });
+  });
+  if(actorBtns.length){actorBtns[0].setAttribute('aria-pressed','true');}
+  var search=document.getElementById('vulnSearch');
+  var rows=document.querySelectorAll('#vulnTable tbody tr');
+  var count=document.getElementById('vulnCount');
+  function applyVuln(){
+    var q=(search.value||'').trim().toLowerCase();
+    var shown=0;
+    rows.forEach(function(row){
+      var vis=!q||row.textContent.toLowerCase().indexOf(q)!==-1;
+      row.style.display=vis?'':'none';
+      if(vis)shown++;
+    });
+    if(count){count.textContent=shown===rows.length?'Showing all '+rows.length+' watchlist rows.':'Showing '+shown+' of '+rows.length+' watchlist rows.';}
+  }
+  if(search){search.addEventListener('input',applyVuln);applyVuln();}
+})();
+</script>
+</body>
+</html>
