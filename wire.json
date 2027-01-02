@@ -1,6 +1,20 @@
 {
   "breaking": [
     {
+      "id": "breaking-foxit-breach-expands-esign-account-20270102",
+      "severity": "high",
+      "timestamp_sgt": "2027-01-02T08:14:00+08:00",
+      "type": "Confirmed breach expands, identity secrets exposed at scale: Foxit eSign, Foxit Account and internal systems",
+      "headline": "Foxit confirmed at 08:14 SGT on 2 January that unauthorised activity extends beyond Admin Console to Foxit eSign, Foxit Account and certain internal systems; sign-on configuration for about 11,000 customer organisations may have been accessed, an estimated 4,500-5,000 may have had identity-provider credentials exposed, and at least 114 organisations have reported actual or attempted unauthorised credential use",
+      "summary": "Foxit's own update, published via Business Wire at 00:14 UTC on 2 January, says the incident is not yet fully contained. About 920 eSign accounts were accessed, around 889 of them trial accounts, with 52 confirmed unauthorised document downloads from internal test accounts only. Customers are told to delete all Microsoft Entra ID directory-sync client secrets, including older and replacement secrets, revoke other identity-provider credentials, replace eSign API keys, and hunt for sign-ins from attacker address 149.88.98[.]71, the address Huntress observed making 591 client-secret sign-ins across 100 tenants on 31 December. The earlier hotfix does not revoke already-exposed credentials, so exposed secrets remain valid until each customer revokes them. No BFSI victim is named.",
+      "status": "confirmed by Foxit statement; scope still expanding, affected BFSI customers unknown",
+      "known": "Additional affected services, about 11,000 organisations potentially accessed, 4,500-5,000 possibly exposed IdP credentials, 114 reporting credential misuse, attacker address.",
+      "unknown": "Which customers and documents were accessed, whether BFSI tenants are among those reporting misuse, and full containment timing.",
+      "bfsi_impact": "Any BFSI firm using Foxit Admin Console or eSign should treat Entra, Google and Okta secrets and eSign API keys as compromised until revoked and replaced; signed-document workflows put eSign exposure directly in banking and insurance onboarding.",
+      "source_name": "Business Wire, 2 January 2027: Foxit Provides Update on Cybersecurity Incident Investigation, Identifies Additional Affected Services",
+      "source_url": "https://www.businesswire.com/news/home/20270101193880/en/Foxit-Provides-Update-on-Cybersecurity-Incident-Investigation-Identifies-Additional-Affected-Services"
+    },
+    {
       "id": "breaking-serbia-financial-sector-incidents-aik-denial-20270102",
       "severity": "high",
       "timestamp_sgt": "2027-01-02T04:02:00+08:00",
@@ -4343,6 +4357,62 @@
   ],
   "entries": [
     {
+      "id": "entry-movement-mortgage-thegentlemen-claim-20270102",
+      "severity": "watch",
+      "timestamp_sgt": "2027-01-02T12:00:00+08:00",
+      "type": "Ransomware claim, named mortgage lender: Movement Mortgage, US / TheGentlemen",
+      "headline": "TheGentlemen listed US retail mortgage lender Movement Mortgage on 2 January, claiming 324 GB / 242,215 files taken; no verified listing time, deadline or sample was published and Movement Mortgage has not confirmed an incident",
+      "summary": "DeXpose and SOCRadar record the claim dated 2 January 2027; one tracker stamps 2:15am with no timezone and another lists status as negotiating, which is tracker inference, not victim confirmation. The group describes Movement Mortgage as a top-10 US retail mortgage lender. A separate 2026 email-compromise incident at the company should not be merged with this claim. All figures are the group's claim, unconfirmed.",
+      "status": "reported/unconfirmed leak-site claim; company has not confirmed",
+      "known": "Claimed volume and file count, listing date.",
+      "unknown": "Whether intrusion or theft occurred, true volume, borrower data involved, and any deadline.",
+      "bfsi_impact": "Borrower financial and identity data at a top-10 US mortgage lender would be a major BFSI exposure if the claim is genuine.",
+      "source_name": "DeXpose, 2 January 2027: TheGentlemen ransomware attack targets Movement Mortgage",
+      "source_url": "https://www.dexpose.io/thegentlemen-ransomware-attack-targets-movement-mortgage/"
+    },
+    {
+      "id": "entry-alby-hub-lightning-draining-20270102",
+      "severity": "watch",
+      "timestamp_sgt": "2027-01-02T10:59:00+08:00",
+      "type": "Active wallet draining reported, customer funds: Alby Hub Bitcoin Lightning wallet",
+      "headline": "Alby Hub users reported Lightning and on-chain balances being drained on 2 January, with a collecting address receiving funds since 02:13 SGT and about 4.3 BTC in gross receipts reported by 10:59 SGT; Alby has not confirmed the cause or total loss",
+      "summary": "User reports and on-chain analysis say losses hit Lightning and on-chain balances from cloud-hosted and some self-hosted hubs connected to Alby accounts, in hundreds of payments. One analysis puts net receipts at about 3.2 BTC in more than 430 payments and says the 4.3 BTC gross figure double-counts change outputs, so the two figures must not be added. A dashboard outage was reported from 09:49 SGT. An ARTEX attribution by the LNbits creator is unconfirmed. Advice circulating is to shut down hubs and move funds using the recovery phrase.",
+      "status": "reported by users with on-chain receipts; Alby has not confirmed cause, total or attribution",
+      "known": "Collecting address activity from 02:13 SGT, hundreds of payments, cloud and some self-hosted hubs affected.",
+      "unknown": "Entry path, true net loss, number of users affected, and whether ARTEX was involved.",
+      "bfsi_impact": "Direct theft from wallet infrastructure, following the Relay Protocol loss confirmed the same morning, keeps crypto wallet and hub supply-chain controls in focus for BFSI firms offering or integrating them.",
+      "source_name": "Eth Meridian, 2 January 2027: Alby Hub users report Lightning and on-chain losses, address receives about 4.3 BTC",
+      "source_url": "https://ethmeridian.com/2027/01/02/alby-hub-users-report-lightning-and-on-chain-losses-address-receives-about-4-3-btc/"
+    },
+    {
+      "id": "entry-apache-tomee-cve-2026-87756-eu-kev-20270102",
+      "severity": "watch",
+      "timestamp_sgt": "2027-01-02T10:25:00+08:00",
+      "type": "Confirmed exploitation listing, Java app server: Apache TomEE CVE-2026-87756 (EU KEV)",
+      "headline": "ENISA added Apache TomEE CVE-2026-87756 to the EU Known Exploited Vulnerabilities list on 1 January, reported at 10:25 SGT on 2 January; the flaw is a CVSS 9.8 missing admin-role check allowing unauthenticated remote code execution where the remote EJB endpoint and system applications are enabled, and it is not in CISA KEV",
+      "summary": "The EU KEV entry is dated 1 January 2027, the same day Icinga 2 CVE-2026-61550 was listed. Fixed versions named are TomEE 10.3.0 and 11.0.0-M2, with no fix named for 4.x. No attacker, victim or indicators were published, and the CISA KEV catalogue remained at 1,883 entries with HaloPSA CVE-2026-160777, added 31 December, still the latest.",
+      "status": "confirmed exploitation per ENISA EU KEV as reported; no victim or IOCs published, not in CISA KEV",
+      "known": "CVSS 9.8, affected configuration, fixed versions, EU KEV listing date.",
+      "unknown": "Who is exploiting it, whether BFSI estates are affected, and a fix for 4.x.",
+      "bfsi_impact": "TomEE in BFSI Java estates with remote EJB and system applications enabled should be patched or the endpoint disabled; EU listing without a CISA entry is a gap US-only KEV tracking would miss.",
+      "source_name": "ActivelyExploited, 2 January 2027: Apache TomEE CVE-2026-87756 EU KEV",
+      "source_url": "https://activelyexploited.com/news/apache-tomee-cve-2026-87756-eu-kev/"
+    },
+    {
+      "id": "entry-greenfi-cuckleaks-claim-20270102",
+      "severity": "watch",
+      "timestamp_sgt": "2027-01-02T09:51:00+08:00",
+      "type": "Ransomware claim, named fintech: GreenFi, US / Cuckleaks",
+      "headline": "The emerging Cuckleaks group listed US fintech GreenFi at 09:51 SGT on 2 January with no volume, data types or deadline stated; GreenFi has not confirmed an incident",
+      "summary": "Ransomware.live discovered the listing at 01:51 UTC on 2 January and flags the group as emerging and the claim as unverified. GreenFi offers checking, savings and debit services through Coastal Community Bank; there is no evidence the partner bank is compromised.",
+      "status": "reported/unconfirmed leak-site claim; GreenFi and partner bank have not confirmed",
+      "known": "Listing time and group name only.",
+      "unknown": "Whether intrusion or theft occurred and any customer banking data involved.",
+      "bfsi_impact": "A name-only claim against a consumer fintech still needs monitoring for customer-data and phishing fallout, with no impact evidenced yet.",
+      "source_name": "Ransomware.live, discovered 2 January 2027: GreenFi / Cuckleaks",
+      "source_url": "https://www.ransomware.live/id/R3JlZW5GaUBDdWNrTGVha3M"
+    },
+    {
       "id": "entry-sovos-whitearmor-claim-20270102",
       "severity": "watch",
       "timestamp_sgt": "2027-01-02T07:29:00+08:00",
@@ -4369,6 +4439,20 @@
       "bfsi_impact": "Law-firm claim files for named insurers would expose claimant, medical and settlement data if genuine.",
       "source_name": "Ransomware.live, discovered 2 January 2027: Chartwell Law / Paradox",
       "source_url": "https://www.ransomware.live/id/Q2hhcnR3ZWxsIExhd0BQYXJhZG94"
+    },
+    {
+      "id": "entry-sellsy-iban-sepa-mandates-20270102",
+      "severity": "watch",
+      "timestamp_sgt": "2027-01-02T04:35:00+08:00",
+      "type": "Invoicing supplier breach, banking data accessed: Sellsy, France (translated from French)",
+      "headline": "French invoicing platform Sellsy told customers, in reporting at 04:35 SGT on 2 January, that attackers took security keys from a test environment and used them on 24-25 December to access reporting data including customer IBANs, BICs, bank names and SEPA direct-debit mandates; the platform is shut until 4 January (translated from French)",
+      "summary": "FrenchBreaches, citing a customer notification attributed to Sellsy, says intrusion into a test environment dates from at least 21 December. Accessed categories include names, emails and job titles, company sales and subscription data, and banking details with SEPA mandates. Sellsy says no passwords or card data have been found so far and that its users' own customers' and suppliers' banking data were not affected; the number affected is unknown and no primary public Sellsy statement was retrieved. French reporting states access; exfiltration volume is not proven, so translation uncertainty remains on that point. A suspected incident at sister firm Clementine, based on a social-media post, is unconfirmed and no technical link is established.",
+      "status": "reported via quoted customer notification (translated from French); no primary public statement retrieved, exfiltration unproven",
+      "known": "Test-environment entry, key theft, access dates, data categories, shutdown to 4 January.",
+      "unknown": "Number affected, whether data was exfiltrated, and any link to the Clementine reports.",
+      "bfsi_impact": "IBANs plus SEPA mandates and invoice amounts at an invoicing supplier enable payment-diversion and fake direct-debit fraud against its business customers.",
+      "source_name": "FrenchBreaches, 1 January 2027: Sellsy cyberattaque, fuite de donnees bancaires (translated from French)",
+      "source_url": "https://frenchbreaches.com/alertes/sellsy-cyberattaque-fuite-donnees-bancaires-facturation-clients-mydgq8prn9n7dauk2k8"
     },
     {
       "id": "entry-icinga2-cve-2026-61550-euvd-exploited-20270102",
@@ -16943,8 +17027,8 @@
       "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
     }
   ],
-  "last_checked_sgt": "2027-01-02T08:00:00+08:00",
-  "next_check_sgt": "2027-01-02T12:00:00+08:00",
-  "updated_sgt": "2027-01-02T08:00:00+08:00",
+  "last_checked_sgt": "2027-01-02T12:00:00+08:00",
+  "next_check_sgt": "2027-01-02T16:00:00+08:00",
+  "updated_sgt": "2027-01-02T12:00:00+08:00",
   "version": 1
 }
