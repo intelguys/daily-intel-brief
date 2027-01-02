@@ -1,6 +1,76 @@
 {
   "breaking": [
     {
+      "id": "breaking-mediolanum-ifis-customer-data-stolen-20270102",
+      "severity": "high",
+      "timestamp_sgt": "2027-01-02T19:15:00+08:00",
+      "type": "Named BFSI victims, customer data stolen (late catch, December intrusions, customer notices around New Year, translated from Italian)",
+      "headline": "Banca Mediolanum and Banca Ifis told customers around New Year that personal data was stolen in December intrusions, in Italian reporting at 19:15 SGT on 2 January: Mediolanum detected unauthorised access on 30 December and Ifis was hit on 24 December; no money or access codes are reported taken in either case (translated from Italian)",
+      "summary": "Mediolanum letter lists name, tax code, identity-document number, email, telephone and the income bracket given in the investor-profile questionnaire; it excludes passwords and secret codes, says wealth and banking activity data do not appear to have been viewed, informed the Italian data protection authority and did not suspend services. Ifis reporting covers registry and contact data; it blocked home banking as a precaution and reactivated it on the evening of 31 December, with some reporting saying some customers wait until 4 January. Neither bank has published how many customers are affected, and no confirmed link between the two cases, or to the separate CSE consortium shutdown affecting more than 200 Italian institutions, has been established. This is separate from the unconfirmed LockBit claim against Poste Italiane already on the wire.",
+      "status": "confirmed by bank customer notices as reported (translated from Italian); affected counts undisclosed",
+      "known": "Detection and attack dates, data categories for Mediolanum, no money or codes reported taken, Ifis home banking restored 31 December evening.",
+      "unknown": "Numbers affected, entry routes, actor, and any link between cases.",
+      "bfsi_impact": "Identity-document numbers, tax codes and income brackets support targeted phishing and investment-fraud impersonation of two named banks while the wider Italian shutdown wave continues.",
+      "source_name": "Meridiano Italia, 2 January 2027: Banks under attack at New Year, data and trust in the sights (translated from Italian)",
+      "source_url": "https://www.meridianoitalia.tv/meridiano/2027/01/02/banche-sotto-attacco-a-capodanno-nel-mirino-i-dati-e-la-fiducia/"
+    },
+    {
+      "id": "breaking-chaabi-bank-nederland-client-file-copied-20270102",
+      "severity": "high",
+      "timestamp_sgt": "2027-01-02T17:03:00+08:00",
+      "type": "Named BFSI victim, client file probably copied (late catch, bank notice 29-30 December, surfaced in 2 January reporting, translated from Arabic and French)",
+      "headline": "Chaabi Bank Nederland said in a notice published 29 December and updated 30 December, reported again at 17:03 SGT on 2 January, that an unauthorised person accessed its Mijn Chaabi Bank platform on 27-28 December and very probably copied the complete client file of the platform, used for money transfers to Morocco and Injad Achamil Europe assistance contracts (translated from Arabic and French)",
+      "summary": "Data that may be involved, varying by person, includes name, contact details, date of birth, nationality, Dutch citizen service number (BSN) and identity-document data, income, IBAN, transfer history and assistance-contract data, covering platform clients and people whose details they supplied, such as transfer beneficiaries and covered family members. The platform is closed temporarily with no reopening date, the Dutch data protection authority was notified on 29 December, customers are being informed by email and will have to choose a new password on reopening, and the bank said no fraudulent transactions had been found as of its update. The number affected was not published; platform user totals in reporting are not an affected count. \"Very probably copied\" is the bank preliminary wording, so exfiltration certainty carries translation and investigation uncertainty.",
+      "status": "confirmed by bank notice as reported (translated from Arabic and French); affected count undisclosed, exfiltration stated as very probable",
+      "known": "Access dates, platform closed, regulator notified, data categories, no fraudulent transactions found as of the bank update.",
+      "unknown": "Number affected, entry route, whether data has been used or sold, and reopening date.",
+      "bfsi_impact": "A full remittance client file with BSN, identity, income, IBAN and transfer history enables convincing impersonation of the bank, beneficiaries and family members, and identity fraud well beyond the platform itself.",
+      "source_name": "Le12.ma, 2 January 2027: Chaabi Bank Nederland client data breach (translated from Arabic)",
+      "source_url": "https://le12.ma/%D8%A7%D8%AE%D8%AA%D8%B1%D8%A7%D9%82-%D8%A7%D9%84%D8%A8%D9%86%D9%83-%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A-%D8%A8%D9%87%D9%88%D9%84%D9%86%D8%AF%D8%A7-%D9%8A%D9%87%D8%AF%D8%AF-%D8%A8%D9%8A%D8%A7%D9%86/"
+    },
+    {
+      "id": "breaking-suryoday-sfb-internet-banking-suspended-20270102",
+      "severity": "high",
+      "timestamp_sgt": "2027-01-02T16:37:00+08:00",
+      "type": "Named BFSI victim, retail channel suspended: Suryoday Small Finance Bank (India)",
+      "headline": "Suryoday Small Finance Bank told the exchanges in a filing timed 14:07 IST (16:37 SGT) on 2 January that it detected a cybersecurity incident relating to internet banking and has temporarily suspended internet banking as a precaution pending detailed assessment and remedial measures; it says there is no financial impact on any customer account and mobile banking and payment services continue uninterrupted",
+      "summary": "The disclosure, under SEBI Regulation 30, says precautionary and remedial measures were initiated promptly after detection. It does not state the nature or vector of the incident, when it was detected, whether customer data was accessed, or when internet banking will return. No fund loss is stated and none should be inferred; data exposure is neither confirmed nor ruled out in the filing. The suspension is the latest in a run of Indian bank and NBFC disclosures over the past fortnight in which digital channels were taken offline as a precaution.",
+      "status": "confirmed by bank exchange filing; nature, data access and restoration date undisclosed",
+      "known": "Internet banking suspended, assessment and remediation under way, no financial impact on customer accounts stated, mobile and payments unaffected.",
+      "unknown": "Vector, detection date, whether data was accessed, actor, and restoration timeline.",
+      "bfsi_impact": "Another Indian lender taking a retail channel offline keeps the current wave in focus; customers pushed to mobile and payment channels raise phishing and impersonation risk while the cause is undisclosed.",
+      "source_name": "Suryoday Small Finance Bank exchange filing via NSE, 2 January 2027 (14:07 IST)",
+      "source_url": "https://nsearchives.nseindia.in/corporate/SURYODAY_02012027140410_SSFB_SE_intimation_on_cyber_attack_sd.pdf"
+    },
+    {
+      "id": "breaking-uoi-atria-supplier-data-incident-20270102",
+      "severity": "high",
+      "timestamp_sgt": "2027-01-02T13:15:00+08:00",
+      "type": "Named Singapore insurer, supplier data incident: United Overseas Insurance (UOI) via Atria Insurance Agency provider (translated from Chinese)",
+      "headline": "UOI said at 13:15 SGT on 2 January that a third-party service provider of Atria Insurance Agency, which exclusively distributes UOI domestic-helper insurance, suffered a data security incident affecting some UOI customers; UOI says payment details, bank-account verification data and login details were not leaked, its own systems are not connected to Atria and are unaffected, and MAS is following up (translated from Chinese)",
+      "summary": "UOI, answering CNA's questions in 8world reporting, said the affected supplier system has been isolated and remedial measures taken, UOI has increased monitoring of its own systems as a precaution, and affected customers are being notified by email or letter with precautionary guidance. Customers were warned against suspicious links and requests for bank credentials or one-time passwords. MAS said UOI is engaging an independent cybersecurity firm to investigate, assess remedial measures and strengthen controls. The number of customers affected, the data categories involved beyond the exclusions UOI named, and the discovery date were not stated. This is a separate supplier incident from the MHC Medical Network breach affecting Income, MSIG, Prudential and other Singapore insurers.",
+      "status": "confirmed by UOI statement to CNA as reported (translated from Chinese); scale and data categories undisclosed",
+      "known": "Supplier and agency named, some UOI customers affected, payment/bank-verification/login data said not leaked, system isolated, MAS following up, independent firm being engaged.",
+      "unknown": "Number affected, other data accessed or exfiltrated, discovery date, attacker, and whether fraud has followed.",
+      "bfsi_impact": "Another Singapore insurer hit through a distribution supplier, with MAS engaged, keeps supplier-assurance and policyholder phishing risk in focus; domestic-helper policy data could support convincing impersonation of employers, agencies and the insurer.",
+      "source_name": "8world, 2 January 2027: Third-party supplier data security incident affects some UOI customers (translated from Chinese)",
+      "source_url": "https://www.8world.com/singapore/uoi-data-security-incident-3387686"
+    },
+    {
+      "id": "breaking-alby-hub-confirmed-hosted-wallets-20270102",
+      "severity": "high",
+      "timestamp_sgt": "2027-01-02T11:40:00+08:00",
+      "type": "Confirmed breach, customer funds drained: Alby Hub hosted Lightning wallets (late catch, confirmation missed by the 12:00 check)",
+      "headline": "Alby confirmed at 11:40 SGT on 2 January that attackers gained access to some of its systems and hosted Alby Hub instances were affected, and shut down its services; outside on-chain counts trace about 3.25 BTC, roughly US$152,000, in 452 payments to one address from the evening of 1 January",
+      "summary": "Alby's notice, timed 03:40 UTC on 2 January, says it is investigating a security incident in its infrastructure and will share updates; it gives no cause, loss total or user count, and names hosted Hubs only. Galaxy Research's Alex Thorn counted 240 on-chain sweeps and 209 Lightning swap-outs to one address, about 3.22-3.25 BTC; the roughly 4.3 BTC gross figure in earlier reporting double-counts change outputs and must not be added to the net figure. Users also reported losses from self-hosted Hubs linked to Alby accounts, which Alby has not confirmed. An ARTEX attribution circulating online is unconfirmed. This updates the 10:59 SGT watch entry, which recorded the draining as unconfirmed by Alby.",
+      "status": "confirmed by Alby statement; loss total is outside on-chain counting, cause and self-hosted scope unconfirmed",
+      "known": "Hosted Hubs affected, services shut down, about 3.25 BTC traced to one address in 452 payments, most moved before the warning.",
+      "unknown": "Entry path, whether recovery phrases leaked, number of users, self-hosted exposure, and actor.",
+      "bfsi_impact": "Confirmed theft from hosted wallet infrastructure, a day after the Relay Protocol loss, is a direct warning for BFSI firms offering or integrating hosted crypto wallets: hosted-key and hub-account controls failed under live attack.",
+      "source_name": "CryptoCodes, 2 January 2027: Alby hacked, attackers took 3.25 bitcoin from Alby Hubs",
+      "source_url": "https://www.cryptocodes.eu/news/alby-hub-hack-is-my-bitcoin-safe-2-january-2027"
+    },
+    {
       "id": "breaking-foxit-breach-expands-esign-account-20270102",
       "severity": "high",
       "timestamp_sgt": "2027-01-02T08:14:00+08:00",
@@ -4357,6 +4427,62 @@
   ],
   "entries": [
     {
+      "id": "entry-caixabank-subsidiary-portals-closed-20270102",
+      "severity": "watch",
+      "timestamp_sgt": "2027-01-02T19:16:00+08:00",
+      "type": "Watch, preventive portal closures, no breach confirmed: CaixaBank (translated from Spanish)",
+      "headline": "CaixaBank kept its VidaCaixa insurance and pensions portal and CaixaBank Payments and Consumer cards and consumer-finance portal closed in reporting at 19:16 SGT on 2 January, calling the closures preventive security and update work; the main caixabank.es and imagin sites and apps remain up and no attack or data theft is confirmed (translated from Spanish)",
+      "summary": "The VidaCaixa notice was already showing on 23 December, so the closures have run about ten days with no restoration date. MoneyToPay prepaid cards and the imagin blog are also reported unavailable. Customers are directed to CaixaBankNow, the inOne app, telephone support and an email channel for urgent VidaCaixa matters. No regulator notification confirming a breach was found in the reporting checked; social claims of an attack are unconfirmed and are not treated as confirmation.",
+      "status": "portal closures confirmed in reporting (translated from Spanish); no breach confirmed, bank says preventive",
+      "known": "Which portals are closed, since at least 23 December for VidaCaixa, main banking channels up, alternative channels named.",
+      "unknown": "Reason for the prolonged closure and restoration date.",
+      "bfsi_impact": "Insurance, pensions and payments portals down for about ten days at a major Spanish bank fits the European precautionary pattern and raises customer-impersonation risk, but stays below breaking threshold without a confirmed incident.",
+      "source_name": "PC Bolsa, 2 January 2027: CaixaBank keeps several insurance, pensions and cards websites closed (translated from Spanish)",
+      "source_url": "https://sql.pcbolsa.com/Noticia/15069/CaixaBank-mantiene-cerradas-varias-webs-de-seguros-pensiones-y-tarjetas-que-clientes-lo-notan-y-que-sigue-funcionando"
+    },
+    {
+      "id": "entry-payoutsking-masked-batch-redpipe-20270102",
+      "severity": "watch",
+      "timestamp_sgt": "2027-01-02T19:00:00+08:00",
+      "type": "Reported/unconfirmed watch, masked leak-site batch: Payoutsking and Redpipe",
+      "headline": "Payoutsking listed five masked victims discovered at 18:59-19:00 SGT on 2 January and Redpipe listed a masked victim at 17:24 SGT; identities and sectors are masked, so no BFSI angle can be assigned yet and all claims are unverified",
+      "summary": "Indexed Payoutsking entries claim 4.1 TB, 1.2 TB and 1.7 TB for three of the five masked names, with estimated attack dates in December and one flagged a possible duplicate; no deadlines or samples were in the indexed entries. Redpipe says no data will be published under a no-leak protocol, with decryption keys to be destroyed at a 9 January 23:59 UTC deadline, and is an emerging group to be treated with caution. A separate Majinahanashi listing of US logistics firm UNIS LLC at 19:02 SGT is non-BFSI and noted for count only. No new named BFSI victim was found in the all-groups leak-site sweep since 16:00 SGT.",
+      "status": "reported/unconfirmed leak-site claims, identities masked",
+      "known": "Listing times, claimed volumes for three Payoutsking entries, Redpipe deadline.",
+      "unknown": "Identities, sectors, and whether any claim is genuine.",
+      "bfsi_impact": "Masked names could include a BFSI victim; watch for unmasking before assigning sector impact.",
+      "source_name": "Orion Incident Tracker claims board, crawled 2 January 2027 20:00 SGT",
+      "source_url": "https://www.orion-security.net/incident-tracker/claims"
+    },
+    {
+      "id": "entry-unnamed-crypto-exchange-aml-crypto-16m-20270102",
+      "severity": "watch",
+      "timestamp_sgt": "2027-01-02T18:35:00+08:00",
+      "type": "Reported/unconfirmed, unnamed crypto exchange service drained: AML Crypto X post",
+      "headline": "AML Crypto said in an X post on 2 January, reported at 18:35 SGT, that an unnamed company operating a crypto exchange service lost about US$1.6 million across several networks and authorised AML Crypto on 1 January to investigate; just over US$170,000, about 10.6 per cent, has been temporarily frozen with Officer Secret and about US$1.43 million remains outstanding",
+      "summary": "The victim, tokens, networks, intrusion method and breach date are not named, and whether the assets were company or customer funds is unstated. No victim or government confirmation was found; corroboration is re-reporting of the same X post, so this stays reported/unconfirmed with account @aml_crypto and the 2 January timestamp. The freeze is described as temporary and no return of funds has been announced.",
+      "status": "reported/unconfirmed, social post by @aml_crypto on X, 2 January, re-reported only",
+      "known": "Loss and freeze figures as claimed, authorisation date, tracing under way.",
+      "unknown": "Victim identity, customer-fund exposure, vector and recovery.",
+      "bfsi_impact": "A material crypto theft if accurate, but an unnamed victim limits actionability until the operator is identified.",
+      "source_name": "KuCoin flash, 2 January 2027: AML Crypto, exchange service provider hit by hack, US$1.6m lost",
+      "source_url": "https://www.kucoin.com/news/flash/aml-crypto-exchange-service-provider-hit-by-hack-1-6m-lost"
+    },
+    {
+      "id": "entry-freeway-japan-payroll-bank-details-20270102",
+      "severity": "watch",
+      "timestamp_sgt": "2027-01-02T12:00:00+08:00",
+      "type": "Payroll supplier breach, bank-account details at scale: Freeway, Japan (translated from Japanese, late catch)",
+      "headline": "Japanese payroll provider Freeway confirmed a December intrusion potentially exposing data for about 860,000 employees, including bank transfer details, salary data, pension and health-insurance numbers and login IDs and passwords; the incident surfaced in 2 January reporting and whether data was exfiltrated is still under investigation (translated from Japanese)",
+      "summary": "Freeway said its payroll server was accessed on 20-21 December through a flaw in a separate customer-management service on the same server, detected on 22 December and reported to Japan's Personal Information Protection Commission on 25 December. Potentially accessible data includes names, addresses, dates of birth, contact details, salary and bonus details, year-end adjustment data, and bank, branch, account number and account name, with no PIN or card data. My Number was not stored in the payroll service; a small number of My Number-related events were confirmed via the linked service. The 860,000 figure is a database count including duplicates, not a confirmed victim count.",
+      "status": "confirmed by company notice (translated from Japanese); exfiltration unproven, December incident reported late",
+      "known": "Intrusion and detection dates, regulator report, data categories, database scale.",
+      "unknown": "Whether data was taken, true number of people affected, and attacker.",
+      "bfsi_impact": "Payroll records with bank-account identifiers and passwords at this scale enable salary-diversion, impersonation and credential-stuffing fraud against employees and their banks.",
+      "source_name": "Freeway notice (Japanese, translated): payroll service unauthorised access",
+      "source_url": "https://freeway-kyuuyo.net/news/view/813"
+    },
+    {
       "id": "entry-movement-mortgage-thegentlemen-claim-20270102",
       "severity": "watch",
       "timestamp_sgt": "2027-01-02T12:00:00+08:00",
@@ -4369,6 +4495,20 @@
       "bfsi_impact": "Borrower financial and identity data at a top-10 US mortgage lender would be a major BFSI exposure if the claim is genuine.",
       "source_name": "DeXpose, 2 January 2027: TheGentlemen ransomware attack targets Movement Mortgage",
       "source_url": "https://www.dexpose.io/thegentlemen-ransomware-attack-targets-movement-mortgage/"
+    },
+    {
+      "id": "entry-clayton-homes-whitearmor-claim-20270102",
+      "severity": "watch",
+      "timestamp_sgt": "2027-01-02T11:59:00+08:00",
+      "type": "Reported/unconfirmed watch, leak-site claim with mortgage-services angle: Clayton Homes",
+      "headline": "Whitearmor listed US homebuilder Clayton Homes at 11:59 SGT on 2 January, claiming employee and HR records and personal details for 15,444 records with a 23 January deadline; Clayton also offers mortgage and financing services, but no BFSI client data is evidenced in the claim and the company has not confirmed an incident",
+      "summary": "The claim is a criminal assertion tracked by public leak-site indexes, not a confirmed breach. The data severity is indexed as medium and the categories named are employee and HR records, so any mortgage-customer exposure is speculative at this stage.",
+      "status": "reported/unconfirmed leak-site claim",
+      "known": "Group, listing time, claimed record count and categories, deadline.",
+      "unknown": "Whether data was taken, and whether mortgage or financing customer records are involved.",
+      "bfsi_impact": "Employee data at a firm with a mortgage arm is a watch item for customer-data spillover and impersonation, not a confirmed BFSI breach.",
+      "source_name": "Orion Incident Tracker claims board, crawled 2 January 2027 20:00 SGT",
+      "source_url": "https://www.orion-security.net/incident-tracker/claims"
     },
     {
       "id": "entry-alby-hub-lightning-draining-20270102",
@@ -4411,6 +4551,20 @@
       "bfsi_impact": "A name-only claim against a consumer fintech still needs monitoring for customer-data and phishing fallout, with no impact evidenced yet.",
       "source_name": "Ransomware.live, discovered 2 January 2027: GreenFi / Cuckleaks",
       "source_url": "https://www.ransomware.live/id/R3JlZW5GaUBDdWNrTGVha3M"
+    },
+    {
+      "id": "entry-d0wnp0ur-ios27-exploit-kit-20270102",
+      "severity": "watch",
+      "timestamp_sgt": "2027-01-02T08:00:00+08:00",
+      "type": "Active exploitation reported, mobile session theft: d0wnp0ur iOS 27 Safari exploit kit (late catch)",
+      "headline": "Researchers reported on 2 January SGT that the d0wnp0ur exploit kit is live on compromised websites targeting iPhones on iOS 27.0 to 27.2.1 through Safari with no user interaction, chaining CVE-2026-132519 and CVE-2026-113897 to try to steal Safari cookies, history, iCloud Keychain items, clipboard contents and screen recordings; the kit is unreliable and no cookie theft from real victims is confirmed",
+      "summary": "iVerify and Report URI found the kit weaponised about 14 hours after a public exploit for CVE-2026-132519 appeared on 27 December, then changed at least 449 times over two days; a second live kit, QuietFrame, was also reported. iVerify obtained Safari cookies only after a minor modification on a virtual iPhone, and has not seen the kit take cookies, messages or passwords from real devices. CVE-2026-132519 is fixed in iOS 27.3 and CVE-2026-113897 in iOS 27.2; neither is in CISA KEV. Moderate-confidence assessment puts operators as Turkish-speaking. No BFSI targeting is reported.",
+      "status": "confirmed research by iVerify and Report URI as reported; live deployment confirmed, successful theft from real victims not confirmed",
+      "known": "Live kit on compromised sites, target versions, chained CVEs and fixes, theft goals, rapid iteration.",
+      "unknown": "Victim count, whether a reliable build is now deployed, and any BFSI targeting.",
+      "bfsi_impact": "Session-cookie and keychain theft from unpatched iPhones is a direct mobile-banking account-takeover path; BFSI device policy should force iOS 27.3.1 and restrict banking access from iOS 27.0-27.2.1.",
+      "source_name": "The Hacker News, 2 January 2027: New d0wnp0ur exploit kit targets iOS 27 users through hacked websites",
+      "source_url": "https://thehackernews.com/2027/01/new-d0wnp0ur-exploit-kit-targets-ios-27.html"
     },
     {
       "id": "entry-sovos-whitearmor-claim-20270102",
@@ -4509,6 +4663,20 @@
       "bfsi_impact": "A senior official warning that alerts were ignored across Indian banks supports immediate review of internet-facing systems, alert handling and core-banking network monitoring.",
       "source_name": "Deccan Herald, 2 January 2027: Old networks, ignored warnings made banks vulnerable, Maharashtra cyber cop",
       "source_url": "https://www.deccanherald.com/india/maharashtra/old-networks-ignored-warnings-made-banks-vulnerable-maharashtra-cyber-cop-4274831"
+    },
+    {
+      "id": "entry-rocketchat-meteor-cve-2026-162163-exploited-20270102",
+      "severity": "watch",
+      "timestamp_sgt": "2027-01-02T00:48:00+08:00",
+      "type": "Active exploitation, no named BFSI victim (late catch): Rocket.Chat / Meteor CVE-2026-162163",
+      "headline": "Rocket.Chat said in an advisory published 16:48 UTC on 1 January (00:48 SGT on 2 January) that CVE-2026-162163 in the Meteor framework is being exploited in the wild, letting an unauthenticated attacker recover password-reset tokens and TOTP secrets and take over any account including administrators, with no workaround",
+      "summary": "Fixed Rocket.Chat releases are 9.1.3, 9.0.3, 8.9.4, 8.8.5, 8.7.5, 8.6.7 and 8.5.8, and disabling the Password Reset setting does not prevent exploitation because the token is still created and stored. Ratings in reporting differ, CVSS 9.3 to 9.8 depending on scoring version, so no single score is stated as settled. The flaw was not in CISA KEV as of 1 January reporting. Upgrading does not evict an attacker already inside; administrator accounts, password changes, sessions and personal access tokens should be reviewed.",
+      "status": "confirmed exploitation by vendor advisory as reported; no BFSI victim named, not in CISA KEV as of 1 January",
+      "known": "Exploitation observed, account-takeover route, fixed versions, no workaround.",
+      "unknown": "Scale of exploitation, any BFSI deployment affected, and KEV status after 1 January.",
+      "bfsi_impact": "Self-hosted chat in a bank or insurer is a credential and incident-response channel; admin takeover there supports impersonation and internal fraud.",
+      "source_name": "ForeThreat, 1 January 2027: Rocket.Chat reports exploitation of critical Meteor account takeover flaw",
+      "source_url": "https://forethreat.com/news/meteor-cve-2026-162163-unauthenticated-account-takeover-dec-2026/"
     },
     {
       "id": "entry-poste-italiane-lockbit5-claim-20270102",
@@ -17027,8 +17195,8 @@
       "unknown": "The FSC has not named all 37 firms or broken down the 40 incidents by firm, and whether any leaked data is exploited in secondary crime such as voice phishing remains unconfirmed."
     }
   ],
-  "last_checked_sgt": "2027-01-02T12:00:00+08:00",
-  "next_check_sgt": "2027-01-02T16:00:00+08:00",
-  "updated_sgt": "2027-01-02T12:00:00+08:00",
+  "last_checked_sgt": "2027-01-02T20:00:00+08:00",
+  "next_check_sgt": "2027-01-03T00:00:00+08:00",
+  "updated_sgt": "2027-01-02T20:00:00+08:00",
   "version": 1
 }
